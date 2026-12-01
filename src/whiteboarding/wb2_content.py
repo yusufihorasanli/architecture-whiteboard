@@ -140,13 +140,9 @@ for s in STEPS:
 def remap_ex(ex): return ex
 INDUSTRIES = []
 WALK = {
- "cross": [["src_db", "in_rep"], ["in_rep", "wx_ice", "wx_zones"], ["src_crm", "mdm_match", "mdm_ent"], ["wx_gold", "di_dph", "pe_share"], ["di_mcp", "or_mcp", "or_agents", "pe_biz"], ["wx_gold", "wx_presto", "pe_bi"]],
- "banking": [["src_evt", "cf_conn"], ["cf_conn", "cf_kafka", "cf_flink"], ["cf_flink", "cf_rtce", "pe_act"], ["cf_rtce", "or_mcp", "or_agents"], ["cf_flink", "cf_tf", "wx_ext", "wx_zones", "wx_gold"], ["wx_gold", "wx_presto", "pe_bi", "pe_ds"]],
- "telecom": [["src_evt", "cf_conn"], ["cf_conn", "cf_kafka", "cf_flink"], ["cf_flink", "cf_rtce", "pe_act"], ["cf_rtce", "or_mcp", "or_agents", "pe_biz"], ["src_crm", "mdm_match", "mdm_ent"], ["wx_gold", "wx_spark", "pe_ds"]],
+ "aviation": [["src_evt", "cf_conn"], ["cf_kafka", "cf_flink"], ["cf_flink", "cf_rtce", "pe_act"], ["p_cc", "or_mcp", "or_agents"], ["cf_tf", "wx_ext", "wx_zones", "wx_gold"], ["wx_gold", "wx_spark", "pe_ds"]],
  "airport": [["src_evt", "cf_conn"], ["cf_kafka", "cf_flink"], ["cf_flink", "cf_rtce", "pe_biz"], ["p_cc", "or_mcp", "or_agents"], ["cf_tf", "wx_ext", "wx_gold"], ["wx_gold", "di_dph", "pe_share"]],
- "government": [["src_db", "in_rep"], ["in_rep", "wx_ice", "wx_zones"], ["mdm_match", "mdm_ent", "wx_gold"], ["p_cc", "in_udi", "wx_milvus"], ["wx_milvus", "or_mcp", "or_agents"], ["wx_gold", "di_dph", "pe_share"]],
- "energy": [["src_evt", "cf_conn"], ["cf_kafka", "cf_flink"], ["cf_flink", "cf_rtce", "pe_act"], ["mdm_ent", "or_agents", "pe_biz"], ["cf_tf", "wx_ext", "wx_zones", "wx_gold"], ["wx_gold", "wx_spark", "pe_ds"]],
- "health": [["src_evt", "in_stream"], ["in_stream", "wx_ice", "wx_zones"], ["src_crm", "mdm_match", "mdm_ent"], ["wx_gold", "wx_presto", "pe_bi"], ["p_cc", "or_mcp", "or_agents", "ai_serve"], ["wx_gold", "di_dph", "pe_share"]],
+ "transportation": [["src_evt", "cf_conn"], ["cf_conn", "cf_kafka", "cf_flink"], ["cf_flink", "cf_rtce", "pe_biz"], ["p_cc", "or_mcp", "or_agents"], ["cf_tf", "wx_ext", "wx_zones", "wx_gold"], ["wx_gold", "di_dph", "pe_share"]],
 }
 for I in C.INDUSTRIES:
     n = copy.deepcopy(I)

@@ -109,7 +109,7 @@ for k, v in A.INFO.items():
 info.update({k: list(v) for k, v in C.INFO2.items()})
 steps = [dict(id=s["id"], mode=s["mode"], t=s["title"], p=s["plain"], o=[[n, w, chips(c)] for n, w, c in s["opts"]], r=s["rule"], a=s["avoid"], q=s["ask"], d=s["detail"],
               draw=s["draw"], hl=s["hl"], arch=s["arch"], src=[[SRC[k][0], SRC[k][1]] for k in dict.fromkeys(s["src"])], co=s["co"], why=s["why"], cmp=s["cmp"], then=s["then"]) for s in STEPS]
-inds = [dict(id=I["id"], name=I["name"], c=I["c"], s=I["s"], ex=I["ex"], arch=I["arch"], walk=[dict(t=t, x=x, p=p) for t, x, p in I["walk"]]) for I in C.INDUSTRIES]
+inds = [dict(id=I["id"], name=I["name"], c=I["c"], s=I["s"], ex=I["ex"], arch=I["arch"], an=I["archname"], walk=[dict(t=t, x=x, p=p) for t, x, p in I["walk"]]) for I in C.INDUSTRIES]
 jour = [dict(id=j["id"], name=j["name"], fits=j["fits"], ph=j["phases"], lit=j["lit"], defer=j["defer"], sig=j["signal"], watch=j["watch"], src=[[SRC[k][0], SRC[k][1]] for k in dict.fromkeys(j["src"])]) for j in C.JOURNEYS]
 box_d = {k: [n["x"], n["y"], n["w"], n["h"], n["t"], n.get("s") or "", n["k"], n["p"], 1 if n["c"] else 0] for k, n in N.items()}
 for k in N:

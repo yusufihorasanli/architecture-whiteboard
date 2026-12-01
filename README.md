@@ -3,8 +3,8 @@
 An interactive architecture page. It shows how data moves through watsonx.data integration, IBM Confluent and IBM Master Data Management into the watsonx.data lakehouse, how watsonx.data intelligence governs it, and how watsonx.governance, watsonx Orchestrate, Red Hat OpenShift AI, IBM Content Cortex, HashiCorp Vault, IBM Bob and IBM Concert Secure Coder fit around it.
 
 Live pages:
-- Architecture: https://sametkilictas.github.io/ibm-data-ai-architecture/
-- Whiteboarding: https://sametkilictas.github.io/ibm-data-ai-architecture/whiteboarding.html
+- Architecture: https://yusufihorasanli.github.io/architecture-whiteboard/
+- Whiteboarding: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
 
 ## What you can do on the page
 
@@ -20,7 +20,7 @@ Live pages:
 
 1. **Work back:** eight decisions from consumers to sources, each with options, when to choose them, the IBM product, the mistake to avoid and a question to ask the room.
 2. **Add trust:** data intelligence, security, AI governance, build with IBM Bob, and where to run.
-3. **Walk forward:** one record crosses the board end to end, in each industry reading.
+3. **Walk forward:** one record crosses the board end to end, in each industry reading: aviation, airports and transportation.
 4. **Choose a path:** start small, start big, modernize an existing estate, or sovereign and regulated, each with its first 90 days.
 
 The board uses the same containers as the architecture, with Red Hat OpenShift AI and the OpenShift infrastructure layer added. Numbered pins open a decision guide that compares the options and what each one leads to, and **Present full screen** steps through it with the arrow keys.
@@ -56,4 +56,4 @@ python3 src/build.py
 | `src/whiteboarding/wb2.css`, `wb2.js` | Whiteboard look and behaviour: drawing, camera, decision guides, present mode |
 | `src/whiteboarding/wb2_build.py` | Assembles `whiteboarding.html`: `python3 src/whiteboarding/wb2_build.py index.html "" whiteboarding.html` |
 
-Personal project by Samet Kilictas. Not an official IBM publication.
+Personal project by Yusuf Horasanli. Not an official IBM publication.

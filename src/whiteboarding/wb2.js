@@ -143,7 +143,7 @@ function cardHTML(){const list=stepsOf(mode),st=list[idx],M=MODES[mode],I=D.inds
   }else if(mode===2){
     h+=`<h3 id="ctitle" tabindex="-1">${esc(st.t)}</h3><p class="plain">${esc(st.x)}</p><p class="hint">The blue dot carries one record across the board. Switch the industry above to follow another.</p>`+
       (idx===list.length-1?`<p class="rule"><b>Check the loop.</b> The record started at a source and reached a consumer through the parts chosen in Parts 1 and 2. If a step needed something missing from the board, add it now.</p>`:'')+
-      archLink(I.arch+'-1',`Follow the ${I.id==='cross'?'customer 360':I.name.toLowerCase()} tour in the full architecture`);
+      (I.arch?archLink(I.arch+'-1',`Follow the ${I.an||I.name.toLowerCase()} tour in the full architecture`):'');
   }else{
     h+=`<div class="pbtns" role="group" aria-label="Paths">${list.map((j,i)=>`<button type="button" class="pbtn" data-j="${i}" aria-pressed="${i===idx}">${esc(j.name)}</button>`).join('')}</div>`+
       `<h3 id="ctitle" tabindex="-1">${esc(st.name)}</h3><p class="plain"><b>Fits when.</b> ${esc(st.fits)}</p>`+
