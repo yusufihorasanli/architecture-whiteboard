@@ -16,7 +16,7 @@ SRC.update({
 
 INFO2 = {
  "pe_share": ("Consumer", "Other teams, partners and regulators who receive agreed datasets as data products.", "Subscribes to curated data products instead of copies.", SRC["dph"][1]),
- "pe_act": ("Consumer", "Automated reactions to events within seconds: block a payment, open a ticket, reroute a crew.", "Fed by stream processing and live state.", SRC["confluent"][1]),
+ "pe_act": ("Consumer", "Automated reactions to events within seconds: rebook a passenger, reassign a stand, reroute a bus.", "Fed by stream processing and live state.", SRC["confluent"][1]),
  "src_legacy": ("Source", "Warehouses, data lakes and other clouds' tables that already hold history.", "Query in place first, then decide what to move.", SRC["wxd_new"][1]),
  "src_partner": ("Source", "Files and APIs from partners, suppliers and open data portals.", "Usually loaded in batch under an agreement.", SRC["wdi"][1]),
  "wx_os": ("Engine in watsonx.data", "OpenSearch for vector and keyword search; Cassandra for fast reads and writes in operational apps.", "Serves retrieval and application workloads from the lakehouse platform.", SRC["wxd"][1]),
@@ -63,7 +63,7 @@ NEW = {
    then=["A federated query that runs every day is a candidate to replicate.", "Zero copy depends on the other catalog staying available and governed.", "Bringing data in adds lineage and quality checks to run."]),
  "back-5": dict(draw=["wx_ice", "wx_obj", "wx_db2", "wx_meta", "cf_kafka", "mdm_ent", "p_cc", "e_read", "e_read1", "e_read2", "e_read3", "e_mdm_orch"],
    hl=["wx_ice", "wx_obj", "wx_db2", "wx_os", "wx_milvus", "cf_kafka", "mdm_ent", "p_cc"], pin=(1296, 290),
-   co=[("wx_ice", "One copy in Apache Iceberg. Every engine reads it.", "l"), ("mdm_ent", "One trusted record per customer, patient or asset.", "t")],
+   co=[("wx_ice", "One copy in Apache Iceberg. Every engine reads it.", "l"), ("mdm_ent", "One trusted record per passenger, traveller or aircraft.", "t")],
    why="The store decides which reads are cheap. One store for everything makes some workloads slow and others expensive.",
    cmp=(["Store", "Cheap to read", "Written by", "IBM option"], [["Lakehouse tables", "large scans, many engines", "batches, appends", "watsonx.data, Iceberg"], ["Warehouse engines", "many concurrent BI queries", "batches", "Db2, Netezza on Iceberg"], ["Operational", "single records", "many small writes", "Db2, Cassandra"], ["Event log", "ordered replay", "appends", "Kafka"], ["Vector and search", "similarity, keywords", "rebuilt from sources", "Milvus, OpenSearch"], ["Content", "documents with rights", "versions", "Content Cortex"], ["Master data", "one entity", "matching", "IBM MDM"]]),
    then=["Every derived store needs lineage back to its source of truth.", "Vector indexes must keep the documents' access rules.", "One Iceberg copy means one place to secure and govern."]),

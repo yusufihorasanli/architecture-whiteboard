@@ -50,22 +50,11 @@ ECC = reg("KSA", "NCA Essential Cybersecurity Controls (ECC-2:2024)",
           "ecc", SECURE)
 
 REGS = {
- "cross": [PDPL, IA, CIIP("Its examples of critical services include energy supply, telecommunications, financial systems, drinking water and government services."), AIDA],
- "banking": [
-  reg("UAE", "CBUAE guidance note on responsible AI and ML (11 February 2026)", "Board and senior management are accountable for AI outcomes, AI governance should follow the Model Management Standards, and the AI inventory should record at least each model's name, purpose and risk rating.", "cbai", ["p_gov", "gv_inv", "gv_eval", "gv_risk"]),
-  reg("UAE", "CBUAE guidance note, human oversight", "AI should operate under meaningful human oversight for decisions with significant consumer impact, for example human-in-the-loop, where a person approves or rejects the AI's recommendation.", "cbhuman", ["or_guard", "or_cp", "pe_biz"]),
-  reg("UAE", "Guidelines for financial institutions adopting enabling technologies (CBUAE Rulebook)", "Institutions should be able to promptly suspend material AI applications, for example after a security breach or a model malfunction.", "cbsuspend", ["or_cp", "gv_risk", "m_osai"]),
-  reg("UAE", "CBUAE Model Management Standards", "Banks must keep an inventory of all models used in production, covering internal models and models provided by third parties.", "mms", ["gv_inv", "gv_eval", "m_osai", "m_3p"]),
-  reg("UAE", "Federal Decree-Law No. 10 of 2025 on AML/CFT", "In force since 14 October 2025, covering money laundering, terrorist financing and proliferation financing.", "aml", ["p_mdm", "mdm_match", "src_crm"]),
-  reg("UAE", "Cabinet Resolution No. 134 of 2025 (AML executive regulations)", "Defines the beneficial owner as the natural person with ultimate effective control, directly or through a chain of ownership or control.", "bo", ["mdm_match", "mdm_ent"]),
-  reg("UAE", "Federal Decree-Law No. 6 of 2025 on the Central Bank", "In force since 16 September 2025. The basis for CBUAE regulation of licensed financial institutions.", "cblaw", ["di_dpr", "p_wxd"]),
-  reg("KSA", "SAMA Cyber Security Framework", "Financial institutions regulated by the Saudi Central Bank must adopt the framework.", "sama", ["b_vault", "b_sc", "di_dpr"]),
- ],
- "telecom": [
-  reg("UAE", "TDRA Consumer Protection Regulations v2.0 (25 July 2023)", "Define subscriber information to include call records, message records and service usage details, and give its privacy a dedicated article.", "tdracp", ["di_dpr", "p_mdm", "mdm_ent", "wx_presto"]),
-  reg("UAE", "TDRA Mobile Subscriber Registration Requirements", "Licensed providers must register subscriber data accurately with documentation such as the Emirates ID.", "tdrareg", ["src_crm", "mdm_match", "mdm_ent"]),
-  CIIP("Its examples of critical services include telecommunications."),
-  reg("KSA", "CST Cybersecurity Regulatory Framework for ICT service providers", "Sets cybersecurity requirements and controls for service providers in Saudi Arabia's ICT sector.", "cst", ["b_vault", "b_sc"]),
+ "aviation": [
+  reg("UAE", "GCAA National Civil Aviation Cybersecurity Guidelines", "The GCAA's guidance for managing cyber risk in civil aviation, aligned with the UAE Civil Aviation Cybersecurity Policy.", "gcaa", ["b_vault", "b_sc", "p_ocp"]),
+  reg("UAE", "National Advance Information Center (NAIC)", "Carriers must register with the NAIC and submit passenger, crew and cargo data under Federal Decree-Law No. 1 of 2013; no landing permit is issued without a NAIC certificate. Keep that flow separate from commercial passenger data.", "naic", ["src_crm", "di_dpr", "mdm_ent"]),
+  PDPL,
+  AIDA,
  ],
  "airport": [
   reg("UAE", "GCAA National Civil Aviation Cybersecurity Guidelines", "The GCAA's guidance for managing cyber risk in civil aviation, aligned with the UAE Civil Aviation Cybersecurity Policy.", "gcaa", ["b_vault", "b_sc", "p_ocp"]),
@@ -73,27 +62,11 @@ REGS = {
   reg("UAE", "National Advance Information Center (NAIC)", "Carriers must register with the NAIC and submit passenger, crew and cargo data under Federal Decree-Law No. 1 of 2013; no landing permit is issued without a NAIC certificate. Keep that flow separate from operational analytics.", "naic", ["src_crm", "di_dpr"]),
   PDPL,
  ],
- "government": [
+ "transportation": [
   PDPL,
-  reg("Dubai", "Law No. 26 of 2015 regulating Dubai data", "Classifies Dubai data as open data or shared data and governs how data providers disseminate and exchange it.", "dubailaw", ["di_dph", "wx_gold", "di_cat"]),
-  reg("Dubai", "Resolution No. 2 of 2017 (Dubai data policies)", "A government entity must classify the Dubai data it holds, produces or controls as open data or shared data.", "dubaires", ["di_cat", "di_dq", "di_dph"]),
-  AIDA,
-  CIIP("Its examples of critical services include government services."),
-  ECC,
- ],
- "energy": [
-  CIIP("Its examples of critical services include energy supply and drinking water."),
   IA,
-  reg("Abu Dhabi", "Department of Energy", "Established by Law No. 11 of 2018 to regulate Abu Dhabi's energy sector, which the law defines to include water and wastewater.", "doe", ["p_ocp", "in_remote"]),
+  AIDA,
   ECC,
- ],
- "health": [
-  reg("UAE", "Federal Law No. 2 of 2019 on ICT in health fields", "Health data for services provided in the UAE may not be stored, processed, generated or transferred outside the country, except in cases set by a decision of the health authority.", "health", ["p_ocp", "p_wxd", "wx_obj", "m_3p"]),
-  reg("UAE", "Federal Law No. 2 of 2019, retention of health records", "Health information must be kept for at least 25 years from the last health procedure provided to the person.", "healthret", ["p_cc", "wx_gold"]),
-  PDPL,
-  reg("Abu Dhabi", "ADHICS v2 (Department of Health, effective August 2024)", "Applies to any entity in Abu Dhabi that generates, accesses, stores, uses, processes or transmits health information.", "adhics", ["b_vault", "b_sc", "di_dpr"]),
-  reg("Abu Dhabi", "DoH Responsible AI Standard (October 2025)", "Sets minimum requirements for operationalizing responsible AI across Abu Dhabi's healthcare ecosystem.", "dohai", ["p_gov", "gv_inv", "gv_eval", "gv_guard"]),
-  reg("UAE", "Federal law on AI in health (drafting approved May 2026)", "The UAE Cabinet approved drafting a federal law to regulate smart health applications and the use of AI in the health sector.", "healthai", ["p_gov", "m_osai", "m_3p"]),
  ],
 }
 

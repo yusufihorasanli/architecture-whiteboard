@@ -91,14 +91,10 @@ GENERIC = {
 
 # ---------- connections that change with the industry ----------
 FRES = {
- "banking": (["card_id", "n", "total"], [["card-5241", "6", "9,870.00 AED"]]),
- "telecom": (["cell", "drops"], [["0412", "0.084"], ["0388", "0.061"]]),
+ "aviation": (["tail", "next_flight", "pax_at_risk"], [["A6-ZZB", "ZZ305", "41"]]),
  "airport": (["flight", "stand", "next_flight"], [["ZZ431", "C14", "ZZ208"]]),
- "government": (["service", "waiting"], [["trade-licence-renewal", "412"], ["visa-renewal", "96"]]),
- "energy": (["transformer", "meters_out"], [["T-5518", "118"], ["T-5520", "7"]]),
- "health": (["ward", "admissions"], [["ED", "27"], ["Maternity", "4"]]),
+ "transportation": (["line", "next_stop", "avg_delay"], [["L2", "Central", "410 s"], ["L2", "Harbour", "265 s"]]),
 }
-FRES["cross"] = FRES["banking"]
 
 def industry(ind, g):
     d, m, ent, src = g["doc"], g["model"], g["ent"], g["src"]

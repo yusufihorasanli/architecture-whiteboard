@@ -79,7 +79,7 @@ data = {
     "inds": [{"id": I["id"], "name": I["name"], "sum": I["sum"], "labels": I["labels"], "roles": I["roles"], "regs": I["regs"],
               "samp": industry_samples(I["id"]),
               "tours": None if I["tours"] is None else [{"id": u["id"], "name": u["name"], "q": u["q"], "intro": u["intro"], "who": u["who"],
-                        "steps": [{"t": st[0], "x": st[1], "n": st[2], "e": st[3]} for st in u["steps"]]} for u in I["tours"]]}
+                        "steps": [{"t": st[0], "x": st[1], "n": st[2], "e": st[3]} for st in u["steps"]]} for u in I["tours"] + UCS]}
              for I in INDUSTRIES],
 }
 for I in INDUSTRIES:
@@ -91,7 +91,7 @@ for I in INDUSTRIES:
         for st in u["steps"]:
             for n in st[2]: assert n in NODES, (u["id"], n)
             for e in st[3]: assert e in EDGES, (u["id"], e)
-for e in EDGES: assert e in GENERIC or e in industry_samples("banking"), e
+for e in EDGES: assert e in GENERIC or e in industry_samples("airport"), e
 # sanity: references exist
 for u in UCS:
     for s in u["steps"]:
@@ -116,7 +116,7 @@ uc_cards = "".join(
 ROLES = [
     ("IBM Confluent", "Moves events in real time, enforces schemas and serves live state to agents", "Streaming and platform engineers"),
     ("watsonx.data integration", "Moves batch, CDC, streaming and document data into the lakehouse", "Data engineers"),
-    ("IBM Master Data Management", "Resolves customer records into master entities", "Data stewards, MDM engineers"),
+    ("IBM Master Data Management", "Resolves passenger, traveller and asset records into master entities", "Data stewards, MDM engineers"),
     ("IBM Content Cortex", "Stores and governs documents, and lets agents act on them over MCP", "Records managers, content teams"),
     ("watsonx.data", "Keeps one open copy of each table and runs the engines", "Platform teams, analysts"),
     ("watsonx.data intelligence", "Defines meaning, quality, lineage, access rules and data products", "Chief data officer, data stewards"),
@@ -339,8 +339,8 @@ page = f"""<!DOCTYPE html>
 <header class="top"><div class="wrap tb"><span><b>IBM</b> data and AI platform</span><span>Interactive reference architecture · <a href="{WB_HREF}">Architecture whiteboarding</a></span></div></header>
 
 <section class="band hero"><div class="wrap hg"><div>
-<h1>Your AI agent just recommended declining a loan. Can you show what it read?</h1>
-<p class="lead">A defensible answer needs records from every layer: the event stream that carried the transaction, the customer record the agent matched, the contract it quoted, the model it called and the rules that applied to each query. This page maps how IBM's data, content and AI products split that work. Switch the industry to read the same architecture for banking, telecom, airports, government, energy or healthcare. Every part explains itself, every connection shows an example of what flows through it, and guided tours walk through each use case.</p></div>
+<h1>Your AI agent just proposed swapping an aircraft. Can you show what it read?</h1>
+<p class="lead">A defensible answer needs records from every layer: the event stream that carried the fault, the passenger record the agent matched, the manual it quoted, the model it called and the rules that applied to each query. This page maps how IBM's data, content and AI products split that work. Switch the industry to read the same architecture for aviation, airports or transportation. Every part explains itself, every connection shows an example of what flows through it, and guided tours walk through each use case.</p></div>
 <nav class="toc" aria-label="Sections"><a href="#architecture">Architecture</a><a href="#problem">Where the trail breaks</a><a href="#usecases">Use cases</a><a href="#roles">Who does what</a><a href="#decisions">Decisions</a><a href="#sources">Sources</a><a href="{WB_HREF}">Whiteboard it step by step</a></nav>
 </div></section>
 
@@ -368,12 +368,12 @@ page = f"""<!DOCTYPE html>
 
 <section class="band" id="problem"><div class="wrap"><div class="prose">
 <h2>Where the trail usually breaks</h2>
-<p>Each layer tends to live in its own tool with its own logs. Streams run on one platform and batch jobs on another. Customer records sit in three systems with three IDs. Contracts sit in an archive that no agent can reach safely, and nobody can say which model version an agent called last Tuesday.</p>
+<p>Each layer tends to live in its own tool with its own logs. Streams run on one platform and batch jobs on another. Passenger records sit in three systems with three IDs. Manuals and operating rules sit in an archive that no agent can reach safely, and nobody can say which model version an agent called last Tuesday.</p>
 <p>IBM's watsonx.data integration solution brief cites a survey in which 87% of organizations use three or more data integration tools, and that figure counts integration alone. The architecture above splits the work along clearer lines. Streams, pipelines and master data move and shape data. watsonx.data keeps one copy. watsonx.data intelligence governs the data, and watsonx.governance governs the models and agents that use it.</p>
 </div></div></section>
 
 <section class="band gray" id="usecases"><div class="wrap">
-<h2 id="uch">Seven questions the architecture has to answer</h2>
+<h2 id="uch">Questions the tours answer</h2>
 <p class="prose" style="margin:0">Each tour zooms to the parts involved, one step at a time, and ends with a summary of what you traced. Switch the industry above the diagram to change the tours.</p>
 <div class="ucs" id="ucs"></div>
 </div></section>
@@ -390,8 +390,8 @@ page = f"""<!DOCTYPE html>
 </div></section>
 
 <section class="band pay"><div class="wrap">
-<h2>Back to the declined loan</h2>
-<div><p>Each part of the agent's answer now has an owner who can show evidence. The customer record came from a master entity in IBM Master Data Management. The transaction pattern came from a Flink job on IBM Confluent, and its history sits in a Tableflow table that watsonx.data queries in place. The contract text came from Content Cortex, which records agent interactions next to the document's retention rules. The tables behind the decision trace back to their sources in the lineage graph.</p>
+<h2>Back to the aircraft swap</h2>
+<div><p>Each part of the agent's answer now has an owner who can show evidence. The passenger record came from a master entity in IBM Master Data Management. The fault and its knock-on effects came from a Flink job on IBM Confluent, and its history sits in a Tableflow table that watsonx.data queries in place. The minimum equipment list came from Content Cortex, which records agent interactions next to the document's retention rules. The tables behind the decision trace back to their sources in the lineage graph.</p>
 <p>The model is a registered asset in watsonx.governance with its evaluations in a factsheet, and the Orchestrate control plane shows which data sources that agent could reach. The trail still breaks wherever data leaves the governed paths, such as an exported file or an unregistered model, so the decisions above matter more than any single product.</p></div>
 <p class="share">Streams and pipelines move the data. watsonx.data keeps one open copy. watsonx.data intelligence governs the data, watsonx.governance governs the models and agents, and both keep a record you can show an auditor.</p>
 </div></section>

@@ -151,11 +151,11 @@ INFO = {
  "di_mcp": ("Capability of watsonx.data intelligence", "Exposes catalog, quality scores, lineage, glossary, protection rules and data products as tools agents can call. Managed with the SaaS edition; an open-source version is available to self-host.", "", None),
  "di_dpr": ("Capability of watsonx.data intelligence", "Rules that mask values, filter rows or deny access, evaluated every time someone reads a governed asset. watsonx.data enforces them on queries.", "", None),
  "di_dph": ("Capability of watsonx.data intelligence", "Packages curated tables as data products with an owner, a domain and a data contract. Subscribers can get direct access to watsonx.data resources.", "", None),
- "src_db": ("Source", "Operational databases and SaaS systems that hold accounts, balances and transactions.", "Feed watsonx.data integration through log-based CDC and batch loads.", None),
+ "src_db": ("Source", "Operational databases and SaaS systems that hold schedules, bookings, assets and transactions.", "Feed watsonx.data integration through log-based CDC and batch loads.", None),
  "p_cc": ("IBM product, GA 26 June 2026", "Unifies FileNet Content Manager, Content Manager OnDemand and Content Manager Enterprise Edition, with records, retention and fine-grained access. Ships production MCP servers.", "Holds contracts and statements. Agents act on documents in place over MCP, and pipelines take copies for retrieval.", U["cc"]),
- "src_evt": ("Source", "Mobile apps, card networks and devices that emit events.", "Enter IBM Confluent through Kafka Connect.", None),
+ "src_evt": ("Source", "Mobile apps, vehicles, aircraft, sensors and devices that emit events.", "Enter IBM Confluent through Kafka Connect.", None),
  "src_z": ("Source", "Mainframe systems of record: Db2 for z/OS, IMS and VSAM.", "IBM Data Gate for Confluent streams Db2 for z/OS changes into Kafka topics. For IMS and VSAM, IBM Data Replication can write changes to Kafka.", "https://www.ibm.com/products/data-replication"),
- "src_crm": ("Source", "CRM, onboarding and card systems, each with its own customer ID.", "Feed IBM Master Data Management.", None),
+ "src_crm": ("Source", "Reservations, loyalty, ticketing and CRM systems, each with its own customer ID.", "Feed IBM Master Data Management.", None),
  "p_int": ("IBM product", "DataStage batch, StreamSets streaming, IBM Data Replication and Unstructured Data Integration in one control plane, with data observability.", "Moves data into the lakehouse and emits an OpenLineage event for every run.", U["int"]),
  "in_rep": ("Capability of watsonx.data integration", "IBM Data Replication: log-based change data capture with near-real-time delivery and low load on the source.", "", None),
  "in_batch": ("Capability of watsonx.data integration", "DataStage batch ETL and ELT flows, with pushdown to the target when it is cheaper.", "", None),
@@ -211,34 +211,6 @@ INFO = {
 }
 
 UCS = [
- dict(id="audit", intro="You will follow a balance from the core banking database to an auditor's dashboard, and see where each hop gets recorded.", name="Audit a number", q="Where did this number come from?", who="Internal audit", steps=[
-  ("Capture changes at the source", "IBM Data Replication reads changes from the core database log in near real time, with low load on the source. DataStage runs the nightly batch loads. Both run in the watsonx.data integration control plane.", ["src_db", "in_rep", "in_batch"], ["e_db_rep"]),
-  ("Land one open copy", "Pipelines write Apache Iceberg tables to object storage, registered in the metastore that Presto, Spark, Db2 and Netezza all share.", ["in_rep", "in_batch", "wx_ice", "wx_obj", "wx_meta", "wx_zones"], ["e_int_ice"]),
-  ("Record what ran", "Since March 2026, watsonx.data integration and watsonx.data emit OpenLineage events at run time. watsonx.data intelligence joins them into one lineage graph.", ["in_obs", "di_lin", "wx_presto", "wx_spark"], ["e_int_lin", "e_wxd_lin"]),
-  ("Give columns a meaning", "A data steward catalogs the tables. Profiling assigns data classes, and quality rules score each table, so analysts see the score beside the lineage.", ["di_cat", "di_dq", "wx_ice"], ["e_wxd_lin"]),
-  ("Answer the auditor", "The analyst starts from the gold table behind the dashboard and walks the graph back to the job run and the source table it read.", ["pe_bi", "wx_gold", "wx_presto", "di_lin", "src_db"], ["e_wxd_people"]),
- ]),
- dict(id="customer360", intro="You will follow customer records from separate systems into one master entity that apps and agents can rely on.", name="Customer 360", q="Which of these three customer IDs is the real customer?", who="Onboarding and CRM teams", steps=[
-  ("Load customer records", "Engineers load records from CRM, onboarding and card systems into IBM Master Data Management, the service known as IBM Match 360 before version 2.3.", ["src_crm", "mdm_match"], ["e_crm_mdm"]),
-  ("Profile and map", "MDM generates a data model from each new source. Profiling, automapping and quality workflows run through watsonx.data intelligence, which IBM lists as required for them.", ["mdm_match", "di_cat", "di_dq"], []),
-  ("Match into entities", "The matching engine consolidates records into master entities. Stewards review suspect pairs before a merge goes live.", ["mdm_match", "mdm_ent"], []),
-  ("Publish the golden record", "A flow lands the entities in the curated zone, and the steward publishes them as a governed data product.", ["mdm_ent", "wx_gold", "di_dph"], ["e_mdm_gold", "e_dph"]),
-  ("Serve apps and agents", "Agents and applications call the entity API for one customer instead of choosing between three IDs.", ["mdm_ent", "or_agents", "pe_biz"], ["e_mdm_orch", "e_orch_people"]),
- ]),
- dict(id="fraud", intro="You will follow a card authorization through Kafka and Flink to an agent, then into the lakehouse for history.", name="Real-time fraud", q="Can we flag a suspicious card payment while it is still pending?", who="Fraud operations", steps=[
-  ("Capture events", "Card authorizations arrive as events through Kafka Connect. IBM Data Gate for Confluent streams account changes from Db2 for z/OS on IBM Z into Kafka topics.", ["src_evt", "src_z", "cf_conn", "cf_dg", "cf_kafka"], ["e_evt_conn", "e_z_dg", "e_cf1"]),
-  ("Enforce data contracts", "Schema Registry keeps the schema for each topic and rejects producers that write data that does not match it.", ["cf_sr", "cf_kafka"], []),
-  ("Detect in the stream", "Flink joins the card stream with account context and flags patterns as each event arrives.", ["cf_kafka", "cf_flink"], ["e_cf2"]),
-  ("Give agents live state", "The Real-Time Context Engine serves the current risk state to watsonx Orchestrate agents over MCP.", ["cf_flink", "cf_rtce", "or_mcp", "or_agents"], ["e_flink_rtce", "e_rtce_orch"]),
-  ("Analyze history in place", "Tableflow materializes topics as Iceberg tables. watsonx.data 2.4.2 registers them as an external catalog, and Presto or Spark query them with nothing copied.", ["cf_tf", "wx_ext", "wx_presto", "wx_spark"], ["e_cf3", "e_tf_ext", "e_read", "e_read1", "e_read2"]),
- ]),
- dict(id="documents", intro="You will follow a loan contract from Content Cortex to an agent and into a retrieval index, and see where retention has to follow it.", name="Document AI", q="Can an agent read a loan contract without breaking retention rules?", who="Legal and records management", steps=[
-  ("Keep content governed", "Contracts live in IBM Content Cortex, generally available since 26 June 2026, under its records, retention and access rules.", ["p_cc"], []),
-  ("Let agents act in place", "Content Cortex ships MCP servers, so watsonx Orchestrate agents search, classify or redact documents with repository security enforced on each request.", ["p_cc", "or_mcp", "or_agents"], ["e_cc_orch"]),
-  ("Prepare for retrieval", "For retrieval across large document sets, Unstructured Data Integration parses documents and populates embeddings in Milvus inside watsonx.data.", ["p_cc", "in_udi", "wx_milvus"], ["e_cc_udi", "e_int_milvus"]),
-  ("Trace documents too", "Pipelines that process unstructured data emit OpenLineage events as well, so the lineage graph covers documents along with tables.", ["in_udi", "di_lin", "di_cat"], ["e_int_lin"]),
-  ("Align retention", "Content Cortex extends retention, deletion and permissions to the AI-derived data it manages. Embeddings copied into Milvus need their own deletion path when a contract is disposed.", ["p_cc", "wx_milvus"], []),
- ]),
  dict(id="agents", intro="You will follow an agent from the developer's IDE to a production query, and see each control that applies on the way.", name="Governed agents", q="What stops an agent from seeing data its user cannot?", who="CISO and AI platform owners", steps=[
   ("Build with checks", "Developers build agents and MCP tools with IBM Bob. Concert Secure Coder flags vulnerable dependencies and misconfigurations before commit, inside Bob and VS Code.", ["b_bob", "b_sc", "or_agents"], []),
   ("Connect through secrets", "Connections reference secrets in HashiCorp Vault instead of stored passwords. On IBM Software Hub an administrator can require secrets for every connection.", ["b_vault", "or_mcp", "p_int", "p_wxd"], []),

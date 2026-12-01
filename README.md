@@ -11,7 +11,7 @@ Live pages:
 - Hover or tap any part for what it does and what it connects to.
 - Hover or tap a connection for an illustrative screen and a sample payload of what flows through it.
 - Pick a use case and follow its guided tour step by step.
-- Switch the industry reading: banking, telecom, airport, government, energy and utilities, or healthcare. The architecture stays the same; labels, roles, tours, samples and regulations change.
+- Switch the industry reading: aviation, airports or transportation. The architecture stays the same; labels, roles, tours, samples and regulations change.
 - Open a regulation card to highlight the parts of the architecture it affects.
 
 ## Architecture whiteboarding
@@ -43,7 +43,7 @@ python3 src/build.py
 
 | File | Holds |
 | --- | --- |
-| `src/model.py` | Parts, connections, descriptions, cross-industry tours and product sources |
+| `src/model.py` | Parts, connections, descriptions, platform tours shared by every industry, and product sources |
 | `src/industries.py` | Industry labels, roles and tours |
 | `src/regs.py` | Regulation cards and their official sources |
 | `src/samples.py` | Sample payloads per connection and industry |
