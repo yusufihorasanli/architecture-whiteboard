@@ -86,7 +86,9 @@ function drawTrace(i){clearRoute();const c=cur(),p=c.pillars[i];const sid='st'+(
     const path=el('path',{d,class:'tl'});flows.appendChild(path);flows.appendChild(el('circle',{cx:bx,cy:by,r:3.5,class:'tld'}));
     if(!reduce){const L=path.getTotalLength();path.style.strokeDasharray=`${L}`;path.style.strokeDashoffset=`${L}`;
       path.getBoundingClientRect();path.style.transition=`stroke-dashoffset .8s ease ${k*.08}s`;requestAnimationFrame(()=>{path.style.strokeDashoffset='0'});
-      path.addEventListener('transitionend',()=>{path.style.strokeDasharray='';path.style.transition=''},{once:true})}})}
+      path.addEventListener('transitionend',()=>{path.style.strokeDasharray='';path.style.transition=''},{once:true})}});
+  placeLabels(p.n.map((n,k)=>{const B=geo(n),sx=A.x+A.w*(k+1)/(p.n.length+1),sy=A.y+A.h,bx=B.x+B.w/2,by=B.y,m=(by-sy)/2;
+    return {d:`M${sx},${sy} C${sx},${sy+m} ${bx},${by-m} ${bx},${by}`,txt:(p.b||{})[n],tip:title(n),fr:[.86,.78,.92,.7,.62,.95,.54]}}),new Set([sid,...p.n]),'tr')}
 function drawRoute(){clearRoute(); const u=cur().ucs[S.uc]; if(!u)return;
   paintFocus(u.steps.map(s=>s.n));
   const nums={}; u.steps.forEach((s,i)=>{if(i<=S.step)(nums[s.n]=nums[s.n]||[]).push(i+1)});
@@ -102,27 +104,29 @@ function drawRoute(){clearRoute(); const u=cur().ucs[S.uc]; if(!u)return;
 }
 /* plain-language label for each link, placed on its line where it overlaps least */
 function ov(a,b){const w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return w>0&&h>0?w*h:0}
-function drawLabels(u){lbls.innerHTML='';const placed=[],route=new Set(u.steps.slice(0,S.step+1).map(s=>s.n));
+function drawLabels(u){
+  placeLabels(u.steps.slice(0,S.step+1).map((s,i)=>{const prev=i>0?u.steps[i-1].n:null;
+    return {txt:s.b,num:i+1,cur:i===S.step,tip:s.s,i,d:prev&&prev!==s.n?seg(prev,s.n):null,n:s.n}}),new Set(u.steps.slice(0,S.step+1).map(s=>s.n)),'',true)}
+function placeLabels(items,route,cls,badges){lbls.innerHTML='';const placed=[];
   const boxes=Object.entries(D.geo).filter(([id])=>nodeEl(id)&&!nodeEl(id).classList.contains('hid')).map(([id,g])=>({x:g.x,y:g.y,w:g.w,h:g.h,r:route.has(id)}));
-  u.steps.slice(0,S.step+1).forEach(s=>{const g=geo(s.n);boxes.push({x:g.x+6,y:g.y-12,w:40,h:24,r:true,k:8})});
+  if(badges)route.forEach(n=>{const g=geo(n);boxes.push({x:g.x+6,y:g.y-12,w:40,h:24,k:8})});
   const W=svg.viewBox.baseVal.width,H=svg.viewBox.baseVal.height;
-  for(let i=0;i<=S.step;i++){const s=u.steps[i],txt=s.b;if(!txt)continue;
-    const w=Math.round(txt.length*6.3)+34,h=20;let cands=[];
-    const prev=i>0?u.steps[i-1].n:null;
-    if(prev&&prev!==s.n){const p=el('path',{d:seg(prev,s.n)});const L=p.getTotalLength();
-      for(const f of [.5,.4,.6,.3,.7,.22,.78])for(const dy of [0,-14,14,-26,26]){const pt=p.getPointAtLength(L*f);cands.push({cx:pt.x,cy:pt.y+dy,pen:Math.abs(f-.5)*40+Math.abs(dy)})}}
-    else{const g=geo(s.n);for(const [cx,cy] of [[g.x+54+w/2,g.y-12],[g.x+g.w/2,g.y-12],[g.x+g.w/2,g.y+g.h+12],[g.x+g.w+w/2+6,g.y+g.h/2],[g.x-w/2-6,g.y+g.h/2]])cands.push({cx,cy,pen:0})}
+  for(const it of items){const txt=it.txt;if(!txt)continue;
+    const w=Math.round(txt.length*6.3)+(it.num?34:20),h=20;let cands=[];
+    if(it.d){const p=el('path',{d:it.d});const L=p.getTotalLength();
+      (it.fr||[.5,.4,.6,.3,.7,.22,.78]).forEach((f,r)=>{for(const dy of [0,-14,14,-26,26]){const pt=p.getPointAtLength(L*f);cands.push({cx:pt.x,cy:pt.y+dy,pen:r*6+Math.abs(dy)})}})}
+    else{const g=geo(it.n);for(const [cx,cy] of [[g.x+54+w/2,g.y-12],[g.x+g.w/2,g.y-12],[g.x+g.w/2,g.y+g.h+12],[g.x+g.w+w/2+6,g.y+g.h/2],[g.x-w/2-6,g.y+g.h/2]])cands.push({cx,cy,pen:0})}
     let best=null;
     for(const c of cands){const b={x:Math.max(4,Math.min(W-w-4,c.cx-w/2)),y:Math.max(2,Math.min(H-h-2,c.cy-h/2)),w,h};
       let sc=c.pen;for(const q of placed)sc+=ov(b,q)*50;for(const q of boxes)sc+=ov(b,q)*(q.k||(q.r?3:.4));
       if(!best||sc<best.sc)best={sc,b}}
-    const b=best.b;placed.push(b);const cur=i===S.step;
-    const g=el('g',{class:'lb'+(cur?' cur':''),'data-i':i});
+    const b=best.b;placed.push(b);
+    const g=el('g',{class:'lb'+(cls?' '+cls:'')+(it.cur?' cur':''),...(it.i!=null?{'data-i':it.i}:{})});
     g.appendChild(el('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:10}));
-    g.appendChild(el('circle',{cx:b.x+10,cy:b.y+10,r:8}));
-    const n=el('text',{x:b.x+10,y:b.y+13.5,class:'lbn','text-anchor':'middle'});n.textContent=i+1;g.appendChild(n);
-    const t=el('text',{x:b.x+24,y:b.y+14,class:'lbt'});t.textContent=txt;g.appendChild(t);
-    const tt=el('title',{});tt.textContent=s.s;g.appendChild(tt);
+    if(it.num){g.appendChild(el('circle',{cx:b.x+10,cy:b.y+10,r:8}));
+      const n=el('text',{x:b.x+10,y:b.y+13.5,class:'lbn','text-anchor':'middle'});n.textContent=it.num;g.appendChild(n)}
+    const t=el('text',{x:b.x+(it.num?24:10),y:b.y+14,class:'lbt'});t.textContent=txt;g.appendChild(t);
+    const tt=el('title',{});tt.textContent=it.tip;g.appendChild(tt);
     lbls.appendChild(g)}}
 
 /* ---- whiteboard session */
@@ -318,7 +322,7 @@ function nodeClick(g){const id=g.dataset.id;stopPlay();
   if(S.mode==='session'&&(ST[S.stage].l==='walk'||ST[S.stage].l==='trace')){setMode('explore')}
   S.uc=null;S.pillar=null;clearRoute();syncChips();
   g.classList.add('sel');sideNode(id);deepDive(id)}
-svg.addEventListener('click',e=>{const lb=e.target.closest('.lb');if(lb){stopPlay();go(+lb.dataset.i);return}const h=e.target.closest('.flh');if(h){stopPlay();go(+h.dataset.i);return}const g=e.target.closest('.nd');if(g&&!g.classList.contains('hid'))nodeClick(g)});
+svg.addEventListener('click',e=>{const lb=e.target.closest('.lb[data-i]');if(lb){stopPlay();go(+lb.dataset.i);return}const h=e.target.closest('.flh');if(h){stopPlay();go(+h.dataset.i);return}const g=e.target.closest('.nd');if(g&&!g.classList.contains('hid'))nodeClick(g)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nodeClick(g)}});
 svg.addEventListener('pointerover',e=>{const h=e.target.closest('.flh');if(h){const u=cur().ucs[S.uc];const i=+h.dataset.i,s=u.steps[i];
     tip.innerHTML=`<b>${esc(title(u.steps[i-1].n))} \u2192 ${esc(title(s.n))}</b><span class="tst">${esc(s.s)}</span><span class="tte">Data: ${esc(s.d)}<br>Via: ${esc(s.v)}</span>`;tip.hidden=false;return}
