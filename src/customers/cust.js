@@ -73,7 +73,7 @@ function showAll(){showLayers(D.layers.map(l=>l.id))}
 /* ---- focus, routes and trace lines */
 function paintFocus(ids){svg.classList.toggle('focus',!!ids);
   svg.querySelectorAll('.nd').forEach(g=>g.classList.toggle('on',!!ids&&ids.includes(g.dataset.id)))}
-function clearRoute(){flows.innerHTML='';lbls.innerHTML='';svg.querySelectorAll('.nd').forEach(g=>g.classList.remove('cur','hasb','sel','on'));svg.classList.remove('focus')}
+function clearRoute(){flows.innerHTML='';lbls.innerHTML='';svg.querySelectorAll('.nd').forEach(g=>g.classList.remove('cur','from','hasb','sel','on'));svg.classList.remove('focus')}
 function seg(a,b){const A=geo(a),B=geo(b);const ax=A.x+A.w/2,bx=B.x+B.w/2;
   if(A.y===B.y){const y=A.y, lift=Math.min(46,16+Math.abs(bx-ax)*.06);return `M${ax},${y} C${ax},${y-lift} ${bx},${y-lift} ${bx},${y}`}
   if(B.y>A.y){const y1=A.y+A.h,y2=B.y,m=(y2-y1)/2;return `M${ax},${y1} C${ax},${y1+m} ${bx},${y2-m} ${bx},${y2}`}
@@ -95,11 +95,12 @@ function drawRoute(){clearRoute(); const u=cur().ucs[S.uc]; if(!u)return;
   for(let i=1;i<=S.step;i++){const a=u.steps[i-1].n,b=u.steps[i].n; if(a===b)continue;
     const d=seg(a,b), last=i===S.step;
     flows.appendChild(el('path',{d,class:'fl'+(last?'':' old')}));flows.appendChild(el('path',{d,class:'flh','data-i':i}));
-    if(last&&!reduce){const c=el('circle',{r:5,class:'comet'});const m=el('animateMotion',{dur:'1.3s',repeatCount:'indefinite',path:d});c.appendChild(m);flows.appendChild(c)}}
+    if(last&&!reduce){for(const b of ['0s','.45s','.9s']){const c=el('circle',{r:5,class:'comet'});const m=el('animateMotion',{dur:'1.35s',begin:b,repeatCount:'indefinite',path:d});c.appendChild(m);flows.appendChild(c)}}}
   for(const [id,n] of Object.entries(nums)){const g=nodeEl(id);g.classList.add('hasb');
     const t=g.querySelector('.bdg text'),r=g.querySelector('.bdg rect');const s=n.join('·');t.textContent=s;
     const w=Math.max(22,10+s.length*7.4);r.setAttribute('x',-w);r.setAttribute('width',w);t.setAttribute('x',-w/2)}
   nodeEl(u.steps[S.step].n).classList.add('cur');
+  if(S.step>0&&u.steps[S.step-1].n!==u.steps[S.step].n)nodeEl(u.steps[S.step-1].n).classList.add('from');
   drawLabels(u);
 }
 /* plain-language label for each link, placed on its line where it overlaps least */
@@ -110,7 +111,7 @@ function drawLabels(u){
 function placeLabels(items,route,cls,badges){lbls.innerHTML='';const placed=[];
   const boxes=Object.entries(D.geo).filter(([id])=>nodeEl(id)&&!nodeEl(id).classList.contains('hid')).map(([id,g])=>({x:g.x,y:g.y,w:g.w,h:g.h,r:route.has(id)}));
   if(badges)route.forEach(n=>{const g=geo(n);boxes.push({x:g.x+6,y:g.y-12,w:40,h:24,k:8})});
-  const W=svg.viewBox.baseVal.width,H=svg.viewBox.baseVal.height;
+  const W=+svg.dataset.w||svg.viewBox.baseVal.width,H=+svg.dataset.h||svg.viewBox.baseVal.height;
   for(const it of items){const txt=it.txt;if(!txt)continue;
     const w=Math.round(txt.length*6.3)+(it.num?34:20),h=20;let cands=[];
     if(it.d){const p=el('path',{d:it.d});const L=p.getTotalLength();
@@ -179,7 +180,7 @@ function sidePillar(i){const c=cur(),p=c.pillars[i];
   const ucs=c.ucs.map((u,k)=>[u,k]).filter(([u])=>u.pillars.includes(p.id));
   const inSession=S.mode==='session';
   if(!inSession){now.className='now';now.innerHTML=`<div><p class="k">Strategy pillar ${i+1} of ${c.pillars.length}</p><h3>${esc(p.t)}</h3><p>${esc(p.asks)}</p></div>
-  ${ucs.length?`<div class="btns"><button type="button" class="bx primary" data-play="${ucs[0][1]}">Play: ${esc(ucs[0][0].name)}${PLAY}</button></div>`:''}`}
+  <div class="btns"><button type="button" class="bx primary" data-present="pil:${i}">Present this pillar${PLAY}</button>${ucs.length?`<button type="button" class="bx secondary" data-play="${ucs[0][1]}">Play: ${esc(ucs[0][0].name)}</button>`:''}</div>`}
   side.innerHTML=`${inSession?`<div class="acts" style="margin-bottom:16px">${c.pillars.map((q,k)=>`<button type="button" class="chip" data-pil="${k}" aria-pressed="${k===i}">${esc(q.t)}</button>`).join('')}</div>`:''}
   <div class="cols"><div><p class="k">Pillar ${i+1} of ${c.pillars.length}</p><h3>${esc(p.t)}</h3><p class="mini"><span class="tag gray">Strategy theme</span> What ${esc(c.name)} wants</p><p>${esc(p.said)}</p>
   <p class="srcp">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p></div>
@@ -191,7 +192,7 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
   const inSession=S.mode==='session';
   now.className='now walk';
   now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p class="story">${esc(s.s)}</p><details class="tech" ${S.tech?'open':''}><summary>Technical detail</summary><p>${esc(s.x)}</p>${linkDl(s,S.step>0?u.steps[S.step-1].n:null)}</details></div>
-  <div class="btns"><button type="button" class="bx tertiary sm" data-deep="${s.n}">Deep dive: ${esc(title(s.n))}</button><button type="button" class="bx secondary sm" id="prev" ${S.step===0?'disabled':''}>Previous</button>
+  <div class="btns"><button type="button" class="bx primary sm" data-present="uc:${S.uc}">Present${PLAY}</button><button type="button" class="bx tertiary sm" data-deep="${s.n}">Deep dive: ${esc(title(s.n))}</button><button type="button" class="bx secondary sm" id="prev" ${S.step===0?'disabled':''}>Previous</button>
   <button type="button" class="bx danger sm" id="playb" aria-pressed="${!!S.timer}">${S.timer?'Pause'+PAUSE:(S.step===n-1?'Replay':'Play')+PLAY}</button>
   <button type="button" class="bx secondary sm" id="next" ${S.step===n-1?'disabled':''}>Next</button>
   ${inSession?`<button type="button" class="bx primary sm" id="sexp">Explore freely${ARROW}</button>`:''}</div>`;
@@ -346,7 +347,7 @@ function renderSections(){const c=cur();
     return `<article class="uc"><p class="who">${esc(u.pillars.map(id=>c.pillars.find(p=>p.id===id).t).join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>
     <ol class="route" aria-label="Route">${route.map(n=>`<li><span class="tag ${D.nodes[n]?'blue':'gray'}">${esc(title(n))}</span></li>`).join('')}</ol>
     <p class="out">${esc(u.outcome)}</p><p class="kpis"><b>Measure:</b> ${esc(u.kpis.join('; '))}</p>
-    <button type="button" class="bx primary" data-showu="${k}">Play the route${PLAY}</button></article>`}).join('');
+    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button></div></article>`}).join('');
   const L=D.ibm;let max=0;const cells=c.pillars.map(p=>{const ucn=c.ucs.filter(u=>u.pillars.includes(p.id)).flatMap(u=>u.steps.map(s=>s.n));
     return L.map(l=>{const ids=[...new Set([...p.n,...ucn])].filter(id=>D.nodes[id]&&D.nodes[id].l===l);
       const w=ids.reduce((a,id)=>a+(p.n.includes(id)?2:0)+ucn.filter(x=>x===id).length,0);max=Math.max(max,w);return {ids,w,core:p.n}})});
@@ -358,6 +359,102 @@ function renderSections(){const c=cur();
 function toBoard(){$('#architecture-board').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-showp]');if(a){if(S.mode!=='explore')setMode('explore');S.pillar=null;selectPillar(+a.dataset.showp);toBoard();return}
   const b=e.target.closest('[data-showu]');if(b){if(S.mode!=='explore')setMode('explore');selectUc(+b.dataset.showu);toBoard()}});
+
+/* ---- presenter mode: a dark stage, a camera that follows each step, large plain captions */
+const P={on:false,kind:null,i:null,f:0,frames:[],vb:null,anim:0,timer:null,tech:false};
+const pres=$('#pres'),pstage=$('#pstage'),pcap=$('#pcap'),pdots=$('#pdots'),phead=$('#phead');
+const svgHome=svg.parentNode;
+const VB0=()=>{const b=svg.viewBox.baseVal;return [0,0,+svg.dataset.w||b.width,+svg.dataset.h||b.height]};
+svg.dataset.w=svg.viewBox.baseVal.width;svg.dataset.h=svg.viewBox.baseVal.height;
+function layerOf(id){if(id.startsWith('st'))return 'Their strategy';if(D.nodes[id])return layerName(D.nodes[id].l);const c=cur();if(c.sy[id])return 'Their systems of record';return 'Customers, partners and staff'}
+function setVB(v){svg.setAttribute('viewBox',v.map(x=>x.toFixed(1)).join(' '));P.vb=v}
+function camTo(box,ms=reduce?0:850,padIn){const [W,H]=VB0().slice(2);
+  const r=pstage.getBoundingClientRect(),asp=(r.width||16)/(r.height||9);
+  let [x,y,w,h]=box;const pad=padIn??Math.max(70,Math.min(w,h)*.25);x-=pad;y-=pad;w+=pad*2;h+=pad*2;
+  const minW=Math.min(W,r.width<700?520:980);if(w<minW){x-=(minW-w)/2;w=minW}
+  if(w/h<asp){const nw=h*asp;x-=(nw-w)/2;w=nw}else{const nh=w/asp;y-=(nh-h)/2;h=nh}
+  if(w>=W){x=(W-w)/2}else{x=Math.max(0,Math.min(W-w,x))}
+  if(h>=H){y=(H-h)/2}else{y=Math.max(0,Math.min(H-h,y))}
+  const to=[x,y,w,h],from=P.vb||VB0();cancelAnimationFrame(P.anim);
+  if(!ms){setVB(to);return}
+  const t0=performance.now(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const tick=now=>{const t=Math.min(1,(now-t0)/ms),e=ease(t);setVB(from.map((a,k)=>a+(to[k]-a)*e));if(t<1)P.anim=requestAnimationFrame(tick)};
+  P.anim=requestAnimationFrame(tick)}
+function boxOf(ids){let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;ids.forEach(id=>{const g=geo(id);if(!g)return;x1=Math.min(x1,g.x);y1=Math.min(y1,g.y);x2=Math.max(x2,g.x+g.w);y2=Math.max(y2,g.y+g.h)});
+  lbls.querySelectorAll('.lb.cur rect').forEach(r=>{const b=r.getBBox();x1=Math.min(x1,b.x);y1=Math.min(y1,b.y);x2=Math.max(x2,b.x+b.width);y2=Math.max(y2,b.y+b.height)});
+  return [x1,y1,x2-x1,y2-y1]}
+function framesFor(kind,i){const c=cur();
+  if(kind==='uc'){const u=c.ucs[i];return [{t:'intro'},...u.steps.map((s,k)=>({t:'step',k})),{t:'end'}]}
+  const p=c.pillars[i];return [{t:'intro'},...p.n.map((n,k)=>({t:'blk',k})),{t:'end'}]}
+function presentOpen(kind,i){stopPlay();pstop();closeDeep();P.on=true;P.kind=kind;P.i=i;P.f=0;P.frames=framesFor(kind,i);P.vb=null;
+  if(S.mode!=='explore')setMode('explore');showAll();
+  pstage.appendChild(svg);pres.hidden=false;document.body.classList.add('presenting');svg.classList.add('pres');
+  P.fs=false;if(pres.requestFullscreen&&!document.fullscreenElement)pres.requestFullscreen().then(()=>{P.fs=true}).catch(()=>{});
+  setVB(VB0());pframe();pres.focus()}
+function presentClose(){if(!P.on)return;P.on=false;pstop();cancelAnimationFrame(P.anim);
+  svg.classList.remove('pres','overview');setVB(VB0());P.vb=null;svgHome.appendChild(svg);pres.hidden=true;document.body.classList.remove('presenting');
+  if(document.fullscreenElement===pres)document.exitFullscreen().catch(()=>{});
+  if(P.kind==='uc'){selectUc(P.i,{autoplay:false});go(Math.max(0,Math.min(cur().ucs[P.i].steps.length-1,(P.frames[P.f]||{}).k||0)))}else{S.pillar=null;selectPillar(P.i)}
+  fitAll();toBoard()}
+function pgo(f){P.f=Math.max(0,Math.min(P.frames.length-1,f));pframe()}
+function pstop(){if(P.timer){clearInterval(P.timer);P.timer=null}const b=$('#pplay');if(b){b.innerHTML=PLAY+'<span>Auto-play</span>';b.setAttribute('aria-pressed','false')}}
+function pplay(){if(P.timer){pstop();return}if(P.f>=P.frames.length-1)pgo(0);
+  P.timer=setInterval(()=>{if(P.f>=P.frames.length-1){pstop();return}pgo(P.f+1)},6500);const b=$('#pplay');b.innerHTML=PAUSE+'<span>Pause</span>';b.setAttribute('aria-pressed','true')}
+function pdotsHtml(){return P.frames.map((fr,k)=>`<button type="button" class="pd${k===P.f?' on':''}${k<P.f?' done':''}" data-f="${k}" aria-label="${fr.t==='intro'?'Introduction':fr.t==='end'?'Outcome':'Step '+((fr.k??0)+1)}">${fr.t==='intro'?'▸':fr.t==='end'?'✓':fr.k+1}</button>`).join('')}
+function pframe(){const c=cur(),fr=P.frames[P.f];svg.classList.remove('overview');pres.classList.toggle('ov',fr.t==='intro'||fr.t==='end');
+  pdots.innerHTML=pdotsHtml();
+  $('#pprev').disabled=P.f===0;$('#pnext').disabled=P.f===P.frames.length-1;
+  if(P.kind==='uc'){const u=c.ucs[P.i],n=u.steps.length;
+    phead.innerHTML=`<span class="pk">${esc(c.name)}</span><span class="pt">${esc(u.name)}</span>`;
+    if(fr.t==='intro'||fr.t==='end'){S.uc=P.i;S.step=n-1;drawRoute();svg.classList.add('overview');camTo([0,0,...VB0().slice(2)],undefined,0);
+      const route=[];u.steps.forEach(s=>{if(route[route.length-1]!==s.n)route.push(s.n)});
+      pcap.className='pcap card';
+      pcap.innerHTML=fr.t==='intro'?`<p class="pkick">The use case · ${n} steps</p><h2>${esc(u.name)}</h2><p class="pstory">${esc(u.intro)}</p><p class="pq">${esc(u.q)}</p><p class="phint">Press <kbd>→</kbd> or <kbd>Space</kbd> to follow it step by step.</p>`
+        :`<p class="pkick">The outcome</p><h2>${esc(u.outcome)}</h2><p class="pmeas"><b>How you measure it:</b> ${esc(u.kpis.join(' · '))}</p><ol class="proute">${route.map(id=>`<li class="${D.nodes[id]?'ibm':'theirs'}">${esc(title(id))}</li>`).join('')}</ol><p class="phint">The whole route is on the board. <kbd>Esc</kbd> returns to the page.</p>`;
+      return}
+    S.uc=P.i;S.step=fr.k;drawRoute();const s=u.steps[fr.k],prev=fr.k>0?u.steps[fr.k-1].n:null;
+    camTo(boxOf(prev?[prev,s.n]:[s.n]));
+    pcap.className='pcap';
+    pcap.innerHTML=`<div class="pnum">${fr.k+1}<small>of ${n}</small></div><div class="pbody"><p class="pkick">${esc(layerOf(s.n))} · ${esc(title(s.n))}</p>
+      <h2>${esc(s.b)}</h2><p class="pstory">${esc(s.s)}</p>
+      ${prev&&prev!==s.n?`<p class="pfrom"><span>${esc(title(prev))}</span><i aria-hidden="true">→</i><span>${esc(title(s.n))}</span></p>`:''}
+      <div class="ptech"${P.tech?'':' hidden'}><p>${esc(s.x)}</p><p><b>Data:</b> ${esc(s.d)} · <b>Source:</b> ${esc(s.f)} · <b>Via:</b> ${esc(s.v)}</p></div></div>`;
+    return}
+  const p=c.pillars[P.i],sid='st'+(P.i+1);
+  phead.innerHTML=`<span class="pk">${esc(c.name)} · strategy</span><span class="pt">${esc(p.t)}</span>`;
+  if(fr.t==='intro'){clearRoute();lbls.innerHTML='';paintFocus([sid,...p.n]);camTo(boxOf([sid]).map((v,k)=>k<2?v-40:v+80));
+    pcap.className='pcap card';pcap.innerHTML=`<p class="pkick">Strategy pillar ${P.i+1} of ${c.pillars.length}</p><h2>${esc(p.t)}</h2><p class="pstory">${esc(p.said)}</p><p class="pq"><b>What it asks of the architecture:</b> ${esc(p.asks)}</p><p class="phint">Press <kbd>→</kbd> to see the ${p.n.length} building blocks it depends on, one by one.</p>`;return}
+  if(fr.t==='end'){drawTrace(P.i);svg.classList.add('overview');camTo([0,0,...VB0().slice(2)],undefined,0);
+    const ucs=c.ucs.map((u,k)=>[u,k]).filter(([u])=>u.pillars.includes(p.id));
+    pcap.className='pcap card';pcap.innerHTML=`<p class="pkick">The whole pillar</p><h2>${p.n.length} building blocks carry “${esc(p.t)}”</h2>${ucs.length?`<p class="pq">See it working in a use case:</p><div class="pucs">${ucs.map(([u,k])=>`<button type="button" class="pbtn" data-present="uc:${k}">${PLAY}<span>${esc(u.name)}</span></button>`).join('')}</div>`:''}<p class="phint"><kbd>Esc</kbd> returns to the page.</p>`;return}
+  const id=p.n[fr.k];drawTraceUpTo(P.i,fr.k);camTo(boxOf([sid,id]));
+  pcap.className='pcap';pcap.innerHTML=`<div class="pnum">${fr.k+1}<small>of ${p.n.length}</small></div><div class="pbody"><p class="pkick">${esc(layerOf(id))} · ${esc(title(id))}${D.heroes.includes(id)?' · IBM hero product':''}</p>
+    <h2>${esc((p.b||{})[id]||title(id))}</h2><p class="pstory">${esc(c.roles[id]?title(id)+': '+c.roles[id]+'. '+D.nodes[id].d:(D.nodes[id]||{}).d||'')}</p></div>`}
+function drawTraceUpTo(i,upto){drawTrace(i);const c=cur(),p=c.pillars[i];
+  [...flows.querySelectorAll('.tl')].forEach((e,k)=>{e.classList.toggle('cur',k===upto);if(k>upto)e.remove()});
+  [...flows.querySelectorAll('.tld')].forEach((e,k)=>{if(k>upto)e.remove()});
+  [...lbls.querySelectorAll('.lb')].forEach((e,k)=>{e.classList.toggle('cur',k===upto);if(k>upto)e.remove()});
+  svg.querySelectorAll('.nd').forEach(g=>g.classList.remove('cur'));nodeEl(p.n[upto]).classList.add('cur');
+  paintFocus(['st'+(i+1),...p.n.slice(0,upto+1)])}
+pres.addEventListener('click',e=>{const d=e.target.closest('[data-f]');if(d){pstop();pgo(+d.dataset.f);return}
+  if(e.target.closest('#pnext')){pstop();pgo(P.f+1)}else if(e.target.closest('#pprev')){pstop();pgo(P.f-1)}
+  else if(e.target.closest('#pclose'))presentClose();else if(e.target.closest('#pplay'))pplay();
+  else if(e.target.closest('#ptech')){P.tech=!P.tech;$('#ptech').setAttribute('aria-pressed',String(P.tech));pframe()}
+  else{const lb=e.target.closest('.lb[data-i]');if(lb&&P.kind==='uc'){pstop();pgo(+lb.dataset.i+1);return}
+    const g=e.target.closest('.nd');if(g&&P.kind==='uc'){const k=cur().ucs[P.i].steps.findIndex(s=>s.n===g.dataset.id);if(k>=0){pstop();pgo(k+1)}}}},true);
+document.addEventListener('keydown',e=>{if(!P.on)return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();e.stopImmediatePropagation();pstop();pgo(P.f+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();e.stopImmediatePropagation();pstop();pgo(P.f-1)}
+  else if(e.key==='Home'){e.preventDefault();pgo(0)}else if(e.key==='End'){e.preventDefault();pgo(P.frames.length-1)}
+  else if(e.key==='Escape'){e.stopImmediatePropagation();presentClose()}
+  else if(e.key==='t'||e.key==='T'){P.tech=!P.tech;$('#ptech').setAttribute('aria-pressed',String(P.tech));pframe()}
+  else if(e.key==='p'||e.key==='P')pplay()},true);
+document.addEventListener('fullscreenchange',()=>{if(!P.on)return;if(P.fs&&!document.fullscreenElement){P.fs=false;presentClose();return}requestAnimationFrame(()=>pframe())});
+addEventListener('resize',()=>{if(P.on)pframe()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-present]');if(!b)return;const [k,i]=b.dataset.present.split(':');
+  if(P.on){P.kind=k;P.i=+i;P.f=0;P.frames=framesFor(k,+i);pframe();return}presentOpen(k,+i)});
+$('#presb').addEventListener('click',()=>{if(S.pillar!==null)presentOpen('pil',S.pillar);else presentOpen('uc',S.uc!==null?S.uc:0)});
+
 
 /* ---- start */
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));

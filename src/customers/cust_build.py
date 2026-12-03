@@ -233,7 +233,7 @@ page = f"""<!DOCTYPE html>
 <div class="tabbar"><div class="tabs" role="tablist" aria-label="Mode">
 <button type="button" role="tab" class="tab" id="tab-s" aria-selected="true" aria-controls="architecture-board">Whiteboard session</button>
 <button type="button" role="tab" class="tab" id="tab-e" aria-selected="false" aria-controls="architecture-board">Explore the architecture</button></div>
-<button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div>
+<div class="tbtns"><button type="button" class="bx primary sm" id="presb">Present to a customer<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button><button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div></div>
 <div id="architecture-board" role="tabpanel">
 <ol class="progress" id="progress" aria-label="Session stages"></ol>
 <div class="chiprow" id="exrow" hidden>
@@ -247,6 +247,12 @@ page = f"""<!DOCTYPE html>
 <div class="side" id="side" aria-live="polite"></div>
 <div class="modal" id="dd" role="dialog" aria-modal="true" aria-labelledby="ddh" hidden><div class="mbox"><button type="button" class="mclose" aria-label="Close the deep dive"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7 11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg></button><div class="mbody"></div></div></div>
 <div class="tip" id="tip" hidden></div>
+<div class="pres" id="pres" role="dialog" aria-modal="true" aria-label="Presenter" tabindex="-1" hidden>
+<div class="ptop"><div class="phead" id="phead"></div><div class="pdots" id="pdots" role="group" aria-label="Steps"></div>
+<div class="pctl"><button type="button" class="pbtn ghost" id="ptech" aria-pressed="false" title="Technical detail (T)">Technical</button><button type="button" class="pbtn ghost" id="pplay" aria-pressed="false" title="Auto-play (P)"></button><button type="button" class="pbtn ghost" id="pclose" title="Close (Esc)">Close</button></div></div>
+<div class="pstage" id="pstage"></div>
+<div class="pbot"><button type="button" class="pnav" id="pprev" aria-label="Previous step">&#8592;</button><div class="pcap" id="pcap" aria-live="polite"></div><button type="button" class="pnav" id="pnext" aria-label="Next step">&#8594;</button></div>
+</div>
 </div>
 </div></section>
 
