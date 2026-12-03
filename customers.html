@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Customer architectures</title>
+<title>Architecture Whiteboard</title>
 <meta name="description" content="IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (a port operator, two hub airlines and a hub airport operator), drawn as a whiteboard session, with use cases traced through it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -399,10 +399,10 @@ body.fsopen{overflow:hidden}
 </style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b> Automation, data and AI</a>
-<nav aria-label="Pages"><a href="index.html">Reference architecture</a><a href="whiteboarding.html">Architecture whiteboarding</a><a href="customers.html" aria-current="page">Customer architectures</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
-<p class="eyebrow">Customer architectures · whiteboard sessions</p>
+<p class="eyebrow">Architecture Whiteboard · customer whiteboard sessions</p>
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
 <p class="lead">Pick a customer and run the whiteboard session. The board starts empty. First you write down their strategy, then you draw their systems and each IBM layer in turn. Next you trace every strategy note to the blocks it depends on, and finally you walk a use case end to end.</p>
 <div class="tiles" id="cust" role="group" aria-label="Customer"><button type="button" class="stile" data-c="0" aria-pressed="true"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10.2L4.3 8.5l.9-.9L7 9.4l3.8-3.8.9.9L7 11.2z"/></svg><span class="ci">Ports, terminals and logistics</span><span class="cn">Global Port Operator</span><span class="ct">From port operator to one end-to-end supply chain</span><span class="cm">5 pillars · 8 use cases</span></button><button type="button" class="stile" data-c="1" aria-pressed="false"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10.2L4.3 8.5l.9-.9L7 9.4l3.8-3.8.9.9L7 11.2z"/></svg><span class="ci">Airline and air cargo</span><span class="cn">Network Hub Airline</span><span class="ct">Scale AI across the airline, keep the fleet flying</span><span class="cm">5 pillars · 6 use cases</span></button><button type="button" class="stile" data-c="2" aria-pressed="false"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10.2L4.3 8.5l.9-.9L7 9.4l3.8-3.8.9.9L7 11.2z"/></svg><span class="ci">Airline and air cargo</span><span class="cn">Growth Hub Airline</span><span class="ct">Triple the passengers by 2030, digital first</span><span class="cm">5 pillars · 6 use cases</span></button><button type="button" class="stile" data-c="3" aria-pressed="false"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10.2L4.3 8.5l.9-.9L7 9.4l3.8-3.8.9.9L7 11.2z"/></svg><span class="ci">Airport operator, current and new hub</span><span class="cn">Hub Airport Operator</span><span class="ct">Grow intelligently from today&#x27;s hub to the new airport</span><span class="cm">4 pillars · 6 use cases</span></button></div>
@@ -517,7 +517,7 @@ function setCustomer(k,opts={}){
   $$('.stile').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
   $('#sind').textContent=`${c.industry} · ${c.name}`;
   $('#archh').textContent=c.theme;
-  $('#ssum').innerHTML=esc(c.summary)+` <a href="index.html#reading-${c.reading}">Open the ${esc(c.readingName)} reading of the reference architecture</a>.`;
+  $('#ssum').innerHTML=esc(c.summary);
   $('#stats').innerHTML=c.stats.map(s=>`<div><dt>${esc(s.v)}</dt><dd>${esc(s.l)}${s.s&&c.src[s.s]?` · <a href="${esc(c.src[s.s].u)}">source</a>`:''}</dd></div>`).join('');
   $('#pills').innerHTML=c.pillars.map((p,i)=>`<button type="button" class="chip" data-p="${i}" aria-pressed="false">${esc(p.t)}</button>`).join('');
   $('#ucchips').innerHTML=c.ucs.map((u,i)=>`<button type="button" class="chip ucp" data-u="${i}" aria-pressed="false">${esc(u.name)}</button>`).join('');

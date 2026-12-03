@@ -8,11 +8,11 @@ Use the `ibm-distinguished-atl` skill (in `.claude/skills/ibm-distinguished-atl/
 
 ## What this repository is
 
-Three self-contained interactive pages, published with GitHub Pages from `main` (root folder):
+The site is one page, **Architecture Whiteboard**, published with GitHub Pages from `main` (root folder). It is built as `index.html` (the landing page) and written again as `customers.html` so older links keep working. Two earlier pages are still built but no longer linked from the site:
 
-- `index.html`: interactive IBM data and AI reference architecture. Live: https://yusufihorasanli.github.io/architecture-whiteboard/
-- `whiteboarding.html`: the same architecture drawn backwards as a guided whiteboard session. Live: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
-- `customers.html`: IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (Global Port Operator, Network Hub Airline, Growth Hub Airline, Hub Airport Operator), drawn as a step-by-step whiteboard session (strategy sticky notes, then each layer, then pillar traces and use case routes) and styled with the IBM Carbon Design System (White theme tokens, IBM Plex, Carbon buttons, tabs, tiles, tags and progress indicator). Seven IBM layers: AI and agents; automation and decisions; asset operations (Maximo: Manage, Monitor, Health and Predict, Visual Inspection, Maximo AI); integration and events; data and governance; build, operate and FinOps; hybrid platform, storage and security. The AI layer has watsonx Orchestrate, the customer's own AI platform (any model; Red Hat AI optional for in-country serving) and watsonx.governance. Do not add watsonx.ai or name a model family such as Granite on this page: every customer chooses its own models. Selecting any block opens its deep dive; the board has a full-screen mode. A profile's `lead` layer is drawn as its main platform (Maximo for the port operator) and `inuse` marks blocks it runs today. Live: https://yusufihorasanli.github.io/architecture-whiteboard/customers.html
+- `reference.html`: interactive IBM data and AI reference architecture (unlinked).
+- `whiteboarding.html`: the same architecture drawn backwards as a guided whiteboard session (unlinked).
+- `index.html` and `customers.html` (Architecture Whiteboard): IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (Global Port Operator, Network Hub Airline, Growth Hub Airline, Hub Airport Operator), drawn as a step-by-step whiteboard session (strategy sticky notes, then each layer, then pillar traces and use case routes) and styled with the IBM Carbon Design System (White theme tokens, IBM Plex, Carbon buttons, tabs, tiles, tags and progress indicator). Seven IBM layers: AI and agents; automation and decisions; asset operations (Maximo: Manage, Monitor, Health and Predict, Visual Inspection, Maximo AI); integration and events; data and governance; build, operate and FinOps; hybrid platform, storage and security. The AI layer has watsonx Orchestrate, the customer's own AI platform (any model; Red Hat AI optional for in-country serving) and watsonx.governance. Do not add watsonx.ai or name a model family such as Granite on this page: every customer chooses its own models. Selecting any block opens its deep dive; the board has a full-screen mode. A profile's `lead` layer is drawn as its main platform (Maximo for the port operator) and `inuse` marks blocks it runs today. Live: https://yusufihorasanli.github.io/architecture-whiteboard/
 
 The architecture and whiteboard pages offer exactly three industry readings: **Aviation** (an airline; the default), **Airports** and **Transportation** (a public transport operator). Do not reintroduce banking, telecom, government, energy, healthcare or cross-industry readings unless the owner asks.
 
@@ -22,7 +22,7 @@ Python 3, no extra packages. The HTML files are generated; edit the sources in `
 
 ```bash
 python3 src/build.py
-python3 src/whiteboarding/wb2_build.py index.html "" whiteboarding.html
+python3 src/whiteboarding/wb2_build.py reference.html "" whiteboarding.html
 python3 src/customers/cust_build.py
 ```
 
@@ -36,7 +36,7 @@ The build scripts assert that every node, edge, tour step and regulation referen
 | `src/industries.py` | Industry readings: labels, roles and tours (aviation `avdisrupt`, `avpassenger`, `avreliability`; airport `airdisrupt`, `airflow`, `airdocs`; transportation `trdisrupt`, `trdemand`, `trshare`) |
 | `src/regs.py` | Regulation cards per industry, linked only to official government or regulator pages |
 | `src/samples.py`, `src/screens.py` | Sample payloads and illustrative screens per connection and industry |
-| `src/build.py`, `src/tour3.js` | Architecture page assembly and behaviour |
+| `src/build.py`, `src/tour3.js` | Reference architecture page (`reference.html`) assembly and behaviour |
 | `src/whiteboarding/wb_content.py` | Whiteboard steps, industry walks (`aviation`, `airport`, `transportation`), paths, patterns, repositories |
 | `src/whiteboarding/wb2_content.py` | Board drawing per step and walk paths (`WALK`) |
 | `src/whiteboarding/wb2.js`, `wb2.css`, `wb2_build.py` | Whiteboard behaviour, look and assembly |
@@ -45,10 +45,10 @@ The build scripts assert that every node, edge, tour step and regulation referen
 | `src/customers/cust_links.py` | Per use case step: data source, data needed and interface (one entry per step; the build checks the counts) |
 | `src/customers/cust_story.py` | Plain-language story per use case for a non-technical audience: an intro and one line per step (the build checks the counts). Shown first; technical detail sits behind a "Technical detail" disclosure. `LABELS` holds a short board label per step (28 characters at most), drawn on the whiteboard line into that step and placed where it overlaps least. `PLABELS` holds a short label per strategy pillar and block (26 characters at most), drawn on the pillar's dotted trace line |
 | `src/customers/cust_deep.py` | Technical deep dive per IBM building block: inputs, internal components, outputs, deployment, interfaces, security, sizing notes; drawn as a drill-down diagram |
-| `src/customers/cust_build.py`, `cust.js`, `cust.css` | Customer page assembly, behaviour and look |
+| `src/customers/cust_build.py`, `cust.js`, `cust.css` | Architecture Whiteboard page assembly, behaviour and look (writes `index.html` and `customers.html`) |
 | `.claude/skills/ibm-distinguished-atl/` | The IBM Distinguished ATL skill (also uploaded to the owner's claude.ai account; keep both copies in sync) |
 
-Links between the pages: whiteboard steps link to `index.html#trace-<tour>-<step>` and `#reading-<industry>`. When renaming a tour or industry id, update both sides and re-run the browser check below.
+Links between the unlinked pages: whiteboard steps link to `reference.html#trace-<tour>-<step>` and `#reading-<industry>`. When renaming a tour or industry id, update both sides and re-run the browser check below.
 
 ## Checking changes
 
@@ -77,5 +77,6 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 - Customer page deepened: 26 use cases, link details on every step, a deep dive with drill-down diagram per block, full-screen mode; watsonx.ai removed from that page.
 - Maximo became its own layer and the port operator's main platform; the hero products were added for every profile; all customer names were replaced with generic profiles.
 - Every use case step got a plain-language story line, shown first in the step bar, route list and line tooltips, with the technical detail secondary; each line on the board also carries a short numbered label saying what it does, and each strategy trace line says what the block does for that pillar.
+- The site was reduced to one page, Architecture Whiteboard (the former customer page), at the root URL; the reference architecture moved to `reference.html` and both older pages were unlinked.
 - IBM integration portfolio reviewed (IBM Integration SaaS and Software, IBM Confluent replacing Event Streams, watsonx.data integration); not yet added to the pages as an application integration layer.
 - Skill `ibm-distinguished-atl` created with nine IBM, competitive and method references plus three deep industry references.
