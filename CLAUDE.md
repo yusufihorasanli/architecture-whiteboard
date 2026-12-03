@@ -72,6 +72,7 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 - Forked from Samet Kilictas's IBM data and AI architecture project; all authorship moved to Yusuf Horasanli.
 - Whiteboard and architecture page narrowed to aviation, airports and transportation; the hero story follows an aircraft swap.
 - `customers.html` added: one IBM automation, data and AI architecture read through four customer strategies, as a Carbon-styled whiteboard session.
+- Recent IBM announcements added to the customer page (Maximo 9.2, agent identity and control, Sovereign Core, Concert and Bob, agent security in watsonx.governance), with a "New in 2026" list in each deep dive.
 - Customer page deepened: 26 use cases, link details on every step, a deep dive with drill-down diagram per block, full-screen mode; watsonx.ai removed from that page.
 - Maximo became its own layer and the port operator's main platform; the hero products were added for every profile; all customer names were replaced with generic profiles.
 - IBM integration portfolio reviewed (IBM Integration SaaS and Software, IBM Confluent replacing Event Streams, watsonx.data integration); not yet added to the pages as an application integration layer.

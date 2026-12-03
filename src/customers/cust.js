@@ -227,6 +227,7 @@ function deepDive(id){const c=cur(),n=D.nodes[id],dd=D.deep[id],dlg=$('#dd');las
    ${n?`<p>${esc(n.d)}</p>`:''}${iu?`<p class="srcp">${esc(iu)}</p>`:''}
    <h4>Drill-down architecture</h4>${drill(id)}
    ${dd?`<dl class="ddl"><div><dt>Deployment</dt><dd>${esc(dd.run)}</dd></div><div><dt>Interfaces and protocols</dt><dd>${esc(dd.api)}</dd></div><div><dt>Security and governance</dt><dd>${esc(dd.sec)}</dd></div><div><dt>Sizing and operating notes</dt><dd>${esc(dd.ops)}</dd></div></dl>`:''}
+   ${dd&&dd.news?`<h4>New in 2026</h4><ul class="news">${dd.news.map(([t,st,sk])=>`<li><span class="tag ${/preview/i.test(st)?'warm':'green'}">${esc(st)}</span> ${esc(t)}${D.psrc[sk]?` · <a href="${esc(D.psrc[sk].u)}">source</a>`:''}</li>`).join('')}</ul>`:''}
    ${tbl(inc,'in',`Data coming in, in ${poss(c.name)} use cases`)}${tbl(out,'out',`Where it sends data next`)}
    ${!inc.length&&!out.length?`<p class="mini">No use case of ${esc(c.name)} passes through this block yet. Try another customer.</p>`:''}
    ${n?`<p class="mini">Product source</p><p><a href="${esc(n.src[1])}">${esc(n.src[0])}</a></p>`:''}`;

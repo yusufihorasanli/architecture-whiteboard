@@ -30,7 +30,7 @@ ROWS = {
     "in": ["in_cf", "in_ctx", "in_api", "in_b2b"],
     "da": ["da_int", "da_wxd", "da_intel", "da_mdm", "da_cc", "da_esg"],
     "op": ["op_bob", "op_concert", "au_it", "op_apptio", "op_cloud", "op_kube"],
-    "pl": ["pl_ocp", "pl_fusion", "pl_scale", "pl_vault", "pl_sec", "pl_id"],
+    "pl": ["pl_ocp", "pl_fusion", "pl_scale", "pl_vault", "pl_sec", "pl_sov", "pl_id"],
     "sy": ["sy1", "sy2", "sy3", "sy4", "sy5"],
 }
 def row_geo(lid, ids, y):
@@ -51,6 +51,8 @@ H = TOP + len(LAYERS) * (BAND_H + GAP) + 4
 for i in NODES: assert i in GEO, ("node without position", i)
 for i in NODES: assert i in DEEP and all(k in DEEP[i] for k in ("ins", "parts", "outs", "run", "api", "sec", "ops")), ("deep dive missing", i)
 assert set(DEEP) <= set(NODES), set(DEEP) - set(NODES)
+for i, d in DEEP.items():
+    for _, _, sk in d.get("news", []): assert sk in PSRC, (i, sk)
 assert set(LINKS) == {u["id"] for c in CUSTOMERS for u in c["ucs"]}, "LINKS and use cases differ"
 for s in SESSION: assert s["l"] in band_y or s["l"] in ("trace", "walk"), s["l"]
 assert [s["l"] for s in SESSION if s["l"] in band_y] and all(l in [s["l"] for s in SESSION] for l in band_y), "every layer must be drawn in the session"
@@ -117,12 +119,12 @@ def svg():
                      f'<text class="nsub" x="{x+12}" y="{y+55}" data-w="{w-24}"></text></g>')
             continue
         t, s = (NODES[i][1], NODES[i][2]) if i in NODES else ("", "")
-        hb = (f'<g class="hb"><rect x="{x+w-46}" y="{y+5}" width="40" height="15" rx="7.5"/>'
-              f'<text x="{x+w-26}" y="{y+16}" text-anchor="middle">HERO</text></g>') if i in HEROES else ''
+        hb = (f'<g class="hb"><rect x="{x+w-48}" y="{y-7}" width="40" height="14" rx="7"/>'
+              f'<text x="{x+w-28}" y="{y+3.5}" text-anchor="middle">HERO</text></g>') if i in HEROES else ''
         o.append(f'<g class="nd l-{l}" data-id="{i}" data-l="{l}" tabindex="0" role="button" aria-label="{esc(t or i)}">'
                  f'<rect class="nb" x="{x}" y="{y}" width="{w}" height="{h}" pathLength="1"/>'
                  f'<rect class="ns" x="{x}" y="{y}" width="4" height="{h}"/>'
-                 f'<text class="nt" x="{x+16}" y="{y+22}" data-w="{w-(76 if i in HEROES else 30)}">{esc(t)}</text>'
+                 f'<text class="nt" x="{x+16}" y="{y+22}" data-w="{w-30}">{esc(t)}</text>'
                  f'<text class="nsub" x="{x+16}" y="{y+39}" data-w="{w-30}">{esc(s)}</text>'
                  f'<text class="ntag" x="{x+16}" y="{y+55}" data-w="{w-30}"></text>'
                  f'{hb}'
@@ -140,6 +142,7 @@ data = {
     "geo": GEO, "geoSt4": GEO_ST4,
     "nodes": {i: node_info(i) for i in NODES},
     "deep": DEEP,
+    "psrc": {k: {"t": a, "u": u} for k, (a, u) in PSRC.items()},
     "layers": [{"id": l[0], "name": l[1], "short": l[2]} for l in LAYERS],
     "ibm": IBM_LAYERS, "heroes": HEROES,
     "session": SESSION,
