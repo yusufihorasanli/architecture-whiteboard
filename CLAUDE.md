@@ -8,20 +8,22 @@ Use the `ibm-distinguished-atl` skill (in `.claude/skills/ibm-distinguished-atl/
 
 ## What this repository is
 
-Two self-contained interactive pages, published with GitHub Pages from `main` (root folder):
+Three self-contained interactive pages, published with GitHub Pages from `main` (root folder):
 
 - `index.html`: interactive IBM data and AI reference architecture. Live: https://yusufihorasanli.github.io/architecture-whiteboard/
 - `whiteboarding.html`: the same architecture drawn backwards as a guided whiteboard session. Live: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
+- `customers.html`: IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (Global Port Operator, Network Hub Airline, Growth Hub Airline, Hub Airport Operator), drawn as a step-by-step whiteboard session (strategy sticky notes, then each layer, then pillar traces and use case routes) and styled with the IBM Carbon Design System (White theme tokens, IBM Plex, Carbon buttons, tabs, tiles, tags and progress indicator). Seven IBM layers: AI and agents; automation and decisions; asset operations (Maximo: Manage, Monitor, Health and Predict, Visual Inspection, Maximo AI); integration and events; data and governance; build, operate and FinOps; hybrid platform, storage and security. A profile's `lead` layer is drawn as its main platform (Maximo for the port operator) and `inuse` marks blocks it runs today. Live: https://yusufihorasanli.github.io/architecture-whiteboard/customers.html
 
-Both pages offer exactly three industry readings: **Aviation** (an airline; the default), **Airports** and **Transportation** (a public transport operator). Do not reintroduce banking, telecom, government, energy, healthcare or cross-industry readings unless the owner asks.
+The architecture and whiteboard pages offer exactly three industry readings: **Aviation** (an airline; the default), **Airports** and **Transportation** (a public transport operator). Do not reintroduce banking, telecom, government, energy, healthcare or cross-industry readings unless the owner asks.
 
 ## Build
 
-Python 3, no extra packages. The HTML files are generated; edit the sources in `src/`, then rebuild both pages and commit the generated HTML with the sources:
+Python 3, no extra packages. The HTML files are generated; edit the sources in `src/`, then rebuild the pages and commit the generated HTML with the sources:
 
 ```bash
 python3 src/build.py
 python3 src/whiteboarding/wb2_build.py index.html "" whiteboarding.html
+python3 src/customers/cust_build.py
 ```
 
 The build scripts assert that every node, edge, tour step and regulation reference exists; a failing assert names the bad id.
@@ -38,6 +40,9 @@ The build scripts assert that every node, edge, tour step and regulation referen
 | `src/whiteboarding/wb_content.py` | Whiteboard steps, industry walks (`aviation`, `airport`, `transportation`), paths, patterns, repositories |
 | `src/whiteboarding/wb2_content.py` | Board drawing per step and walk paths (`WALK`) |
 | `src/whiteboarding/wb2.js`, `wb2.css`, `wb2_build.py` | Whiteboard behaviour, look and assembly |
+| `src/customers/cust_model.py` | Shared layers, IBM building blocks, hero products (`HEROES`) and the whiteboard session stages, with product sources |
+| `src/customers/cust_content.py` | Per generic customer profile: strategy pillars, systems (typical), lead layer, blocks in use, use cases, roadmap, coexistence notes |
+| `src/customers/cust_build.py`, `cust.js`, `cust.css` | Customer page assembly, behaviour and look |
 | `.claude/skills/ibm-distinguished-atl/` | The IBM Distinguished ATL skill (also uploaded to the owner's claude.ai account; keep both copies in sync) |
 
 Links between the pages: whiteboard steps link to `index.html#trace-<tour>-<step>` and `#reading-<industry>`. When renaming a tour or industry id, update both sides and re-run the browser check below.
@@ -51,6 +56,8 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 - Product claims link to IBM, Red Hat or Confluent sources; regulation cards link only to official government or regulator pages, and are summaries, not legal advice.
 - Sample payloads and screens are illustrative and must not look like real client data.
 - Keep wording plain and specific; avoid marketing language.
+- Never name a real customer anywhere in the repository: pages, sources, comments, sample data, commit messages, branch names, PR titles and descriptions. `customers.html` uses generic profiles; do not add their places, partners, figures or links to their own pages that would identify them. Customer systems are `typical`, to confirm in discovery.
+- IBM hero products must appear for every customer profile: watsonx Orchestrate, watsonx.governance, IBM Bob, IBM Concert, Apptio, Cloudability, Kubecost, IBM Fusion and IBM Storage Scale. The build asserts it (`HEROES` in `cust_model.py`).
 
 ## Git
 
@@ -62,5 +69,7 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 
 - Forked from Samet Kilictas's IBM data and AI architecture project; all authorship moved to Yusuf Horasanli.
 - Whiteboard and architecture page narrowed to aviation, airports and transportation; the hero story follows an aircraft swap.
+- `customers.html` added: one IBM automation, data and AI architecture read through four customer strategies, as a Carbon-styled whiteboard session.
+- Maximo became its own layer and the port operator's main platform; the hero products were added for every profile; all customer names were replaced with generic profiles.
 - IBM integration portfolio reviewed (IBM Integration SaaS and Software, IBM Confluent replacing Event Streams, watsonx.data integration); not yet added to the pages as an application integration layer.
 - Skill `ibm-distinguished-atl` created with nine IBM, competitive and method references plus three deep industry references.

@@ -155,7 +155,7 @@ page = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header class="top"><div class="wrap tb"><span><b>IBM</b> data and AI platform</span><span>Architecture whiteboarding · <a href="{e(ARCH)}">Full architecture</a></span></div></header>
+<header class="top"><div class="wrap tb"><span><b>IBM</b> data and AI platform</span><span>Architecture whiteboarding · <a href="{e(ARCH)}">Full architecture</a> · <a href="customers.html">Customer architectures</a></span></div></header>
 <main>
 <section class="band"><div class="wrap hg"><div>
 <h1>Draw the architecture backwards, from the decision to the data</h1>
