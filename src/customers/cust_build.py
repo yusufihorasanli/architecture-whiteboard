@@ -8,6 +8,8 @@ Usage: python3 src/customers/cust_build.py
 import html, json, pathlib
 from cust_model import LAYERS, IBM_LAYERS, NODES, PSRC, SESSION, HEROES
 from cust_content import CUSTOMERS, CHECKED
+from cust_links import LINKS
+from cust_deep import DEEP
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "customers.html"
@@ -22,7 +24,7 @@ NODE_H, PADY = 64, 11
 ROWS = {
     "st": ["st1", "st2", "st3", "st4", "st5"],
     "ch": ["ch1", "ch2", "ch3", "ch4"],
-    "ai": ["ai_orch", "ai_wxai", "ai_rhai", "ai_gov"],
+    "ai": ["ai_orch", "ai_rhai", "ai_gov"],
     "au": ["au_flow", "au_odm", "au_opt"],
     "mx": ["mx_manage", "mx_monitor", "mx_predict", "mx_mvi", "mx_ai"],
     "in": ["in_cf", "in_ctx", "in_api", "in_b2b"],
@@ -47,6 +49,9 @@ H = TOP + len(LAYERS) * (BAND_H + GAP) + 4
 
 # ------------------------------------------------------------------ checks
 for i in NODES: assert i in GEO, ("node without position", i)
+for i in NODES: assert i in DEEP and all(k in DEEP[i] for k in ("ins", "parts", "outs", "run", "api", "sec", "ops")), ("deep dive missing", i)
+assert set(DEEP) <= set(NODES), set(DEEP) - set(NODES)
+assert set(LINKS) == {u["id"] for c in CUSTOMERS for u in c["ucs"]}, "LINKS and use cases differ"
 for s in SESSION: assert s["l"] in band_y or s["l"] in ("trace", "walk"), s["l"]
 assert [s["l"] for s in SESSION if s["l"] in band_y] and all(l in [s["l"] for s in SESSION] for l in band_y), "every layer must be drawn in the session"
 for c in CUSTOMERS:
@@ -67,6 +72,7 @@ for c in CUSTOMERS:
     for u in c["ucs"]:
         for p in u["pillars"]: assert p in pids, (u["id"], p)
         for st in u["steps"]: assert st[0] in GEO and not st[0].startswith("st"), (u["id"], st[0])
+        assert u["id"] in LINKS and len(LINKS[u["id"]]) == len(u["steps"]), (u["id"], "needs one link detail per step")
     for h in HEROES:
         assert any(h in p["n"] for p in c["pillars"]), (cid, "hero product missing from every pillar", h)
     if c.get("lead"): assert c["lead"] in IBM_LAYERS, (cid, c["lead"])
@@ -133,6 +139,7 @@ def node_info(i):
 data = {
     "geo": GEO, "geoSt4": GEO_ST4,
     "nodes": {i: node_info(i) for i in NODES},
+    "deep": DEEP,
     "layers": [{"id": l[0], "name": l[1], "short": l[2]} for l in LAYERS],
     "ibm": IBM_LAYERS, "heroes": HEROES,
     "session": SESSION,
@@ -145,7 +152,7 @@ data = {
         "ch": {k: {"t": t, "s": s} for k, (t, s) in c["ch"].items()},
         "sy": {k: {"t": t, "s": s, "st": st, "src": src} for k, (t, s, st, src) in c["sy"].items()},
         "roles": c["roles"], "lead": c.get("lead"), "inuse": c.get("inuse", {}),
-        "ucs": [dict(u, steps=[{"n": n, "t": t, "x": x} for n, t, x in u["steps"]]) for u in c["ucs"]],
+        "ucs": [dict(u, steps=[{"n": n, "t": t, "x": x, "f": f, "d": d, "v": v} for (n, t, x), (f, d, v) in zip(u["steps"], LINKS[u["id"]])]) for u in c["ucs"]],
         "roadmap": [{"h": h, "items": it} for h, it in c["roadmap"]],
         "coexist": [{"who": a, "what": b, "src": s, "fit": f} for a, b, s, f in c["coexist"]],
     } for c in CUSTOMERS],
@@ -211,9 +218,10 @@ page = f"""<!DOCTYPE html>
 <section class="board-sec" id="architecture" aria-labelledby="archh"><div class="grid">
 <div class="sthead"><div><p class="eyebrow" id="sind"></p><h2 id="archh"></h2><p class="ssum" id="ssum"></p></div>
 <dl class="stats" id="stats"></dl></div>
-<div class="tabs" role="tablist" aria-label="Mode">
+<div class="tabbar"><div class="tabs" role="tablist" aria-label="Mode">
 <button type="button" role="tab" class="tab" id="tab-s" aria-selected="true" aria-controls="architecture-board">Whiteboard session</button>
 <button type="button" role="tab" class="tab" id="tab-e" aria-selected="false" aria-controls="architecture-board">Explore the architecture</button></div>
+<button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div>
 <div id="architecture-board" role="tabpanel">
 <ol class="progress" id="progress" aria-label="Session stages"></ol>
 <div class="chiprow" id="exrow" hidden>
@@ -221,10 +229,12 @@ page = f"""<!DOCTYPE html>
 <div class="chipset"><span class="lbl" id="uc-l">Use cases</span><div class="chips" id="ucchips" role="group" aria-labelledby="uc-l"></div></div></div>
 <div class="now" id="now" aria-live="polite"></div>
 <figure class="fig"><div class="svgwrap" id="svgwrap">{svg()}</div>
-<figcaption id="archcap">The whiteboard has ten rows. The customer's strategy is at the top and the people the work is for are under it. In the middle are seven layers of IBM building blocks, the same for all four customers. At the bottom are the customer's own systems of record. Select a sticky note to trace a pillar, or any block for details.</figcaption>
+<figcaption id="archcap">The whiteboard has ten rows. The customer's strategy is at the top and the people the work is for are under it. In the middle are seven layers of IBM building blocks, the same for all four customers. At the bottom are the customer's own systems of record. Select a sticky note to trace a pillar, or any block for its technical deep dive. During a use case, hover or select a line to see the data it carries.</figcaption>
 <ul class="legend"><li><i class="lg l-st"></i>Strategy note</li><li><i class="lg l-ai"></i>AI and agents</li><li><i class="lg l-au"></i>Automation and decisions</li><li><i class="lg l-in"></i>Integration and events</li><li><i class="lg l-da"></i>Data and governance</li><li><i class="lg l-mx"></i>Asset operations (Maximo)</li><li><i class="lg l-op"></i>Build, operate and FinOps</li><li><i class="lg l-pl"></i>Platform, storage and security</li><li><i class="lg hero"></i>IBM hero product</li><li><i class="lg l-sy"></i>Customer system (not IBM)</li><li><i class="lg route"></i>Use case route</li></ul>
 </figure>
 <div class="side" id="side" aria-live="polite"></div>
+<div class="modal" id="dd" role="dialog" aria-modal="true" aria-labelledby="ddh" hidden><div class="mbox"><button type="button" class="mclose" aria-label="Close the deep dive"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7 11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg></button><div class="mbody"></div></div></div>
+<div class="tip" id="tip" hidden></div>
 </div>
 </div></section>
 
@@ -270,7 +280,6 @@ page = f"""<!DOCTYPE html>
 <p class="note">IBM product sources were checked on {CHECKED}. Product capabilities, names and packaging change often; confirm them on IBM documentation before quoting them to a client.</p>
 </div></section>
 
-<div class="tip" id="tip" hidden></div>
 <script type="application/json" id="cdata">{DATA_JSON}</script>
 <script>{JS}</script>
 </body></html>

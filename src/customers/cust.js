@@ -92,7 +92,7 @@ function drawRoute(){clearRoute(); const u=cur().ucs[S.uc]; if(!u)return;
   const nums={}; u.steps.forEach((s,i)=>{if(i<=S.step)(nums[s.n]=nums[s.n]||[]).push(i+1)});
   for(let i=1;i<=S.step;i++){const a=u.steps[i-1].n,b=u.steps[i].n; if(a===b)continue;
     const d=seg(a,b), last=i===S.step;
-    flows.appendChild(el('path',{d,class:'fl'+(last?'':' old')}));
+    flows.appendChild(el('path',{d,class:'fl'+(last?'':' old')}));flows.appendChild(el('path',{d,class:'flh','data-i':i}));
     if(last&&!reduce){const c=el('circle',{r:5,class:'comet'});const m=el('animateMotion',{dur:'1.3s',repeatCount:'indefinite',path:d});c.appendChild(m);flows.appendChild(c)}}
   for(const [id,n] of Object.entries(nums)){const g=nodeEl(id);g.classList.add('hasb');
     const t=g.querySelector('.bdg text'),r=g.querySelector('.bdg rect');const s=n.join('·');t.textContent=s;
@@ -161,8 +161,8 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
   const pn=u.pillars.map(id=>c.pillars.find(p=>p.id===id).t);
   const inSession=S.mode==='session';
   now.className='now walk';
-  now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p></div>
-  <div class="btns"><button type="button" class="bx secondary sm" id="prev" ${S.step===0?'disabled':''}>Previous</button>
+  now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p>${linkDl(s,S.step>0?u.steps[S.step-1].n:null)}</div>
+  <div class="btns"><button type="button" class="bx tertiary sm" data-deep="${s.n}">Deep dive: ${esc(title(s.n))}</button><button type="button" class="bx secondary sm" id="prev" ${S.step===0?'disabled':''}>Previous</button>
   <button type="button" class="bx danger sm" id="playb" aria-pressed="${!!S.timer}">${S.timer?'Pause'+PAUSE:(S.step===n-1?'Replay':'Play')+PLAY}</button>
   <button type="button" class="bx secondary sm" id="next" ${S.step===n-1?'disabled':''}>Next</button>
   ${inSession?`<button type="button" class="bx primary sm" id="sexp">Explore freely${ARROW}</button>`:''}</div>`;
@@ -171,7 +171,7 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
   <p class="mini">Outcome</p><p>${esc(u.outcome)}</p><p class="mini">Measure it with</p><ul class="kp">${u.kpis.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
   <p class="mini">Sample event (illustrative, made-up identifiers)</p><pre>${esc(JSON.stringify(u.sample,null,1))}</pre></div>
   <div><p class="mini">Route. Select a step to jump to it; the arrow keys also work.</p>
-  <ol class="steps">${u.steps.map((s,i)=>`<li data-s="${i}" class="${i<S.step?'done':''}${i===S.step?' act':''}" ${i===S.step?'aria-current="step"':''}><span class="n">${i+1}</span><b>${esc(s.t)}</b><span class="on">${esc(title(s.n))}</span><span class="x">${esc(s.x)}</span></li>`).join('')}</ol></div></div>`}
+  <ol class="steps">${u.steps.map((s,i)=>`<li data-s="${i}" class="${i<S.step?'done':''}${i===S.step?' act':''}" ${i===S.step?'aria-current="step"':''}><span class="n">${i+1}</span><b>${esc(s.t)}</b><span class="on">${esc(title(s.n))}</span><span class="x">${esc(s.x)}</span><span class="lkd"><b>Source:</b> ${esc(s.f)}<br><b>Data:</b> ${esc(s.d)}<br><b>Via:</b> ${esc(s.v)}</span></li>`).join('')}</ol></div></div>`}
 function sideNode(id){const c=cur();let h='',t='',k='',d='';
   if(D.nodes[id]){const n=D.nodes[id];k=layerName(n.l);t=n.t;d=c.roles[id]?`For ${c.name}: ${c.roles[id]}. ${n.d}`:n.d;
     const iu=c.inuse[id];
@@ -188,7 +188,64 @@ function sideNode(id){const c=cur();let h='',t='',k='',d='';
   if(pil.length)r+=`<p class="mini">Strategy pillars that depend on it</p><div class="acts">${pil.map(([p,i])=>`<button type="button" class="bx tertiary sm" data-pil="${i}">${esc(p.t)}</button>`).join('')}</div>`;
   if(ucs.length)r+=`<p class="mini">Use cases that pass through it</p><div class="acts">${ucs.map(([u,k])=>`<button type="button" class="bx tertiary sm" data-play="${k}">${esc(u.name)}</button>`).join('')}</div>`;
   if(!r)r='<p class="mini">Not used by this customer\u2019s pillars or use cases yet. Try another customer.</p>';
-  side.innerHTML=`<div class="cols"><div>${h}</div><div>${r}</div></div>`}
+  side.innerHTML=`<div class="cols"><div>${h}<div class="acts"><button type="button" class="bx primary sm" data-deep="${id}">Open the deep dive</button></div></div><div>${r}</div></div>`}
+
+/* ---- link details and component deep dive */
+function linkDl(s,prev){return `<dl class="lnk"><div><dt>Data source${prev?` · from ${esc(title(prev))}`:''}</dt><dd>${esc(s.f)}</dd></div><div><dt>Data needed</dt><dd>${esc(s.d)}</dd></div><div><dt>How it arrives</dt><dd>${esc(s.v)}</dd></div></dl>`}
+function conns(id){const c=cur(),inc=[],out=[];
+  c.ucs.forEach((u,k)=>u.steps.forEach((s,i)=>{if(s.n!==id)return;
+    inc.push({u,k,i,from:i>0?u.steps[i-1].n:null,s});
+    const nx=u.steps[i+1];if(nx&&nx.n!==id)out.push({u,k,i:i+1,to:nx.n,s:nx})}));return {inc,out}}
+function wrapLines(t,n){const w=t.split(' '),L=[];let l='';for(const x of w){if((l+' '+x).trim().length>n&&l){L.push(l);l=x}else l=(l+' '+x).trim()}if(l)L.push(l);return L.slice(0,3)}
+function drill(id){const dd=D.deep[id],c=cur();let ins,parts,outs,name=title(id);
+  const {inc,out}=conns(id);
+  if(dd){ins=dd.ins;parts=dd.parts;outs=dd.outs}
+  else{ins=[...new Set(inc.filter(x=>x.from).map(x=>title(x.from)))].slice(0,4);outs=[...new Set(out.map(x=>title(x.to)))].slice(0,4);
+    const v=c.sy[id]||c.ch[id];parts=[[name,v?v.s:'']];if(!ins.length)ins=['(starts the flow)'];if(!outs.length)outs=['(ends the flow)']}
+  const W=960,colW=210,midX=250,midW=460,bh=56,gap=12,ph=58,pg=10,cols=parts.length>3?2:1,pw=(midW-30-(cols-1)*pg)/cols;
+  const rows=Math.ceil(parts.length/cols),midH=48+rows*(ph+pg)+10;
+  const sideH=n=>n*bh+(n-1)*gap,H=Math.max(midH,sideH(ins.length),sideH(outs.length))+40;
+  const my=(H-midH)/2,box=(x,y,w,h,t,sub,cl)=>{const L=wrapLines(t,Math.floor(w/7.4));let tx=L.map((l,j)=>`<text x="${x+12}" y="${y+20+j*15}" class="dt1">${esc(l)}</text>`).join('');
+    if(sub){const S2=wrapLines(sub,Math.floor(w/6.6));tx+=S2.slice(0,2).map((l,j)=>`<text x="${x+12}" y="${y+20+L.length*15+j*13}" class="dt2">${esc(l)}</text>`).join('')}
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${cl}"/>${tx}`};
+  let g='',defs='<defs><marker id="dda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#525252"/></marker></defs>';
+  const col=(arr,x)=>{const y0=(H-sideH(arr.length))/2;return arr.map((t,i)=>({x,y:y0+i*(bh+gap),t}))};
+  const L=col(ins,10),R=col(outs,W-10-colW);
+  g+=`<rect x="${midX}" y="${my}" width="${midW}" height="${midH}" class="dmid"/><text x="${midX+14}" y="${my+26}" class="dth">${esc(name)}</text>`;
+  parts.forEach((p,i)=>{const cx=midX+15+(i%cols)*(pw+pg),cy=my+44+Math.floor(i/cols)*(ph+pg);g+=box(cx,cy,pw,ph,p[0],p[1],'dpart')});
+  L.forEach(b=>{g+=box(b.x,b.y,colW,bh,b.t,'','dio');g+=`<path d="M${b.x+colW} ${b.y+bh/2} C ${b.x+colW+20} ${b.y+bh/2}, ${midX-20} ${H/2}, ${midX} ${H/2}" class="dln" marker-end="url(#dda)"/>`});
+  R.forEach(b=>{g+=box(b.x,b.y,colW,bh,b.t,'','dio');g+=`<path d="M${midX+midW} ${H/2} C ${midX+midW+20} ${H/2}, ${b.x-20} ${b.y+bh/2}, ${b.x} ${b.y+bh/2}" class="dln" marker-end="url(#dda)"/>`});
+  return `<svg class="drill" viewBox="0 0 ${W} ${H}" role="img" aria-label="Drill-down architecture of ${esc(name)}">${defs}<text x="10" y="16" class="dcap">In</text><text x="${W-10-colW}" y="16" class="dcap">Out</text>${g}</svg>`}
+let lastFocus=null;
+function deepDive(id){const c=cur(),n=D.nodes[id],dd=D.deep[id],dlg=$('#dd');lastFocus=document.activeElement;
+  const {inc,out}=conns(id);const k=n?layerName(n.l):(c.sy[id]?'Customer system of record':'Customers, partners and staff');
+  const sub=n?n.s:(c.sy[id]||c.ch[id]||{}).s||'';const iu=c.inuse[id];
+  const tags=(D.heroes.includes(id)?'<span class="tag blue">IBM hero product</span>':'')+(iu?`<span class="tag green">In use at ${esc(c.name)} today</span>`:'')+(c.roles[id]?`<span class="tag purple">For ${esc(c.name)}: ${esc(c.roles[id])}</span>`:'')+(c.sy[id]?'<span class="tag gray">Typical, to confirm</span>':'');
+  const row=(x,dir)=>`<tr><td><button type="button" class="lnkb" data-goto="${x.k}:${x.i}">${esc(x.u.name)}</button><span class="stn">Step ${x.i+1}: ${esc(x.s.t)}</span></td><td>${dir==='in'?(x.from?esc(title(x.from)):'<i>starts here</i>'):esc(title(x.to))}</td><td>${esc(x.s.f)}</td><td>${esc(x.s.d)}</td><td>${esc(x.s.v)}</td></tr>`;
+  const tbl=(arr,dir,h)=>arr.length?`<h4>${h}</h4><div class="ddtw"><table class="ddt"><thead><tr><th>Use case and step</th><th>${dir==='in'?'From':'To'}</th><th>Data source</th><th>Data needed</th><th>Interface</th></tr></thead><tbody>${arr.map(x=>row(x,dir)).join('')}</tbody></table></div>`:'';
+  dlg.querySelector('.mbody').innerHTML=`<p class="k">${esc(k)} · technical deep dive</p><h2 id="ddh">${esc(title(id))}</h2><p class="mini">${esc(sub)}</p><p>${tags}</p>
+   ${n?`<p>${esc(n.d)}</p>`:''}${iu?`<p class="srcp">${esc(iu)}</p>`:''}
+   <h4>Drill-down architecture</h4>${drill(id)}
+   ${dd?`<dl class="ddl"><div><dt>Deployment</dt><dd>${esc(dd.run)}</dd></div><div><dt>Interfaces and protocols</dt><dd>${esc(dd.api)}</dd></div><div><dt>Security and governance</dt><dd>${esc(dd.sec)}</dd></div><div><dt>Sizing and operating notes</dt><dd>${esc(dd.ops)}</dd></div></dl>`:''}
+   ${tbl(inc,'in',`Data coming in, in ${poss(c.name)} use cases`)}${tbl(out,'out',`Where it sends data next`)}
+   ${!inc.length&&!out.length?`<p class="mini">No use case of ${esc(c.name)} passes through this block yet. Try another customer.</p>`:''}
+   ${n?`<p class="mini">Product source</p><p><a href="${esc(n.src[1])}">${esc(n.src[0])}</a></p>`:''}`;
+  dlg.hidden=false;document.body.classList.add('mopen');dlg.querySelector('.mclose').focus();setHash('deep-'+id)}
+function closeDeep(){const dlg=$('#dd');if(dlg.hidden)return;dlg.hidden=true;document.body.classList.remove('mopen');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#dd').addEventListener('click',e=>{if(e.target.id==='dd'||e.target.closest('.mclose')){closeDeep();return}
+  const b=e.target.closest('[data-goto]');if(b){const [k,i]=b.dataset.goto.split(':').map(Number);closeDeep();if(S.mode!=='explore')setMode('explore');selectUc(k,{autoplay:false});go(i);toBoard()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeep()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-deep]');if(b){stopPlay();deepDive(b.dataset.deep)}});
+
+/* ---- full screen */
+const board=$('#architecture-board'),fsb=$('#fsb');
+function fsOn(){return document.fullscreenElement===board||board.classList.contains('fs')}
+function fsLabel(){const on=fsOn();fsb.setAttribute('aria-pressed',String(on));fsb.querySelector('span').textContent=on?'Exit full screen':'Full screen'}
+fsb.addEventListener('click',()=>{if(fsOn()){if(document.fullscreenElement)document.exitFullscreen();board.classList.remove('fs');document.body.classList.remove('fsopen');fsLabel();return}
+  if(board.requestFullscreen){board.requestFullscreen().then(fsLabel).catch(()=>{board.classList.add('fs');document.body.classList.add('fsopen');fsLabel()})}
+  else{board.classList.add('fs');document.body.classList.add('fsopen');fsLabel()}});
+document.addEventListener('fullscreenchange',fsLabel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.contains('fs')&&$('#dd').hidden){board.classList.remove('fs');document.body.classList.remove('fsopen');fsLabel()}});
 
 /* ---- interactions */
 function setMode(m){S.mode=m;stopPlay();
@@ -233,10 +290,12 @@ function nodeClick(g){const id=g.dataset.id;stopPlay();
   if(S.uc!==null){const u=cur().ucs[S.uc];const i=u.steps.findIndex(s=>s.n===id);if(i>=0){go(i);return}}
   if(S.mode==='session'&&(ST[S.stage].l==='walk'||ST[S.stage].l==='trace')){setMode('explore')}
   S.uc=null;S.pillar=null;clearRoute();syncChips();
-  g.classList.add('sel');sideNode(id)}
-svg.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g&&!g.classList.contains('hid'))nodeClick(g)});
+  g.classList.add('sel');sideNode(id);deepDive(id)}
+svg.addEventListener('click',e=>{const h=e.target.closest('.flh');if(h){stopPlay();go(+h.dataset.i);return}const g=e.target.closest('.nd');if(g&&!g.classList.contains('hid'))nodeClick(g)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nodeClick(g)}});
-svg.addEventListener('pointerover',e=>{const g=e.target.closest('.nd');if(!g||g.classList.contains('hid')){tip.hidden=true;return}const id=g.dataset.id,c=cur();
+svg.addEventListener('pointerover',e=>{const h=e.target.closest('.flh');if(h){const u=cur().ucs[S.uc];const i=+h.dataset.i,s=u.steps[i];
+    tip.innerHTML=`<b>${esc(title(u.steps[i-1].n))} \u2192 ${esc(title(s.n))}</b>Data: ${esc(s.d)}<br>Source: ${esc(s.f)}<br>Via: ${esc(s.v)}`;tip.hidden=false;return}
+  const g=e.target.closest('.nd');if(!g||g.classList.contains('hid')){tip.hidden=true;return}const id=g.dataset.id,c=cur();
   const t=title(id),r=id.startsWith('st')?'Select to trace this pillar':(c.roles[id]||(c.sy[id]?(c.sy[id].st==='stated'?'Publicly stated system':'Typical system, to confirm'):(c.ch[id]?c.ch[id].s:(D.nodes[id]||{}).s)));
   tip.innerHTML=`<b>${esc(t)}</b>${esc(r||'')}`;tip.hidden=false});
 svg.addEventListener('pointermove',e=>{if(tip.hidden)return;const x=Math.min(innerWidth-300,e.clientX+14);tip.style.left=x+'px';tip.style.top=(e.clientY+16)+'px'});
@@ -273,6 +332,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-showp]');i
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith('uc-')){const id=h.slice(3);for(let k=0;k<D.customers.length;k++){const i=D.customers[k].ucs.findIndex(u=>u.id===id);
     if(i>=0){S.mode='explore';setCustomer(k,{keepHash:true});setMode('explore');selectUc(i,{autoplay:false});return true}}}
+  if(h.startsWith('deep-')&&D.nodes[h.slice(5)]){setCustomer(0,{keepHash:true});deepDive(h.slice(5));return true}
   if(h.startsWith('c-')){const k=D.customers.findIndex(c=>c.id===h.slice(2));if(k>=0){setCustomer(k,{keepHash:true});return true}}
   return false}
 if(!fromHash())setCustomer(0,{keepHash:true});
