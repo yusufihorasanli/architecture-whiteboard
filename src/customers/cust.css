@@ -386,3 +386,6 @@ body.fsopen{overflow:hidden}
 .lb.cur circle{fill:#fff}
 .lb.cur .lbn{fill:var(--route)}
 .lb.cur .lbt{fill:#fff;font-weight:600}
+.lb.tr{cursor:default}
+.lb.tr rect{stroke:#b28600;stroke-dasharray:3 2}
+.lb.tr .lbt{fill:#161616}

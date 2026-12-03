@@ -10,7 +10,7 @@ from cust_model import LAYERS, IBM_LAYERS, NODES, PSRC, SESSION, HEROES
 from cust_content import CUSTOMERS, CHECKED
 from cust_links import LINKS
 from cust_deep import DEEP
-from cust_story import STORY, LABELS
+from cust_story import STORY, LABELS, PLABELS
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "customers.html"
@@ -72,6 +72,8 @@ for c in CUSTOMERS:
     for _, _, sk in c["stats"]: assert sk is None or sk in c["src"], (cid, sk)
     pids = {p["id"] for p in c["pillars"]}
     for p in c["pillars"]:
+        assert set(PLABELS[cid][p["id"]]) == set(p["n"]), (cid, p["id"], "needs one board label per block of the pillar")
+        assert all(len(l) <= 26 for l in PLABELS[cid][p["id"]].values()), (cid, p["id"], "pillar label longer than 26 characters")
         for s in p["src"]: assert s in c["src"], (cid, p["id"], s)
         for n in p["n"]: assert n in NODES, (cid, p["id"], n)
     for n in c["roles"]: assert n in NODES, (cid, "role", n)
@@ -157,7 +159,7 @@ data = {
         "summary": c["summary"], "reading": c["reading"], "readingName": c["reading_name"],
         "stats": [{"v": v, "l": l, "s": s} for v, l, s in c["stats"]],
         "src": {k: {"t": t, "u": u, "d": d} for k, (t, u, d) in c["src"].items()},
-        "pillars": c["pillars"],
+        "pillars": [dict(p, b=PLABELS[c["id"]][p["id"]]) for p in c["pillars"]],
         "ch": {k: {"t": t, "s": s} for k, (t, s) in c["ch"].items()},
         "sy": {k: {"t": t, "s": s, "st": st, "src": src} for k, (t, s, st, src) in c["sy"].items()},
         "roles": c["roles"], "lead": c.get("lead"), "inuse": c.get("inuse", {}),
