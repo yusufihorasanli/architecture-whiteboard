@@ -12,7 +12,7 @@ Three self-contained interactive pages, published with GitHub Pages from `main` 
 
 - `index.html`: interactive IBM data and AI reference architecture. Live: https://yusufihorasanli.github.io/architecture-whiteboard/
 - `whiteboarding.html`: the same architecture drawn backwards as a guided whiteboard session. Live: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
-- `customers.html`: IBM automation, data and AI architecture aligned to the public strategies of four UAE customers (DP World, Emirates, Etihad Airways, Dubai Airports), with use cases that play as routes through it. Live: https://yusufihorasanli.github.io/architecture-whiteboard/customers.html
+- `customers.html`: IBM automation, data and AI architecture aligned to the public strategies of four UAE customers (DP World, Emirates, Etihad Airways, Dubai Airports), drawn as a step-by-step whiteboard session (strategy sticky notes, then each layer, then pillar traces and use case routes) and styled with the IBM Carbon Design System (White theme tokens, IBM Plex, Carbon buttons, tabs, tiles, tags and progress indicator). Live: https://yusufihorasanli.github.io/architecture-whiteboard/customers.html
 
 The architecture and whiteboard pages offer exactly three industry readings: **Aviation** (an airline; the default), **Airports** and **Transportation** (a public transport operator). Do not reintroduce banking, telecom, government, energy, healthcare or cross-industry readings unless the owner asks.
 

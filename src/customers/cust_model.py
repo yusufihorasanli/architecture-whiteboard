@@ -6,6 +6,7 @@ every customer; the channel row and the systems row are relabelled per customer.
 
 # Layer id, label, short label, colour key
 LAYERS = [
+    ("st", "Their strategy", "Strategy", "st"),
     ("ch", "Customers, partners and staff", "Channels", "ch"),
     ("ai", "AI and agents", "AI", "ai"),
     ("au", "Automation and decisions", "Automation", "au"),
@@ -15,6 +16,41 @@ LAYERS = [
     ("sy", "Customer systems of record", "Systems", "sy"),
 ]
 IBM_LAYERS = ["ai", "au", "in", "da", "pl"]
+
+# Whiteboard session: the order the board is drawn in, and what to draw and say at each stage.
+# "{name}" is replaced with the customer's name; "{stated}" with the count of publicly named systems.
+SESSION = [
+    dict(l="st", t="Write down their strategy",
+         draw="One sticky note per strategy pillar across the top of the board.",
+         say="Start with what {name} has said in public, not with products. Every box drawn after this has to earn its place against one of these notes."),
+    dict(l="sy", t="Draw what they run today",
+         draw="Their systems of record along the bottom, drawn dashed because they are not IBM.",
+         say="These stay the systems of record. {stated} of 5 are named in {name}\u2019s public material; the rest are typical for this kind of operator and need confirming in discovery."),
+    dict(l="ch", t="Add who the work is for",
+         draw="Customers, partners, authorities and staff under the strategy notes.",
+         say="Every use case starts or ends with one of these groups. Design for them, not for the platform."),
+    dict(l="in", t="Connect each source once",
+         draw="The integration layer: IBM Confluent for events, real-time context for agents, API Connect for partners, webMethods and MQ for messages.",
+         say="Events carry what happened, under a data contract, to every consumer that needs it, and land as tables for history. Nobody builds a point-to-point feed again."),
+    dict(l="da", t="Keep one governed copy of the data",
+         draw="The data layer: integration, the watsonx.data lakehouse, data intelligence, master data, content and emissions data.",
+         say="One open copy of each table, one set of rules applied at query time, and master records for the things everyone argues about: the customer, the asset, the partner."),
+    dict(l="au", t="Decide and act",
+         draw="Automation: workflow for approvals, business rules, optimisation, Maximo for assets, and IT automation.",
+         say="Insight only matters when it changes a decision. Rules the business owns, optimisation for hard constraints, and a person approving where it counts."),
+    dict(l="ai", t="Add agents, with governance from day one",
+         draw="AI: Orchestrate agents, watsonx.ai models, Red Hat AI serving and watsonx.governance.",
+         say="Agents reach only the tools they are granted, and every model, from any provider, is registered and evaluated before it reaches production."),
+    dict(l="pl", t="Run it anywhere, securely",
+         draw="The platform: OpenShift, Vault, Guardium and Verify under everything.",
+         say="The same stack runs on premises, at the edge or in a UAE cloud region, with secrets, sensitive data and identity protected the same way everywhere."),
+    dict(l="trace", t="Trace each pillar to the board",
+         draw="Lines from each sticky note to the building blocks it depends on.",
+         say="This is the alignment test: if a pillar has no line, the architecture does not serve it yet. Select each note in turn."),
+    dict(l="walk", t="Walk a use case end to end",
+         draw="A numbered route from the triggering event to a decision and its record.",
+         say="Pick the use case closest to the room's current pain and walk it step by step."),
+]
 
 # id: (layer, title, subtitle, description, source key)
 NODES = {

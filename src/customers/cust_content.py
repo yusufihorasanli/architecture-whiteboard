@@ -16,7 +16,7 @@ CUSTOMERS = [
 # ---------------------------------------------------------------- DP World
 dict(
     id="dpworld", name="DP World", industry="Ports, terminals and logistics", reading="transportation",
-    reading_name="Transportation", accent="#f1c21b",
+    reading_name="Transportation", accent="#6929c4",
     theme="From port operator to one end-to-end supply chain",
     summary=("DP World describes itself as connecting “every step of your supply chain into one continuous flow, from factory "
              "to final delivery”, built on its own CARGOES platforms and highly automated terminals, and it is integrating AI "
@@ -134,7 +134,7 @@ dict(
 ),
 # ---------------------------------------------------------------- Emirates
 dict(
-    id="emirates", name="Emirates", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#ff7eb6",
+    id="emirates", name="Emirates", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#1192e8",
     theme="Scale AI across the airline, keep the fleet flying",
     summary=("Emirates' recent announcements point to four moves: enterprise-wide AI adoption, predictive maintenance for the A380 and A350 "
              "fleets, a biometric journey at its Dubai hub, and real-time data for safer flight operations, with SkyCargo growing its "
@@ -252,7 +252,7 @@ dict(
 ),
 # ---------------------------------------------------------------- Etihad
 dict(
-    id="etihad", name="Etihad Airways", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#42be65",
+    id="etihad", name="Etihad Airways", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#005d5d",
     theme="Triple the passengers by 2030, digital first",
     summary=("Etihad's chief executive has set targets to double the fleet, exceed 125 destinations and triple passenger numbers by "
              "2030, after a record 2025. Its public technology record covers AI in safety management, a full Amadeus passenger "
@@ -369,7 +369,7 @@ dict(
 ),
 # ---------------------------------------------------------------- Dubai Airports
 dict(
-    id="dxb", name="Dubai Airports", industry="Airport operator, DXB and DWC", reading="airport", reading_name="Airports", accent="#ff832b",
+    id="dxb", name="Dubai Airports", industry="Airport operator, DXB and DWC", reading="airport", reading_name="Airports", accent="#9f1853",
     theme="Grow intelligently from DXB to DWC",
     summary=("Dubai Airports runs DXB, which handled a record 95.2 million guests in 2025, and is building its successor: Al Maktoum International "
              "(DWC), with 150 million passengers a year in its first major phase in the early 2030s. Its chief executive frames the "

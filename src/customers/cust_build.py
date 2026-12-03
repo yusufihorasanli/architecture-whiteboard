@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Builds customers.html: the shared IBM automation, data and AI architecture read
-through the public strategies of four customers, with use cases traced on it.
+through the public strategies of four customers, drawn as a whiteboard session and
+explorable afterwards, styled with the IBM Carbon Design System.
 
 Usage: python3 src/customers/cust_build.py
 """
-import html, json, pathlib, re
-from cust_model import LAYERS, IBM_LAYERS, NODES, PSRC
+import html, json, pathlib
+from cust_model import LAYERS, IBM_LAYERS, NODES, PSRC, SESSION
 from cust_content import CUSTOMERS, CHECKED
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ RX = W - 16         # right edge
 BAND_H, GAP, TOP = 86, 10, 12
 NODE_H, PADY = 64, 11
 ROWS = {
+    "st": ["st1", "st2", "st3", "st4", "st5"],
     "ch": ["ch1", "ch2", "ch3", "ch4"],
     "ai": ["ai_orch", "ai_wxai", "ai_rhai", "ai_gov"],
     "au": ["au_flow", "au_odm", "au_opt", "au_max", "au_it"],
@@ -27,23 +29,27 @@ ROWS = {
     "pl": ["pl_ocp", "pl_vault", "pl_sec", "pl_id"],
     "sy": ["sy1", "sy2", "sy3", "sy4", "sy5"],
 }
-GEO = {}
-band_y = {}
+def row_geo(lid, ids, y):
+    k, gap = len(ids), 14
+    w = (RX - LX - (k - 1) * gap) / k
+    return {i: dict(x=round(LX + j * (w + gap), 1), y=y + PADY, w=round(w, 1), h=NODE_H, l=lid) for j, i in enumerate(ids)}
+
+GEO, band_y = {}, {}
 for r, (lid, *_rest) in enumerate(LAYERS):
     y = TOP + r * (BAND_H + GAP)
     band_y[lid] = y
-    ids = ROWS[lid]
-    k = len(ids)
-    gap = 14
-    w = (RX - LX - (k - 1) * gap) / k
-    for j, i in enumerate(ids):
-        GEO[i] = dict(x=round(LX + j * (w + gap), 1), y=y + PADY, w=round(w, 1), h=NODE_H, l=lid)
+    GEO.update(row_geo(lid, ROWS[lid], y))
+# sticky note positions for customers with four pillars
+GEO_ST4 = row_geo("st", ROWS["st"][:4], band_y["st"])
 H = TOP + len(LAYERS) * (BAND_H + GAP) + 4
 
 # ------------------------------------------------------------------ checks
 for i in NODES: assert i in GEO, ("node without position", i)
+for s in SESSION: assert s["l"] in band_y or s["l"] in ("trace", "walk"), s["l"]
+assert [s["l"] for s in SESSION if s["l"] in band_y] and all(l in [s["l"] for s in SESSION] for l in band_y), "every layer must be drawn in the session"
 for c in CUSTOMERS:
     cid = c["id"]
+    assert 4 <= len(c["pillars"]) <= 5, (cid, "needs four or five pillars for the sticky notes")
     for k in ("ch1", "ch2", "ch3", "ch4"): assert k in c["ch"], (cid, k)
     for k in ("sy1", "sy2", "sy3", "sy4", "sy5"):
         t, s, st, src = c["sy"][k]
@@ -58,19 +64,14 @@ for c in CUSTOMERS:
     for n in c["roles"]: assert n in NODES, (cid, "role", n)
     for u in c["ucs"]:
         for p in u["pillars"]: assert p in pids, (u["id"], p)
-        for st in u["steps"]: assert st[0] in GEO, (u["id"], st[0])
+        for st in u["steps"]: assert st[0] in GEO and not st[0].startswith("st"), (u["id"], st[0])
     for _, _, srcs, _ in c["coexist"]:
         for s in srcs: assert s in c["src"], (cid, "coexist", s)
-    covered = {p for u in c["ucs"] for p in u["pillars"]}
-    for p in c["pillars"]:
-        if p["id"] not in covered:
-            print(f"note: {cid} pillar {p['id']} has no use case (shown in the alignment matrix only)")
 
 # ------------------------------------------------------------------ svg
 LAYER_LABEL = {l[0]: l[1] for l in LAYERS}
 
 def wrap2(s, n):
-    """Split a layer label over at most two lines."""
     if len(s) <= n: return [s]
     words, a = s.split(), ""
     for k, wd in enumerate(words):
@@ -81,34 +82,36 @@ def wrap2(s, n):
 
 def svg():
     o = [f'<svg id="arch" class="arch" viewBox="0 0 {W} {H}" role="group" aria-labelledby="archcap">',
-         '<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/>'
-         '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-         '<linearGradient id="bandg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".055"/>'
-         '<stop offset="1" stop-color="#fff" stop-opacity=".015"/></linearGradient></defs>']
+         '<defs><filter id="lift" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>'
+         '<marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#d02670"/></marker></defs>']
     for lid, label, short, key in LAYERS:
         y = band_y[lid]
-        ibm = lid in IBM_LAYERS
-        o.append(f'<g class="band b-{key}"><rect class="bandbg" x="6" y="{y}" width="{W-12}" height="{BAND_H}" rx="10"/>'
-                 f'<rect class="bandbar" x="6" y="{y}" width="4" height="{BAND_H}" rx="2"/>')
+        kind = "IBM" if lid in IBM_LAYERS else {"sy": "THEIRS", "st": "THEIRS", "ch": "PEOPLE"}[lid]
+        o.append(f'<g class="band b-{key}" data-l="{lid}"><rect class="bandbg" x="6" y="{y}" width="{W-12}" height="{BAND_H}"/>'
+                 f'<rect class="bandbar" x="6" y="{y}" width="4" height="{BAND_H}"/>')
         lines = wrap2(label, 18)
-        ty = y + BAND_H / 2 - (len(lines) - 1) * 9 + 4
+        ty = y + BAND_H / 2 - (len(lines) - 1) * 9 + 8
         for k, ln in enumerate(lines):
-            o.append(f'<text class="bl" x="26" y="{ty + k*18:.0f}">{esc(ln)}</text>')
-        o.append(f'<text class="bk" x="26" y="{y+17}">{"IBM" if ibm else ("CUSTOMER" if lid=="sy" else "PEOPLE")}</text></g>')
+            o.append(f'<text class="bl" x="24" y="{ty + k*18:.0f}">{esc(ln)}</text>')
+        o.append(f'<text class="bk" x="24" y="{y+20}">{kind}</text></g>')
     o.append('<g id="flows"></g>')
     for i, g in GEO.items():
         x, y, w, h, l = g["x"], g["y"], g["w"], g["h"], g["l"]
-        if i in NODES:
-            _, t, s, _, _ = NODES[i]
-        else:
-            t, s = "", ""
-        o.append(f'<g class="nd l-{l}" data-id="{i}" tabindex="0" role="button" aria-label="{esc(t or i)}">'
-                 f'<rect class="nb" x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>'
-                 f'<rect class="ns" x="{x}" y="{y+10}" width="3" height="{h-20}" rx="1.5"/>'
-                 f'<text class="nt" x="{x+14}" y="{y+22}" data-w="{w-28}">{esc(t)}</text>'
-                 f'<text class="nsub" x="{x+14}" y="{y+39}" data-w="{w-28}">{esc(s)}</text>'
-                 f'<text class="ntag" x="{x+14}" y="{y+55}" data-w="{w-28}"></text>'
-                 f'<g class="bdg" transform="translate({x+w-14},{y})"><rect x="-30" y="-11" width="30" height="22" rx="11"/><text x="-15" y="4" text-anchor="middle"></text></g>'
+        if l == "st":
+            o.append(f'<g class="nd sticky" data-id="{i}" data-l="st" tabindex="0" role="button">'
+                     f'<rect class="nb" x="{x}" y="{y}" width="{w}" height="{h}" filter="url(#lift)"/>'
+                     f'<text class="snum" x="{x+12}" y="{y+19}"></text>'
+                     f'<text class="nt" x="{x+12}" y="{y+38}" data-w="{w-24}"></text>'
+                     f'<text class="nsub" x="{x+12}" y="{y+55}" data-w="{w-24}"></text></g>')
+            continue
+        t, s = (NODES[i][1], NODES[i][2]) if i in NODES else ("", "")
+        o.append(f'<g class="nd l-{l}" data-id="{i}" data-l="{l}" tabindex="0" role="button" aria-label="{esc(t or i)}">'
+                 f'<rect class="nb" x="{x}" y="{y}" width="{w}" height="{h}" pathLength="1"/>'
+                 f'<rect class="ns" x="{x}" y="{y}" width="4" height="{h}"/>'
+                 f'<text class="nt" x="{x+16}" y="{y+22}" data-w="{w-30}">{esc(t)}</text>'
+                 f'<text class="nsub" x="{x+16}" y="{y+39}" data-w="{w-30}">{esc(s)}</text>'
+                 f'<text class="ntag" x="{x+16}" y="{y+55}" data-w="{w-30}"></text>'
+                 f'<g class="bdg" transform="translate({x+w-8},{y})"><rect x="-30" y="-11" width="30" height="22" rx="11"/><text x="-15" y="4" text-anchor="middle"></text></g>'
                  '</g>')
     o.append("</svg>")
     return "".join(o)
@@ -119,10 +122,11 @@ def node_info(i):
     return {"t": t, "s": s, "d": d, "l": l, "src": PSRC[sk]}
 
 data = {
-    "geo": GEO,
+    "geo": GEO, "geoSt4": GEO_ST4,
     "nodes": {i: node_info(i) for i in NODES},
     "layers": [{"id": l[0], "name": l[1], "short": l[2]} for l in LAYERS],
     "ibm": IBM_LAYERS,
+    "session": SESSION,
     "customers": [{
         "id": c["id"], "name": c["name"], "industry": c["industry"], "accent": c["accent"], "theme": c["theme"],
         "summary": c["summary"], "reading": c["reading"], "readingName": c["reading_name"],
@@ -140,14 +144,14 @@ data = {
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 # ------------------------------------------------------------------ static sections
-cust_btns = "".join(
-    f'<button type="button" class="cc" data-c="{k}" aria-pressed="{str(k==0).lower()}" style="--ac:{c["accent"]}">'
+CHECK = '<svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10.2L4.3 8.5l.9-.9L7 9.4l3.8-3.8.9.9L7 11.2z"/></svg>'
+cust_tiles = "".join(
+    f'<button type="button" class="stile" data-c="{k}" aria-pressed="{str(k==0).lower()}">{CHECK}'
     f'<span class="ci">{esc(c["industry"])}</span><span class="cn">{esc(c["name"])}</span>'
     f'<span class="ct">{esc(c["theme"])}</span>'
-    f'<span class="cm">{len(c["pillars"])} strategy pillars · {len(c["ucs"])} use cases</span></button>'
+    f'<span class="cm">{len(c["pillars"])} pillars · {len(c["ucs"])} use cases</span></button>'
     for k, c in enumerate(CUSTOMERS))
 
-# Portfolio: how many use-case steps touch each IBM building block, per customer
 usage = {i: [sum(1 for u in c["ucs"] for st in u["steps"] if st[0] == i) + sum(1 for p in c["pillars"] if i in p["n"]) for c in CUSTOMERS] for i in NODES}
 all4 = [i for i in NODES if all(v > 0 for v in usage[i])]
 mx = max(max(v) for v in usage.values()) or 1
@@ -162,7 +166,6 @@ for lid in IBM_LAYERS:
         port_rows.append(f'<tr><th scope="row">{esc(NODES[i][1])}</th>{cells}</tr>')
 port_head = "".join(f'<th scope="col"><span class="sw" style="--ac:{c["accent"]}"></span>{esc(c["name"])}</th>' for c in CUSTOMERS)
 
-# Sources
 src_blocks = []
 for c in CUSTOMERS:
     items = "".join(f'<li><a href="{esc(u)}">{esc(t)}</a> <span class="dt">{esc(d)}</span></li>' for t, u, d in c["src"].values())
@@ -180,76 +183,82 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Customer architectures</title>
-<meta name="description" content="IBM automation, data and AI architecture aligned to the public strategies of DP World, Emirates, Etihad Airways and Dubai Airports, with use cases traced through it.">
+<meta name="description" content="IBM automation, data and AI architecture aligned to the public strategies of DP World, Emirates, Etihad Airways and Dubai Airports, drawn as a whiteboard session, with use cases traced through it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
-<header class="top"><div class="wrap tb"><span><b>IBM</b> automation, data and AI</span><span>Customer architectures · <a href="index.html">Reference architecture</a> · <a href="whiteboarding.html">Architecture whiteboarding</a></span></div></header>
+<header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b> Automation, data and AI</a>
+<nav aria-label="Pages"><a href="index.html">Reference architecture</a><a href="whiteboarding.html">Architecture whiteboarding</a><a href="customers.html" aria-current="page">Customer architectures</a></nav></div></header>
 
-<section class="hero" id="top"><div class="wrap">
-<p class="eyebrow">Four strategies · one platform</p>
-<h1>Each customer's strategy, drawn as the IBM automation, data and AI architecture that delivers it</h1>
-<p class="lead">Pick a customer. The architecture below relabels itself with that customer's channels and systems, the strategy pillars light up the IBM building blocks they depend on, and each use case plays as a numbered route from the triggering event to the decision and its record.</p>
-<div class="cust" id="cust" role="group" aria-label="Customer">{cust_btns}</div>
-<p class="disc">Built from each company's own public announcements, linked under Sources and checked on {CHECKED}. The architectures, use cases and roadmaps are proposals for discussion, not descriptions of these companies' current systems. Systems marked <em>typical</em> are usual for this kind of operator and need confirming. Sample data is illustrative. Not affiliated with or endorsed by the companies named.</p>
+<section class="hero" id="top"><div class="grid">
+<p class="eyebrow">Customer architectures · whiteboard sessions</p>
+<h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
+<p class="lead">Pick a customer and run the whiteboard session. The board starts empty. First you write down their strategy, then you draw their systems and each IBM layer in turn. Next you trace every strategy note to the blocks it depends on, and finally you walk a use case end to end.</p>
+<div class="tiles" id="cust" role="group" aria-label="Customer">{cust_tiles}</div>
+<p class="disc">Built from each company's own public announcements, which are linked under Sources and were checked on {CHECKED}. The architectures, use cases and roadmaps are proposals for discussion, not descriptions of these companies' current systems. Systems marked <em>typical</em> are usual for this kind of operator and need confirming. Sample data is illustrative. Not affiliated with or endorsed by the companies named.</p>
 </div></section>
 
-<section class="stage" id="architecture" aria-labelledby="archh"><div class="wrap">
+<section class="board-sec" id="architecture" aria-labelledby="archh"><div class="grid">
 <div class="sthead"><div><p class="eyebrow" id="sind"></p><h2 id="archh"></h2><p class="ssum" id="ssum"></p></div>
 <dl class="stats" id="stats"></dl></div>
-<div class="pillbar"><span class="lbl" id="pl-l">Strategy pillars</span><div class="pills" id="pills" role="group" aria-labelledby="pl-l"></div></div>
-<div class="pillbar"><span class="lbl" id="uc-l">Use cases</span><div class="pills" id="ucchips" role="group" aria-labelledby="uc-l"></div></div>
-<div class="board">
+<div class="tabs" role="tablist" aria-label="Mode">
+<button type="button" role="tab" class="tab" id="tab-s" aria-selected="true" aria-controls="architecture-board">Whiteboard session</button>
+<button type="button" role="tab" class="tab" id="tab-e" aria-selected="false" aria-controls="architecture-board">Explore the architecture</button></div>
+<div id="architecture-board" role="tabpanel">
+<ol class="progress" id="progress" aria-label="Session stages"></ol>
+<div class="chiprow" id="exrow" hidden>
+<div class="chipset"><span class="lbl" id="pl-l">Strategy pillars</span><div class="chips" id="pills" role="group" aria-labelledby="pl-l"></div></div>
+<div class="chipset"><span class="lbl" id="uc-l">Use cases</span><div class="chips" id="ucchips" role="group" aria-labelledby="uc-l"></div></div></div>
 <div class="now" id="now" aria-live="polite"></div>
 <figure class="fig"><div class="svgwrap" id="svgwrap">{svg()}</div>
-<figcaption id="archcap">Seven layers from the people who use the service (top) to the customer's own systems of record (bottom). The five middle layers are IBM building blocks shared by all four customers. Select a pillar to see what it depends on, a use case to play its route, or any block for details.</figcaption>
-<ul class="legend"><li><i class="lg l-ai"></i>AI and agents</li><li><i class="lg l-au"></i>Automation and decisions</li><li><i class="lg l-in"></i>Integration and events</li><li><i class="lg l-da"></i>Data and governance</li><li><i class="lg l-pl"></i>Platform and security</li><li><i class="lg l-sy"></i>Customer system (not IBM)</li><li><i class="lg route"></i>Use case route</li></ul>
+<figcaption id="archcap">The whiteboard has eight rows. The customer's strategy is at the top and the people the work is for are under it. In the middle are five layers of IBM building blocks, the same for all four customers. At the bottom are the customer's own systems of record. Select a sticky note to trace a pillar, or any block for details.</figcaption>
+<ul class="legend"><li><i class="lg l-st"></i>Strategy note</li><li><i class="lg l-ai"></i>AI and agents</li><li><i class="lg l-au"></i>Automation and decisions</li><li><i class="lg l-in"></i>Integration and events</li><li><i class="lg l-da"></i>Data and governance</li><li><i class="lg l-pl"></i>Platform and security</li><li><i class="lg l-sy"></i>Customer system (not IBM)</li><li><i class="lg route"></i>Use case route</li></ul>
 </figure>
-<aside class="side" id="side" aria-live="polite"></aside>
+<div class="side" id="side" aria-live="polite"></div>
 </div>
 </div></section>
 
-<section class="band" id="strategy"><div class="wrap">
+<section class="band" id="strategy"><div class="grid">
 <h2>What they have said, and what it asks of the architecture</h2>
-<p class="intro">Left: the customer's own public statements, with the source. Right: what that strategy requires of the platform, which is our architecture judgement.</p>
+<p class="intro">On the left is the customer's own public statement, with its source. On the right is what that strategy requires of the platform, which is our architecture judgement.</p>
 <div class="pgrid" id="pgrid"></div>
 </div></section>
 
-<section class="band gray" id="usecases"><div class="wrap">
+<section class="band layer" id="usecases"><div class="grid">
 <h2>Use cases</h2>
-<p class="intro">Each use case starts from a real operational moment and ends with a decision a person approves and a record that shows how it was made. Select <b>Play the route</b> to trace it on the architecture.</p>
+<p class="intro">Each use case starts from a real operational moment. It ends with a decision that a person approves and a record of how that decision was made. Select <b>Play the route</b> to trace it on the whiteboard.</p>
 <div class="ucgrid" id="ucgrid"></div>
 </div></section>
 
-<section class="band" id="alignment"><div class="wrap">
+<section class="band" id="alignment"><div class="grid">
 <h2>Strategy to capability alignment</h2>
-<p class="intro">Which IBM building blocks each strategy pillar relies on, by layer. Darker cells carry more of the pillar.</p>
+<p class="intro">The IBM building blocks each strategy pillar relies on, by layer. Darker cells carry more of the pillar; bold names are the blocks the pillar depends on directly.</p>
 <div class="mxwrap"><table class="mx" id="mx"></table></div>
 </div></section>
 
-<section class="band gray" id="roadmap"><div class="wrap">
+<section class="band layer" id="roadmap"><div class="grid">
 <h2>Roadmap</h2>
-<p class="intro">A sequence that delivers value at each horizon and keeps every later step possible. Proposed, to be shaped with the customer.</p>
+<p class="intro">A proposed sequence, to be shaped with the customer. Each horizon delivers value and leaves every later step possible.</p>
 <div class="rm" id="rm"></div>
 </div></section>
 
-<section class="band" id="coexist"><div class="wrap">
+<section class="band" id="coexist"><div class="grid">
 <h2>Working with what they already run</h2>
 <p class="intro">Each customer has named technology partners in public. IBM's role is to connect, govern and automate around them, not to replace them.</p>
 <div class="cx" id="cx"></div>
 </div></section>
 
-<section class="band dark" id="portfolio"><div class="wrap">
+<section class="band inverse" id="portfolio"><div class="grid">
 <h2>One platform, four customers</h2>
-<p class="intro">How often each IBM building block appears in each customer's pillars and use case routes. {len(all4)} of {len(NODES)} building blocks serve all four customers, which is the case for building the capability once and reusing patterns across accounts.</p>
+<p class="intro">How often each IBM building block appears in each customer's pillars and use case routes. {len(all4)} of {len(NODES)} building blocks serve all four customers, which is the case for building each capability once and reusing patterns across accounts.</p>
 <div class="ptwrap"><table class="pt"><thead><tr><th scope="col"><span class="sr">Building block</span></th>{port_head}</tr></thead><tbody>{"".join(port_rows)}</tbody></table></div>
 </div></section>
 
-<section class="band src" id="sources"><div class="wrap">
+<section class="band layer" id="sources"><div class="grid">
 <h2>Sources</h2>
 <div class="sgrid">{"".join(src_blocks)}</div>
-<p class="note">Customer facts were taken from the linked pages on {CHECKED}. Older announcements may no longer describe current operations; their dates are shown. Product capabilities, names and packaging change often; confirm on IBM documentation before quoting them to a client.</p>
+<p class="note">Customer facts were taken from the linked pages on {CHECKED}. Older announcements may no longer describe current operations, so their dates are shown. Product capabilities, names and packaging change often; confirm them on IBM documentation before quoting them to a client.</p>
 </div></section>
 
 <div class="tip" id="tip" hidden></div>
