@@ -5,7 +5,7 @@ const svg=$('#arch'), flows=$('#flows'), side=$('#side'), tip=$('#tip'), now=$('
 const NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={c:0,mode:'session',stage:0,pillar:null,uc:null,step:0,timer:null};
+const S={c:0,mode:'session',stage:0,pillar:null,uc:null,step:0,timer:null,tech:false};
 const cur=()=>D.customers[S.c];
 const nodeEl=id=>svg.querySelector(`.nd[data-id="${id}"]`);
 const layerName=l=>(D.layers.find(x=>x.id===l)||{}).name||'';
@@ -161,17 +161,17 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
   const pn=u.pillars.map(id=>c.pillars.find(p=>p.id===id).t);
   const inSession=S.mode==='session';
   now.className='now walk';
-  now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p>${linkDl(s,S.step>0?u.steps[S.step-1].n:null)}</div>
+  now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p class="story">${esc(s.s)}</p><details class="tech" ${S.tech?'open':''}><summary>Technical detail</summary><p>${esc(s.x)}</p>${linkDl(s,S.step>0?u.steps[S.step-1].n:null)}</details></div>
   <div class="btns"><button type="button" class="bx tertiary sm" data-deep="${s.n}">Deep dive: ${esc(title(s.n))}</button><button type="button" class="bx secondary sm" id="prev" ${S.step===0?'disabled':''}>Previous</button>
   <button type="button" class="bx danger sm" id="playb" aria-pressed="${!!S.timer}">${S.timer?'Pause'+PAUSE:(S.step===n-1?'Replay':'Play')+PLAY}</button>
   <button type="button" class="bx secondary sm" id="next" ${S.step===n-1?'disabled':''}>Next</button>
   ${inSession?`<button type="button" class="bx primary sm" id="sexp">Explore freely${ARROW}</button>`:''}</div>`;
   side.innerHTML=`${inSession?`<div class="acts" style="margin-bottom:16px">${c.ucs.map((x,k)=>`<button type="button" class="chip ucp" data-play="${k}" aria-pressed="${k===S.uc}">${esc(x.name)}</button>`).join('')}</div>`:''}
-  <div class="cols"><div><p class="k">Use case · ${esc(pn.join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>
+  <div class="cols"><div><p class="k">Use case · ${esc(pn.join(' · '))}</p><h3>${esc(u.name)}</h3><p class="mini">The story</p><p class="intro">${esc(u.intro)}</p><p class="mini">The question it answers</p><p class="q">${esc(u.q)}</p>
   <p class="mini">Outcome</p><p>${esc(u.outcome)}</p><p class="mini">Measure it with</p><ul class="kp">${u.kpis.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
   <p class="mini">Sample event (illustrative, made-up identifiers)</p><pre>${esc(JSON.stringify(u.sample,null,1))}</pre></div>
   <div><p class="mini">Route. Select a step to jump to it; the arrow keys also work.</p>
-  <ol class="steps">${u.steps.map((s,i)=>`<li data-s="${i}" class="${i<S.step?'done':''}${i===S.step?' act':''}" ${i===S.step?'aria-current="step"':''}><span class="n">${i+1}</span><b>${esc(s.t)}</b><span class="on">${esc(title(s.n))}</span><span class="x">${esc(s.x)}</span><span class="lkd"><b>Source:</b> ${esc(s.f)}<br><b>Data:</b> ${esc(s.d)}<br><b>Via:</b> ${esc(s.v)}</span></li>`).join('')}</ol></div></div>`}
+  <ol class="steps">${u.steps.map((s,i)=>`<li data-s="${i}" class="${i<S.step?'done':''}${i===S.step?' act':''}" ${i===S.step?'aria-current="step"':''}><span class="n">${i+1}</span><b>${esc(s.t)}</b><span class="on">${esc(title(s.n))}</span><span class="st">${esc(s.s)}</span><span class="x"><b>Technical:</b> ${esc(s.x)}</span><span class="lkd"><b>Source:</b> ${esc(s.f)}<br><b>Data:</b> ${esc(s.d)}<br><b>Via:</b> ${esc(s.v)}</span></li>`).join('')}</ol></div></div>`}
 function sideNode(id){const c=cur();let h='',t='',k='',d='';
   if(D.nodes[id]){const n=D.nodes[id];k=layerName(n.l);t=n.t;d=c.roles[id]?`For ${c.name}: ${c.roles[id]}. ${n.d}`:n.d;
     const iu=c.inuse[id];
@@ -284,6 +284,7 @@ function panelClick(e){
   else if(e.target.closest('#playb')){if(S.timer){stopPlay();sideUc()}else startPlay()}
   else{const li=e.target.closest('.steps li');if(li){stopPlay();go(+li.dataset.s)}}}
 side.addEventListener('click',panelClick);now.addEventListener('click',panelClick);
+now.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('tech'))S.tech=e.target.open},true);
 function nodeClick(g){const id=g.dataset.id;stopPlay();
   if(id.startsWith('st')){const i=+id.slice(2)-1;if(S.mode==='session'&&ST[S.stage].l!=='trace'&&ST[S.stage].l!=='st'){setStage(ST.findIndex(s=>s.l==='trace'))}
     if(S.mode==='session'&&ST[S.stage].l==='st')setStage(ST.findIndex(s=>s.l==='trace'));
@@ -295,7 +296,7 @@ function nodeClick(g){const id=g.dataset.id;stopPlay();
 svg.addEventListener('click',e=>{const h=e.target.closest('.flh');if(h){stopPlay();go(+h.dataset.i);return}const g=e.target.closest('.nd');if(g&&!g.classList.contains('hid'))nodeClick(g)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nodeClick(g)}});
 svg.addEventListener('pointerover',e=>{const h=e.target.closest('.flh');if(h){const u=cur().ucs[S.uc];const i=+h.dataset.i,s=u.steps[i];
-    tip.innerHTML=`<b>${esc(title(u.steps[i-1].n))} \u2192 ${esc(title(s.n))}</b>Data: ${esc(s.d)}<br>Source: ${esc(s.f)}<br>Via: ${esc(s.v)}`;tip.hidden=false;return}
+    tip.innerHTML=`<b>${esc(title(u.steps[i-1].n))} \u2192 ${esc(title(s.n))}</b><span class="tst">${esc(s.s)}</span><span class="tte">Data: ${esc(s.d)}<br>Via: ${esc(s.v)}</span>`;tip.hidden=false;return}
   const g=e.target.closest('.nd');if(!g||g.classList.contains('hid')){tip.hidden=true;return}const id=g.dataset.id,c=cur();
   const t=title(id),r=id.startsWith('st')?'Select to trace this pillar':(c.roles[id]||(c.sy[id]?(c.sy[id].st==='stated'?'Publicly stated system':'Typical system, to confirm'):(c.ch[id]?c.ch[id].s:(D.nodes[id]||{}).s)));
   tip.innerHTML=`<b>${esc(t)}</b>${esc(r||'')}`;tip.hidden=false});
