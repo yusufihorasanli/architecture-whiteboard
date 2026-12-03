@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds index.html: interactive IBM data and AI reference architecture."""
+"""Builds reference.html: interactive IBM data and AI reference architecture (no longer linked from the site)."""
 import sys as _sys
 WB_HREF = _sys.argv[1] if len(_sys.argv) > 1 else "whiteboarding.html"
 import html, json, pathlib
@@ -8,7 +8,7 @@ from industries import INDUSTRIES, R as REGSRC
 from samples import GENERIC, industry_samples
 from screens import CSS as SCR_CSS
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "index.html"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "reference.html"
 esc = lambda s: html.escape(s, quote=True)
 
 SHORT = {"p_ocp": "Red Hat OpenShift", "p_people": "People and apps", "p_models": "Models", "p_build": "Build and secure"}
@@ -336,12 +336,12 @@ page = f"""<!DOCTYPE html>
 <style>{CSS}{SCR_CSS}</style>
 <script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document,{{childList:true,subtree:true}})</script>
 </head><body>
-<header class="top"><div class="wrap tb"><span><b>IBM</b> data and AI platform</span><span>Interactive reference architecture · <a href="{WB_HREF}">Architecture whiteboarding</a> · <a href="customers.html">Customer architectures</a></span></div></header>
+<header class="top"><div class="wrap tb"><span><b>IBM</b> data and AI platform</span><span>Interactive reference architecture · <a href="{WB_HREF}">Architecture whiteboarding</a> · <a href="index.html">Architecture Whiteboard</a></span></div></header>
 
 <section class="band hero"><div class="wrap hg"><div>
 <h1>Your AI agent just proposed swapping an aircraft. Can you show what it read?</h1>
 <p class="lead">A defensible answer needs records from every layer: the event stream that carried the fault, the passenger record the agent matched, the manual it quoted, the model it called and the rules that applied to each query. This page maps how IBM's data, content and AI products split that work. Switch the industry to read the same architecture for aviation, airports or transportation. Every part explains itself, every connection shows an example of what flows through it, and guided tours walk through each use case.</p></div>
-<nav class="toc" aria-label="Sections"><a href="#architecture">Architecture</a><a href="#problem">Where the trail breaks</a><a href="#usecases">Use cases</a><a href="#roles">Who does what</a><a href="#decisions">Decisions</a><a href="#sources">Sources</a><a href="{WB_HREF}">Whiteboard it step by step</a><a href="customers.html">Customer architectures</a></nav>
+<nav class="toc" aria-label="Sections"><a href="#architecture">Architecture</a><a href="#problem">Where the trail breaks</a><a href="#usecases">Use cases</a><a href="#roles">Who does what</a><a href="#decisions">Decisions</a><a href="#sources">Sources</a><a href="{WB_HREF}">Whiteboard it step by step</a><a href="index.html">Architecture Whiteboard</a></nav>
 </div></section>
 
 <section class="band gray figband" id="architecture" style="padding-top:16px"><div class="wrap">

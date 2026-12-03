@@ -40,7 +40,7 @@ function setCustomer(k,opts={}){
   $$('.stile').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
   $('#sind').textContent=`${c.industry} · ${c.name}`;
   $('#archh').textContent=c.theme;
-  $('#ssum').innerHTML=esc(c.summary)+` <a href="index.html#reading-${c.reading}">Open the ${esc(c.readingName)} reading of the reference architecture</a>.`;
+  $('#ssum').innerHTML=esc(c.summary);
   $('#stats').innerHTML=c.stats.map(s=>`<div><dt>${esc(s.v)}</dt><dd>${esc(s.l)}${s.s&&c.src[s.s]?` · <a href="${esc(c.src[s.s].u)}">source</a>`:''}</dd></div>`).join('');
   $('#pills').innerHTML=c.pillars.map((p,i)=>`<button type="button" class="chip" data-p="${i}" aria-pressed="false">${esc(p.t)}</button>`).join('');
   $('#ucchips').innerHTML=c.ucs.map((u,i)=>`<button type="button" class="chip ucp" data-u="${i}" aria-pressed="false">${esc(u.name)}</button>`).join('');

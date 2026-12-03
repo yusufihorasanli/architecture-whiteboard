@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds customers.html: the shared IBM automation, data and AI architecture read
+"""Builds index.html (the site landing page, also written as customers.html for old links): the shared IBM automation, data and AI architecture read
 through the strategies of four generic customer profiles, drawn as a whiteboard session and
 explorable afterwards, styled with the IBM Carbon Design System.
 
@@ -13,7 +13,8 @@ from cust_deep import DEEP
 from cust_story import STORY, LABELS, PLABELS
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE.parent.parent / "customers.html"
+OUT = HERE.parent.parent / "index.html"
+OLD = HERE.parent.parent / "customers.html"  # same page, so earlier links keep working
 esc = lambda s: html.escape(s, quote=True)
 
 # ------------------------------------------------------------------ layout
@@ -209,17 +210,17 @@ JS = (HERE / "cust.js").read_text(encoding="utf-8")
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Customer architectures</title>
+<title>Architecture Whiteboard</title>
 <meta name="description" content="IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (a port operator, two hub airlines and a hub airport operator), drawn as a whiteboard session, with use cases traced through it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b> Automation, data and AI</a>
-<nav aria-label="Pages"><a href="index.html">Reference architecture</a><a href="whiteboarding.html">Architecture whiteboarding</a><a href="customers.html" aria-current="page">Customer architectures</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
-<p class="eyebrow">Customer architectures · whiteboard sessions</p>
+<p class="eyebrow">Architecture Whiteboard · customer whiteboard sessions</p>
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
 <p class="lead">Pick a customer and run the whiteboard session. The board starts empty. First you write down their strategy, then you draw their systems and each IBM layer in turn. Next you trace every strategy note to the blocks it depends on, and finally you walk a use case end to end.</p>
 <div class="tiles" id="cust" role="group" aria-label="Customer">{cust_tiles}</div>
@@ -295,5 +296,6 @@ page = f"""<!DOCTYPE html>
 <script>{JS}</script>
 </body></html>
 """
-OUT.write_text(page, encoding="utf-8")
-print("wrote", OUT, len(page), "bytes")
+for f in (OUT, OLD):
+    f.write_text(page, encoding="utf-8")
+    print("wrote", f, len(page), "bytes")
