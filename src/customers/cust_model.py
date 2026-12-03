@@ -47,7 +47,7 @@ SESSION = [
          draw="Maximo Application Suite: Manage as the asset and work system, then Monitor, Health and Predict, Visual Inspection and Maximo AI.",
          say="Cranes, aircraft, boarding bridges and baggage systems decide whether the operation runs. Manage holds the truth about each asset and its work; condition data, predictions and inspections all end as work in Manage."),
     dict(l="ai", t="Add agents, with governance from day one",
-         draw="AI: Orchestrate agents, Red Hat AI for training and serving models, and watsonx.governance.",
+         draw="AI: Orchestrate agents, the customer's own AI platform with the models it chooses, and watsonx.governance.",
          say="Agents reach only the tools they are granted, and every model, from any provider, is registered and evaluated before it reaches production."),
     dict(l="op", t="Build and run it at a known cost",
          draw="IBM Bob for building, Concert, automation and Instana for running, and Apptio, Cloudability and Kubecost for cost.",
@@ -68,8 +68,8 @@ NODES = {
     # AI
     "ai_orch": ("ai", "watsonx Orchestrate", "agents, flows, control plane",
                 "Builds and runs AI agents and multi-agent flows. The agentic control plane decides which tools and data each agent may reach, records what it did and applies content guardrails.", "orch"),
-    "ai_rhai": ("ai", "Red Hat AI", "Granite, OpenShift AI, vLLM",
-                "Trains, tunes and serves models on OpenShift: Granite language, embedding and time-series models, open and third-party models, with vLLM inference in the customer's own data centre or chosen cloud region.", "rhai"),
+    "ai_rhai": ("ai", "AI platform, any model", "customer's own; Red Hat AI optional",
+                "Each customer runs models on its own AI platform and chooses them from any provider. Agents, rules and workflows call those models through standard APIs, and watsonx.governance governs them wherever they run. Where a customer wants an in-country option on OpenShift, Red Hat AI can train and serve any model.", "rhai"),
     "ai_gov": ("ai", "watsonx.governance", "inventory, evaluation, risk",
                "Registers every model and agent, including ones hosted by other providers, records factsheets and evaluations, monitors drift and quality, and maps use cases to risk controls.", "gov"),
     # Automation
