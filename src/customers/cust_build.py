@@ -10,7 +10,7 @@ from cust_model import LAYERS, IBM_LAYERS, NODES, PSRC, SESSION, HEROES
 from cust_content import CUSTOMERS, CHECKED
 from cust_links import LINKS
 from cust_deep import DEEP
-from cust_story import STORY
+from cust_story import STORY, LABELS
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "customers.html"
@@ -54,6 +54,8 @@ for i in NODES: assert i in DEEP and all(k in DEEP[i] for k in ("ins", "parts", 
 assert set(DEEP) <= set(NODES), set(DEEP) - set(NODES)
 for i, d in DEEP.items():
     for _, _, sk in d.get("news", []): assert sk in PSRC, (i, sk)
+assert set(LABELS) == set(STORY), "LABELS and STORY differ"
+assert all(len(l) <= 28 for v in LABELS.values() for l in v), "board label longer than 28 characters"
 assert set(STORY) == {u["id"] for c in CUSTOMERS for u in c["ucs"]}, "STORY and use cases differ"
 assert set(LINKS) == {u["id"] for c in CUSTOMERS for u in c["ucs"]}, "LINKS and use cases differ"
 for s in SESSION: assert s["l"] in band_y or s["l"] in ("trace", "walk"), s["l"]
@@ -78,6 +80,7 @@ for c in CUSTOMERS:
         for st in u["steps"]: assert st[0] in GEO and not st[0].startswith("st"), (u["id"], st[0])
         assert u["id"] in LINKS and len(LINKS[u["id"]]) == len(u["steps"]), (u["id"], "needs one link detail per step")
         assert len(STORY[u["id"]]["steps"]) == len(u["steps"]) and STORY[u["id"]]["intro"], (u["id"], "needs an intro and one story line per step")
+        assert len(LABELS[u["id"]]) == len(u["steps"]), (u["id"], "needs one board label per step")
     for h in HEROES:
         assert any(h in p["n"] for p in c["pillars"]), (cid, "hero product missing from every pillar", h)
     if c.get("lead"): assert c["lead"] in IBM_LAYERS, (cid, c["lead"])
@@ -133,7 +136,7 @@ def svg():
                  f'{hb}'
                  f'<g class="bdg" transform="translate({x+40},{y})"><rect x="-30" y="-11" width="30" height="22" rx="11"/><text x="-15" y="4" text-anchor="middle"></text></g>'
                  '</g>')
-    o.append("</svg>")
+    o.append('<g id="lbls" aria-hidden="true"></g></svg>')
     return "".join(o)
 
 # ------------------------------------------------------------------ data for the script
@@ -158,7 +161,7 @@ data = {
         "ch": {k: {"t": t, "s": s} for k, (t, s) in c["ch"].items()},
         "sy": {k: {"t": t, "s": s, "st": st, "src": src} for k, (t, s, st, src) in c["sy"].items()},
         "roles": c["roles"], "lead": c.get("lead"), "inuse": c.get("inuse", {}),
-        "ucs": [dict(u, intro=STORY[u["id"]]["intro"], steps=[{"n": n, "t": t, "x": x, "f": f, "d": d, "v": v, "s": st} for (n, t, x), (f, d, v), st in zip(u["steps"], LINKS[u["id"]], STORY[u["id"]]["steps"])]) for u in c["ucs"]],
+        "ucs": [dict(u, intro=STORY[u["id"]]["intro"], steps=[{"n": n, "t": t, "x": x, "f": f, "d": d, "v": v, "s": st, "b": b} for (n, t, x), (f, d, v), st, b in zip(u["steps"], LINKS[u["id"]], STORY[u["id"]]["steps"], LABELS[u["id"]])]) for u in c["ucs"]],
         "roadmap": [{"h": h, "items": it} for h, it in c["roadmap"]],
         "coexist": [{"who": a, "what": b, "src": s, "fit": f} for a, b, s, f in c["coexist"]],
     } for c in CUSTOMERS],

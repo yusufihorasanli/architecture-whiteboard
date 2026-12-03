@@ -375,3 +375,14 @@ body.fsopen{overflow:hidden}
 .steps li span.x b{font-weight:600}
 .tip .tst{display:block;margin:4px 0 6px}
 .tip .tte{display:block;font-size:.75rem;letter-spacing:.32px;color:#c6c6c6}
+
+/* plain-language labels on the board lines */
+.lb{cursor:pointer}
+.lb rect{fill:#fff;stroke:var(--route);stroke-width:1;opacity:.94}
+.lb circle{fill:#ffd6e8}
+.lb .lbn{font-size:10px;font-weight:600;fill:#161616}
+.lb .lbt{font-size:11px;letter-spacing:.1px;fill:#525252}
+.lb.cur rect{fill:var(--route);opacity:1}
+.lb.cur circle{fill:#fff}
+.lb.cur .lbn{fill:var(--route)}
+.lb.cur .lbt{fill:#fff;font-weight:600}
