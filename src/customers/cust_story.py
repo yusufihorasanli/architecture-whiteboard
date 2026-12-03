@@ -308,3 +308,34 @@ STORY = {
         "Terminal engineers review the plan and the savings every morning.",
     ]),
 }
+
+# Short board labels: one per step, a few plain words, drawn on the whiteboard next to the line
+# that arrives at that step (the first one sits at the starting block). Keep each under 28 characters.
+LABELS = {
+"pt-crane": ["Crane sends its readings", "Share readings once", "Spot unusual shaking", "Score the failure risk", "Check photos for wear", "Suggest the likely fix", "Create the repair job", "Find the quietest slot", "Engineer approves"],
+"pt-eta": ["Ships report position", "Watch every arrival", "Predict the real arrival", "Re-plan quay and cranes", "Check port rules", "Planner picks a plan", "Send plan to terminal", "Tell lines and truckers"],
+"pt-exc": ["Container goes off route", "Raise the alert", "Where is it now?", "Assistant takes the case", "Find the right customer", "Compare sea, rail, road", "Fetch the documents", "Agent approves the advice", "Record what was done"],
+"pt-co2": ["Meters measure energy", "Machines report moves", "Collect and clean data", "Store one set of numbers", "Turn energy into carbon", "Publish with its origin", "Share with the customer"],
+"pt-cost": ["Measure platform use", "Read the cloud bills", "Add storage and backup", "Cost per container moved", "Add the risk of each app", "Ask in plain language", "Leaders decide"],
+"pt-gate": ["Trucker books a slot", "Check the trucker", "May the box leave?", "Gate and yard report in", "Predict truck arrivals", "Pre-move the boxes", "Terminal opens the gate"],
+"pt-spares": ["Which parts may fail", "What is on the shelf", "Bring history together", "Work out stock levels", "Planner approves", "Order from supplier", "Book in and reserve"],
+"pt-field": ["Driver reports a fault", "Job opens on the phone", "Ask what is wrong", "Open manual and safety", "Photo finds the worn hose", "Record the repair"],
+"ha-turn": ["Aircraft warns in flight", "Share with all teams", "Read the rules and manuals", "Draft repair and time", "Open the job before landing", "Swap aircraft if needed", "People agree the plan", "Record the decision"],
+"ha-gov": ["Team wants an assistant", "Register and check it", "Run it with guardrails", "Hide personal data", "Give it its own badge", "Keep it in the country", "Watch for misuse", "Test it regularly"],
+"ha-cargo": ["Shipment misses its flight", "Notice it in seconds", "Which flights have space", "Check weight and size", "Pick the best flight", "Draft booking and message", "Tell the forwarder"],
+"ha-build": ["Engineering asks for help", "AI partner helps build it", "Check for security holes", "Register and test it", "Run it with guardrails", "Fast storage for manuals", "What it costs to run", "Roll up to the division"],
+"ha-disrupt": ["Fog cuts landings", "Share the disruption once", "Seats and connections", "What each person is owed", "Rebook everyone at once", "Explain the new trip", "Send passes and vouchers", "Record every conversation"],
+"ha-engine": ["Engines report health", "Share and keep history", "Track wear against limits", "Predict the month", "Plan engine changes", "Create jobs, reserve spares", "Engineer approves"],
+"ga-safe": ["Crews file reports", "Collect and prepare", "Keep the official record", "Remove names first", "Group similar hazards", "Show the analyst", "Open the investigation", "Keep checking the AI"],
+"ga-offer": ["Customer searches", "Share the search", "Recognise the customer", "Respect their consent", "Score the best extras", "Apply pricing rules", "Show the offer", "Check offers are fair"],
+"ga-fuel": ["Record fuel per flight", "Collect every night", "Build the flight history", "Find why fuel was extra", "Turn into carbon", "Suggest route changes"],
+"ga-scale": ["More bookings arrive", "See traffic per service", "Spot slow journeys", "Find the change to blame", "Cost per service", "Forecast cloud bills", "Back up the data", "Cost per passenger"],
+"ga-guest": ["Customer asks in the app", "Assistant understands", "Find the booking", "Key for this booking only", "Change flight, add bag", "Hand over to a person", "Record and check"],
+"ga-mro": ["Parts removed and defects", "Copy every night", "Know every serial number", "Find parts failing early", "Check inspection photos", "Keep the history", "Board agrees actions"],
+"ap-queue": ["Latest arrival times", "Measure queues now", "One live view", "Predict passengers", "Plan lanes and staff", "Agree with partners", "Guide people to lanes"],
+"ap-recover": ["Airspace reopens", "One shared picture", "Where everything is", "Assign stands and gates", "Read recovery procedures", "Draft the recovery plan", "Approve and brief partners", "Prepare for the bags", "Record for the review"],
+"ap-orat": ["Contractors hand over", "Load and check", "One asset list", "Compare with today", "Publish readiness measures", "Set energy baseline", "Approve each gate"],
+"ap-ops": ["Systems get slow", "Find the cause", "Write the incident note", "Draft and review the fix", "Restore the data", "Record who approved", "Plan the budget"],
+"ap-bag": ["Belts report power use", "Share with maintenance", "Spot the struggling motor", "Predict this week's failures", "Cameras check belts", "Create the repair job", "Pick a quiet night"],
+"ap-energy": ["Chillers report", "Track chiller efficiency", "Which gates are busy", "Predict cooling need", "Set the chillers", "Count carbon saved", "Engineers review"],
+}
