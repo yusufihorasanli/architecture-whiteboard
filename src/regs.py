@@ -12,16 +12,13 @@ U = {
  "aml": "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-10-2025-regarding-anti-money-laundering-and-combating-financing",
  "bo": "https://rulebook.centralbank.ae/en/rulebook/article-1-40",
  "cblaw": "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-6-2025-regarding-central-bank-regulation-financial-institutions-and",
- "sama": "https://rulebook.sama.gov.sa/en/cyber-security-framework-2",
  "tdracp": "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/CONSUMER-PROTECTION-REGULATIONS-VERSION-20-ISSUED-2572023.ashx",
  "tdrareg": "https://tdra.gov.ae/en/tdra-initiatives/registration-for-mobile-consumers",
- "cst": "https://www.cst.gov.sa/en/regulations-and-licenses/regulations/Document-413",
  "gcaa": "https://www.gcaa.gov.ae/en/epublication/Pages/gcaa-cyber-security.aspx",
  "gcaacar": "https://www.gcaa.gov.ae/en/epublication/EPublications/Civil%20Aviation%20Regulations%20(CARs)/CAR%20VII%20-%20AVIATION%20SECURITY%20REGULATIONS/CAR%20Part%20VII-Ed4-Rev1-Oct22-F.pdf",
  "naic": "https://www.gcaa.gov.ae/en/Pages/focus.aspx",
  "dubailaw": "https://dlp.dubai.gov.ae/Legislation%20Reference/2015/Law%20No.%20(26)%20of%202015.html",
  "dubaires": "https://dlp.dubai.gov.ae/Legislation%20Reference/2017/Resolution%20No.%20(2)%20of%202017.html",
- "ecc": "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
  "doe": "https://doe.gov.ae/Legislation-and-Compliance/Laws-and-Regulations",
  "health": "https://elaws.moj.gov.ae/UAE-MOJ_LC-En/00_Health/UAE-LC-En_2019-02-06_00002_Kait.html?val=EL1",
  "healthret": "https://www.mohap.gov.ae/FlipBooks/PublicHealthPolicies/PHP-LAW-EN-77/files/basic-html/page7.html",
@@ -45,9 +42,6 @@ IA = reg("UAE", "UAE Information Assurance Standard (Cyber Security Council)",
 AIDA = reg("UAE", "Artificial Intelligence and Data Authority (June 2026)",
            "Approved on 14 June 2026 as the single national body for data, AI and digital government, combining the AI Office, TDRA's Digital Government Sector and the UAE Data Office.",
            "aida", ["p_gov", "p_orch", "p_dint"])
-ECC = reg("KSA", "NCA Essential Cybersecurity Controls (ECC-2:2024)",
-          "Apply to Saudi government entities and their companies, and to private entities that own, operate or host critical national infrastructure.",
-          "ecc", SECURE)
 
 REGS = {
  "aviation": [
@@ -66,7 +60,6 @@ REGS = {
   PDPL,
   IA,
   AIDA,
-  ECC,
  ],
 }
 
