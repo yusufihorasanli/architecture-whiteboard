@@ -81,14 +81,15 @@ DEEP = {
 # ---------------------------------------------------------------- Maximo
 "mx_manage": dict(
     ins=["Work requests and condition alerts", "Predict risk and inspection findings", "Purchase receipts and stock movements"],
-    parts=[("Asset register", "hierarchy, locations, meters, specifications"), ("Work management", "work orders, job plans, safety plans, scheduling"),
-           ("Preventive maintenance", "time, meter and condition based"), ("Inventory and purchasing", "stores, reorder points, purchase orders"),
+    parts=[("Asset register", "hierarchy, locations, meters, specifications"), ("Work management", "work orders, job plans, safety plans, approval workflow"), ("Maximo Scheduler", "plans and schedules work into windows, with optimization"),
+           ("Preventive maintenance", "time, meter and condition based"), ("Inventory and purchasing", "stores, purchase orders; MRO Inventory Optimization sets stock levels"),
            ("Maximo Mobile", "offline work for technicians"), ("Industry solutions", "add-ons such as Aviation, Transportation and Civil Infrastructure")],
     outs=["Planned and executed work", "Asset history for Health and Predict", "Cost and parts data to finance"],
     run="Maximo Application Suite on OpenShift, customer-managed or as a managed service (MAS SaaS).",
     api="OSLC REST API, integration framework (object structures, publish channels, enterprise services), Kafka and MQ adapters.",
     sec="Sites and organisations, security groups, conditional access, audit of record changes.",
-    ops="It is the asset system of record; everything else reads from and writes back to it rather than copying assets."),
+    ops="It is the asset system of record; everything else reads from and writes back to it rather than copying assets. Work that Maximo does natively (work order approval, scheduling maintenance windows, inspections, stock levels, purchasing) stays in Maximo, not in a separate workflow or optimization layer.",
+    news=[("Maximo Scheduler plans and schedules work orders into windows, with optimization, inside Manage.", "Available", "mxsched"), ("MRO Inventory Optimization sets stock levels and reorder points from demand and lead times.", "Available", "mxinv")]),
 "mx_monitor": dict(
     ins=["Sensor and SCADA data", "Kafka and MQTT device data", "Historian exports"],
     parts=[("Device types and metrics", "data model per kind of equipment"), ("Data pipeline", "ingests and aggregates readings"),

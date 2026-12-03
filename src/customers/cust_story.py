@@ -16,8 +16,8 @@ STORY = {
         "Before anyone climbs up, cameras and a drone take pictures of the parts that wear out. The software looks at the photos and points out worn ropes.",
         "An assistant reads past repairs and suggests what is probably wrong and how it was fixed last time, so the planner does not start from a blank page.",
         "A repair job is created in the maintenance system the team already uses, with the parts, the people and the safety steps it needs.",
-        "The planning tool looks at the ship schedule and finds the gap where taking the crane out costs the fewest lost hours.",
-        "The engineering lead looks at the plan and says yes. Nothing happens to the crane without a person agreeing.",
+        "Maximo's own scheduler looks at the ship schedule and finds the gap where taking the crane out costs the fewest lost hours.",
+        "The engineering lead approves the job in Maximo. Nothing happens to the crane without a person agreeing.",
     ]),
 "pt-eta": dict(
     intro="A ship is running six hours late. If the port only finds out when it arrives, the cranes and the crews are in the wrong place. This is the story of seeing the delay early and changing the plan calmly.",
@@ -83,8 +83,8 @@ STORY = {
         "The prediction tool says how likely each crane part is to fail in the next three months.",
         "The maintenance system knows how many spares are on the shelf, how long new ones take and what is already on order.",
         "The history of past failures and supplier deliveries, across all terminals, is brought together in one place.",
-        "A planning tool works out how many spares each terminal should keep, so cranes keep running without filling warehouses.",
-        "The materials planner reviews the change and approves the purchase.",
+        "Maximo works out how many spares each terminal should keep, so cranes keep running without filling warehouses.",
+        "The materials planner reviews the change and approves the purchase in Maximo.",
         "The order goes to the supplier electronically, and the supplier confirms it the same way.",
         "When the part arrives, it is booked in and reserved for the repair that needs it.",
     ]),
@@ -165,9 +165,9 @@ STORY = {
         "The data arrives once, through the shared pipe, and is stored for history.",
         "The maintenance screen tracks each engine's wear against its limits and warns when it gets close.",
         "The prediction tool estimates the month each engine will reach its limit.",
-        "A planning tool lines up engine changes with workshop slots, spare engines and the flight schedule.",
+        "Maximo's scheduler lines up engine changes with workshop slots, spare engines and the flight schedule.",
         "The jobs are created in the maintenance system, and spare engines are reserved.",
-        "The engine engineer reviews and approves the plan.",
+        "The engine engineer reviews and approves the plan in Maximo.",
     ]),
 # ---------------------------------------------------------------- Growth Hub Airline
 "ga-safe": dict(
@@ -236,7 +236,7 @@ STORY = {
         "The reliability tool calculates how long each type of part lasts, and flags those that fail too soon.",
         "Inspection pictures are checked by software to confirm what the engineers found.",
         "The reliability history is kept for the airline's reliability review.",
-        "The review board agrees actions, such as changing an inspection interval, and tracks them to the end.",
+        "The review board agrees actions, such as changing an inspection interval, and they go straight into Maximo as jobs and new intervals.",
     ]),
 # ---------------------------------------------------------------- Hub Airport Operator
 "ap-queue": dict(
@@ -294,7 +294,7 @@ STORY = {
         "The prediction tool estimates which motors are likely to fail this week.",
         "Cameras over the belts check rollers and belts for wear.",
         "A repair job, with spare parts, is created in the maintenance system.",
-        "A planning tool picks a night window when few bags are moving and a bypass route is free.",
+        "Maximo's scheduler picks a night window when few bags are moving and a bypass route is free.",
     ]),
 "ap-energy": dict(
     intro="Air conditioning runs at full power even when parts of the terminal are half empty. This is the story of cooling following the flight schedule, and showing the savings.",
@@ -345,14 +345,14 @@ LABELS = {
 PLABELS = {
 "port": {
     "p1": {"in_cf": "Share every event once", "da_mdm": "One view of each customer", "da_intel": "Trusted shipment data", "in_api": "Open to partners online", "da_wxd": "Keep the full history"},
-    "p2": {"mx_manage": "Plan and track all work", "mx_monitor": "Watch machines live", "mx_predict": "Predict failures", "mx_mvi": "Spot wear in photos", "mx_ai": "Suggest fixes", "in_cf": "Stream machine data", "au_opt": "Plan the best slots", "pl_scale": "Store images and data"},
+    "p2": {"mx_manage": "Schedule and approve work", "mx_monitor": "Watch machines live", "mx_predict": "Predict failures", "mx_mvi": "Spot wear in photos", "mx_ai": "Suggest fixes", "in_cf": "Stream machine data", "au_opt": "Plan berths and yard", "pl_scale": "Store images and data"},
     "p3": {"ai_rhai": "Run the port's own AI", "ai_orch": "Agents do routine work", "ai_gov": "Keep AI in check", "in_ctx": "Give agents live facts", "da_intel": "Know what data AI uses", "op_bob": "Build AI apps faster", "op_concert": "Watch app risk", "pl_sov": "Keep AI in the country"},
     "p4": {"da_esg": "Count carbon properly", "da_int": "Collect meter data", "da_wxd": "One set of numbers", "da_intel": "Show where data came from", "mx_manage": "Track energy per machine"},
     "p5": {"op_apptio": "Cost per container", "op_cloud": "Control cloud bills", "op_kube": "Cost per workload", "op_concert": "Rank apps by risk", "pl_fusion": "Storage cost and backup"},
 },
 "hubair": {
     "p1": {"ai_gov": "One register of all AI", "ai_orch": "Agents with guardrails", "ai_rhai": "Any model, own platform", "da_intel": "Protect personal data", "pl_vault": "A badge for each agent", "pl_sec": "Watch data access", "pl_sov": "Keep AI in the country", "op_bob": "Build AI apps safely", "op_concert": "Check app risk", "op_apptio": "AI cost per division", "op_cloud": "Control cloud AI bills", "op_kube": "Cost per agent", "pl_fusion": "Data services for AI", "pl_scale": "Fast data for AI"},
-    "p2": {"in_cf": "Live aircraft data", "mx_manage": "Plan the repair work", "da_cc": "Manuals at hand", "au_opt": "Swap aircraft if needed", "au_flow": "People approve"},
+    "p2": {"in_cf": "Live aircraft data", "mx_manage": "Schedule and approve work", "mx_predict": "Predict failures", "da_cc": "Manuals at hand", "au_opt": "Swap aircraft if needed"},
     "p3": {"pl_id": "Sign in with your face", "pl_sec": "Guard biometric data", "da_mdm": "One view of each traveller", "da_intel": "Respect consent", "in_api": "Connect app and partners"},
     "p4": {"in_cf": "Share live ops data", "in_b2b": "Messages with partners", "da_wxd": "Keep safety history", "in_ctx": "Live picture for staff"},
     "p5": {"in_cf": "Track every shipment", "au_odm": "Check cargo rules", "au_opt": "Pick the best flight", "ai_orch": "Agent rebooks cargo", "in_api": "Connect forwarders"},
