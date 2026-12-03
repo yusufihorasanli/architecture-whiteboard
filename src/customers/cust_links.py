@@ -18,8 +18,8 @@ LINKS = {
     ("Drone flights and fixed cameras on the crane", "Images of spreaders, twistlocks and wire ropes, tagged with asset and position", "Image upload to Visual Inspection; models deployed to the edge for on-site scoring"),
     ("Visual Inspection findings and the open service request", "Problem description, past work orders with similar codes and their fixes", "Maximo AI over Manage records (Assistant and Work Order Intelligence)"),
     ("Predict risk, inspection findings and the suggested problem code", "Asset, failure class, job plan, spare parts, permits, crafts and skills", "Inside Maximo Application Suite; OSLC REST API for external callers"),
-    ("Maximo Manage work order and the berth schedule from the terminal operating system", "Job duration, crew and parts availability, vessel windows, crane assignments", "Manage REST API and the berth plan topic berth.plan.v1; Decision Optimization model deployed as a REST service"),
-    ("Optimised maintenance window", "Proposed window, lost crane hours, risk if deferred", "Business Automation Workflow task; approval written back to Manage over REST"),
+    ("Maximo Manage work order and the berth schedule from the terminal operating system", "Job duration, crew and parts availability, vessel windows, crane assignments", "Maximo Scheduler inside Manage; berth plan read from topic berth.plan.v1 as a constraint"),
+    ("Optimised maintenance window", "Proposed window, lost crane hours, risk if deferred", "Maximo Manage work order approval workflow (inbox assignment)"),
 ],
 "pt-eta": [
     ("AIS receivers, carrier schedule messages and quay crane status", "Vessel position and speed, published schedules, crane availability", "AIS feed over TCP; carrier messages over EDI; crane status from the OT network"),
@@ -73,8 +73,8 @@ LINKS = {
     ("Maximo Predict models", "Failure probability per component and time horizon", "Inside Maximo Application Suite"),
     ("Maximo Manage inventory", "Stock on hand, reorder points, lead times, open purchase orders", "Inside Maximo Application Suite; OSLC REST API"),
     ("Manage history and supplier deliveries", "Failures, consumption and delivery performance by terminal", "watsonx.data integration from Manage and the ERP into Iceberg tables"),
-    ("Risk, stock and history tables", "Demand distribution, lead times, holding cost, availability target", "Decision Optimization model run as a scheduled job"),
-    ("Proposed stock levels", "New reorder points and emergency buys with cost", "Business Automation Workflow task for the materials planner"),
+    ("Risk, stock and history tables", "Demand distribution, lead times, holding cost, availability target", "MRO Inventory Optimization over Manage inventory and the watsonx.data history"),
+    ("Proposed stock levels", "New reorder points and emergency buys with cost", "Maximo Manage purchase requisition approval workflow for the materials planner"),
     ("Approved purchase", "Purchase order lines, supplier, delivery date", "webMethods B2B: EDI ORDERS out, ORDRSP back"),
     ("Supplier delivery", "Receipt, serial numbers, bin location", "Manage receiving and the reservation against the work order"),
 ],
@@ -141,9 +141,9 @@ LINKS = {
     ("Trend export", "Engine trend records", "Kafka topic engine.trend.v1; Tableflow to Iceberg"),
     ("Trend tables", "Margin and vibration time series per engine serial", "Maximo Monitor connector"),
     ("Monitor alerts and shop history", "Trends, removal history, life-limited parts", "Inside Maximo Application Suite"),
-    ("Predicted removal dates", "Shop slots, spare engine pool, flying programme", "Decision Optimization model run weekly"),
+    ("Predicted removal dates", "Shop slots, spare engine pool, flying programme", "Maximo Scheduler inside Manage, run weekly; flying programme read from the schedule topic"),
     ("Removal plan", "Work orders, spare engine reservations", "Maximo Manage REST API"),
-    ("Planned removals", "Dates, cost, risk if deferred", "Business Automation Workflow task"),
+    ("Planned removals", "Dates, cost, risk if deferred", "Maximo Manage work order approval workflow"),
 ],
 # ---------------------------------------------------------------- Growth Hub Airline
 "ga-safe": [
@@ -200,7 +200,7 @@ LINKS = {
     ("Removal history", "Mean time between unscheduled removals per part number", "Inside Maximo Application Suite"),
     ("Borescope and drone images", "Images tagged with serial number", "Maximo Visual Inspection"),
     ("Reliability results", "History per part number and aircraft", "Iceberg tables in watsonx.data"),
-    ("Reliability report", "Actions, owners, due dates", "Business Automation Workflow"),
+    ("Reliability report", "Actions, owners, due dates", "Maximo Manage work orders, preventive maintenance changes and approval workflow"),
 ],
 # ---------------------------------------------------------------- Hub Airport Operator
 "ap-queue": [
@@ -248,7 +248,7 @@ LINKS = {
     ("Monitor anomalies and work history", "Anomalies, age, failures", "Inside Maximo Application Suite"),
     ("Fixed cameras over the belts", "Belt and roller images", "Maximo Visual Inspection at the edge"),
     ("Risk and inspection findings", "Work order, spares, job plan", "Inside Maximo Application Suite"),
-    ("Work order and bag flow forecast", "Bag flow per hour, bypass routes", "Decision Optimization REST service"),
+    ("Work order and bag flow forecast", "Bag flow per hour, bypass routes", "Maximo Scheduler inside Manage; flight schedule read from the AODB as a constraint"),
 ],
 "ap-energy": [
     ("Building management system", "Chiller load, zone temperatures, energy meters", "BACnet to the integration layer"),
