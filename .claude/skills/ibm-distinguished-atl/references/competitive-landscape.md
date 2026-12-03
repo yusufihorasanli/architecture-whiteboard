@@ -134,4 +134,4 @@ Google Quantum AI, Quantinuum, IonQ, Rigetti, Pasqal, QuEra, PsiQuantum, Microso
 
 ## Industry software ecosystems (aviation, airports, transportation)
 
-See industry-aviation-airports-transport.md for Amadeus, Sabre, SITA, Lufthansa Systems, Jeppesen, AMOS, TRAX, IFS and others. IBM rarely replaces these systems; it integrates, modernizes the platforms beneath them, governs their data and adds AI.
+See industry-aviation.md, industry-airports.md and industry-transportation.md for the industry vendors (Amadeus, Sabre, SITA, Lufthansa Systems, AMOS, Vanderlande, Siemens Mobility, Alstom, Hitachi Rail, Cubic, Navis and others). IBM rarely replaces these systems; it integrates, modernizes the platforms beneath them, governs their data and adds AI.
