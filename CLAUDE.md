@@ -1,0 +1,66 @@
+# architecture-whiteboard
+
+Owner: Yusuf Horasanli. Personal project, not an official IBM publication. Write everything (code, content, commits, documentation) in English, even when the owner writes in Turkish.
+
+## Standing instruction
+
+Use the `ibm-distinguished-atl` skill (in `.claude/skills/ibm-distinguished-atl/`) for all content, architecture, IBM, competitive and industry work in this repository. Answer as a Distinguished IBM Account Technical Leader and Architect with deep aviation, airports and transportation expertise.
+
+## What this repository is
+
+Two self-contained interactive pages, published with GitHub Pages from `main` (root folder):
+
+- `index.html`: interactive IBM data and AI reference architecture. Live: https://yusufihorasanli.github.io/architecture-whiteboard/
+- `whiteboarding.html`: the same architecture drawn backwards as a guided whiteboard session. Live: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
+
+Both pages offer exactly three industry readings: **Aviation** (an airline; the default), **Airports** and **Transportation** (a public transport operator). Do not reintroduce banking, telecom, government, energy, healthcare or cross-industry readings unless the owner asks.
+
+## Build
+
+Python 3, no extra packages. The HTML files are generated; edit the sources in `src/`, then rebuild both pages and commit the generated HTML with the sources:
+
+```bash
+python3 src/build.py
+python3 src/whiteboarding/wb2_build.py index.html "" whiteboarding.html
+```
+
+The build scripts assert that every node, edge, tour step and regulation reference exists; a failing assert names the bad id.
+
+## Where things live
+
+| File | Holds |
+| --- | --- |
+| `src/model.py` | Nodes, edges, descriptions, the platform tours shared by every industry (governed agents, model governance, ship a pipeline) and product sources |
+| `src/industries.py` | Industry readings: labels, roles and tours (aviation `avdisrupt`, `avpassenger`, `avreliability`; airport `airdisrupt`, `airflow`, `airdocs`; transportation `trdisrupt`, `trdemand`, `trshare`) |
+| `src/regs.py` | Regulation cards per industry, linked only to official government or regulator pages |
+| `src/samples.py`, `src/screens.py` | Sample payloads and illustrative screens per connection and industry |
+| `src/build.py`, `src/tour3.js` | Architecture page assembly and behaviour |
+| `src/whiteboarding/wb_content.py` | Whiteboard steps, industry walks (`aviation`, `airport`, `transportation`), paths, patterns, repositories |
+| `src/whiteboarding/wb2_content.py` | Board drawing per step and walk paths (`WALK`) |
+| `src/whiteboarding/wb2.js`, `wb2.css`, `wb2_build.py` | Whiteboard behaviour, look and assembly |
+| `.claude/skills/ibm-distinguished-atl/` | The IBM Distinguished ATL skill (also uploaded to the owner's claude.ai account; keep both copies in sync) |
+
+Links between the pages: whiteboard steps link to `index.html#trace-<tour>-<step>` and `#reading-<industry>`. When renaming a tour or industry id, update both sides and re-run the browser check below.
+
+## Checking changes
+
+After rebuilding, open both pages in headless Chromium (Playwright is preinstalled in cloud sessions): switch each industry, open each tour, hover a few connections, follow every whiteboard link into the architecture page, and confirm there are no console errors. Check that long labels fit inside their boxes.
+
+## Content rules
+
+- Product claims link to IBM, Red Hat or Confluent sources; regulation cards link only to official government or regulator pages, and are summaries, not legal advice.
+- Sample payloads and screens are illustrative and must not look like real client data.
+- Keep wording plain and specific; avoid marketing language.
+
+## Git
+
+- Commit as Yusuf Horasanli. The owner has approved working directly on `main` for this repository when asked; otherwise use a branch.
+- Cloud sessions cannot delete remote branches; ask the owner to do it on GitHub.
+- The `gh-pages` branch exists from the original project; do not delete it without checking which branch GitHub Pages publishes from.
+
+## History (short)
+
+- Forked from Samet Kilictas's IBM data and AI architecture project; all authorship moved to Yusuf Horasanli.
+- Whiteboard and architecture page narrowed to aviation, airports and transportation; the hero story follows an aircraft swap.
+- IBM integration portfolio reviewed (IBM Integration SaaS and Software, IBM Confluent replacing Event Streams, watsonx.data integration); not yet added to the pages as an application integration layer.
+- Skill `ibm-distinguished-atl` created with nine IBM, competitive and method references plus three deep industry references.
