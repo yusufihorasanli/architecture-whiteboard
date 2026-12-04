@@ -1,7 +1,7 @@
 """Every product on the Product Architectures page, in page order, and the whiteboard blocks
 (cust_model.NODES ids) each one draws. Used by prod_build.py and by the Architecture Whiteboard
 build to link each block's deep dive to its product architecture."""
-import prod_maximo, prod_ai, prod_platform, prod_ops, prod_more
+import prod_maximo, prod_ai, prod_platform, prod_ops, prod_more, prod_int
 
 # Whiteboard blocks of the products written before the "wb" key existed.
 WB = {
@@ -15,7 +15,7 @@ WB = {
 FAMILIES = ["Asset operations", "AI and agents", "Automation and decisions", "Build, operate and FinOps",
             "Integration and events", "Data", "Platform", "Storage", "Security and sovereignty", "Systems"]
 
-_all = [prod_maximo.MAXIMO] + prod_ai.PRODUCTS + prod_platform.PRODUCTS + prod_ops.PRODUCTS + prod_more.PRODUCTS
+_all = [prod_maximo.MAXIMO] + prod_ai.PRODUCTS + prod_platform.PRODUCTS + prod_ops.PRODUCTS + prod_more.PRODUCTS + prod_int.PRODUCTS
 for p in _all:
     if "wb" not in p: p["wb"] = WB[p["id"]]
     assert p["family"] in FAMILIES, (p["id"], "unknown family", p["family"])

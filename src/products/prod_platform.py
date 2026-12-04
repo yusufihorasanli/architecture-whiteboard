@@ -17,6 +17,7 @@ SRC = {
     "dvrtce": ("Real-Time Context Engine, Confluent", "https://www.confluent.io/product/real-time-context-engine/"),
     "dvtable": ("AI-ready data with open standards: Confluent Tableflow and IBM watsonx.data, IBM Community", "https://community.ibm.com/community/user/blogs/william-accetta/2026/03/17/aiready-data-with-open-standards-using-confluent"),
     "wmcp": ("webMethods Hybrid Integration control plane, IBM", "https://www.ibm.com/products/webmethods-hybrid-integration/webmethods-hybrid-control-plane"),
+    "intelhub": ("IBM Integration Intelligence Hub gives AI the context to act, not just access, IBM, 26 October 2026", "https://www.ibm.com/new/announcements/ibm-integration-intelligence-hub-gives-ai-the-context-to-act-not-just-access"),
     "wmhi": ("IBM webMethods Hybrid Integration: integration for the agentic AI era, IBM", "https://www.ibm.com/new/announcements/introducing-webmethods-hybrid-integration"),
     "ocp422": ("What's new for developers in Red Hat OpenShift 4.22, Red Hat Developer, 14 July 2026", "https://developers.redhat.com/articles/2026/07/14/whats-new-developers-red-hat-openshift-4-22"),
     "ocp422rn": ("OpenShift Container Platform 4.22 release notes, Red Hat", "https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes"),
@@ -105,13 +106,14 @@ CONFLUENT = {
 # ================================================================== webMethods Hybrid Integration
 WM = {
     "id": "webmethods", "name": "IBM webMethods Hybrid Integration", "short": "webMethods Hybrid Integration", "family": "Integration and events",
-    "version": "SaaS control plane", "versionNote": "SaaS control plane with hybrid runtimes; runtimes keep their own versions",
+    "version": "SaaS control plane", "versionNote": "SaaS control plane with hybrid runtimes; runtimes keep their own versions. The brand is now IBM Integration, which also covers Cloud Pak for Integration",
     "summary": "One control plane for integration runtimes wherever they run: APIs, application integration, B2B, messaging and file transfer.",
     "layers": {
         "ux": [
             C("wm_u_dev", "Integration developers", "low code and pro code", "Build flows, APIs and B2B maps.", src=["wmhi"]),
             C("wm_u_ops", "Integration operations", "one console", "Runtime health, transaction tracing, alerts and usage in one place.", src=["wmcp"]),
             C("wm_u_part", "Partners and API consumers", "portals, EDI", "Partners call APIs and exchange EDI documents.", src=["wmhi"]),
+            C("wm_u_ai", "AI coding assistants", "Intelligence Hub, SaaS first", "Integration Intelligence Hub gives assistants context on existing integration assets, skills and governed tools, with DataPower Interact Gateway enforcing policy.", src=["intelhub"], tag="new"),
         ],
         "app": [
             C("wm_a_api", "API management", "API Connect, webMethods API Gateway", "Publish, secure and meter APIs.", src=["wmcp"]),

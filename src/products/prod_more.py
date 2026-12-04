@@ -15,6 +15,7 @@ SRC = {
     "baw26": ("Announcing IBM Business Automation Workflow 26.0.0.0, IBM Community, 26 June 2026", "https://community.ibm.com/community/user/blogs/bibin-baby/2026/06/25/announcing-ibm-business-automation-workflow-26000"),
     "odm96": ("IBM Operational Decision Manager 9.6 brings further developer productivity and agentic decision automation, IBM Community, 26 June 2026", "https://community.ibm.com/community/user/blogs/antony-viaud1/2026/06/25/ibm-odm-96"),
     "odm96eks": ("Deploying Operational Decision Manager 9.6 on Amazon EKS, IBM Community", "https://community.ibm.com/community/user/blogs/sia-sin-tay/2026/06/08/deploying-odm-96-on-amazon-eks"),
+    "casever": ("CASE to application version, IBM Cloud Paks (ibm.github.io)", "https://ibm.github.io/cloud-pak/"),
     "apicsb": ("Security Bulletin: multiple vulnerabilities in IBM API Connect, fixed in 12.1.1.3, IBM Support, 9 November 2026", "https://www.ibm.com/support/pages/node/7295635"),
     "mq101": ("IBM MQ 10.0.1: advancing enterprise messaging with AI, MQTT 5.0 and enhanced security, IBM, October 2026", "https://www.ibm.com/new/announcements/ibm-mq-10-0-1-advancing-enterprise-messaging-with-ai-mqtt-5-0-and-enhanced-security"),
     "wxoshc": ("IBM Software Hub compatibility (5.4.4, 20 October 2026), watsonx Orchestrate ADK documentation", "https://developer.watson-orchestrate.ibm.com/environment/onprem_compatibility"),
@@ -195,7 +196,7 @@ DO = {
 # ================================================================== API Connect
 APIC = {
     "id": "apiconnect", "name": "IBM API Connect", "short": "API Connect", "family": "Integration and events", "wb": ["in_api"],
-    "version": "12.1.1", "versionNote": "API Connect 12.1.1.3 (November 2026, security fixes over 12.1.1.2); SaaS and software",
+    "version": "12.1.1", "versionNote": "API Connect 12.1.1.4 (latest in the IBM CASE catalog; 12.1.1.3 fixed published vulnerabilities in November 2026); SaaS, software and in Cloud Pak for Integration",
     "summary": "Full API lifecycle: design, publish, secure and meter APIs for customers, partners and authorities, with a developer portal and gateways close to the back ends.",
     "layers": {
         "ux": [
@@ -223,7 +224,7 @@ APIC = {
         D("ac_ocp", "Software on OpenShift or Kubernetes", "cust-cloud", "yes", "Customer-managed.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["apicrn"]),
         D("ac_ova", "VMware OVA", "onprem", "yes", "Customer-managed appliances.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["apicrn"]),
     ],
-    "traces": [], "facts": [("API Connect", "12.1.1.3", "apicsb")], "notes": ["12.1.0.0 to 12.1.1.2 have published vulnerabilities fixed in 12.1.1.3."], "src": SRC,
+    "traces": [], "facts": [("API Connect", "12.1.1.4", "casever")], "notes": ["12.1.0.0 to 12.1.1.2 have published vulnerabilities fixed in 12.1.1.3.", "API Connect is also part of Cloud Pak for Integration (IBM Integration Software)."], "src": SRC,
 }
 
 # ================================================================== IBM MQ
@@ -338,37 +339,6 @@ MDM = {
     },
     "deploy": SW_DEPLOY("md", ["mdm"]),
     "traces": [], "facts": [("Master Data Management", "4.12.43", "swh54")], "notes": [], "src": SRC,
-}
-
-# ================================================================== Content Cortex
-CC = {
-    "id": "contentcortex", "name": "IBM Content Cortex", "short": "Content Cortex", "family": "Data", "wb": ["da_cc"],
-    "version": "26.0.1", "versionNote": "Content Cortex 26.0.1 GA (September 2026) with interim fix IF001 (October 2026); formerly FileNet Content Manager; Helm on Kubernetes 1.29+ or OpenShift 4.16+",
-    "summary": "Governs documents and the AI that acts on them: repository, retention and access rules, natural language access in Navigator, and a remote MCP server for agents.",
-    "layers": {
-        "ux": [
-            C("cx_u_nav", "Content Navigator", "users", "Users reach content in natural language; the Navigator Core Agent handles requests.", src=["ccaws"]),
-            C("cx_u_agent", "AI agents", "Remote MCP Server", "Agents read and act on documents in place with the same document security.", src=["ccaws", "dvccmcp"]),
-        ],
-        "app": [
-            C("cx_a_cpe", "Content Platform Engine", "repository", "Object stores, versions, security and retention.", src=["ccaws"]),
-            C("cx_a_ret", "Records and retention", "governance", "Records management.", src=["cc"]),
-        ],
-        "svc": [C("cx_s_search", "Search", "semantic and full text", "OpenSearch for vector and text retrieval in the AWS reference.", src=["ccaws"])],
-        "ops": [C("cx_o_cont", "Container deployment", "Helm 4.0+", "Released as containers with Helm charts (26.1.x charts for 26.0.1).", src=["ccrel"])],
-        "data": [
-            C("cx_d_db", "Metadata database", "PostgreSQL", "System metadata (RDS or Aurora PostgreSQL in the AWS reference).", src=["ccaws"]),
-            C("cx_d_obj", "Content storage", "S3, file", "S3 with infrequent-access tier; EFS or FSx for shared and transactional stores.", src=["ccaws"]),
-        ],
-        "plat": [C("cx_p_ocp", "OpenShift 4.16+ or Kubernetes 1.29+", "including ROSA HCP", "ROSA with hosted control planes in the AWS reference.", src=["ccaws", "ccrel"])],
-        "infra": [C("cx_i_any", "On premises or cloud", "customer managed", "Any OpenShift.", src=["ccaws"])],
-        "hw": [C("cx_h_x86", "x86-64 nodes", "workers", "Sized by documents and users.")],
-    },
-    "deploy": [
-        D("cx_rosa", "Customer-managed on ROSA", "cust-cloud", "yes", "Reference architecture on AWS.", own("cust", "cust", "cust", "cust", "cust", "rh", "cloud", "cloud"), src=["ccaws"]),
-        D("cx_onp", "On premises on OpenShift or Kubernetes", "onprem", "yes", "Customer-managed with Helm.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["ccrel"]),
-    ],
-    "traces": [], "facts": [("Content Cortex", "26.0.1 IF001", "ccrel")], "notes": [], "src": SRC,
 }
 
 # ================================================================== Envizi
@@ -528,4 +498,4 @@ VERIFY = {
     "traces": [], "facts": [], "notes": [], "src": SRC,
 }
 
-PRODUCTS = [RHOAI, BAW, ODM, DO, APIC, MQ, WXDI, WXDINT, MDM, CC, ENVIZI, VAULT, GUARD, SOV, VERIFY]
+PRODUCTS = [RHOAI, BAW, ODM, DO, APIC, MQ, WXDI, WXDINT, MDM, ENVIZI, VAULT, GUARD, SOV, VERIFY]

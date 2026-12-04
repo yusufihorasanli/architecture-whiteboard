@@ -32,7 +32,7 @@ ROWS = {
     "ai": ["ai_orch", "ai_rhai", "ai_gov"],
     "au": ["au_flow", "au_odm", "au_opt"],
     "mx": ["mx_manage", "mx_monitor", "mx_predict", "mx_mvi", "mx_ai"],
-    "in": ["in_cf", "in_ctx", "in_api", "in_b2b"],
+    "in": ["in_cf", "in_ctx", "in_cp4i", "in_api", "in_b2b"],
     "da": ["da_int", "da_wxd", "da_intel", "da_mdm", "da_cc", "da_esg"],
     "op": ["op_bob", "op_concert", "au_it", "op_apptio", "op_cloud", "op_kube"],
     "pl": ["pl_ocp", "pl_fusion", "pl_scale", "pl_vault", "pl_sec", "pl_sov", "pl_id"],
