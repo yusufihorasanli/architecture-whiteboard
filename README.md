@@ -5,6 +5,11 @@ An interactive architecture page. It shows how data moves through watsonx.data i
 Live pages:
 - Architecture: https://yusufihorasanli.github.io/architecture-whiteboard/
 - Whiteboarding: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
+- Product Architectures: https://yusufihorasanli.github.io/architecture-whiteboard/products.html
+
+## Product Architectures
+
+`products.html` draws each IBM product used on the Architecture Whiteboard as a stack of eight layers, from users and channels down to hardware. Select any component to drill into what it is made of (up to four levels for Maximo Application Suite 9.2, down to operators, pods, server bundles and data stores), follow a request through the stack, and compare deployment options (IBM SaaS, managed, customer-managed on AWS, Azure or IBM Cloud, on premises, IBM Z and Power) with who runs each layer. Rebuild with `python3 src/products/prod_build.py`; the content is in `src/products/prod_maximo.py`, `prod_ai.py` and `prod_platform.py`.
 
 ## What you can do on the page
 

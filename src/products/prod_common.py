@@ -1,0 +1,52 @@
+"""Shared structure for the Product Architectures page: the eight layers every product is
+drawn in, the parties that can own a layer in a deployment option, and the helper that
+builds a component with its drill-down children."""
+
+CHECKED = "4 December 2026"
+
+# Every product is drawn top to bottom in these eight layers, from the person using it
+# down to the silicon it runs on.
+LAYERS = [
+    ("ux",    "Users and channels",      "Who and what uses the product: people, devices, agents, integrations"),
+    ("app",   "Applications",            "The functional applications and modules of the product"),
+    ("svc",   "Services and APIs",       "Shared services, identity, licensing and the interfaces the product exposes"),
+    ("ops",   "Operators and workloads", "Kubernetes operators, pods, processes and the custom resources that run them"),
+    ("data",  "Data and messaging",      "Databases, message brokers, object and file storage the product depends on"),
+    ("plat",  "Platform",                "Container platform, operating system and platform services"),
+    ("infra", "Infrastructure",          "Where it runs: cloud, data centre, network, storage and identity services"),
+    ("hw",    "Hardware",                "Processor architectures, servers, accelerators and devices"),
+]
+LAYER_IDS = [l[0] for l in LAYERS]
+
+# Who operates a layer in a deployment option.
+OWNERS = {
+    "ibm":   ("IBM", "#0f62fe"),
+    "rh":    ("Red Hat", "#da1e28"),
+    "cloud": ("Cloud provider", "#8a3ffc"),
+    "cust":  ("Customer", "#198038"),
+    "shared": ("Shared", "#b28600"),
+    "na":    ("Not applicable", "#c6c6c6"),
+}
+
+# Support status of a deployment option.
+STATUS = {
+    "yes":     "Supported",
+    "partial": "Partly supported",
+    "no":      "Not supported",
+}
+
+
+def C(cid, name, sub, desc, *kids, src=(), tag=None, v=None):
+    """One component. kids are the components it breaks down into when selected.
+    tag: optional, ext (outside the product), new (new in the latest release), deprecated.
+    v: version or release fact shown as a badge."""
+    return {"id": cid, "n": name, "s": sub, "d": desc, "k": list(kids), "src": list(src), "tag": tag, "v": v}
+
+
+def D(did, name, kind, status, summary, own, src=(), notes=()):
+    """One deployment option. own maps each layer id to an owner key from OWNERS."""
+    return {"id": did, "n": name, "kind": kind, "st": status, "d": summary, "own": own, "src": list(src), "notes": list(notes)}
+
+
+def own(ux, app, svc, ops, data, plat, infra, hw):
+    return dict(zip(LAYER_IDS, (ux, app, svc, ops, data, plat, infra, hw)))

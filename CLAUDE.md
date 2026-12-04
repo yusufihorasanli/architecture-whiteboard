@@ -8,10 +8,11 @@ Use the `ibm-distinguished-atl` skill (in `.claude/skills/ibm-distinguished-atl/
 
 ## What this repository is
 
-The site is one page, **Architecture Whiteboard**, published with GitHub Pages from `main` (root folder). It is built as `index.html` (the landing page) and written again as `customers.html` so older links keep working. Two earlier pages are still built but no longer linked from the site:
+The site has two tabs in the masthead: **Architecture Whiteboard** (the landing page) and **Product Architectures** (`products.html`). It is published with GitHub Pages from `main` (root folder). The whiteboard is built as `index.html` and written again as `customers.html` so older links keep working. Two earlier pages are still built but no longer linked from the site:
 
 - `reference.html`: interactive IBM data and AI reference architecture (unlinked).
 - `whiteboarding.html`: the same architecture drawn backwards as a guided whiteboard session (unlinked).
+- `products.html` (Product Architectures): each IBM product on the whiteboard (Maximo Application Suite as flagship, watsonx Orchestrate, watsonx.governance, watsonx.data, IBM Confluent, webMethods Hybrid Integration, Red Hat OpenShift, IBM Fusion, IBM Storage Scale, IBM z17 and LinuxONE 5, IBM Power11) drawn in eight layers from users and channels down to hardware; every component drills down into its parts, request paths walk through the stack, and a deployment matrix shows who runs each layer per deployment option. Versions follow the latest IBM release catalogs and documentation, each linked as a source.
 - `index.html` and `customers.html` (Architecture Whiteboard): IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (Global Port Operator, Network Hub Airline, Growth Hub Airline, Hub Airport Operator), drawn as a step-by-step whiteboard session (strategy sticky notes, then each layer, then pillar traces and use case routes) and styled with the IBM Carbon Design System (White theme tokens, IBM Plex, Carbon buttons, tabs, tiles, tags and progress indicator). Seven IBM layers: AI and agents; automation and decisions; asset operations (Maximo: Manage, Monitor, Health and Predict, Visual Inspection, Maximo AI); integration and events; data and governance; build, operate and FinOps; hybrid platform, storage and security. The AI layer has watsonx Orchestrate, the customer's own AI platform (any model; Red Hat AI optional for in-country serving) and watsonx.governance. Do not add watsonx.ai or name a model family such as Granite on this page: every customer chooses its own models. Selecting any block opens its deep dive; the board has a full-screen mode. **Present** opens a presenter mode for any use case or strategy pillar: a dark full-screen stage where the camera follows each step, data flows along the active link, and large plain captions tell the story (intro card, one frame per step, outcome card; arrow keys, Space, T for technical detail, P for auto-play, Esc to close). A profile's `lead` layer is drawn as its main platform (Maximo for the port operator) and `inuse` marks blocks it runs today. Live: https://yusufihorasanli.github.io/architecture-whiteboard/
 
 The architecture and whiteboard pages offer exactly three industry readings: **Aviation** (an airline; the default), **Airports** and **Transportation** (a public transport operator). Do not reintroduce banking, telecom, government, energy, healthcare or cross-industry readings unless the owner asks.
@@ -24,6 +25,7 @@ Python 3, no extra packages. The HTML files are generated; edit the sources in `
 python3 src/build.py
 python3 src/whiteboarding/wb2_build.py reference.html "" whiteboarding.html
 python3 src/customers/cust_build.py
+python3 src/products/prod_build.py
 ```
 
 The build scripts assert that every node, edge, tour step and regulation reference exists; a failing assert names the bad id.
@@ -46,6 +48,10 @@ The build scripts assert that every node, edge, tour step and regulation referen
 | `src/customers/cust_story.py` | Plain-language story per use case for a non-technical audience: an intro and one line per step (the build checks the counts). Shown first; technical detail sits behind a "Technical detail" disclosure. `LABELS` holds a short board label per step (28 characters at most), drawn on the whiteboard line into that step and placed where it overlaps least. `PLABELS` holds a short label per strategy pillar and block (26 characters at most), drawn on the pillar's dotted trace line |
 | `src/customers/cust_deep.py` | Technical deep dive per IBM building block: inputs, internal components, outputs, deployment, interfaces, security, sizing notes; drawn as a drill-down diagram; `news` (New in 2026) and `dev` (From IBM Developer and Community: short technical notes, each linked to its developer.ibm.com, community.ibm.com or product documentation page in `PSRC`) |
 | `src/customers/cust_build.py`, `cust.js`, `cust.css` | Architecture Whiteboard page assembly, behaviour and look (writes `index.html` and `customers.html`) |
+| `src/products/prod_common.py` | The eight layers, layer owners for deployment options, and the `C` (component) and `D` (deployment option) helpers |
+| `src/products/prod_maximo.py` | Maximo Application Suite 9.2: every layer, deeper levels (`EXTRA`), deployment options, request paths, sources |
+| `src/products/prod_ai.py`, `prod_platform.py` | The other products, each with layers, deployment options, request paths, facts and sources |
+| `src/products/prod_build.py`, `prod.js`, `prod.css` | Product Architectures page assembly (asserts unique ids, known sources, an owner per layer, valid trace steps), behaviour and look; reuses the Carbon base of `cust.css` |
 | `.claude/skills/ibm-distinguished-atl/` | The IBM Distinguished ATL skill (also uploaded to the owner's claude.ai account; keep both copies in sync) |
 
 Links between the unlinked pages: whiteboard steps link to `reference.html#trace-<tour>-<step>` and `#reading-<industry>`. When renaming a tour or industry id, update both sides and re-run the browser check below.
@@ -86,3 +92,4 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 - IBM integration portfolio reviewed (IBM Integration SaaS and Software, IBM Confluent replacing Event Streams, watsonx.data integration); not yet added to the pages as an application integration layer.
 - Deep dives enriched from IBM Developer and Community (Orchestrate ADK, MCP gateway, A2A, Verify and Vault for agents, Maximo integration and the crane digital twin, Iceberg REST, Tableflow, content-aware storage); fixed claims on Maximo Monitor ingestion (MQTT details, the suite's own internal Kafka), Manage interfaces, Maximo AI (no model named) and the real-time context engine.
 - Skill `ibm-distinguished-atl` created with nine IBM, competitive and method references plus three deep industry references.
+- Product Architectures tab added (`products.html`): eleven products drawn from the user down to the hardware with drill-down, request paths and deployment ownership; Maximo Application Suite 9.2 is the flagship, with versions from the November 2026 operator catalog.
