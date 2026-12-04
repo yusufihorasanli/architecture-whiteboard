@@ -162,9 +162,8 @@ function setStage(i,opts={}){stopPlay();S.stage=Math.max(0,Math.min(ST.length-1,
   if(!opts.keepHash&&S.mode==='session')setHash(`c-${c.id}`);
 }
 function sidePillarsList(){const c=cur();
-  side.innerHTML=`<p class="k">The notes on the board</p><h3>${esc(poss(c.name))} strategy</h3>
-  <div class="cols"><div>${c.pillars.slice(0,Math.ceil(c.pillars.length/2)).map(pillarBlock).join('')}</div><div>${c.pillars.slice(Math.ceil(c.pillars.length/2)).map(pillarBlock).join('')}</div></div>`}
-function pillarBlock(p){const c=cur();return `<p class="mini">${esc(p.t)}</p><p>${esc(p.said)}</p><p class="srcp">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p>`}
+  side.innerHTML=`<p class="k">The notes on the board</p><p>${c.pillars.map((p,i)=>`<span class="tag warm">${i+1}. ${esc(p.t)}</span>`).join('')}</p>
+  <p class="srcp">Each note's full wording and its source are under <a href="#strategy">Their strategy</a>, below the board.</p>`}
 function sideSystems(){const c=cur();
   side.innerHTML=`<p class="k">What they run today</p><h3>Systems of record</h3><div class="cols"><div>${Object.values(c.sy).slice(0,3).map(sysBlock).join('')}</div><div>${Object.values(c.sy).slice(3).map(sysBlock).join('')}</div></div>`}
 function sysBlock(v){const c=cur();return `<p class="mini">${esc(v.t)}</p><p>${esc(v.s)} ${v.st==='stated'?'<span class="tag green">Publicly stated</span>':'<span class="tag gray">Typical, to confirm</span>'}</p>${v.src?`<p class="srcp">${srcLink(c,v.src)}</p>`:''}`}
@@ -182,9 +181,9 @@ function sidePillar(i){const c=cur(),p=c.pillars[i];
   if(!inSession){now.className='now';now.innerHTML=`<div><p class="k">Strategy pillar ${i+1} of ${c.pillars.length}</p><h3>${esc(p.t)}</h3><p>${esc(p.asks)}</p></div>
   <div class="btns"><button type="button" class="bx primary" data-present="pil:${i}">Present this pillar${PLAY}</button>${ucs.length?`<button type="button" class="bx secondary" data-play="${ucs[0][1]}">Play: ${esc(ucs[0][0].name)}</button>`:''}</div>`}
   side.innerHTML=`${inSession?`<div class="acts" style="margin-bottom:16px">${c.pillars.map((q,k)=>`<button type="button" class="chip" data-pil="${k}" aria-pressed="${k===i}">${esc(q.t)}</button>`).join('')}</div>`:''}
-  <div class="cols"><div><p class="k">Pillar ${i+1} of ${c.pillars.length}</p><h3>${esc(p.t)}</h3><p class="mini"><span class="tag gray">Strategy theme</span> What ${esc(c.name)} wants</p><p>${esc(p.said)}</p>
+  <div class="cols"><div><p class="k">Pillar ${i+1} of ${c.pillars.length}</p><h3>${esc(p.t)}</h3><p class="mini">What ${esc(c.name)} wants</p><p>${esc(p.said)}</p>
   <p class="srcp">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p></div>
-  <div><p class="mini"><span class="tag purple">Judgement</span> What it asks of the architecture</p><p>${esc(p.asks)}</p>
+  <div><p class="mini">What it asks of the architecture</p><p>${esc(p.asks)}</p>
   <p class="mini">Building blocks it depends on</p><p>${p.n.map(n=>`<span class="tag blue">${esc(title(n))}</span>`).join('')}</p>
   ${ucs.length?`<p class="mini">Use cases for this pillar</p><div class="acts">${ucs.map(([u,k])=>`<button type="button" class="bx tertiary sm" data-play="${k}">${esc(u.name)}</button>`).join('')}</div>`:'<p class="mini">No use case yet for this pillar; see the roadmap.</p>'}</div></div>`}
 function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S.step];
@@ -341,9 +340,9 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
 /* ---- sections below the board */
 function renderSections(){const c=cur();
   $$('.stile').forEach((b,i)=>b.style.setProperty('--cc',D.customers[i].accent));
-  $('#pgrid').innerHTML=c.pillars.map((p,i)=>`<article class="pc"><span class="pn">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3>
-    <div class="said"><span class="lab"><span class="tag gray">Strategy theme</span> What ${esc(c.name)} wants</span><p>${esc(p.said)}</p><p class="srcs">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p></div>
-    <div class="asks"><span class="lab"><span class="tag purple">Judgement</span> What it asks of the architecture</span><p>${esc(p.asks)}</p></div>
+  $('#pgrid').innerHTML=`<div class="pghd" aria-hidden="true"><span></span><span>What ${esc(c.name)} wants</span><span>What it asks of the architecture</span></div>`+c.pillars.map((p,i)=>`<article class="pc"><span class="pn">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3>
+    <div class="said"><span class="lab sr">What ${esc(c.name)} wants</span><p>${esc(p.said)}</p><p class="srcs">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p></div>
+    <div class="asks"><span class="lab sr">What it asks of the architecture</span><p>${esc(p.asks)}</p></div>
     <div class="go"><button type="button" class="bx ghost" data-showp="${i}">Trace on the board${ARROW}</button></div></article>`).join('');
   $('#ucgrid').innerHTML=c.ucs.map((u,k)=>{const route=[];u.steps.forEach(s=>{if(route[route.length-1]!==s.n)route.push(s.n)});
     return `<article class="uc"><p class="who">${esc(u.pillars.map(id=>c.pillars.find(p=>p.id===id).t).join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>

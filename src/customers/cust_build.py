@@ -221,11 +221,10 @@ page = f"""<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
-<header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b> Automation, data and AI</a>
+<header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
 <nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
-<p class="eyebrow">Architecture Whiteboard · customer whiteboard sessions</p>
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
 <p class="lead">Pick a customer and run the whiteboard session. The board starts empty. First you write down their strategy, then you draw their systems and each IBM layer in turn. Next you trace every strategy note to the blocks it depends on, and finally you walk a use case end to end.</p>
 <div class="tiles" id="cust" role="group" aria-label="Customer">{cust_tiles}</div>
@@ -263,13 +262,13 @@ page = f"""<!DOCTYPE html>
 
 <section class="band" id="strategy"><div class="grid">
 <h2>Their strategy, and what it asks of the architecture</h2>
-<p class="intro">On the left is the strategy theme as this kind of operator usually states it. On the right is what that strategy requires of the platform, which is our architecture judgement.</p>
+<p class="intro">Each strategy theme as this kind of operator usually states it, next to what it requires of the platform: our architecture judgement.</p>
 <div class="pgrid" id="pgrid"></div>
 </div></section>
 
 <section class="band layer" id="usecases"><div class="grid">
 <h2>Use cases</h2>
-<p class="intro">Each use case starts from a real operational moment. It ends with a decision that a person approves and a record of how that decision was made. Select <b>Play the route</b> to trace it on the whiteboard.</p>
+<p class="intro">Each use case starts from a real operational moment. It ends with a decision that a person approves and a record of how that decision was made. Select <b>Present</b> to tell it full screen, or <b>Play on the board</b> to trace it on the whiteboard.</p>
 <div class="ucgrid" id="ucgrid"></div>
 </div></section>
 
