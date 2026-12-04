@@ -55,6 +55,7 @@ for i in NODES: assert i in DEEP and all(k in DEEP[i] for k in ("ins", "parts", 
 assert set(DEEP) <= set(NODES), set(DEEP) - set(NODES)
 for i, d in DEEP.items():
     for _, _, sk in d.get("news", []): assert sk in PSRC, (i, sk)
+    for _, sk in d.get("dev", []): assert sk in PSRC, (i, sk)
 assert set(LABELS) == set(STORY), "LABELS and STORY differ"
 assert all(len(l) <= 28 for v in LABELS.values() for l in v), "board label longer than 28 characters"
 assert set(STORY) == {u["id"] for c in CUSTOMERS for u in c["ucs"]}, "STORY and use cases differ"
