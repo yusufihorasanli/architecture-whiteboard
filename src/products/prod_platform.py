@@ -5,6 +5,13 @@ from prod_common import C, D, own
 SRC = {
     "cfacq": ("IBM completes acquisition of Confluent, IBM Newsroom, 17 March 2026", "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents"),
     "cp83": ("Introducing Confluent Platform 8.3, Confluent blog, 29 July 2026", "https://www.confluent.io/ja-jp/blog/introducing-confluent-platform-8-3/"),
+    "cp84": ("Release notes for Confluent Platform 8.4, Confluent documentation", "https://docs.confluent.io/platform/8.4/release-notes/index.html"),
+    "kafka44": ("Apache Kafka 4.4.0 release announcement, Apache Kafka, 22 October 2026", "https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/"),
+    "fus214": ("What's new in IBM Fusion 2.14, IBM Community, September 2026", "https://community.ibm.com/community/user/blogs/michael-kieran/2026/09/02/ibm-fusion-214"),
+    "sovfus": ("IBM Sovereign Core on IBM Fusion simplifies sovereign AI deployment, IBM, 22 October 2026", "https://www.ibm.com/new/announcements/ibm-sovereign-core-on-ibm-fusion-simplifies-sovereign-ai-deployment"),
+    "scalecn": ("IBM Storage Scale container native releases, GitHub (IBM)", "https://github.com/IBM/ibm-spectrum-scale-container-native/releases"),
+    "p1112": ("IBM launches new Power systems and software, IBM Newsroom, 15 July 2026", "https://newsroom.ibm.com/2026-07-15-ibm-launches-new-power-systems-and-software-built-for-enterprises-to-address-risk,-productivity,-and-flexibility"),
+    "s1112": ("IBM Power S1112", "https://www.ibm.com/products/power-s1112"),
     "cp82": ("Release notes for Confluent Platform 8.2, Confluent documentation", "https://docs.confluent.io/platform/8.2/release-notes/index.html"),
     "cpint": ("Supported versions and interoperability for Confluent Platform 8.1, Confluent documentation", "https://docs.confluent.io/platform/8.1/installation/versions-interoperability.html"),
     "dvrtce": ("Real-Time Context Engine, Confluent", "https://www.confluent.io/product/real-time-context-engine/"),
@@ -28,20 +35,20 @@ SRC = {
 # ================================================================== IBM Confluent
 CONFLUENT = {
     "id": "confluent", "name": "IBM Confluent", "short": "Confluent", "family": "Integration and events",
-    "version": "Confluent Platform 8.3; Confluent Cloud", "versionNote": "Confluent Platform 8.3 (Apache Kafka 4.3, Flink 2.4), July 2026; IBM completed the acquisition on 17 March 2026",
+    "version": "Confluent Platform 8.4; Confluent Cloud", "versionNote": "Confluent Platform 8.4 (Apache Kafka 4.4), latest patch 8.4.1; Flink is versioned separately; IBM completed the acquisition on 17 March 2026",
     "summary": "Data streaming platform built on Apache Kafka and Apache Flink: operational events shared across many systems, processed in flight and written to open tables, as a cloud service or self-managed.",
     "layers": {
         "ux": [
             C("cf_u_apps", "Producer and consumer applications", "Java, Go, Python, .NET clients", "Operational systems publish and subscribe to events: flight, gate, vessel, passenger, cargo.", src=["cp82"]),
-            C("cf_u_ops", "Platform operators", "Control Center, USM", "Control Center (released separately from 2.0) and Unified Stream Manager show clusters, clients and Kafka Streams apps.", src=["cp82", "cp83"]),
+            C("cf_u_ops", "Platform operators", "Control Center, USM", "Control Center (released separately; 2.7 adds multi-tenancy) and Unified Stream Manager show clusters, clients and Kafka Streams apps.", src=["cp82", "cp83", "cp84"]),
             C("cf_u_ai", "AI agents", "MCP, context", "Agents read live state through the Real-Time Context Engine and inspect Flink through its MCP server.", src=["dvrtce", "cp83"]),
         ],
         "app": [
-            C("cf_a_kafka", "Apache Kafka brokers", "Kafka 4.3, KRaft only", "Durable, partitioned, replicated topics. Metadata is held by KRaft controllers; ZooKeeper is gone in the 8.x line.",
-              C("cf_a_kraft", "KRaft controllers", "metadata quorum", "Controller quorum can be scaled up without restarting brokers (CFK 3.3).", src=["cp83"]),
-              C("cf_a_queues", "Queues for Kafka", "share groups, GA in 8.2", "Native queue semantics with share consumers.", src=["cp82"]),
+            C("cf_a_kafka", "Apache Kafka brokers", "Kafka 4.4, KRaft only", "Durable, partitioned, replicated topics. Metadata is held by KRaft controllers; ZooKeeper is gone in the 8.x line.",
+              C("cf_a_kraft", "KRaft controllers", "metadata quorum", "Controller quorum can be scaled up without restarting brokers (CFK 3.3); Kafka 4.4 can unregister controllers from cluster metadata.", src=["cp83", "kafka44"]),
+              C("cf_a_queues", "Queues for Kafka", "share groups, GA in 8.2", "Native queue semantics with share consumers; Kafka 4.4 adds dead-letter queues for share groups.", src=["cp82", "cp84", "kafka44"]),
               C("cf_a_tier", "Tiered storage", "object storage", "Older log segments moved to object storage."),
-              src=["cp83", "cp82"], v="Kafka 4.3"),
+              src=["cp84", "cp83"], v="Kafka 4.4"),
             C("cf_a_flink", "Apache Flink", "CP Flink 2.4, CMF", "Stream processing with Flink SQL (GA in 8.2) and Java UDFs, managed by Confluent Manager for Apache Flink with its own UI and RBAC.",
               C("cf_a_cmf", "Confluent Manager for Apache Flink", "CMF", "Lifecycle, savepoints, artifacts and MCP server for Flink.", src=["cp83"], tag="new"),
               src=["cp83", "cp82"], v="Flink 2.4"),
@@ -49,7 +56,7 @@ CONFLUENT = {
             C("cf_a_streams", "Kafka Streams", "in-app processing", "Library for stateful processing inside applications.", src=["cp82"]),
         ],
         "svc": [
-            C("cf_s_sr", "Schema Registry", "Avro, Protobuf, JSON", "Contracts for every topic; from 8.3 schema IDs can travel in Kafka headers.", src=["cp83"]),
+            C("cf_s_sr", "Schema Registry", "Avro, Protobuf, JSON", "Contracts for every topic; from 8.3 schema IDs can travel in Kafka headers; 8.4 adds logical types, inline data quality rules and explicit topic-subject links.", src=["cp83", "cp84"]),
             C("cf_s_sec", "Security and governance", "RBAC, MDS, audit", "Metadata Service (MDS) for RBAC, now embedded for Flink; audit logs; gateway-level governance in early access.", src=["cp83"]),
             C("cf_s_link", "Cluster Linking", "replication", "Topic mirroring across clusters, regions and clouds for DR and hybrid."),
             C("cf_s_tf", "Tableflow", "topics as Iceberg tables", "Writes topics as Apache Iceberg or Delta tables for lakehouses such as watsonx.data.", src=["dvtable"]),
@@ -90,7 +97,7 @@ CONFLUENT = {
                    ("cf_s_tf", "Tableflow lands it as an Iceberg table for analytics."),
                    ("cf_s_rtce", "Agents read the live state for rebooking decisions.")]},
     ],
-    "facts": [("Confluent Platform", "8.3", "cp83"), ("Apache Kafka", "4.3", "cp83"), ("CP Flink", "2.4", "cp83"), ("CFK", "3.3", "cp83")],
+    "facts": [("Confluent Platform", "8.4.1", "cp84"), ("Apache Kafka", "4.4", "cp84"), ("CP Flink (from 8.3)", "2.4", "cp83"), ("CFK", "3.3", "cp83")],
     "notes": ["Confluent carries operational events shared across many systems. Equipment data for Maximo goes straight into Maximo Monitor through its own connectors."],
     "src": SRC,
 }
@@ -187,7 +194,7 @@ OCP = {
 # ================================================================== IBM Fusion
 FUSION = {
     "id": "fusion", "name": "IBM Fusion", "short": "Fusion", "family": "Storage",
-    "version": "2.14.1", "versionNote": "IBM Fusion 2.14.1 supports OpenShift 4.16 to 4.22",
+    "version": "2.14.1", "versionNote": "IBM Fusion 2.14.1 supports OpenShift 4.16 to 4.22; 2.14 adds FIPS 140-3 and NVIDIA AI Blueprints from the catalog",
     "summary": "Data services for OpenShift as software or as an appliance: block, file and object storage, a global data platform, backup and restore, data cataloguing and content-aware storage for AI.",
     "layers": {
         "ux": [C("fu_u_con", "Fusion console", "in OpenShift", "Storage, backup and catalog managed from OpenShift; Fusion Native Console on 4.22.", src=["fusmx"])],
@@ -197,9 +204,14 @@ FUSION = {
             C("fu_a_br", "Backup and Restore", "applications and data", "Policy-based backup of namespaces, volumes and metadata.", src=["fusmx"]),
             C("fu_a_dc", "Data Cataloging", "metadata", "Indexes and finds unstructured data.", src=["fusmx"]),
             C("fu_a_cas", "Content-Aware Storage", "vectors on ingest", "Turns documents into vectors as they land, for RAG.", src=["dvcas", "fusmx"]),
+            C("fu_a_bp", "NVIDIA AI Blueprints", "from the Fusion catalog", "AI-Q for intelligent agents and Metropolis video search and summarisation, deployed from the catalog in 2.14.", src=["fus214"], tag="new"),
+            C("fu_a_sov", "IBM Sovereign Core", "validated on Fusion", "Validated architecture for sovereign AI on premises, and a multi-tenant pattern for service providers.", src=["sovfus"], tag="new"),
         ],
         "svc": [C("fu_s_csi", "CSI drivers and storage classes", "RWO, RWX, S3", "What applications such as Maximo consume.")],
-        "ops": [C("fu_o_op", "Fusion operators", "isf-operator", "Installs and manages each Fusion service.", src=["fusmx"])],
+        "ops": [
+            C("fu_o_op", "Fusion operators", "isf-operator", "Installs and manages each Fusion service.", src=["fusmx"]),
+            C("fu_o_fips", "FIPS 140-3", "cryptographic modules", "Supported from 2.14.", src=["fus214"], tag="new"),
+        ],
         "data": [C("fu_d_disk", "Local and SAN disks", "NVMe, SSD", "Raw capacity pooled by Data Foundation or Global Data Platform.")],
         "plat": [C("fu_p_ocp", "Red Hat OpenShift 4.16 to 4.22", "required", "Fusion runs inside the OpenShift cluster.", src=["fusmx"])],
         "infra": [
@@ -220,7 +232,7 @@ FUSION = {
 # ================================================================== IBM Storage Scale
 SCALE = {
     "id": "scale", "name": "IBM Storage Scale", "short": "Storage Scale", "family": "Storage",
-    "version": "6.0.1", "versionNote": "Storage Scale 6.0.1 (June 2026): AI Data Platform with Content Aware Storage",
+    "version": "6.0.1", "versionNote": "Storage Scale 6.0.1 (June 2026; container native 6.0.1.1 in August 2026): AI Data Platform with Content Aware Storage",
     "summary": "Parallel file and object storage for AI, analytics and HPC: one global namespace across sites and tiers, with POSIX, NFS, SMB and S3 access and GPU-direct data paths.",
     "layers": {
         "ux": [
@@ -254,7 +266,7 @@ SCALE = {
         D("sc_sw", "Software on customer servers", "onprem", "yes", "Customer-managed.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["scale"]),
         D("sc_ocp", "On OpenShift through IBM Fusion", "cust-cloud", "yes", "Container-native Storage Scale as Fusion Global Data Platform.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["fusmx"]),
     ],
-    "traces": [], "facts": [("Storage Scale", "6.0.1", "scale601"), ("Tenants", "up to 3,000", "scale601")],
+    "traces": [], "facts": [("Storage Scale", "6.0.1", "scale601"), ("Container native", "6.0.1.1", "scalecn"), ("Tenants", "up to 3,000", "scale601")],
     "notes": [], "src": SRC,
 }
 
@@ -294,10 +306,13 @@ ZSYS = {
 # ================================================================== IBM Power11
 POWER = {
     "id": "power", "name": "IBM Power11", "short": "IBM Power", "family": "Systems",
-    "version": "Power11", "versionNote": "Power11 GA 25 July 2025; Spyre for Power from December 2025",
+    "version": "Power11", "versionNote": "Power11 GA 25 July 2025; Spyre for Power from December 2025; S1112 one-socket server and Power Autonomous Operations announced 15 July 2026",
     "summary": "Servers for AIX, IBM i and Linux with OpenShift on ppc64le, built for availability, with Spyre for on-premises AI.",
     "layers": {
-        "ux": [C("p_u_ops", "Operations", "HMC, PowerVC", "Partition and virtualisation management.")],
+        "ux": [
+            C("p_u_ops", "Operations", "HMC, PowerVC", "Partition and virtualisation management."),
+            C("p_u_auto", "Power Autonomous Operations", "AI agent, GA 23 Sep 2026", "Monitors Power systems and fixes issues such as capacity constraints, with human approval where required.", src=["p1112"], tag="new"),
+        ],
         "app": [
             C("p_a_core", "Core business systems", "AIX, IBM i", "ERP, banking, airline and logistics systems on AIX and IBM i."),
             C("p_a_linux", "Linux and OpenShift", "ppc64le", "Containers and Maximo core and Manage on OpenShift on Power.", src=["p11"]),
@@ -310,6 +325,7 @@ POWER = {
         "infra": [C("p_i_dc", "Data centre or IBM Power Virtual Server", "on premises or cloud", "On premises or as IBM Power Virtual Server.")],
         "hw": [
             C("p_h_models", "E1180, E1150, S1124, S1122", "Power11 family", "High-end, mid-range and scale-out servers with 99.9999% availability for a single E1180.", src=["p11"]),
+            C("p_h_s1112", "Power S1112", "one socket, GA 24 Jul 2026", "Compact rack or deskside server for AIX, IBM i and Linux at branch and edge sites; up to 512 GB DDR5 and 12.8 TB NVMe; local AI inference.", src=["p1112", "s1112"], tag="new"),
             C("p_h_spyre", "Spyre Accelerator", "up to 16 cards", "PCIe AI accelerator for Power.", src=["spyre"]),
         ],
     },
