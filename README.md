@@ -9,7 +9,7 @@ Live pages:
 
 ## Product Architectures
 
-`products.html` draws every product used on the Architecture Whiteboard (34, from Maximo, watsonx and Red Hat to HashiCorp, Concert, Instana and the FinOps tools) as a stack of eight layers, from users and channels down to hardware. Select any component to drill into what it is made of (up to four levels for Maximo Application Suite 9.2, down to operators, pods, server bundles and data stores), follow a request through the stack, and compare deployment options (IBM SaaS, managed, customer-managed on AWS, Azure or IBM Cloud, on premises, IBM Z and Power) with who runs each layer. Rebuild with `python3 src/products/prod_build.py`; the content is in `src/products/prod_maximo.py`, `prod_ai.py`, `prod_platform.py`, `prod_ops.py` and `prod_more.py`; `prod_catalog.py` lists them and maps each whiteboard block to its product.
+`products.html` draws every product used on the Architecture Whiteboard (35, from Maximo, watsonx and Red Hat to HashiCorp, Concert, Instana and the FinOps tools) as a stack of eight layers, from users and channels down to hardware. Select any component to drill into what it is made of (up to four levels for Maximo Application Suite 9.2, down to operators, pods, server bundles and data stores), follow a request through the stack, and compare deployment options (IBM SaaS, managed, customer-managed on AWS, Azure or IBM Cloud, on premises, IBM Z and Power) with who runs each layer. Rebuild with `python3 src/products/prod_build.py`; the content is in `src/products/prod_maximo.py`, `prod_ai.py`, `prod_platform.py`, `prod_ops.py`, `prod_more.py` and `prod_int.py`; `prod_catalog.py` lists them and maps each whiteboard block to its product.
 
 ## What you can do on the page
 

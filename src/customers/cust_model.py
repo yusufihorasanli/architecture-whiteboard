@@ -110,6 +110,8 @@ NODES = {
                "Serves the latest state of a flight, vessel, shipment or queue to agents, so an agent reasons on what is true now rather than on last night's table.", "rtce"),
     "in_api": ("in", "API Connect", "partner and customer APIs",
                "Publishes, secures and meters APIs for customers, partners and authorities, with a developer portal and DataPower gateways.", "api"),
+    "in_cp4i": ("in", "Cloud Pak for Integration", "App Connect, DataPower, Aspera",
+                "IBM's integration software in one entitlement and one Platform UI (now IBM Integration Software): App Connect flows between applications, API Connect and DataPower gateways, IBM MQ, Event Endpoint Management, Aspera high-speed file transfer and, from 16.2.1, webMethods integration, B2B and file transfer.", "cp4i"),
     "in_b2b": ("in", "webMethods and MQ", "B2B, EDI, messaging",
                "Connects packaged systems and partners: EDI and industry messages, managed file transfer and assured messaging with IBM MQ.", "wm"),
     # Data
@@ -193,6 +195,9 @@ PSRC = {
     "cf": ("IBM completes acquisition of Confluent, IBM Newsroom, 17 March 2026", "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents"),
     "rtce": ("Real-Time Context Engine in Confluent Intelligence, Confluent documentation", "https://docs.confluent.io/cloud/current/ai/confluent-intelligence/overview.html"),
     "api": ("IBM API Connect", "https://www.ibm.com/products/api-connect"),
+    "cp4i": ("Simplifying hybrid integration management and operations with IBM Cloud Pak for Integration 16.2, IBM, 29 June 2026", "https://www.ibm.com/new/announcements/simplifying-hybrid-integration-management-and-operations-with-ibm-cloud-pak-for-integration-16-2"),
+    "iis1621": ("Announcing IBM Integration Software Capacity 16.2.1, IBM Community, 25 August 2026", "https://community.ibm.com/community/user/blogs/leif-davidsen1/2026/08/25/announcing-ibm-integration-software-capacity-1621"),
+    "eaver": ("Licensing reference and deprecation notice, IBM Event Automation documentation", "https://ibm.github.io/event-automation/support/licensing/"),
     "wm": ("IBM webMethods Integration", "https://www.ibm.com/products/webmethods-integration"),
     "dint": ("watsonx.data integration overview, IBM Docs", "https://www.ibm.com/docs/SSNFH6_5.4.x/svc-welcome/wxd-integ.html"),
     "wxd": ("What's new in watsonx.data, IBM Docs", "https://dataplatform.cloud.ibm.com/docs/content/wsj/wx-data/whats_new-wdp.html?context=wxd&audience=wdp"),

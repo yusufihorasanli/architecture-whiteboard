@@ -1,0 +1,175 @@
+"""IBM Cloud Pak for Integration, now sold as IBM Integration Software (16.2.0 LTS and 16.2.1), and
+IBM Content Cortex drawn down to its operators, services and stores."""
+from prod_common import C, D, own
+
+SRC = {
+    # Cloud Pak for Integration / IBM Integration Software
+    "cp4i162": ("Simplifying hybrid integration management and operations with IBM Cloud Pak for Integration 16.2, IBM, 29 June 2026", "https://www.ibm.com/new/announcements/simplifying-hybrid-integration-management-and-operations-with-ibm-cloud-pak-for-integration-16-2"),
+    "cp4i162c": ("What's new in IBM Cloud Pak for Integration 16.2.0, a Long-Term Support release, IBM Community, 6 May 2026", "https://community.ibm.com/community/user/blogs/leif-davidsen1/2026/05/06/whats-new-in-ibm-cloud-pak-for-integration-1620-a"),
+    "iis1621": ("Announcing IBM Integration Software Capacity 16.2.1, the next release for Cloud Pak for Integration customers, IBM Community, 25 August 2026", "https://community.ibm.com/community/user/blogs/leif-davidsen1/2026/08/25/announcing-ibm-integration-software-capacity-1621"),
+    "ibmint": ("IBM Integration (formerly IBM webMethods Hybrid Integration and IBM Cloud Pak for Integration)", "https://www.ibm.com/products/cloud-pak-for-integration"),
+    "intelhub": ("IBM Integration Intelligence Hub gives AI the context to act, not just access, IBM, 26 October 2026", "https://www.ibm.com/new/announcements/ibm-integration-intelligence-hub-gives-ai-the-context-to-act-not-just-access"),
+    "casever": ("CASE to application version, IBM Cloud Paks (ibm.github.io)", "https://ibm.github.io/cloud-pak/"),
+    "eaver": ("Licensing reference and deprecation notice, IBM Event Automation documentation", "https://ibm.github.io/event-automation/support/licensing/"),
+    "ace13": ("IBM App Connect Enterprise 13.0 release notes, IBM Support", "https://www.ibm.com/support/pages/ibm-app-connect-enterprise-130-release-notes"),
+    "dpfw": ("Available IBM DataPower Gateway firmware fix packs and update packages, IBM Support", "https://www.ibm.com/support/pages/available-ibm-datapower-gateway-firmware-fix-packs-and-update-packages"),
+    "mq10": ("IBM MQ 10.0 LTS is generally available, IBM Community, 11 June 2026", "https://community.ibm.com/community/user/blogs/ian-harwood1/2026/06/11/mq100ga"),
+    # Content Cortex
+    "cc": ("IBM Content Cortex", "https://www.ibm.com/products/content-cortex"),
+    "ccprem": ("IBM Content Cortex Premium is here, IBM, 30 September 2026", "https://www.ibm.com/new/announcements/ibm-content-cortex-closing-the-data-value-gap"),
+    "ccga": ("GA of IBM Content Cortex 26.0.0, IBM Community, 26 June 2026", "https://community.ibm.com/community/user/blogs/marel-osterwald/2026/06/26/ga-of-ibm-content-cortex-2600"),
+    "cccont": ("IBM Content Cortex containers: operators, Helm charts and AI services (ibm-ecm on GitHub)", "https://ibm-ecm.github.io/ibm-content-cortex-containers/"),
+    "ccrel": ("Releases and patches, IBM Content Cortex containers", "https://ibm-ecm.github.io/ibm-content-cortex-containers/releases.html"),
+    "ccdocs": ("IBM Content Cortex 26.0.1 containers documentation, IBM Docs", "https://www.ibm.com/docs/SSL4SY_26.0.1/com.ibm.p8.containers.doc/containers.html"),
+    "ccaws": ("Enable AI automation for your enterprise content with IBM Content Cortex, AWS blog", "https://aws.amazon.com/blogs/ibm-redhat/enable-ai-automation-for-your-enterprise-content-with-ibm-content-cortex/"),
+    "dvccmcp": ("Configuring MCP resources for AI agents, IBM Content Cortex documentation", "https://www.ibm.com/docs/en/content-cortex/26.0.1?topic=tasks-configuring-mcp-resources-ai-agents"),
+    "cp4ba26": ("Introducing IBM Cloud Pak for Business Automation 26.0 (FileNet Content Manager renamed IBM Content Cortex), IBM Community", "https://community.ibm.com/community/user/blogs/shipra-shaw/2026/06/26/announcement-introducing-ibm-cloud-pak-for-busines"),
+}
+
+# ================================================================== Cloud Pak for Integration
+CP4I = {
+    "id": "cp4i", "name": "IBM Cloud Pak for Integration (IBM Integration Software)", "short": "Cloud Pak for Integration",
+    "family": "Integration and events", "wb": ["in_cp4i", "in_api", "in_b2b"],
+    "version": "16.2.0 LTS; 16.2.1", "versionNote": "Cloud Pak for Integration 16.2.0 LTS (GA 30 June 2026, six years of support); its successor IBM Integration Software Capacity 16.2.1 (25 August 2026) adds webMethods Integration, B2B and MFT. The brand is now IBM Integration",
+    "summary": "The integration software estate in one entitlement and one Platform UI: application integration with App Connect, APIs with API Connect and DataPower, messaging with IBM MQ, event endpoints, high-speed file transfer with Aspera and, from 16.2.1, webMethods integration, B2B and file transfer.",
+    "layers": {
+        "ux": [
+            C("ci_u_pui", "Platform UI", "one console", "Deploys and manages every integration instance; Unified Management in 16.2 also covers App Connect on VMs, so the Platform UI alone can run in OpenShift.",
+              C("ci_u_unif", "Unified Management", "OpenShift and VMs", "View and manage App Connect instances on VMs and on OpenShift from one window.", src=["cp4i162"], tag="new"),
+              C("ci_u_agent", "AI agents in the Platform UI", "GA in 16.2, optional", "Answer natural-language questions about deployment status and issues and suggest fixes; people decide the action. Separate entitlement and a watsonx.ai SaaS connection; five instances per cluster count as one CP4I VPC.", src=["cp4i162", "cp4i162c"], tag="new"),
+              C("ci_u_trace", "End-to-end monitoring and tracing", "MQ, App Connect, API Connect", "Follows one transaction across MQ, App Connect and API Connect; before 16.2 this was only in the SaaS control plane.", src=["cp4i162"], tag="new"),
+              src=["cp4i162"]),
+            C("ci_u_dev", "Integration developers", "Designer, Toolkit, Bob", "Build flows in App Connect Designer or Toolkit; from 16.2.1 Integration Assemblies can be built with IBM Bob (separate entitlement).", src=["iis1621"]),
+            C("ci_u_part", "Partners and API consumers", "portal, EDI, files", "Partners call APIs, exchange EDI documents and send large files.", src=["ibmint"]),
+            C("ci_u_ai", "AI coding assistants", "Intelligence Hub (SaaS first)", "Integration Intelligence Hub gives assistants context on existing integration assets, skills and governed tools before they build anything.", src=["intelhub"], tag="new"),
+        ],
+        "app": [
+            C("ci_a_ace", "IBM App Connect", "Enterprise 13.0.9", "Application integration: message flows between packaged applications, SaaS, databases, files and messaging.",
+              C("ci_a_ace_rt", "Integration runtimes", "containers or VMs", "Run App Connect Enterprise flows; managed by the App Connect operator on OpenShift.", src=["ace13", "casever"], v="13.0.9.1"),
+              C("ci_a_ace_des", "App Connect Designer", "low code", "Browser authoring with connectors; Data Assist generates JSONata mappings from sample values.", src=["ace13"]),
+              C("ci_a_ace_conn", "Connectors", "400+ across IBM Integration", "Prebuilt connectors to SaaS and enterprise systems; Connector Discovery creates schemas for action nodes.", src=["ibmint", "ace13"]),
+              src=["ace13", "casever"], v="13.0.9.1"),
+            C("ci_a_apic", "IBM API Connect", "12.1.1.4", "API lifecycle, developer portal, analytics and Federated API Management across many gateways.", src=["casever", "cp4i162"], v="12.1.1.4"),
+            C("ci_a_mq", "IBM MQ", "10 LTS", "Assured once-only messaging; Native HA and Cross-Region Replication in an LTS release for the first time.", src=["cp4i162c", "mq10"], v="10.0"),
+            C("ci_a_eem", "Event Endpoint Management", "11.9.1", "Publishes Kafka topics as governed, self-service event endpoints with an Event Gateway.", src=["casever", "eaver"], v="11.9.1"),
+            C("ci_a_es", "Event Streams and Event Processing", "deprecated", "Event Streams 13.0.3 and the Event Processing add-on get support and security fixes only; new Kafka and Flink work is delivered by IBM Confluent.", src=["eaver", "casever"], tag="deprecated"),
+            C("ci_a_asp", "IBM Aspera", "high-speed transfer", "Aspera Enterprise 1 Gbps replaces High Speed Transfer Server 1 Gbps in 16.2 (VM only); 16.2.1 adds a 10 Gbps option.", src=["cp4i162", "iis1621"]),
+            C("ci_a_wm", "webMethods Integration, B2B and MFT", "from 16.2.1", "Included in IBM Integration Software Capacity 16.2.1; RPA and Process Mining were removed.", src=["iis1621"], tag="new"),
+            C("ci_a_asm", "Integration Assemblies", "many instances as one", "Declare a set of integration instances and their configuration as one deployable unit.", src=["ibmint", "iis1621"]),
+        ],
+        "svc": [
+            C("ci_s_dp", "IBM DataPower Gateway", "API, B2B and AI gateway", "Security, threat protection and transformation in front of APIs and services.",
+              C("ci_s_dp_fw", "Firmware", "11.0.0.x LTS", "LTS stream 11.0.0.3R (1 October 2026); 10.6.0.x is also LTS.", src=["dpfw"], v="11.0.0.3R"),
+              C("ci_s_dp_nano", "DataPower Nano Gateway", "federated APIs", "Light gateway that API Connect 12.1 manages next to other and third-party gateways.", src=["cp4i162"], tag="new"),
+              C("ci_s_dp_ai", "DataPower Interact Gateway", "AI gateway", "Policy for identity, access, audit and approved actions when AI agents call integration tools.", src=["ibmint", "intelhub"], tag="new"),
+              src=["dpfw", "ibmint"]),
+            C("ci_s_iam", "Identity and licensing services", "foundational services", "Single sign-on, license and usage metering shared by the instances.", src=["casever"]),
+        ],
+        "ops": [
+            C("ci_o_ops", "Operators", "one per capability", "Each capability ships as an OpenShift operator and CASE: App Connect, API Connect, MQ, Event Endpoint Management, DataPower, Aspera and the Platform UI.", src=["casever"]),
+            C("ci_o_vm", "VM-based runtimes", "App Connect, Aspera", "App Connect can run on VMs under Unified Management; Aspera Enterprise is VM only.", src=["cp4i162", "cp4i162c"]),
+        ],
+        "data": [
+            C("ci_d_mq", "Queue managers and logs", "persistent", "Persistent messages and recovery logs on block storage."),
+            C("ci_d_apic", "API Connect stores", "management, analytics, portal", "Configuration databases and analytics storage per subsystem."),
+            C("ci_d_conf", "Configuration and BAR files", "Git and object storage", "Flow archives and configuration for integration runtimes."),
+        ],
+        "plat": [C("ci_p_ocp", "Red Hat OpenShift", "4.21 added in 16.2", "Container platform for the capabilities; new OpenShift releases are usually added about a month after they ship.", src=["cp4i162", "cp4i162c"])],
+        "infra": [
+            C("ci_i_any", "On premises or any cloud", "customer managed", "Self-managed software on containers and VMs; IBM Integration SaaS is the separate, IBM-managed option.", src=["ibmint", "iis1621"]),
+            C("ci_i_cp", "Integration control plane", "hybrid", "Manages runtimes across cloud, containers and VMs.", src=["ibmint"]),
+        ],
+        "hw": [
+            C("ci_h_x86", "x86-64 worker nodes", "OpenShift", "Sized per capability; MQ and DataPower favour fast storage and network."),
+            C("ci_h_dp", "DataPower appliances", "physical or virtual", "Gateways also ship as appliances and virtual editions.", src=["dpfw"]),
+        ],
+    },
+    "deploy": [
+        D("ci_ocp", "Software on customer OpenShift", "cust-cloud", "yes", "On premises, ROSA, ARO or Red Hat OpenShift on IBM Cloud.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["cp4i162"]),
+        D("ci_vm", "Software on VMs, managed from the Platform UI", "onprem", "yes", "App Connect and Aspera on VMs; Platform UI in OpenShift.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["cp4i162"]),
+        D("ci_saas", "IBM Integration SaaS", "saas", "yes", "Separate IBM-managed, consumption-based offering.", own("cust", "shared", "ibm", "ibm", "ibm", "ibm", "cloud", "cloud"), src=["ibmint", "iis1621"]),
+    ],
+    "traces": [{"id": "ci_t_order", "n": "A partner order reaches a back-end system",
+                "steps": [("ci_u_part", "A partner calls the order API."),
+                          ("ci_s_dp", "DataPower checks the OAuth token and the payload."),
+                          ("ci_a_apic", "API Connect applies the partner's plan and records usage."),
+                          ("ci_a_ace", "An App Connect flow maps the order to the back-end format."),
+                          ("ci_a_mq", "MQ delivers it once to the back end, even if that system is down."),
+                          ("ci_u_trace", "The Platform UI traces the transaction across all three.")]}],
+    "facts": [("Cloud Pak for Integration", "16.2.0 LTS", "cp4i162"), ("IBM Integration Software", "16.2.1", "iis1621"),
+              ("App Connect Enterprise", "13.0.9.1", "ace13"), ("API Connect", "12.1.1.4", "casever"), ("Event Endpoint Management", "11.9.1", "casever")],
+    "notes": ["Event Streams and Event Processing are deprecated; IBM Confluent carries new Kafka and Flink work.",
+              "16.2.0 LTS stays on its own support cycle; existing CP4I VPC entitlements roll forward to IBM Integration Software 16.2.1."],
+    "src": SRC,
+}
+
+# ================================================================== Content Cortex
+CC = {
+    "id": "contentcortex", "name": "IBM Content Cortex", "short": "Content Cortex", "family": "Data", "wb": ["da_cc"],
+    "version": "26.0.1", "versionNote": "Content Cortex 26.0.1 GA (September 2026) with interim fix IF001 (October 2026); Premium edition GA 30 September 2026; the evolution of FileNet Content Manager, CMOD and CM8",
+    "summary": "Governs documents and the AI that acts on them: a FileNet-lineage repository with security and retention, Content Navigator with a core agent, a remote MCP server and reasoning service for any agent, and Premium agents for redaction, legal hold, classification and extraction.",
+    "layers": {
+        "ux": [
+            C("cx_u_nav", "IBM Content Navigator", "26.0.0, users", "The user interface for documents and folders; Daeja viewer and a new Outlook integration.",
+              C("cx_u_core", "Navigator Core Agent", "on the home page", "Classification, extraction, document and folder create, read, update and delete, and search in natural language.", src=["ccga", "ccaws"], tag="new"),
+              C("cx_u_daeja", "Daeja viewer", "26.0.0", "View and annotate documents in the browser.", src=["ccga"], v="26.0.0"),
+              C("cx_u_outlook", "Outlook integration", "next generation", "File and find documents from email.", src=["ccga"]),
+              src=["ccga"], v="26.0.0"),
+            C("cx_u_agent", "External AI agents", "Remote MCP Server, OAuth 2.0", "Agents such as IBM Bob or watsonx Orchestrate reach documents in place through the /mcp endpoint with the same document security; SSO pass-through for Bob.", src=["cccont", "dvccmcp"]),
+            C("cx_u_prem", "Premium agents", "GA 30 Sep 2026", "Specialised agents for the content estate.",
+              C("cx_u_red", "Redaction", "permanent or role-based", "Redacts PII and sensitive data, keeps the original record and reports what changed; also an MCP tool.", src=["ccprem", "cccont"], tag="new"),
+              C("cx_u_hold", "Legal hold", "place, release, audit", "Creates holds, finds responsive documents and applies the hold; also MCP tools.", src=["ccprem", "cccont"], tag="new"),
+              C("cx_u_class", "Classification and extraction", "whole collections", "Recommends document classes and metadata with confidence scores.", src=["ccprem"], tag="new"),
+              C("cx_u_search", "Smart search with Content Assistant", "cited answers", "Search across metadata, keywords and meaning; answers cite source excerpts.", src=["ccprem"], tag="new"),
+              src=["ccprem"], tag="new"),
+        ],
+        "app": [
+            C("cx_a_cpe", "Content Platform Engine", "the repository", "The FileNet-lineage engine behind every document.",
+              C("cx_a_os", "Object stores", "per domain", "Document classes, properties, folders and versions."),
+              C("cx_a_sec", "Security", "ACLs, markings", "Access rights travel with each document and are applied to agents too.", src=["ccaws"]),
+              C("cx_a_sa", "Storage areas", "file, S3", "Where content bytes live, with policies per class.", src=["ccaws"]),
+              C("cx_a_evt", "Events and subscriptions", "automation", "Trigger actions and workflows when documents change."),
+              src=["ccaws", "ccdocs"]),
+            C("cx_a_ret", "Records and retention", "governance", "Records management, retention and disposition.", src=["cc"]),
+            C("cx_a_arch", "Intelligent Archive", "high-volume archive", "Archive for statements and reports, with CMOD and CM8 compatibility APIs.", src=["ccga"]),
+        ],
+        "svc": [
+            C("cx_s_api", "Content APIs", "GraphQL, CMIS, Java", "Content Services GraphQL API and CMIS 3.0.7 for applications.", src=["cccont", "ccga"]),
+            C("cx_s_mcp", "Core MCP server and Reasoning service", "AI Services Operator", "Expose repository tasks as MCP tools and plan multi-step requests; containers only.", src=["cccont", "ccga"], tag="new"),
+            C("cx_s_gw", "Model Gateway", "Premium, operator 13.0.6", "LLM proxy with request routing, token metering and credential isolation for IBM and third-party model providers.", src=["cccont"], tag="new"),
+            C("cx_s_wdu", "Workflow and Document Understanding services", "Premium", "OCR including handwriting and complex tables, AI classification and workflow orchestration with deep engine integration.", src=["cccont", "ccga"]),
+            C("cx_s_search", "Search index", "semantic and full text", "OpenSearch for vector and text retrieval in the AWS reference.", src=["ccaws"]),
+        ],
+        "ops": [
+            C("cx_o_content", "Content Operator", "26.1.1", "Deploys and manages the engine, Navigator, GraphQL and CMIS.", src=["cccont"], v="26.1.1"),
+            C("cx_o_ai", "AI Services Operator", "26.1.1", "Deploys the Core MCP server, the Reasoning service and the Navigator AI Agent.", src=["cccont"], v="26.1.1"),
+            C("cx_o_wdu", "Watson Enhanced Extraction Service Operator", "WDU services", "Deploys document understanding services.", src=["cccont"]),
+            C("cx_o_gw", "Model Gateway Operator", "13.0.6", "Deploys the Model Gateway.", src=["cccont"], v="13.0.6"),
+            C("cx_o_lic", "License Service and Usage Metering", "4.2.26, 1.0.9", "Licence tracking and usage reports.", src=["cccont"]),
+            C("cx_o_helm", "Helm and deploy scripts", "Helm 4.0+", "Helm charts with prerequisite and deploy scripts; 26.1.x charts for 26.0.1.", src=["cccont", "ccrel"]),
+        ],
+        "data": [
+            C("cx_d_db", "Metadata databases", "PostgreSQL and others", "Domain configuration and object store databases (RDS or Aurora PostgreSQL in the AWS reference).", src=["ccaws", "ccdocs"]),
+            C("cx_d_obj", "Content storage", "S3, file", "S3 with an infrequent-access tier; EFS or FSx for shared and transactional stores.", src=["ccaws"]),
+            C("cx_d_vec", "Search and vector index", "OpenSearch", "Embeddings and text index for semantic search.", src=["ccaws"]),
+        ],
+        "plat": [C("cx_p_ocp", "OpenShift 4.16+ or Kubernetes 1.29+", "including ROSA HCP", "ROSA with hosted control planes in the AWS reference.", src=["ccaws", "ccrel"])],
+        "infra": [C("cx_i_any", "On premises or cloud", "customer managed", "Runs where the content lives, across hybrid environments.", src=["ccprem", "ccaws"])],
+        "hw": [C("cx_h_x86", "x86-64 nodes", "workers", "Sized by documents, users and AI services.")],
+    },
+    "deploy": [
+        D("cx_rosa", "Customer-managed on ROSA", "cust-cloud", "yes", "Reference architecture on AWS.", own("cust", "cust", "cust", "cust", "cust", "rh", "cloud", "cloud"), src=["ccaws"]),
+        D("cx_onp", "On premises on OpenShift or Kubernetes", "onprem", "yes", "Customer-managed with Helm and operators.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["cccont", "ccrel"]),
+    ],
+    "traces": [{"id": "cx_t_agent", "n": "An agent finds and redacts a document",
+                "steps": [("cx_u_agent", "An agent asks for the inspection report through the MCP server, signed in as the user."),
+                          ("cx_s_mcp", "The reasoning service plans the search and the redaction."),
+                          ("cx_a_sec", "The engine returns only documents the user may see."),
+                          ("cx_u_red", "Personal data is redacted in a copy; the record stays intact."),
+                          ("cx_a_ret", "Retention and audit apply to the new copy.")]}],
+    "facts": [("Content Cortex", "26.0.1 IF001", "ccrel"), ("Premium GA", "30 September 2026", "ccprem"), ("Content Navigator", "26.0.0", "ccga")],
+    "notes": ["FileNet Content Manager is renamed IBM Content Cortex in Cloud Pak for Business Automation 26.0."],
+    "src": SRC,
+}
+
+PRODUCTS = [CP4I, CC]
