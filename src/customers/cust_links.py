@@ -28,11 +28,11 @@ LINKS = {
     ("Plan options and cargo manifests", "Dangerous goods classes, customs holds, segregation tables", "Operational Decision Manager decision service (REST, JSON)"),
     ("Two checked options with cost", "Option cost, affected vessels, rule results", "Business Automation Workflow task for the berth planner"),
     ("Approved plan", "Berth windows, crane splits, yard instructions", "Terminal operating system integration API; plan event berth.plan.approved.v1"),
-    ("Approved plan and new ETA", "Revised ETA, cut-off times, affected bookings", "API Connect REST APIs and webhooks for shippers and forwarders"),
+    ("Approved plan and new ETA", "Revised ETA, cut-off times, affected bookings", "Cloud Pak for Integration (API Connect) REST APIs and webhooks for shippers and forwarders"),
 ],
 "pt-exc": [
-    ("Logistics platform tracking service", "Container id, geofence breach, delay estimate, current location", "Webhook from the platform into an API Connect endpoint"),
-    ("API Connect endpoint", "Exception event with shipment and booking references", "Kafka topic shipment.exception.v1 (Avro)"),
+    ("Logistics platform tracking service", "Container id, geofence breach, delay estimate, current location", "Webhook from the platform into an Cloud Pak for Integration (API Connect) endpoint"),
+    ("Cloud Pak for Integration (API Connect) endpoint", "Exception event with shipment and booking references", "Kafka topic shipment.exception.v1 (Avro)"),
     ("Shipment event history on Confluent", "Latest location, booking, next legs, holds, connecting vessel", "Real-time context engine exposed to agents as an MCP tool"),
     ("Live shipment state and the customer contract", "Shipment state, service level, contract terms", "Orchestrate agent with tools over MCP and REST"),
     ("Booking, CRM and forwarder records", "Shipper, consignee and forwarder names, contacts, preferences", "MDM entity API (REST)"),
@@ -47,7 +47,7 @@ LINKS = {
     ("Integration pipelines", "Clean readings and moves", "Iceberg tables energy.readings and ops.moves in watsonx.data"),
     ("Iceberg tables", "Activity data, emission factors, organisational boundaries", "Envizi connector reading from watsonx.data"),
     ("Envizi results and the lakehouse", "Emissions by scope per move and per shipment", "Data product emissions.per_shipment.v1 in watsonx.data intelligence, with lineage"),
-    ("Published data product", "A customer's own shipment emissions only", "API Connect REST API with row-level filtering by customer"),
+    ("Published data product", "A customer's own shipment emissions only", "Cloud Pak for Integration (API Connect) REST API with row-level filtering by customer"),
 ],
 "pt-cost": [
     ("OpenShift clusters", "CPU, memory, GPU and storage use per namespace and workload", "Kubecost agent on each cluster"),
@@ -59,7 +59,7 @@ LINKS = {
 ],
 "pt-gate": [
     ("Haulier", "Container number, truck plate, driver, requested slot", "Logistics platform web and mobile booking"),
-    ("Booking request", "Booking with haulier credentials", "API Connect REST API with OAuth client credentials"),
+    ("Booking request", "Booking with haulier credentials", "Cloud Pak for Integration (API Connect) REST API with OAuth client credentials"),
     ("Customs single window, billing and the cargo record", "Release status, holds, payments, dangerous goods class", "Operational Decision Manager decision service; customs status over webMethods"),
     ("Gate OCR, yard cranes and the booking system", "Gate reads, yard moves, slot bookings", "Kafka topics gate.event.v1, yard.move.v1, slot.booking.v1"),
     ("Booking and gate history in watsonx.data", "Bookings, arrivals, no-shows, vessel calls", "Model endpoint on the operator's own AI platform (REST)"),
@@ -107,7 +107,7 @@ LINKS = {
     ("Shipment and candidate flights", "Piece dimensions, weight, special handling codes", "Operational Decision Manager decision service"),
     ("Allowed flights", "Capacity, connection times, cost", "Decision Optimization REST service"),
     ("Chosen flight", "Re-booking and the customer update", "Orchestrate agent tools over REST"),
-    ("New booking", "New milestones and flight", "API Connect cargo API and webhooks to forwarders"),
+    ("New booking", "New milestones and flight", "Cloud Pak for Integration (API Connect) cargo API and webhooks to forwarders"),
 ],
 "ha-build": [
     ("Engineering team", "Requirement, data sources, users", "Backlog item"),
@@ -124,7 +124,7 @@ LINKS = {
     ("Fare, tier and regulation", "Fare rules, loyalty tier, passenger rights", "Operational Decision Manager decision service"),
     ("Live state and entitlements", "Passengers, seats, connection times, priorities", "Decision Optimization REST service"),
     ("New itineraries", "Itinerary, reasons, alternatives", "Orchestrate agent in the app chat"),
-    ("Accepted itineraries", "Boarding passes, vouchers, hotel bookings", "API Connect APIs to the app and partners"),
+    ("Accepted itineraries", "Boarding passes, vouchers, hotel bookings", "Cloud Pak for Integration (API Connect) APIs to the app and partners"),
 ],
 "ha-engine": [
     ("Engine sensors via the OEM health platform", "Exhaust gas temperature margin, vibration, oil data per flight", "OEM trend export"),
@@ -174,7 +174,7 @@ LINKS = {
     ("Chat message", "Intent, booking reference", "watsonx Orchestrate agent"),
     ("Loyalty and booking records", "Guest identity and linked booking", "MDM entity API"),
     ("Agent tool call", "Credential scoped to this booking", "HashiCorp Vault dynamic secrets"),
-    ("Passenger service suite", "Change, fare difference, bag", "API Connect to the suite's APIs"),
+    ("Passenger service suite", "Change, fare difference, bag", "Cloud Pak for Integration (API Connect) to the suite's APIs"),
     ("Disputed change", "Conversation, booking, quote", "Business Automation Workflow task in the contact centre"),
 ],
 "ga-mro": [

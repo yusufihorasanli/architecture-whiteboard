@@ -226,15 +226,6 @@ DEEP = {
     sec="Scoped tool access per agent.",
     ops="Keep only the state agents need; history stays in the lakehouse.",
     dev=[('Real-Time Context Engine keeps the latest state from Kafka topics and serves it to agents over MCP.', 'dvrtce')]),
-"in_api": dict(
-    ins=["Partner and customer API calls", "Internal service APIs"],
-    parts=[("API Manager", "products, plans and lifecycle"), ("DataPower gateway", "security, rate limits, transformation"),
-           ("Developer portal", "self-service for partners"), ("Analytics", "usage per consumer"), ("Event endpoints", "AsyncAPI over Kafka")],
-    outs=["Secured, metered APIs", "Usage data"],
-    run="SaaS or software on OpenShift; gateways close to the back ends.",
-    api="REST, GraphQL, AsyncAPI, OAuth 2.0 and OpenID Connect.",
-    sec="OAuth, mutual TLS, threat protection at the gateway.",
-    ops="One API product per partner type; rate plans per tier."),
 "in_cp4i": dict(
     ins=["Application and SaaS interfaces", "Partner API calls", "Messages and files", "Kafka topics to expose"],
     parts=[("Platform UI", "one console, Unified Management, AI agents"), ("App Connect", "flows between applications, 13.0.9"),

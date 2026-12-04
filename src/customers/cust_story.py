@@ -322,7 +322,7 @@ LABELS = {
 # words, drawn on the dotted line from the pillar's sticky note to the block. 26 characters at most.
 PLABELS = {
 "port": {
-    "p1": {"in_cf": "Share every event once", "da_mdm": "One view of each customer", "da_intel": "Trusted shipment data", "in_api": "Open to partners online", "in_cp4i": "Join up apps and partners", "da_wxd": "Keep the full history"},
+    "p1": {"in_cf": "Share every event once", "da_mdm": "One view of each customer", "da_intel": "Trusted shipment data", "in_cp4i": "Open to apps and partners", "da_wxd": "Keep the full history"},
     "p2": {"mx_manage": "Schedule and approve work", "mx_monitor": "Watch machines live", "mx_predict": "Predict failures", "mx_mvi": "Spot wear in photos", "mx_ai": "Suggest fixes", "au_opt": "Plan berths and yard", "pl_scale": "Store images and data"},
     "p3": {"ai_rhai": "Run the port's own AI", "ai_orch": "Agents do routine work", "ai_gov": "Keep AI in check", "in_ctx": "Give agents live facts", "da_intel": "Know what data AI uses", "op_bob": "Build AI apps faster", "op_concert": "Watch app risk", "pl_sov": "Keep AI in the country"},
     "p4": {"da_esg": "Count carbon properly", "da_int": "Collect meter data", "da_wxd": "One set of numbers", "da_intel": "Show where data came from", "mx_manage": "Track energy per machine"},
@@ -331,13 +331,13 @@ PLABELS = {
 "hubair": {
     "p1": {"ai_gov": "One register of all AI", "ai_orch": "Agents with guardrails", "ai_rhai": "Any model, own platform", "da_intel": "Protect personal data", "pl_vault": "A badge for each agent", "pl_sec": "Watch data access", "pl_sov": "Keep AI in the country", "op_bob": "Build AI apps safely", "op_concert": "Check app risk", "op_apptio": "AI cost per division", "op_cloud": "Control cloud AI bills", "op_kube": "Cost per agent", "pl_fusion": "Data services for AI", "pl_scale": "Fast data for AI"},
     "p2": {"in_cf": "Live aircraft data", "mx_manage": "Schedule and approve work", "mx_predict": "Predict failures", "da_cc": "Manuals at hand", "au_opt": "Swap aircraft if needed"},
-    "p3": {"pl_id": "Sign in with your face", "pl_sec": "Guard biometric data", "da_mdm": "One view of each traveller", "da_intel": "Respect consent", "in_api": "Connect app and partners"},
+    "p3": {"pl_id": "Sign in with your face", "pl_sec": "Guard biometric data", "da_mdm": "One view of each traveller", "da_intel": "Respect consent", "in_cp4i": "Connect app and partners"},
     "p4": {"in_cf": "Share live ops data", "in_b2b": "Messages with partners", "in_cp4i": "Connect ops applications", "da_wxd": "Keep safety history", "in_ctx": "Live picture for staff"},
-    "p5": {"in_cf": "Track every shipment", "au_odm": "Check cargo rules", "au_opt": "Pick the best flight", "ai_orch": "Agent rebooks cargo", "in_api": "Connect forwarders"},
+    "p5": {"in_cf": "Track every shipment", "au_odm": "Check cargo rules", "au_opt": "Pick the best flight", "ai_orch": "Agent rebooks cargo", "in_cp4i": "Connect forwarders"},
 },
 "growair": {
     "p1": {"pl_ocp": "One platform everywhere", "in_cf": "Share events at scale", "in_cp4i": "Connect new partners fast", "au_flow": "Automate approvals", "au_opt": "Plan with more aircraft", "au_it": "Spot slow services", "op_apptio": "Cost per passenger", "op_cloud": "Control cloud bills", "op_kube": "Cost per service", "op_concert": "Catch risky changes", "pl_fusion": "Back up and recover", "pl_scale": "Fast shared storage"},
-    "p2": {"da_mdm": "Know each customer", "au_odm": "Apply pricing rules", "ai_rhai": "Pick the right offer", "in_api": "Sell in app and agents", "da_intel": "Respect consent"},
+    "p2": {"da_mdm": "Know each customer", "au_odm": "Apply pricing rules", "ai_rhai": "Pick the right offer", "in_cp4i": "Sell in app and agents", "da_intel": "Respect consent"},
     "p3": {"da_cc": "Keep the reports safe", "da_int": "Collect the reports", "ai_rhai": "Group similar hazards", "ai_gov": "Check the AI is right", "da_intel": "Remove names first", "pl_sov": "Keep data in the country"},
     "p4": {"da_esg": "Count carbon per flight", "da_wxd": "Keep fuel history", "ai_rhai": "Find extra fuel burn", "da_int": "Collect flight data"},
     "p5": {"ai_orch": "Assistants for staff", "ai_gov": "Use AI responsibly", "da_intel": "Safe data to learn on", "op_bob": "Help staff build apps"},
