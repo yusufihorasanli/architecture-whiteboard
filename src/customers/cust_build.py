@@ -218,7 +218,7 @@ page = f"""<!DOCTYPE html>
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b> Automation, data and AI</a>
-<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
 <p class="eyebrow">Architecture Whiteboard · customer whiteboard sessions</p>
