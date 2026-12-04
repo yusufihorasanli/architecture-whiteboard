@@ -590,3 +590,8 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.35);
 .pcap.card{background:rgba(0,17,65,.72);border-color:rgba(166,200,255,.2)}
 .phead .pk{color:var(--sky-soft)}
 .tip{background:var(--ink);border-radius:4px;box-shadow:0 6px 18px rgba(0,17,65,.3)}
+
+/* platform services that run behind a use case but carry none of its data */
+.nd.svc .nb{stroke:var(--cds-border-strong-01,#8d8d8d);stroke-dasharray:2 4;stroke-width:2}
+.arch.focus .nd.svc{opacity:.6}
+.svcl{margin:0 0 var(--sp-05,16px);padding:0;list-style:none}.svcl li{margin:0 0 var(--sp-03,8px);font-size:.875rem;line-height:1.4}.svcl b{display:block;font-weight:600}
