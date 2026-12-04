@@ -29,7 +29,7 @@ SRC = {
 # ================================================================== Cloud Pak for Integration
 CP4I = {
     "id": "cp4i", "name": "IBM Cloud Pak for Integration (IBM Integration Software)", "short": "Cloud Pak for Integration",
-    "family": "Integration and events", "wb": ["in_cp4i", "in_api", "in_b2b"],
+    "family": "Integration and events", "wb": ["in_cp4i", "in_b2b"],
     "version": "16.2.0 LTS; 16.2.1", "versionNote": "Cloud Pak for Integration 16.2.0 LTS (GA 30 June 2026, six years of support); its successor IBM Integration Software Capacity 16.2.1 (25 August 2026) adds webMethods Integration, B2B and MFT. The brand is now IBM Integration",
     "summary": "The integration software estate in one entitlement and one Platform UI: application integration with App Connect, APIs with API Connect and DataPower, messaging with IBM MQ, event endpoints, high-speed file transfer with Aspera and, from 16.2.1, webMethods integration, B2B and file transfer.",
     "layers": {

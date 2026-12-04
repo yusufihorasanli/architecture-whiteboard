@@ -1,5 +1,5 @@
 """The remaining whiteboard products: Red Hat OpenShift AI, Business Automation Workflow,
-Operational Decision Manager, Decision Optimization, API Connect, IBM MQ, watsonx.data integration,
+Operational Decision Manager, Decision Optimization, IBM MQ, watsonx.data integration,
 watsonx.data intelligence, Master Data Management, Content Cortex, Envizi, HashiCorp Vault,
 Guardium, Sovereign Core and IBM Verify."""
 from prod_common import C, D, own
@@ -191,40 +191,6 @@ DO = {
     "deploy": SW_DEPLOY("do", ["opt"]),
     "traces": [], "facts": [("Decision Optimization", "13.0.0", "swh54")],
     "notes": ["Maintenance scheduling stays in Maximo Scheduler; this product plans operations outside Maximo."], "src": SRC,
-}
-
-# ================================================================== API Connect
-APIC = {
-    "id": "apiconnect", "name": "IBM API Connect", "short": "API Connect", "family": "Integration and events", "wb": ["in_api"],
-    "version": "12.1.1", "versionNote": "API Connect 12.1.1.4 (latest in the IBM CASE catalog; 12.1.1.3 fixed published vulnerabilities in November 2026); SaaS, software and in Cloud Pak for Integration",
-    "summary": "Full API lifecycle: design, publish, secure and meter APIs for customers, partners and authorities, with a developer portal and gateways close to the back ends.",
-    "layers": {
-        "ux": [
-            C("ac_u_prov", "API providers", "API Manager", "Products, plans and lifecycle."),
-            C("ac_u_cons", "Partner developers", "Developer Portal", "Self-service sign-up, keys and docs.", src=["apicrn"]),
-        ],
-        "app": [
-            C("ac_a_mgmt", "Management subsystem", "API Manager, Cloud Manager", "Configuration, catalogs and lifecycle.", src=["apicrn"]),
-            C("ac_a_portal", "Developer Portal", "CMS portal", "Partner-facing portal.", src=["apicrn"]),
-            C("ac_a_an", "Analytics subsystem", "usage per consumer", "API calls, latency and errors.", src=["apicrn"]),
-            C("ac_a_fed", "Federated API Management", "many gateways", "Govern APIs across gateways.", src=["apicrn"]),
-        ],
-        "svc": [
-            C("ac_s_dp", "DataPower API Gateway", "security, rate limits", "OAuth, mTLS, threat protection and transformation.", src=["apic"]),
-            C("ac_s_wm", "webMethods API Gateway", "also supported", "Second gateway type in 12.1.", src=["apicrn"]),
-        ],
-        "ops": [C("ac_o_op", "API Connect operator", "containers", "Container images and operator release files.", src=["apicrn"])],
-        "data": [C("ac_d_mgmt", "Management and analytics stores", "per subsystem", "Configuration database and analytics storage.")],
-        "plat": [C("ac_p_k8s", "OpenShift, Kubernetes or VMware OVA", "three form factors", "Containers or OVA appliances.", src=["apicrn"])],
-        "infra": [C("ac_i_any", "SaaS or customer sites", "gateways near back ends", "Gateways in each region or site.", src=["apic"])],
-        "hw": [C("ac_h_dp", "DataPower appliances or x86", "gateway", "Physical, virtual or container gateways.")],
-    },
-    "deploy": [
-        D("ac_saas", "SaaS", "saas", "yes", "IBM runs management; gateways can be remote.", own("cust", "shared", "ibm", "ibm", "ibm", "ibm", "cloud", "cloud"), src=["apic"]),
-        D("ac_ocp", "Software on OpenShift or Kubernetes", "cust-cloud", "yes", "Customer-managed.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["apicrn"]),
-        D("ac_ova", "VMware OVA", "onprem", "yes", "Customer-managed appliances.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["apicrn"]),
-    ],
-    "traces": [], "facts": [("API Connect", "12.1.1.4", "casever")], "notes": ["12.1.0.0 to 12.1.1.2 have published vulnerabilities fixed in 12.1.1.3.", "API Connect is also part of Cloud Pak for Integration (IBM Integration Software)."], "src": SRC,
 }
 
 # ================================================================== IBM MQ
@@ -498,4 +464,4 @@ VERIFY = {
     "traces": [], "facts": [], "notes": [], "src": SRC,
 }
 
-PRODUCTS = [RHOAI, BAW, ODM, DO, APIC, MQ, WXDI, WXDINT, MDM, ENVIZI, VAULT, GUARD, SOV, VERIFY]
+PRODUCTS = [RHOAI, BAW, ODM, DO, MQ, WXDI, WXDINT, MDM, ENVIZI, VAULT, GUARD, SOV, VERIFY]
