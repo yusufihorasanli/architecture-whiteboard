@@ -595,3 +595,14 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.35);
 .nd.svc .nb{stroke:var(--cds-border-strong-01,#8d8d8d);stroke-dasharray:2 4;stroke-width:2}
 .arch.focus .nd.svc{opacity:.6}
 .svcl{margin:0 0 var(--sp-05,16px);padding:0;list-style:none}.svcl li{margin:0 0 var(--sp-03,8px);font-size:.875rem;line-height:1.4}.svcl b{display:block;font-weight:600}
+
+/* parallel control and governance links: policies, approvals and findings that run beside the data flow */
+.cl{fill:none;stroke:#8a3ffc;stroke-width:2.5;stroke-dasharray:7 5;opacity:.55;pointer-events:none}
+.cl.now{opacity:1;stroke-width:3}
+.comet.cc{fill:#8a3ffc}
+.lb.ctl rect{fill:#f6f2ff;stroke:#8a3ffc}.lb.ctl circle{fill:#8a3ffc}.lb.ctl .lbt{fill:#491d8b}
+.nd.ctlsrc .nb{stroke:#8a3ffc;stroke-width:2.5}
+.par{margin:8px 0 0;padding:8px 12px;border-left:3px solid #8a3ffc;background:#f6f2ff}.par p{margin:0 0 4px;font-size:.875rem;line-height:1.4}.par p:last-child{margin:0}
+.par .pk,.ppar span{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.32px;text-transform:uppercase;color:#6929c4;margin-right:4px}
+.steps .pl{display:block;margin:4px 0;padding-left:8px;border-left:3px solid #8a3ffc;font-size:.8125rem}
+.ppar{margin:12px 0 0;padding:10px 14px;border-left:4px solid #a56eff;background:rgba(138,63,252,.14);font-size:1.05rem;line-height:1.45}.ppar span{color:#d4bbff}

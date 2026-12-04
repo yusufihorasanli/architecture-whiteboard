@@ -110,12 +110,12 @@ LINKS = {
     ("New booking", "New milestones and flight", "Cloud Pak for Integration (API Connect) cargo API and webhooks to forwarders"),
 ],
 "ha-build": [
-    ("Engineering team", "Requirement, data sources, users", "Backlog item"),
-    ("Code repository", "Agent tools, tests, API clients", "IBM Bob in the IDE, connected to the repository"),
-    ("Build pipeline", "SBOM, scan results, certificates", "Concert ingestion from the pipeline"),
-    ("Agent and model", "Use case, model, evaluation results", "watsonx.governance API from the pipeline"),
-    ("Approved agent", "Tool grants, guardrails", "Orchestrate deployment"),
-    ("Manuals, images and embeddings", "Files and vector indexes", "Storage Scale file system mounted on OpenShift"),
+    ('Engineering team', 'Requirement, data sources, users', 'Backlog item'),
+    ('Code repository', 'Agent tools, tests, agent YAML', 'IBM Bob in the IDE, connected to the repository'),
+    ('Build pipeline', 'SBOM, scan results, certificates', 'Concert ingestion from the pipeline (CycloneDX or SPDX)'),
+    ('Build pipeline', 'Agent and tool definitions, connections', 'Orchestrate ADK import into the draft environment'),
+    ('Agent in the draft environment', 'Agent facts, tools, evaluation runs', 'watsonx.governance API and Orchestrate evaluation'),
+    ('Manuals, images and embeddings', 'Files and vector indexes', 'Storage Scale file system mounted on OpenShift'),
 ],
 "ha-disrupt": [
     ("Weather and air traffic flow services", "Forecasts, arrival rate, ground delay programme", "Provider APIs and AFTN or SWIM feeds"),

@@ -73,7 +73,7 @@ function showAll(){showLayers(D.layers.map(l=>l.id))}
 /* ---- focus, routes and trace lines */
 function paintFocus(ids){svg.classList.toggle('focus',!!ids);
   svg.querySelectorAll('.nd').forEach(g=>g.classList.toggle('on',!!ids&&ids.includes(g.dataset.id)))}
-function clearRoute(){flows.innerHTML='';lbls.innerHTML='';svg.querySelectorAll('.nd').forEach(g=>g.classList.remove('cur','from','hasb','sel','on','svc'));svg.classList.remove('focus')}
+function clearRoute(){flows.innerHTML='';lbls.innerHTML='';svg.querySelectorAll('.nd').forEach(g=>g.classList.remove('cur','from','hasb','sel','on','svc','ctlsrc'));svg.classList.remove('focus')}
 function seg(a,b){const A=geo(a),B=geo(b);const ax=A.x+A.w/2,bx=B.x+B.w/2;
   if(A.y===B.y){const y=A.y, lift=Math.min(46,16+Math.abs(bx-ax)*.06);return `M${ax},${y} C${ax},${y-lift} ${bx},${y-lift} ${bx},${y}`}
   if(B.y>A.y){const y1=A.y+A.h,y2=B.y,m=(y2-y1)/2;return `M${ax},${y1} C${ax},${y1+m} ${bx},${y2-m} ${bx},${y2}`}
@@ -91,14 +91,20 @@ function drawTrace(i){clearRoute();const c=cur(),p=c.pillars[i];const sid='st'+(
     return {d:`M${sx},${sy} C${sx},${sy+m} ${bx},${by-m} ${bx},${by}`,txt:(p.b||{})[n],tip:title(n),fr:[.86,.78,.92,.7,.62,.95,.54]}}),new Set([sid,...p.n]),'tr')}
 /* the steps a step's data comes from: the previous step unless the use case says otherwise (several sources, or an agent calling tools) */
 function pvs(u,i){const s=u.steps[i];return [...new Set((s.p||[]).map(k=>u.steps[k].n))].filter(n=>n!==s.n)}
+/* parallel control and governance links (policies, approvals, findings sent back) that run beside the data flow */
+function ctlUpTo(u,i){const r=[];u.steps.slice(0,i+1).forEach((s,k)=>(s.c||[]).forEach(c=>r.push({a:c[0],b:c[1],t:c[2],s:c[3],k})));return r}
+function ctlHtml(u,i,only){const cs=(only?(u.steps[i].c||[]).map(c=>({a:c[0],b:c[1],t:c[2],s:c[3]})):ctlUpTo(u,i));return cs.length?`<div class="par">${cs.map(c=>`<p><span class="pk">In parallel</span> <b>${esc(title(c.a))} \u2192 ${esc(title(c.b))}:</b> ${esc(c.s)}</p>`).join('')}</div>`:''}
 function drawRoute(){clearRoute(); const u=cur().ucs[S.uc]; if(!u)return;
-  paintFocus(u.steps.map(s=>s.n));
+  paintFocus([...u.steps.map(s=>s.n),...ctlUpTo(u,u.steps.length-1).flatMap(c=>[c.a,c.b])]);
   const nums={}; u.steps.forEach((s,i)=>{if(i<=S.step)(nums[s.n]=nums[s.n]||[]).push(i+1)});
   for(let i=1;i<=S.step;i++){const b=u.steps[i].n;for(const a of pvs(u,i)){
     const d=seg(a,b), last=i===S.step;
     flows.appendChild(el('path',{d,class:'fl'+(last?'':' old')}));flows.appendChild(el('path',{d,class:'flh','data-i':i,'data-a':a}));
     if(last&&!reduce){for(const b of ['0s','.45s','.9s']){const c=el('circle',{r:5,class:'comet'});const m=el('animateMotion',{dur:'1.35s',begin:b,repeatCount:'indefinite',path:d});c.appendChild(m);flows.appendChild(c)}}}}
   for(const [n] of (u.svc||[]))nodeEl(n).classList.add('svc');
+  for(const c of ctlUpTo(u,S.step)){const d=seg(c.a,c.b);flows.appendChild(el('path',{d,class:'cl'+(c.k===S.step?' now':''),transform:'translate(9,7)'}));
+    nodeEl(c.a).classList.add('ctlsrc');
+    if(c.k===S.step&&!reduce){const q=el('circle',{r:4,class:'comet cc',transform:'translate(9,7)'});q.appendChild(el('animateMotion',{dur:'1.6s',repeatCount:'indefinite',path:d}));flows.appendChild(q)}}
   for(const [id,n] of Object.entries(nums)){const g=nodeEl(id);g.classList.add('hasb');
     const t=g.querySelector('.bdg text'),r=g.querySelector('.bdg rect');const s=n.join('·');t.textContent=s;
     const w=Math.max(22,10+s.length*7.4);r.setAttribute('x',-w);r.setAttribute('width',w);t.setAttribute('x',-w/2)}
@@ -110,7 +116,7 @@ function drawRoute(){clearRoute(); const u=cur().ucs[S.uc]; if(!u)return;
 function ov(a,b){const w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return w>0&&h>0?w*h:0}
 function drawLabels(u){
   placeLabels(u.steps.slice(0,S.step+1).map((s,i)=>{const prev=pvs(u,i)[0];
-    return {txt:s.b,num:i+1,cur:i===S.step,tip:s.s,i,d:prev?seg(prev,s.n):null,n:s.n}}),new Set(u.steps.slice(0,S.step+1).map(s=>s.n)),'',true)}
+    return {txt:s.b,num:i+1,cur:i===S.step,tip:s.s,i,d:prev?seg(prev,s.n):null,n:s.n}}).concat(ctlUpTo(u,S.step).map(c=>({txt:c.t,num:'\u2225',cur:c.k===S.step,tip:c.s,i:c.k,d:seg(c.a,c.b),n:c.b,ctl:1}))),new Set(u.steps.slice(0,S.step+1).map(s=>s.n)),'',true)}
 function placeLabels(items,route,cls,badges){lbls.innerHTML='';const placed=[];
   const boxes=Object.entries(D.geo).filter(([id])=>nodeEl(id)&&!nodeEl(id).classList.contains('hid')).map(([id,g])=>({x:g.x,y:g.y,w:g.w,h:g.h,r:route.has(id)}));
   if(badges)route.forEach(n=>{const g=geo(n);boxes.push({x:g.x+6,y:g.y-12,w:40,h:24,k:8})});
@@ -125,7 +131,7 @@ function placeLabels(items,route,cls,badges){lbls.innerHTML='';const placed=[];
       let sc=c.pen;for(const q of placed)sc+=ov(b,q)*50;for(const q of boxes)sc+=ov(b,q)*(q.k||(q.r?3:.4));
       if(!best||sc<best.sc)best={sc,b}}
     const b=best.b;placed.push(b);
-    const g=el('g',{class:'lb'+(cls?' '+cls:'')+(it.cur?' cur':''),...(it.i!=null?{'data-i':it.i}:{})});
+    const g=el('g',{class:'lb'+(cls?' '+cls:'')+(it.cur?' cur':'')+(it.ctl?' ctl':''),...(it.i!=null?{'data-i':it.i}:{})});
     g.appendChild(el('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:10}));
     if(it.num){g.appendChild(el('circle',{cx:b.x+10,cy:b.y+10,r:8}));
       const n=el('text',{x:b.x+10,y:b.y+13.5,class:'lbn','text-anchor':'middle'});n.textContent=it.num;g.appendChild(n)}
@@ -193,7 +199,7 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
   const pn=u.pillars.map(id=>c.pillars.find(p=>p.id===id).t);
   const inSession=S.mode==='session';
   now.className='now walk';
-  now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p class="story">${esc(s.s)}</p><details class="tech" ${S.tech?'open':''}><summary>Technical detail</summary><p>${esc(s.x)}</p>${linkDl(s,pvs(u,S.step).join(' + ')||null)}</details></div>
+  now.innerHTML=`<div><p class="k">${inSession?`Stage ${S.stage+1} of ${ST.length} · `:''}${esc(u.name)} · step ${S.step+1} of ${n} · ${esc(title(s.n))}</p><h3>${esc(s.t)}</h3><p class="story">${esc(s.s)}</p>${ctlHtml(u,S.step,true)}<details class="tech" ${S.tech?'open':''}><summary>Technical detail</summary><p>${esc(s.x)}</p>${linkDl(s,pvs(u,S.step).join(' + ')||null)}</details></div>
   <div class="btns"><button type="button" class="bx primary sm" data-present="uc:${S.uc}">Present${PLAY}</button><button type="button" class="bx tertiary sm" data-deep="${s.n}">Deep dive: ${esc(title(s.n))}</button><button type="button" class="bx secondary sm" id="prev" ${S.step===0?'disabled':''}>Previous</button>
   <button type="button" class="bx danger sm" id="playb" aria-pressed="${!!S.timer}">${S.timer?'Pause'+PAUSE:(S.step===n-1?'Replay':'Play')+PLAY}</button>
   <button type="button" class="bx secondary sm" id="next" ${S.step===n-1?'disabled':''}>Next</button>
@@ -203,7 +209,7 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
   <p class="mini">Outcome</p><p>${esc(u.outcome)}</p><p class="mini">Measure it with</p><ul class="kp">${u.kpis.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
   <p class="mini">Sample event (illustrative, made-up identifiers)</p><pre>${esc(JSON.stringify(u.sample,null,1))}</pre></div>
   <div><p class="mini">Route. Select a step to jump to it; the arrow keys also work.</p>
-  <ol class="steps">${u.steps.map((s,i)=>`<li data-s="${i}" class="${i<S.step?'done':''}${i===S.step?' act':''}" ${i===S.step?'aria-current="step"':''}><span class="n">${i+1}</span><b>${esc(s.t)}</b><span class="on">${esc(title(s.n))}</span><span class="st">${esc(s.s)}</span><span class="x"><b>Technical:</b> ${esc(s.x)}</span><span class="lkd"><b>Source:</b> ${esc(s.f)}<br><b>Data:</b> ${esc(s.d)}<br><b>Via:</b> ${esc(s.v)}</span></li>`).join('')}</ol>${u.svc&&u.svc.length?`<p class="mini">Always on in the background, not part of this flow</p><ul class="svcl">${u.svc.map(([n,t])=>`<li><b>${esc(title(n))}</b> ${esc(t)}</li>`).join('')}</ul>`:''}</div></div>`}
+  <ol class="steps">${u.steps.map((s,i)=>`<li data-s="${i}" class="${i<S.step?'done':''}${i===S.step?' act':''}" ${i===S.step?'aria-current="step"':''}><span class="n">${i+1}</span><b>${esc(s.t)}</b><span class="on">${esc(title(s.n))}</span><span class="st">${esc(s.s)}</span>${(s.c||[]).map(c=>`<span class="pl"><b>In parallel, ${esc(title(c[0]))} \u2192 ${esc(title(c[1]))}:</b> ${esc(c[3])}</span>`).join('')}<span class="x"><b>Technical:</b> ${esc(s.x)}</span><span class="lkd"><b>Source:</b> ${esc(s.f)}<br><b>Data:</b> ${esc(s.d)}<br><b>Via:</b> ${esc(s.v)}</span></li>`).join('')}</ol>${u.svc&&u.svc.length?`<p class="mini">Always on in the background, not part of this flow</p><ul class="svcl">${u.svc.map(([n,t])=>`<li><b>${esc(title(n))}</b> ${esc(t)}</li>`).join('')}</ul>`:''}</div></div>`}
 function sideNode(id){const c=cur();let h='',t='',k='',d='';
   if(D.nodes[id]){const n=D.nodes[id];k=layerName(n.l);t=n.t;d=c.roles[id]?`For ${c.name}: ${c.roles[id]}. ${n.d}`:n.d;
     const iu=c.inuse[id];
@@ -416,11 +422,11 @@ function pframe(){const c=cur(),fr=P.frames[P.f];svg.classList.remove('overview'
       pcap.innerHTML=fr.t==='intro'?`<p class="pkick">The use case · ${n} steps</p><h2>${esc(u.name)}</h2><p class="pstory">${esc(u.intro)}</p><p class="pq">${esc(u.q)}</p><p class="phint">Press <kbd>→</kbd> or <kbd>Space</kbd> to follow it step by step.</p>`
         :`<p class="pkick">The outcome</p><h2>${esc(u.outcome)}</h2><p class="pmeas"><b>How you measure it:</b> ${esc(u.kpis.join(' · '))}</p><ol class="proute">${route.map(id=>`<li class="${D.nodes[id]?'ibm':'theirs'}">${esc(title(id))}</li>`).join('')}</ol>${u.svc&&u.svc.length?`<p class="pmeas"><b>Always on in the background:</b> ${esc(u.svc.map(([n])=>title(n)).join(' · '))}</p>`:''}<p class="phint">The whole route is on the board. <kbd>Esc</kbd> returns to the page.</p>`;
       return}
-    S.uc=P.i;S.step=fr.k;drawRoute();const s=u.steps[fr.k],pv=pvs(u,fr.k),prev=pv[0];
-    camTo(boxOf([...pv,s.n]));
+    S.uc=P.i;S.step=fr.k;drawRoute();const s=u.steps[fr.k],pv=pvs(u,fr.k),prev=pv[0],pc=(s.c||[]).flatMap(c=>[c[0],c[1]]);
+    camTo(boxOf([...new Set([...pv,s.n,...pc])]));
     pcap.className='pcap';
     pcap.innerHTML=`<div class="pnum">${fr.k+1}<small>of ${n}</small></div><div class="pbody"><p class="pkick">${esc(layerOf(s.n))} · ${esc(title(s.n))}</p>
-      <h2>${esc(s.b)}</h2><p class="pstory">${esc(s.s)}</p>
+      <h2>${esc(s.b)}</h2><p class="pstory">${esc(s.s)}</p>${(s.c||[]).map(c=>`<p class="ppar"><span>In parallel</span> <b>${esc(title(c[0]))} \u2192 ${esc(title(c[1]))}</b> ${esc(c[3])}</p>`).join('')}
       ${prev?`<p class="pfrom"><span>${esc(pv.map(title).join(' + '))}</span><i aria-hidden="true">→</i><span>${esc(title(s.n))}</span></p>`:''}
       <div class="ptech"${P.tech?'':' hidden'}><p>${esc(s.x)}</p><p><b>Data:</b> ${esc(s.d)} · <b>Source:</b> ${esc(s.f)} · <b>Via:</b> ${esc(s.v)}</p></div></div>`;
     return}
