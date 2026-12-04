@@ -7,14 +7,23 @@ Usage: python3 src/products/prod_build.py
 """
 import html, json, pathlib
 from prod_common import LAYERS, LAYER_IDS, OWNERS, STATUS, CHECKED
-import prod_maximo, prod_ai, prod_platform
+import sys
+from prod_catalog import PRODUCTS, FAMILIES, node_products
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / "products.html"
 esc = lambda s: html.escape(s, quote=True)
 
-PRODUCTS = [prod_maximo.MAXIMO] + prod_ai.PRODUCTS + prod_platform.PRODUCTS
+sys.path.insert(0, str(ROOT / "src" / "customers"))
+from cust_model import NODES
+
+# every block on the Architecture Whiteboard maps to at least one product
+_np = node_products()
+missing = [n for n in NODES if n not in _np]
+assert not missing, ("whiteboard blocks with no product architecture", missing)
+unknown = [n for n in _np if n not in NODES]
+assert not unknown, ("product wb names an unknown whiteboard block", unknown)
 
 # ------------------------------------------------------------------ checks
 TAGS = {None, "ext", "new", "deprecated"}
@@ -65,6 +74,7 @@ data = {
                       depth=max(depth(v) for v in p["layers"].values()))
                  for p in PRODUCTS],
     "checked": CHECKED,
+    "wb": {k: v[1] for k, v in NODES.items()},
 }
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -74,9 +84,7 @@ BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").spl
 CSS = BASE + (HERE / "prod.css").read_text(encoding="utf-8")
 JS = (HERE / "prod.js").read_text(encoding="utf-8")
 
-fam_order = []
-for p in PRODUCTS:
-    if p["family"] not in fam_order: fam_order.append(p["family"])
+fam_order = [f for f in FAMILIES if any(p["family"] == f for p in PRODUCTS)]
 opts = "".join(
     f'<optgroup label="{esc(f)}">' + "".join(f'<option value="{p["id"]}">{esc(p["name"])} {esc(p["version"])}</option>' for p in PRODUCTS if p["family"] == f) + "</optgroup>"
     for f in fam_order)
@@ -111,7 +119,7 @@ page = f"""<!DOCTYPE html>
 </div></section>
 
 <section class="psec" id="product" aria-labelledby="pname"><div class="grid">
-<div class="phead"><div><p class="eyebrow" id="pfam"></p><h2 id="pname"></h2><p class="pver" id="pver"></p><p class="ssum" id="psum"></p></div>
+<div class="phead"><div><p class="eyebrow" id="pfam"></p><h2 id="pname"></h2><p class="pver" id="pver"></p><p class="ssum" id="psum"></p><p class="pwb" id="pwb"></p></div>
 <dl class="facts" id="pfacts"></dl></div>
 <div class="tabs" role="tablist" aria-label="View">
 <button type="button" role="tab" class="tab" id="tab-stack" aria-selected="true" aria-controls="v-stack">Architecture stack</button>

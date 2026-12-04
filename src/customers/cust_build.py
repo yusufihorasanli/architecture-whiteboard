@@ -11,6 +11,9 @@ from cust_content import CUSTOMERS, CHECKED
 from cust_links import LINKS
 from cust_deep import DEEP
 from cust_story import STORY, LABELS, PLABELS
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "products"))
+from prod_catalog import node_products  # each block links to its product architecture
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "index.html"
@@ -152,6 +155,7 @@ data = {
     "geo": GEO, "geoSt4": GEO_ST4,
     "nodes": {i: node_info(i) for i in NODES},
     "deep": DEEP,
+    "prod": node_products(),
     "psrc": {k: {"t": a, "u": u} for k, (a, u) in PSRC.items()},
     "layers": [{"id": l[0], "name": l[1], "short": l[2]} for l in LAYERS],
     "ibm": IBM_LAYERS, "heroes": HEROES,
