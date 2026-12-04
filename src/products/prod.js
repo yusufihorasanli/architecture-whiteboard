@@ -41,6 +41,8 @@ function selectProduct(id, keepHash) {
   $('#pname').textContent = P.name;
   $('#pver').innerHTML = `<span class="vb big">${esc(P.version)}</span> ${esc(P.versionNote)}`;
   $('#psum').textContent = P.summary;
+  $('#pwb').innerHTML = P.wb.length ? 'On the whiteboard: ' + P.wb.map(n => `<a href="index.html#deep-${n}">${esc(D.wb[n] || n)}</a>`).join(', ') : '';
+  $('#pwb').hidden = !P.wb.length;
   $('#pfacts').innerHTML = P.facts.map(([k, v, s]) => `<div><dt>${esc(v)}</dt><dd>${esc(k)}${P.src[s] ? ` <a href="${esc(P.src[s].u)}" target="_blank" rel="noopener" title="${esc(P.src[s].t)}">source</a>` : ''}</dd></div>`).join('')
     + `<div><dt>${P.count}</dt><dd>components, ${P.depth} levels deep</dd></div>`;
   $('#pnotes').innerHTML = P.notes.map(n => `<li>${esc(n)}</li>`).join('');

@@ -475,3 +475,4 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.35);
 .pres.ov .pstory{font-size:clamp(1rem,1.2vw,1.125rem)}
 @media (max-width:900px){.pres.ov{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.pres.ov .pstage{grid-row:2;padding-right:6px}.pres.ov .pstage .arch{width:calc(100% - 12px)}.pres.ov .pbot{grid-column:1;grid-row:3;max-height:55vh}
   .ptop{grid-template-columns:minmax(0,1fr)}.pctl{justify-content:flex-start;flex-wrap:wrap}.pdots{justify-content:flex-start}}
+.mbody .pa{display:flex;flex-wrap:wrap;gap:var(--sp-03)}.mbody .pa a.bx{text-decoration:none;white-space:normal}

@@ -255,6 +255,7 @@ function deepDive(id){const c=cur(),n=D.nodes[id],dd=D.deep[id],dlg=$('#dd');las
   const tbl=(arr,dir,h)=>arr.length?`<h4>${h}</h4><div class="ddtw"><table class="ddt"><thead><tr><th>Use case and step</th><th>${dir==='in'?'From':'To'}</th><th>Data source</th><th>Data needed</th><th>Interface</th></tr></thead><tbody>${arr.map(x=>row(x,dir)).join('')}</tbody></table></div>`:'';
   dlg.querySelector('.mbody').innerHTML=`<p class="k">${esc(k)} · technical deep dive</p><h2 id="ddh">${esc(title(id))}</h2><p class="mini">${esc(sub)}</p><p>${tags}</p>
    ${n?`<p>${esc(n.d)}</p>`:''}${iu?`<p class="srcp">${esc(iu)}</p>`:''}
+   ${(D.prod[id]||[]).length?`<p class="pa">${D.prod[id].map(([p,nm])=>`<a class="bx secondary sm" href="products.html#${p}">Product architecture: ${esc(nm)}</a>`).join(' ')}</p>`:''}
    <h4>Drill-down architecture</h4>${drill(id)}
    ${dd?`<dl class="ddl"><div><dt>Deployment</dt><dd>${esc(dd.run)}</dd></div><div><dt>Interfaces and protocols</dt><dd>${esc(dd.api)}</dd></div><div><dt>Security and governance</dt><dd>${esc(dd.sec)}</dd></div><div><dt>Sizing and operating notes</dt><dd>${esc(dd.ops)}</dd></div></dl>`:''}
    ${dd&&dd.news?`<h4>New in 2026</h4><ul class="news">${dd.news.map(([t,st,sk])=>`<li><span class="tag ${/preview/i.test(st)?'warm':'green'}">${esc(st)}</span> ${esc(t)}${D.psrc[sk]?` · <a href="${esc(D.psrc[sk].u)}">source</a>`:''}</li>`).join('')}</ul>`:''}
