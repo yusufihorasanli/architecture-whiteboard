@@ -36,7 +36,6 @@ function selectProduct(id, keepHash) {
   indexProduct(P);
   path = []; trace = null; step = 0;
   document.querySelectorAll('.ptile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.p === P.id)));
-  $('#psel').value = P.id;
   $('#pfam').textContent = P.family + (P.flagship ? ' · flagship' : '');
   $('#pname').textContent = P.name;
   $('#pver').innerHTML = `<span class="vb big">${esc(P.version)}</span> ${esc(P.versionNote)}`;
@@ -58,7 +57,7 @@ function selectProduct(id, keepHash) {
 function card(c, layer) {
   const n = countAll(c);
   return `<button type="button" class="cc l-${layer}${c.tag ? ' is-' + c.tag : ''}" data-id="${c.id}">
-    <span class="cn">${esc(c.n)}</span><span class="cs">${esc(c.s)}</span>
+    <span class="cn">${esc(c.n)}</span>${c.v && c.s === c.v ? '' : `<span class="cs">${esc(c.s)}</span>`}
     <span class="cb">${badges(c)}${n ? `<span class="kn">${n} part${n > 1 ? 's' : ''} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 8 6 13l-.7-.7L9.6 8 5.3 3.7 6 3z"/></svg></span>` : ''}</span>
     <span class="tn" aria-hidden="true"></span></button>`;
 }
@@ -184,7 +183,6 @@ function fromHash() {
 
 /* ---------------------------------------------------------------- events */
 $('#ptiles').addEventListener('click', e => { const t = e.target.closest('.ptile'); if (t) { selectProduct(t.dataset.p); $('#product').scrollIntoView({behavior: 'smooth'}); } });
-$('#psel').addEventListener('change', e => selectProduct(e.target.value));
 $('#stack').addEventListener('click', e => {
   const b = e.target.closest('.cc'); if (!b) return;
   if (trace) { trace = null; renderTrace(); }

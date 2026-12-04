@@ -84,16 +84,19 @@ BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").spl
 CSS = BASE + (HERE / "prod.css").read_text(encoding="utf-8")
 JS = (HERE / "prod.js").read_text(encoding="utf-8")
 
-fam_order = [f for f in FAMILIES if any(p["family"] == f for p in PRODUCTS)]
-opts = "".join(
-    f'<optgroup label="{esc(f)}">' + "".join(f'<option value="{p["id"]}">{esc(p["name"])} {esc(p["version"])}</option>' for p in PRODUCTS if p["family"] == f) + "</optgroup>"
-    for f in fam_order)
-tiles = "".join(
-    f'<button type="button" class="ptile{" flag" if p.get("flagship") else ""}" data-p="{p["id"]}" aria-pressed="false">'
-    f'<span class="pf">{esc(p["family"])}</span><span class="pn">{esc(p["short"])}</span>'
-    f'<span class="pv">{esc(p["version"])}</span>'
-    f'<span class="pc">{sum(count(v) for v in p["layers"].values())} components · {len(p["deploy"])} deployment options</span></button>'
-    for p in PRODUCTS)
+def tile(p):
+    return (f'<button type="button" class="ptile{" flag" if p.get("flagship") else ""}" data-p="{p["id"]}" aria-pressed="false">'
+            f'<span class="pn">{esc(p["short"])}</span><span class="pv">{esc(p["version"])}</span>'
+            f'<span class="pc">{sum(count(v) for v in p["layers"].values())} components, {len(p["deploy"])} deployment option{"s" if len(p["deploy"]) != 1 else ""}</span></button>')
+# One heading per product family (in page order) instead of the family name repeated on every tile.
+runs = []
+for p in PRODUCTS:
+    if runs and runs[-1][0] == p["family"]: runs[-1][1].append(p)
+    else: runs.append((p["family"], [p]))
+FAMC = {"Asset operations": "#24a148", "AI and agents": "#8a3ffc", "Automation and decisions": "#08bdba", "Build, operate and FinOps": "#ff832b",
+        "Integration and events": "#33b1ff", "Data": "#4589ff", "Platform": "#fa4d56", "Storage": "#fa4d56", "Security and sovereignty": "#ee5396", "Systems": "#a6c8ff"}
+for f, _ in runs: assert f in FAMC, f
+tiles = "".join(f'<div class="pfam" style="--fc:{FAMC[f]}"><p class="pfh">{esc(f)}</p><div class="ptiles">{"".join(tile(p) for p in ps)}</div></div>' for f, ps in runs)
 owner_legend = "".join(f'<li><i style="--oc:{c}"></i>{esc(n)}</li>' for k, (n, c) in OWNERS.items())
 n_comp = sum(count(v) for p in PRODUCTS for v in p["layers"].values())
 
@@ -106,15 +109,14 @@ page = f"""<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
-<header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b> Automation, data and AI</a>
+<header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
 <nav aria-label="Pages"><a href="index.html">Architecture Whiteboard</a><a href="products.html" aria-current="page">Product Architectures</a></nav></div></header>
 
 <section class="hero ph" id="top"><div class="grid">
-<p class="eyebrow">Product Architectures · {len(PRODUCTS)} products · {n_comp} components</p>
+<p class="eyebrow">{len(PRODUCTS)} products, {n_comp} components</p>
 <h1>See how each IBM product is built, from the user down to the hardware</h1>
 <p class="lead">Pick a product. Its architecture is drawn in eight layers, from the people and systems that use it to the processors it runs on. Select any component to drill into what it is made of, and keep going until you reach the pods, data stores and nodes. Then see where it can be installed and who runs each layer.</p>
-<div class="pick"><label class="pl" for="psel">Product</label><div class="selw"><select id="psel">{opts}</select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11 3 6l.7-.7L8 9.6l4.3-4.3.7.7z"/></svg></div></div>
-<div class="ptiles" id="ptiles" role="group" aria-label="Products">{tiles}</div>
+<div class="pfams" id="ptiles" role="group" aria-label="Products">{tiles}</div>
 <p class="disc">Versions and component names are taken from IBM, Red Hat and Confluent documentation, release catalogs and announcements, checked on {CHECKED}. Each component links to its sources. Sizing figures are starting points only; final sizing comes from IBM technical specialists.</p>
 </div></section>
 

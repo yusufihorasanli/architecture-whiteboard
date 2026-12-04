@@ -160,3 +160,33 @@
 .pn{overflow-wrap:anywhere}
 .drill .ct,.lsum .ct{flex:none}
 .pwb{font-size:.875rem;color:var(--text-secondary);margin-top:var(--sp-03)}.pwb a{color:var(--link-primary)}
+
+/* ---- visual refresh: product picker grouped by family on the dark hero */
+.l-ux{--c:#8a3ffc}.l-app{--c:#0f62fe}.l-svc{--c:#1192e8}.l-ops{--c:#009d9a}.l-data{--c:#24a148}.l-plat{--c:#da1e28}.l-infra{--c:#eb6200}.l-hw{--c:#525252}
+.pfams{display:flex;flex-wrap:wrap;gap:var(--sp-05) var(--sp-04)}
+.pfam{flex:0 1 auto;min-width:0}
+.pfh{margin:0 0 6px;padding-top:6px;border-top:3px solid var(--fc);font-size:.75rem;letter-spacing:.32px;color:#d0e2ff}
+.pfam .ptiles{display:flex;flex-wrap:wrap;gap:6px;background:transparent;border:0}
+.hero .ptile{width:164px;min-height:104px;padding:var(--sp-04);background:rgba(255,255,255,.06);border:1px solid rgba(166,200,255,.2);border-radius:4px;color:#fff}
+.hero .ptile:hover{background:rgba(255,255,255,.13);border-color:var(--fc)}
+.hero .ptile .pn{font-size:1rem;margin:0}
+.hero .ptile .pv{color:#a6c8ff}
+.hero .ptile .pc{color:#a6b4d1}
+.hero .ptile[aria-pressed=true]{background:#fff;color:var(--text-primary);border-color:#fff;box-shadow:inset 0 3px 0 var(--fc),0 10px 28px rgba(0,0,0,.35)}
+.hero .ptile[aria-pressed=true] .pv{color:var(--interactive)}.hero .ptile[aria-pressed=true] .pc{color:var(--text-helper)}
+.ptile.flag::after{top:var(--sp-03);right:var(--sp-03)}
+.psec{background:var(--layer-01)}
+.facts{gap:var(--sp-02);background:transparent}
+.facts div{border:1px solid var(--border-subtle-00);box-shadow:inset 3px 0 0 var(--sky-soft)}
+.facts dt{color:var(--ink-3)}
+.lay{border-color:var(--border-subtle-00);border-left-width:6px;box-shadow:0 1px 2px rgba(0,17,65,.05)}
+.lh{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,#fff),#fff)}
+.lh h3{color:color-mix(in srgb,var(--c) 70%,#161616)}
+.cc{border-color:var(--border-subtle-00)}
+.cc::before{width:4px}
+.cc:hover{background:color-mix(in srgb,var(--c) 6%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.drill{border-top:0;box-shadow:0 1px 2px rgba(0,17,65,.06)}
+.drill::before{content:'';display:block;height:4px;margin:calc(-1 * var(--sp-05)) calc(-1 * var(--sp-05)) var(--sp-05);background:var(--spectrum)}
+.dm thead th{background:#e3e9f3}
+.trbar{border-left-width:4px;box-shadow:0 6px 18px rgba(0,17,65,.08)}
+@media (max-width:672px){.hero .ptile{width:calc(50vw - 26px)}}
