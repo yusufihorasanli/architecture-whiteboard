@@ -13,6 +13,8 @@ SRC = {
     "agentid": ("IBM introduces identity and control for AI agents, IBM Newsroom, 27 October 2026", "https://newsroom.ibm.com/2026-10-27-ibm-introduces-identity-and-control-for-ai-agents,-securing-frontier-intelligence-for-the-enterprise"),
     "orchgw": ("watsonx Orchestrate new capabilities at TechXchange 2026, IBM, 27 October 2026", "https://www.ibm.com/new/announcements/ibm-watsonx-orchestrate-advances-enterprise-ai-agent-management-with-new-capabilities-at-techxchange-2026"),
     "swh54": ("What's new in IBM Software Hub 5.4, IBM Docs", "https://www.ibm.com/docs/en/SSNFH6_5.4.x/hub/overview/whats-new.html"),
+    "govenf": ("From governance policies to governance proof with Enforcement Tracking for watsonx Orchestrate, IBM, 11 August 2026", "https://www.ibm.com/new/announcements/from-governance-policies-to-governance-proof-with-enforcement-tracking-for-watsonx-orchestrate"),
+    "wxdsb": ("Security Bulletin: multiple vulnerabilities in watsonx.data, fixed in 2.4.0 patch 9, IBM Support, 19 November 2026", "https://www.ibm.com/support/pages/node/7297452"),
     "gov": ("IBM watsonx.governance", "https://www.ibm.com/products/watsonx-governance"),
     "govref": ("Solution components in Governance console, watsonx.governance, IBM Docs", "https://www.ibm.com/docs/en/SSLSRPV_latest/svc-watsonxgov/wxgov_reference.html"),
     "govsec": ("Identify potential AI agent security risks with watsonx.governance, IBM, 19 November 2026", "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-governance-identify-potential-ai-agent-security-risks-based-on-owasp-top-10-ai-agent-security-risks-framework"),
@@ -133,7 +135,7 @@ ORCH = {
                    ("wo_s_catalog", "The call carries the agent identity and the user's delegated rights."),
                    ("wo_s_obs", "Every step is traced and visible for audit.")]},
     ],
-    "facts": [("Software Hub", "5.4.4 (20 Oct 2026)", "wxoadk"), ("ADK", "2.16.x", "wxoadk"), ("A2A protocol", "0.3.0", "dva2a"), ("OpenShift for Software Hub 5.4", "4.16, 4.18 to 4.21", "swh54")],
+    "facts": [("Software Hub", "5.4.4 (20 Oct 2026)", "wxoadk"), ("Orchestrate service on Software Hub 5.4", "8.0.0", "swh54"), ("ADK", "2.16.x", "wxoadk"), ("A2A protocol", "0.3.0", "dva2a"), ("OpenShift for Software Hub 5.4", "4.16, 4.18 to 4.21", "swh54")],
     "notes": ["Every customer chooses its own models; the AI gateway is model-agnostic."],
     "src": SRC,
 }
@@ -141,7 +143,7 @@ ORCH = {
 # ================================================================== watsonx.governance
 GOV = {
     "id": "governance", "name": "IBM watsonx.governance", "short": "watsonx.governance", "family": "AI and agents",
-    "version": "2.4 (Software Hub 5.4)", "versionNote": "watsonx.governance 2.4.0 on Software Hub 5.4; SaaS on IBM Cloud",
+    "version": "2.4 (Software Hub 5.4)", "versionNote": "watsonx.governance 2.4.0 on Software Hub 5.4 (latest refresh 5.4.4, 20 October 2026); SaaS on IBM Cloud",
     "summary": "Inventory, risk, compliance, evaluation and monitoring for AI models, prompts and agents, whichever platform built them.",
     "layers": {
         "ux": [
@@ -158,6 +160,7 @@ GOV = {
               src=["govref"]),
             C("gv_a_fact", "AI Factsheets", "lineage of a model", "Captures facts about a model or prompt from development to production automatically.", src=["aifact"]),
             C("gv_a_mon", "Monitoring and evaluation", "OpenScale", "Evaluates quality, fairness, drift and explainability for predictive models and metrics for generative AI and agents.", src=["openscale"]),
+            C("gv_a_enf", "Enforcement Tracking for Orchestrate", "evidence from evaluations", "Collects agent evaluation metrics such as hallucination, helpfulness and toxicity, checks them against business thresholds and records pass or breach as evidence.", src=["govenf"], tag="new"),
             C("gv_a_agsec", "Agent security risks", "OWASP Top 10 for agents", "Identifies potential agent security risks against the OWASP Top 10 AI agent framework.", src=["govsec"], tag="new"),
         ],
         "svc": [
@@ -197,7 +200,7 @@ GOV = {
 # ================================================================== watsonx.data
 WXD = {
     "id": "wxdata", "name": "IBM watsonx.data", "short": "watsonx.data", "family": "Data",
-    "version": "2.4 (Software Hub 5.4)", "versionNote": "watsonx.data and watsonx.data Premium 2.4.0 on Software Hub 5.4; SaaS on IBM Cloud and AWS",
+    "version": "2.4 (Software Hub 5.4)", "versionNote": "watsonx.data and watsonx.data Premium 2.4.0 on Software Hub 5.4 (patch 9, November 2026); SaaS on IBM Cloud and AWS",
     "summary": "Open lakehouse on Apache Iceberg: several query engines over shared object storage with one metadata catalog, plus vector search for AI.",
     "layers": {
         "ux": [
@@ -242,7 +245,7 @@ WXD = {
                    ("wd_s_cat", "The metadata service registers the table for every engine."),
                    ("wd_a_presto", "Presto C++ answers the SQL query.")]},
     ],
-    "facts": [("watsonx.data", "2.4.0", "swh54"), ("watsonx.data Premium", "2.4.0", "swh54")],
+    "facts": [("watsonx.data", "2.4.0", "swh54"), ("Latest patch", "2.4.0 patch 9", "wxdsb"), ("watsonx.data Premium", "2.4.0", "swh54")],
     "notes": [], "src": SRC,
 }
 
