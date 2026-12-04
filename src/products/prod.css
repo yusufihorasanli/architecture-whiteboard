@@ -158,3 +158,4 @@
 .kc .cn{font-size:.875rem;line-height:1.3}
 .trbar:not([hidden])~.stackwrap .drill{top:104px;max-height:calc(100vh - 116px)}
 .pn{overflow-wrap:anywhere}
+.drill .ct,.lsum .ct{flex:none}
