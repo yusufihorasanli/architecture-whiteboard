@@ -11,9 +11,8 @@ names are illustrative.
 LINKS = {
 # ---------------------------------------------------------------- Global Port Operator
 "pt-crane": [
-    ("Crane PLCs, drive controllers and the OT historian", "Load cycles, hoist motor current, gearbox vibration (RMS at 1 Hz), temperatures, fault codes", "OPC UA to an edge gateway on the terminal network"),
-    ("Edge gateway", "The same signals with crane id, timestamp and unit, under a registered schema", "Kafka topic crane.telemetry.v1 (Avro, Schema Registry); MQTT bridge from the edge"),
-    ("Kafka topic crane.telemetry.v1", "Time-series signals per device type, mapped to Maximo asset ids", "Maximo Monitor Kafka connector; device types and metrics in Monitor"),
+    ("Crane PLCs, drive controllers and the OT historian", "Load cycles, hoist motor current, gearbox vibration (RMS at 1 Hz), temperatures, fault codes", "OPC UA on the terminal network, read by the Monitor edge data collector"),
+    ("Crane signals in the TIC 4.0 data model", "Time-series signals per crane, already named and typed by TIC 4.0, mapped to Maximo asset ids", "Maximo Monitor Edge Data Collector (OPC UA) or MQTT from the gateway; TIC 4.0 objects mapped to Monitor device types and metrics"),
     ("Maximo Monitor anomalies and Manage work history", "Anomaly scores, asset age, meter readings, past failures and repairs", "Monitor to Health and Predict inside Maximo Application Suite (shared asset data)"),
     ("Drone flights and fixed cameras on the crane", "Images of spreaders, twistlocks and wire ropes, tagged with asset and position", "Image upload to Visual Inspection; models deployed to the edge for on-site scoring"),
     ("Visual Inspection findings and the open service request", "Problem description, past work orders with similar codes and their fixes", "Maximo AI over Manage records (Assistant and Work Order Intelligence)"),
@@ -23,7 +22,7 @@ LINKS = {
 ],
 "pt-eta": [
     ("AIS receivers, carrier schedule messages and quay crane status", "Vessel position and speed, published schedules, crane availability", "AIS feed over TCP; carrier messages over EDI; crane status from the OT network"),
-    ("AIS feed, EDI gateway and crane telemetry", "Normalised vessel, schedule and equipment events", "Kafka topics vessel.position.v1, schedule.update.v1; Flink SQL job joins track and berth window"),
+    ("AIS feed and EDI gateway", "Normalised vessel and schedule events", "Kafka topics vessel.position.v1, schedule.update.v1; Flink SQL job joins track and berth window"),
     ("Iceberg tables of past voyages in watsonx.data and the live track", "Voyage history, weather, port congestion, current position and speed", "Model endpoint on the operator's own AI platform (REST)"),
     ("Predicted arrival and the current berth and yard plan", "Arrival band, berth windows, crane splits, yard block capacity", "Decision Optimization REST service called by the Flink job"),
     ("Plan options and cargo manifests", "Dangerous goods classes, customs holds, segregation tables", "Operational Decision Manager decision service (REST, JSON)"),
@@ -44,7 +43,7 @@ LINKS = {
 ],
 "pt-co2": [
     ("Truck charging points, crane energy meters and fuel systems", "kWh per charge, kWh per crane, litres of fuel per vehicle", "Meter APIs and the energy management system export"),
-    ("Crane and vehicle telemetry", "Operating hours, moves, energy per move", "Kafka topic crane.telemetry.v1 and the terminal move log"),
+    ("Crane and vehicle telemetry", "Operating hours, moves, energy per move", "Maximo Monitor metric export and the terminal move log, read by watsonx.data integration"),
     ("Meters, fuel records and the move log", "Readings with timestamps and asset ids, container moves per shipment", "watsonx.data integration batch and streaming jobs, with data observability checks"),
     ("Integration pipelines", "Clean readings and moves", "Iceberg tables energy.readings and ops.moves in watsonx.data"),
     ("Iceberg tables", "Activity data, emission factors, organisational boundaries", "Envizi connector reading from watsonx.data"),
@@ -138,8 +137,7 @@ LINKS = {
 ],
 "ha-engine": [
     ("Engine sensors via the OEM health platform", "Exhaust gas temperature margin, vibration, oil data per flight", "OEM trend export"),
-    ("Trend export", "Engine trend records", "Kafka topic engine.trend.v1; Tableflow to Iceberg"),
-    ("Trend tables", "Margin and vibration time series per engine serial", "Maximo Monitor connector"),
+    ("OEM trend export", "Margin and vibration time series per engine serial", "Maximo Monitor connector (REST or MQTT ingestion) into engine device types"),
     ("Monitor alerts and shop history", "Trends, removal history, life-limited parts", "Inside Maximo Application Suite"),
     ("Predicted removal dates", "Shop slots, spare engine pool, flying programme", "Maximo Scheduler inside Manage, run weekly; flying programme read from the schedule topic"),
     ("Removal plan", "Work orders, spare engine reservations", "Maximo Manage REST API"),
@@ -243,8 +241,7 @@ LINKS = {
 ],
 "ap-bag": [
     ("Baggage handling control system", "Motor currents, jams, trips, throughput", "OPC UA or the control system's historian"),
-    ("Control system historian", "Equipment events", "Kafka topic bhs.equipment.v1"),
-    ("Equipment events", "Signals per conveyor and motor", "Maximo Monitor connector"),
+    ("Baggage handling control system", "Signals per conveyor and motor", "Maximo Monitor Edge Data Collector (OPC UA) or the OSIsoft PI connector for the historian"),
     ("Monitor anomalies and work history", "Anomalies, age, failures", "Inside Maximo Application Suite"),
     ("Fixed cameras over the belts", "Belt and roller images", "Maximo Visual Inspection at the edge"),
     ("Risk and inspection findings", "Work order, spares, job plan", "Inside Maximo Application Suite"),

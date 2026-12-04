@@ -61,6 +61,7 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 - Keep wording plain and specific; avoid marketing language.
 - Never name a real customer anywhere in the repository: pages, sources, comments, sample data, commit messages, branch names, PR titles and descriptions. `customers.html` uses generic profiles; do not add their places, partners, figures or links to their own pages that would identify them. Customer systems are `typical`, to confirm in discovery.
 - Work that Maximo does natively runs in the Maximo blocks, never in the business automation layer: work order creation and approval (Manage workflow), scheduling maintenance windows (Maximo Scheduler), inspections, stock levels (MRO Inventory Optimization) and purchasing. Business automation (`au_flow`, `au_opt`, `au_odm`) is only for work outside Maximo, such as operations decisions, tail swaps, berth and stand plans, customer cases and readiness gates.
+- Equipment data goes straight into Maximo Monitor through its own connectors (Edge Data Collector for OPC UA, MQTT gateways, OSIsoft PI, REST); at container terminals the equipment data follows the TIC 4.0 standard. Do not put IBM Confluent between equipment and Maximo; Confluent is for operational events shared across many systems (vessel, gate, flight, passenger, cargo).
 - IBM hero products must appear for every customer profile: watsonx Orchestrate, watsonx.governance, IBM Bob, IBM Concert, Apptio, Cloudability, Kubecost, IBM Fusion and IBM Storage Scale. The build asserts it (`HEROES` in `cust_model.py`).
 
 ## Git
@@ -81,5 +82,6 @@ After rebuilding, open both pages in headless Chromium (Playwright is preinstall
 - The site was reduced to one page, Architecture Whiteboard (the former customer page), at the root URL; the reference architecture moved to `reference.html` and both older pages were unlinked.
 - Presenter mode added (camera follows each step, intro and outcome cards, strategy pillars block by block); the active block pulses and three data packets flow along the active link on the normal board.
 - Maximo-native steps (work order approval, maintenance scheduling, stock levels and purchase approval, reliability actions) moved from business automation into Maximo Manage, with Maximo Scheduler and MRO Inventory Optimization named.
+- Confluent removed from the Maximo paths (crane, engine and baggage system condition): equipment data reaches Maximo Monitor through its own connectors, with TIC 4.0 for terminal equipment.
 - IBM integration portfolio reviewed (IBM Integration SaaS and Software, IBM Confluent replacing Event Streams, watsonx.data integration); not yet added to the pages as an application integration layer.
 - Skill `ibm-distinguished-atl` created with nine IBM, competitive and method references plus three deep industry references.
