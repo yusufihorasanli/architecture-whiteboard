@@ -39,7 +39,6 @@ LINKS = {
     ("Network capacity and rate tables", "Sea, rail and road capacity, transit times, rates", "Decision Optimization REST service"),
     ("Document store", "Bill of lading, customs declaration, commercial invoice", "Content Cortex over MCP, with document access rules"),
     ("Agent recommendation and amended documents", "Options, cost, documents to change", "Business Automation Workflow task in the service desk"),
-    ("Agent run and approval", "Model versions, tool calls, inputs, outputs, approver", "Orchestrate audit events to watsonx.governance (API)"),
 ],
 "pt-co2": [
     ("Truck charging points, crane energy meters and fuel systems", "kWh per charge, kWh per crane, litres of fuel per vehicle", "Meter APIs and the energy management system export"),
@@ -53,7 +52,6 @@ LINKS = {
 "pt-cost": [
     ("OpenShift clusters", "CPU, memory, GPU and storage use per namespace and workload", "Kubecost agent on each cluster"),
     ("Cloud provider bills", "Billing and usage data per account, region and service", "Cloudability connectors to cloud billing exports"),
-    ("Fusion on each cluster", "Storage capacity, backup and recovery consumption", "Fusion metrics API"),
     ("Kubecost, Cloudability, Fusion, general ledger and HR", "Allocated cost, licences, people, data centre cost, terminal and move volumes", "ApptioOne data connectors and file loads"),
     ("Application inventory, scanners and certificate stores", "Vulnerabilities, certificate expiry, resilience findings per application", "Concert ingestion of SBOMs, scanner results and certificate data"),
     ("Apptio cost model and Concert risk view", "Cost per terminal and move, application risk", "Orchestrate agent with tools calling the Apptio and Concert APIs"),
@@ -71,7 +69,6 @@ LINKS = {
 "pt-spares": [
     ("Maximo Predict models", "Failure probability per component and time horizon", "Inside Maximo Application Suite"),
     ("Maximo Manage inventory", "Stock on hand, reorder points, lead times, open purchase orders", "Inside Maximo Application Suite; OSLC REST API"),
-    ("Manage history and supplier deliveries", "Failures, consumption and delivery performance by terminal", "watsonx.data integration from Manage and the ERP into Iceberg tables"),
     ("Risk, stock and history tables", "Demand distribution, lead times, holding cost, availability target", "MRO Inventory Optimization over Manage inventory and the watsonx.data history"),
     ("Proposed stock levels", "New reorder points and emergency buys with cost", "Maximo Manage purchase requisition approval workflow for the materials planner"),
     ("Approved purchase", "Purchase order lines, supplier, delivery date", "webMethods B2B: EDI ORDERS out, ORDRSP back"),
@@ -89,12 +86,11 @@ LINKS = {
 "ha-turn": [
     ("Aircraft systems via ACARS to the OEM health platform", "Fault messages, parameter exceedances, predictive alerts with ATA chapter", "OEM platform API or alert export"),
     ("OEM alert export, ACARS and the flying programme", "Alert, aircraft position and ETA, next sectors for the tail", "Kafka topics aircraft.health.alert.v1, acars.movement.v1, schedule.programme.v1"),
-    ("Document store", "MEL items, maintenance manual tasks for the ATA chapter", "Content Cortex over MCP, with document access rules"),
     ("Engineering records and stores", "Deferred defects, part stock at the hub and outstations", "Orchestrate agent tools over REST and MCP"),
+    ("Document store", "MEL items, maintenance manual tasks for the ATA chapter", "Content Cortex over MCP, with document access rules"),
     ("Agent draft", "Rectification task, parts, skills, estimated time", "Maximo MCP server for Manage APIs, called by the Orchestrate agent"),
     ("Work order estimate and the flying programme", "Tail rotations, maintenance due dates, crew pairings", "Decision Optimization REST service"),
     ("Tail swap options", "Option cost, delay minutes, affected passengers", "Business Automation Workflow task in ops control"),
-    ("Agent run and decision", "Model versions, tool calls, approver", "Orchestrate audit events to watsonx.governance"),
 ],
 "ha-gov": [
     ("Team's use case request", "Purpose, data used, model provider, users", "watsonx.governance use case intake form"),
@@ -102,8 +98,6 @@ LINKS = {
     ("Agent definition and agents on other platforms", "Tools, scopes, guardrail policies", "watsonx Orchestrate agent catalogue and AI Gateway"),
     ("Loyalty and booking tables", "Tier and booking fields; passport and biometric fields masked", "watsonx.data intelligence protection rules at query time; MCP server"),
     ("Agent identity and tool call", "Agent owner and authority; credential scoped to one tool and one time window", "IBM Agent Identity with Vault 2.2 agent accounts and dynamic secrets"),
-    ("Agent runtime and data", "Workload placement, encryption keys, compliance controls", "IBM Sovereign Core control plane, operated by the airline"),
-    ("Database and AI activity", "Queries on sensitive data, prompts and responses", "Guardium agents and AI security monitoring"),
     ("Production traffic samples", "Answers, ground truth, drift and toxicity metrics", "watsonx.governance evaluation jobs on a schedule"),
 ],
 "ha-cargo": [
@@ -122,8 +116,6 @@ LINKS = {
     ("Agent and model", "Use case, model, evaluation results", "watsonx.governance API from the pipeline"),
     ("Approved agent", "Tool grants, guardrails", "Orchestrate deployment"),
     ("Manuals, images and embeddings", "Files and vector indexes", "Storage Scale file system mounted on OpenShift"),
-    ("OpenShift namespaces", "CPU, GPU, memory and storage use", "Kubecost agent"),
-    ("Kubecost and Cloudability", "Cost per agent and per division", "ApptioOne connectors"),
 ],
 "ha-disrupt": [
     ("Weather and air traffic flow services", "Forecasts, arrival rate, ground delay programme", "Provider APIs and AFTN or SWIM feeds"),
@@ -133,7 +125,6 @@ LINKS = {
     ("Live state and entitlements", "Passengers, seats, connection times, priorities", "Decision Optimization REST service"),
     ("New itineraries", "Itinerary, reasons, alternatives", "Orchestrate agent in the app chat"),
     ("Accepted itineraries", "Boarding passes, vouchers, hotel bookings", "API Connect APIs to the app and partners"),
-    ("Agent conversations", "Prompts, answers, policies applied", "Orchestrate audit events to watsonx.governance"),
 ],
 "ha-engine": [
     ("Engine sensors via the OEM health platform", "Exhaust gas temperature margin, vibration, oil data per flight", "OEM trend export"),
@@ -152,7 +143,6 @@ LINKS = {
     ("De-identified text", "Hazard taxonomy, labelled examples", "Model endpoint on the airline's own AI platform (REST)"),
     ("Classified clusters", "New clusters with links to reports", "Orchestrate agent for the safety analyst"),
     ("Cluster chosen by the analyst", "Investigation case, actions, owners", "Business Automation Workflow case"),
-    ("Analyst decisions", "Model labels against analyst labels", "watsonx.governance monitors"),
 ],
 "ga-offer": [
     ("App or NDC seller", "Shopping request: route, dates, passenger", "Passenger service suite shopping API"),
@@ -162,7 +152,6 @@ LINKS = {
     ("Allowed attributes", "Features for the propensity model", "Model endpoint on the airline's own AI platform (REST, under 50 ms)"),
     ("Scored bundles", "Fare rules, market rules, eligibility", "Operational Decision Manager decision service"),
     ("Final offer", "Priced bundles", "API back to the shopping channel"),
-    ("Scoring logs", "Outcomes by market and segment", "watsonx.governance fairness and drift monitors"),
 ],
 "ga-fuel": [
     ("Flight planning, aircraft data and weather", "Planned fuel, actual burn, payload, weather per flight", "Flight plan export, QAR or ACARS data, weather archive"),
@@ -176,10 +165,8 @@ LINKS = {
     ("Passenger service suite", "Shopping, booking and check-in volumes", "Service metrics and events"),
     ("Event streams", "Events per service and partner", "Confluent metrics and topic throughput"),
     ("Digital services", "Traces, response times, errors", "Instana agents on OpenShift"),
-    ("Releases and incidents", "Change records, incidents, vulnerabilities", "Concert ingestion from the pipeline and the service desk"),
     ("OpenShift clusters", "Cost per digital service", "Kubecost agent"),
     ("Cloud bills", "Spend and commitments by service", "Cloudability connectors"),
-    ("Data services", "Backup and recovery status", "Fusion backup policies"),
     ("Kubecost, Cloudability and finance", "Cost per passenger", "ApptioOne connectors"),
 ],
 "ga-guest": [
@@ -189,7 +176,6 @@ LINKS = {
     ("Agent tool call", "Credential scoped to this booking", "HashiCorp Vault dynamic secrets"),
     ("Passenger service suite", "Change, fare difference, bag", "API Connect to the suite's APIs"),
     ("Disputed change", "Conversation, booking, quote", "Business Automation Workflow task in the contact centre"),
-    ("Agent run", "Actions, answers, policy checks", "Orchestrate audit events to watsonx.governance"),
 ],
 "ga-mro": [
     ("Engineering and MRO system", "Removals, findings, tech log defects", "Database replication"),
@@ -197,7 +183,6 @@ LINKS = {
     ("Component records", "Serial numbers, positions, hours, cycles", "Maximo Manage asset and rotable records"),
     ("Removal history", "Mean time between unscheduled removals per part number", "Inside Maximo Application Suite"),
     ("Borescope and drone images", "Images tagged with serial number", "Maximo Visual Inspection"),
-    ("Reliability results", "History per part number and aircraft", "Iceberg tables in watsonx.data"),
     ("Reliability report", "Actions, owners, due dates", "Maximo Manage work orders, preventive maintenance changes and approval workflow"),
 ],
 # ---------------------------------------------------------------- Hub Airport Operator
@@ -214,12 +199,11 @@ LINKS = {
     ("Air navigation service provider", "Reopening time, arrival flow rate", "ANSP notice and flow management feed"),
     ("Airlines, A-CDM and stand system", "Schedule changes, milestones, stand status", "Kafka topics acdm.milestone.v1, stand.status.v1"),
     ("Event streams", "Live state of every flight and stand", "Real-time context engine as an MCP tool"),
-    ("Live state", "Aircraft sizes, towing limits, stand rules", "Decision Optimization REST service"),
-    ("Document store", "Recovery and contingency procedures", "Content Cortex over MCP"),
     ("Stand plan and procedures", "Draft plan, partner briefing, bag forecast", "Orchestrate agent"),
+    ("Document store", "Recovery and contingency procedures", "Content Cortex over MCP"),
+    ("Live state", "Aircraft sizes, towing limits, stand rules", "Decision Optimization REST service"),
     ("Draft plan", "Actions per partner", "Business Automation Workflow task for the APOC duty manager"),
     ("Approved plan", "Expected bags and transfer bags at risk", "Baggage system interface and bag messages"),
-    ("Agent run and approval", "Sources, models, approver", "Orchestrate audit events to watsonx.governance"),
 ],
 "ap-orat": [
     ("Contractors", "Asset registers, test certificates, drawings", "Handover files in the agreed data standard"),
@@ -235,9 +219,6 @@ LINKS = {
     ("Instana, change records and certificate stores", "Incident, recent changes, certificate expiry", "Concert ingestion"),
     ("Concert finding", "Incident summary, partner update", "Orchestrate agent"),
     ("Code repository", "Fix and its test", "IBM Bob in the IDE"),
-    ("Backup copies", "Last good copy of the data service", "Fusion backup and restore"),
-    ("Agent run and approval", "What the agent wrote, who approved", "Orchestrate audit events to watsonx.governance"),
-    ("Concert and Kubecost", "Cost of the application and its incidents", "ApptioOne connectors"),
 ],
 "ap-bag": [
     ("Baggage handling control system", "Motor currents, jams, trips, throughput", "OPC UA or the control system's historian"),

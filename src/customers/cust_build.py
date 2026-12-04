@@ -88,6 +88,10 @@ for c in CUSTOMERS:
         assert u["id"] in LINKS and len(LINKS[u["id"]]) == len(u["steps"]), (u["id"], "needs one link detail per step")
         assert len(STORY[u["id"]]["steps"]) == len(u["steps"]) and STORY[u["id"]]["intro"], (u["id"], "needs an intro and one story line per step")
         assert len(LABELS[u["id"]]) == len(u["steps"]), (u["id"], "needs one board label per step")
+        for k, fr in u.get("fr", {}).items():
+            assert 0 < k < len(u["steps"]) and all(0 <= f < k for f in fr), (u["id"], "fr", k, fr)
+        for n, t in u.get("svc", []):
+            assert n in NODES and t and n not in [st[0] for st in u["steps"]], (u["id"], "svc", n)
     for h in HEROES:
         assert any(h in p["n"] for p in c["pillars"]), (cid, "hero product missing from every pillar", h)
     if c.get("lead"): assert c["lead"] in IBM_LAYERS, (cid, c["lead"])
@@ -169,7 +173,7 @@ data = {
         "ch": {k: {"t": t, "s": s} for k, (t, s) in c["ch"].items()},
         "sy": {k: {"t": t, "s": s, "st": st, "src": src} for k, (t, s, st, src) in c["sy"].items()},
         "roles": c["roles"], "lead": c.get("lead"), "inuse": c.get("inuse", {}),
-        "ucs": [dict(u, intro=STORY[u["id"]]["intro"], steps=[{"n": n, "t": t, "x": x, "f": f, "d": d, "v": v, "s": st, "b": b} for (n, t, x), (f, d, v), st, b in zip(u["steps"], LINKS[u["id"]], STORY[u["id"]]["steps"], LABELS[u["id"]])]) for u in c["ucs"]],
+        "ucs": [dict(u, intro=STORY[u["id"]]["intro"], steps=[{"n": n, "t": t, "x": x, "f": f, "d": d, "v": v, "s": st, "b": b, "p": u.get("fr", {}).get(i, [i - 1] if i else [])} for i, ((n, t, x), (f, d, v), st, b) in enumerate(zip(u["steps"], LINKS[u["id"]], STORY[u["id"]]["steps"], LABELS[u["id"]]))]) for u in c["ucs"]],
         "roadmap": [{"h": h, "items": it} for h, it in c["roadmap"]],
         "coexist": [{"who": a, "what": b, "src": s, "fit": f} for a, b, s, f in c["coexist"]],
     } for c in CUSTOMERS],
