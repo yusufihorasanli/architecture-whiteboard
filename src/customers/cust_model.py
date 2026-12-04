@@ -152,6 +152,8 @@ PSRC = {
     "opt": ("IBM Decision Optimization", "https://www.ibm.com/products/decision-optimization"),
     "max": ("IBM Maximo Application Suite", "https://www.ibm.com/products/maximo"),
     "itops": ("IBM observability solutions (Instana)", "https://ibm.com/observability"),
+    "monedc": ("Adding devices in Edge Data Collector, Maximo Monitor documentation, IBM", "https://www.ibm.com/docs/en/masv-and-l/maximo-monitor/cd?topic=collector-adding-devices"),
+    "monpi": ("Adding data from an OSIsoft PI system, Maximo Monitor documentation, IBM", "https://www.ibm.com/docs/en/maximo-monitor/continuous-delivery?topic=data-adding-from-osisoft-pi-system"),
     "mxsched": ("Planning and scheduling work, Maximo Manage documentation, IBM", "https://www.ibm.com/docs/en/mas-cd/maximo-manage/continuous-delivery?topic=managing-planning-scheduling-work"),
     "mxinv": ("Maximo MRO Inventory Optimization, IBM", "https://www.ibm.com/products/maximo/mro-inventory-optimization"),
     "maxai": ("Introducing Maximo Application Suite 9.2, IBM, 25 June 2026", "https://www.ibm.com/new/announcements/introducing-maximo-application-suite-9-2"),
