@@ -6,10 +6,15 @@ Live pages:
 - Architecture: https://yusufihorasanli.github.io/architecture-whiteboard/
 - Whiteboarding: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
 - Product Architectures: https://yusufihorasanli.github.io/architecture-whiteboard/products.html
+- Design your own: https://yusufihorasanli.github.io/architecture-whiteboard/designer.html
 
 ## Product Architectures
 
 `products.html` draws every product used on the Architecture Whiteboard (35, from Maximo, watsonx and Red Hat to HashiCorp, Concert, Instana and the FinOps tools) as a stack of eight layers, from users and channels down to hardware. Select any component to drill into what it is made of (up to four levels for Maximo Application Suite 9.2, down to operators, pods, server bundles and data stores), follow a request through the stack, and compare deployment options (IBM SaaS, managed, customer-managed on AWS, Azure or IBM Cloud, on premises, IBM Z and Power) with who runs each layer. Rebuild with `python3 src/products/prod_build.py`; the content is in `src/products/prod_maximo.py`, `prod_ai.py`, `prod_platform.py`, `prod_ops.py`, `prod_more.py` and `prod_int.py`; `prod_catalog.py` lists them and maps each whiteboard block to its product.
+
+## Design your own
+
+`designer.html` is a canvas with the Architecture Whiteboard's building blocks. Add blocks, or start from a customer profile's full architecture or one of its use cases, and connect them. Every connection is checked against the connections the use cases make: the guide says what it carries and which use cases rely on it, flags connections to avoid (such as IBM Confluent between equipment and Maximo Monitor) with the route to use instead, and lists what each block relies on. **Where it runs** (managed cloud, self-managed, in-country) marks blocks that are managed cloud only, using the deployment options on Product Architectures. The review tab lists what the design still needs. Designs stay in the browser; export to a decision record (Markdown), draw.io, SVG, PNG or a design file, or share the whole design as a link. Rebuild with `python3 src/designer/dz_build.py`; the extra knowledge (dependencies, connections to avoid, where a block runs) is in `src/designer/dz_rules.py`. The idea follows the "Design your own" page of the upstream project, rebuilt on this site's blocks, use cases and design.
 
 ## What you can do on the page
 

@@ -14,6 +14,7 @@ SRC = {
     "s1112": ("IBM Power S1112", "https://www.ibm.com/products/power-s1112"),
     "cp82": ("Release notes for Confluent Platform 8.2, Confluent documentation", "https://docs.confluent.io/platform/8.2/release-notes/index.html"),
     "cpint": ("Supported versions and interoperability for Confluent Platform 8.1, Confluent documentation", "https://docs.confluent.io/platform/8.1/installation/versions-interoperability.html"),
+    "cftf": ("Tableflow in Confluent Cloud, Confluent documentation", "https://docs.confluent.io/cloud/current/topics/tableflow/overview.html"),
     "dvrtce": ("Real-Time Context Engine, Confluent", "https://www.confluent.io/product/real-time-context-engine/"),
     "dvtable": ("AI-ready data with open standards: Confluent Tableflow and IBM watsonx.data, IBM Community", "https://community.ibm.com/community/user/blogs/william-accetta/2026/03/17/aiready-data-with-open-standards-using-confluent"),
     "wmcp": ("webMethods Hybrid Integration control plane, IBM", "https://www.ibm.com/products/webmethods-hybrid-integration/webmethods-hybrid-control-plane"),
@@ -60,8 +61,8 @@ CONFLUENT = {
             C("cf_s_sr", "Schema Registry", "Avro, Protobuf, JSON", "Contracts for every topic; from 8.3 schema IDs can travel in Kafka headers; 8.4 adds logical types, inline data quality rules and explicit topic-subject links.", src=["cp83", "cp84"]),
             C("cf_s_sec", "Security and governance", "RBAC, MDS, audit", "Metadata Service (MDS) for RBAC, now embedded for Flink; audit logs; gateway-level governance in early access.", src=["cp83"]),
             C("cf_s_link", "Cluster Linking", "replication", "Topic mirroring across clusters, regions and clouds for DR and hybrid."),
-            C("cf_s_tf", "Tableflow", "topics as Iceberg tables", "Writes topics as Apache Iceberg or Delta tables for lakehouses such as watsonx.data.", src=["dvtable"]),
-            C("cf_s_rtce", "Real-Time Context Engine", "live state for agents", "Serves fresh context from streams to AI agents over MCP.", src=["dvrtce"]),
+            C("cf_s_tf", "Tableflow", "topics as Iceberg tables", "Writes topics as Apache Iceberg or Delta tables for lakehouses such as watsonx.data. Confluent Cloud only: not available for Confluent Platform, where a Kafka Connect Iceberg sink connector is the self-managed route.", src=["dvtable", "cftf"]),
+            C("cf_s_rtce", "Real-Time Context Engine", "live state for agents", "Serves fresh context from streams to AI agents over MCP. A managed Confluent Cloud service; self-managed, a Flink job keeps the latest state behind an MCP server.", src=["dvrtce"]),
         ],
         "ops": [
             C("cf_o_cfk", "Confluent for Kubernetes", "CFK 3.3", "Operator that deploys brokers, controllers, Connect, Schema Registry and Flink on Kubernetes and OpenShift; adds ZooKeeper-to-KRaft migration paths.", src=["cp83"], v="3.3"),

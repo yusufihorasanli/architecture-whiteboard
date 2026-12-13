@@ -231,7 +231,7 @@ page = f"""<!DOCTYPE html>
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
-<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
@@ -246,7 +246,7 @@ page = f"""<!DOCTYPE html>
 <div class="tabbar"><div class="tabs" role="tablist" aria-label="Mode">
 <button type="button" role="tab" class="tab" id="tab-s" aria-selected="true" aria-controls="architecture-board">Whiteboard session</button>
 <button type="button" role="tab" class="tab" id="tab-e" aria-selected="false" aria-controls="architecture-board">Explore the architecture</button></div>
-<div class="tbtns"><button type="button" class="bx primary sm" id="presb">Present to a customer<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button><button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div></div>
+<div class="tbtns"><a class="bx ghost sm" id="dzlink" href="designer.html">Open in the designer</a><button type="button" class="bx primary sm" id="presb">Present to a customer<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button><button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div></div>
 <div id="architecture-board" role="tabpanel">
 <ol class="progress" id="progress" aria-label="Session stages"></ol>
 <div class="chiprow" id="exrow" hidden>

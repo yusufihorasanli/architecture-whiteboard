@@ -1,0 +1,365 @@
+'use strict';
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const D=JSON.parse($('#dzdata').textContent);
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={};D.cat.forEach(c=>{CAT[c.id]=c});
+const LNAME={};D.layers.forEach(l=>{LNAME[l[0]]=l[1]});
+const LORDER=['ch','ai','au','mx','in','da','op','pl','sy'];
+const LCOL={ch:'#6f6f6f',ai:'#8a3ffc',au:'#009d9a',mx:'#24a148',in:'#1192e8',da:'#0f62fe',op:'#eb6200',pl:'#da1e28',sy:'#8d8d8d',x:'#525252'};
+const ROUTE='#d02670',CTL='#8a3ffc',BAD='#da1e28';
+const CONN={};D.conn.forEach(e=>{CONN[e.a+'>'+e.b]=e});
+const AVOID={};D.avoid.forEach(a=>{AVOID[a.a+'>'+a.b]=a});
+const RUNTXT={any:'Not decided',cloud:'Managed cloud',self:'Self-managed',country:'In-country'};
+const KEY='dzDesign',NW=196,NH=62;
+const svg=$('#dzsvg'),cam=$('#dzcam');
+
+/* ---------------------------------------------------------------- document */
+const blank=()=>({v:1,gap:40,title:'',run:'any',note:'',nodes:[],edges:[],seq:1,lanes:false,from:''});
+let doc=blank(),sel=null,selE=null,view={x:40,y:30,k:.8},tab='guide',connectMode=false,connFrom=null,drag=null;
+let UNDO=[],REDO=[],last=JSON.stringify(doc),saveT=0;
+const byId=id=>doc.nodes.find(n=>n.id===id);
+const onCanvas=cid=>doc.nodes.find(n=>n.cid===cid);
+const nid=()=>'n'+(doc.seq++),eid=()=>'e'+(doc.seq++);
+const isIBM=n=>n&&CAT[n.cid]&&D.ibm.includes(CAT[n.cid].l);
+function msg(t){$('#dzmsg').textContent=t}
+
+function commit(){const s=JSON.stringify(doc);if(s!==last){UNDO.push(last);if(UNDO.length>150)UNDO.shift();REDO=[];last=s;save()}render();panel();palette()}
+function restore(s){doc=JSON.parse(s);last=s;if(sel&&!byId(sel))sel=null;if(selE&&!doc.edges.some(e=>e.id===selE))selE=null;syncBar();save();render();panel();palette()}
+function undo(){if(!UNDO.length)return;REDO.push(last);restore(UNDO.pop())}
+function redo(){if(!REDO.length)return;UNDO.push(last);restore(REDO.pop())}
+function replaceDoc(d,note){UNDO.push(last);REDO=[];doc=Object.assign(blank(),d);last=JSON.stringify(doc);sel=null;selE=null;syncBar();save();render();panel();palette();fit();if(note)msg(note)}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,last);const d=new Date();msg('Saved in this browser at '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'.')}catch(e){msg('This browser did not let the page save. Export a design file to keep your work.')}},400)}
+function syncBar(){$('#dztitle').value=doc.title||'';$('#dzrun').value=doc.run||'any'}
+function ubtn(){$('#dzundo').disabled=!UNDO.length;$('#dzredo').disabled=!REDO.length;$('#dzdel').disabled=!(sel||selE)}
+
+/* ---------------------------------------------------------------- knowledge */
+function verdict(a,b){const A=byId(a),B=byId(b);if(!A||!B)return{k:'none'};const ca=A.cid,cb=B.cid;
+  if(!CAT[ca]||!CAT[cb])return{k:'free'};
+  const f=CONN[ca+'>'+cb],r=CONN[cb+'>'+ca],av=AVOID[ca+'>'+cb];
+  if(f)return{k:f.k==='ctl'?'ctl':'ok',e:f,av:av||null};
+  if(av)return{k:av.lvl==='avoid'?'bad':'caution',av,rev:r||null};
+  if(r)return{k:'rev',e:r};
+  return{k:'none',route:route(ca,cb)}}
+function route(ca,cb){if(ca===cb)return null;const prev={[ca]:null},q=[ca];
+  while(q.length){const x=q.shift();if(x===cb)break;D.conn.forEach(e=>{if(e.k==='data'&&e.a===x&&!(e.b in prev)){prev[e.b]=x;q.push(e.b)}})}
+  if(!(cb in prev))return null;const p=[];let x=prev[cb];while(x&&x!==ca){p.unshift(x);x=prev[x]}return p.length&&p.length<=3?p:null}
+function runs(cid){return (CAT[cid]&&CAT[cid].run)||{runs:'any'}}
+function runIssue(n){const R=runs(n.cid);if(!R||R.runs==='any'||doc.run==='any')return null;
+  if((doc.run==='self'||doc.run==='country')&&R.runs==='cloud')return{lvl:'warn',t:'Managed cloud only',d:(R.alt?'Self-managed route: '+R.alt+'. ':'')+'This block is offered as a managed service only, so it does not run where this design runs.'};
+  if(doc.run==='cloud'&&R.runs==='self')return{lvl:'info',t:'Software you run',d:'Not offered as a managed service: in a cloud design you run it yourself, in your own cloud account.'};
+  return null}
+function depList(cid){return(D.deps[cid]||[]).map(d=>{const alts=d[0].split('|');return{alts,lvl:d[1],why:d[2],on:alts.map(onCanvas).find(Boolean)}})}
+
+/* ---------------------------------------------------------------- adding */
+function sizeFor(cid){return cid==='note'?[180,92]:[NW,NH]}
+function rowY(l){const i=LORDER.indexOf(l);return 40+(i<0?LORDER.length:i)*112}
+function hits(x,y,w,h,skip){return doc.nodes.some(n=>n!==skip&&x<n.x+n.w+14&&x+w+14>n.x&&y<n.y+n.h+14&&y+h+14>n.y)}
+function freeAt(x,y,w,h){for(let i=0;i<60;i++){const dx=(i%6)*(w+24),dy=Math.floor(i/6)*(h+26);if(!hits(x+dx,y+dy,w,h))return[x+dx,y+dy]}return[x,y]}
+function centre(){const r=svg.getBoundingClientRect();return[(r.width/2-view.x)/view.k,(r.height/2-view.y)/view.k]}
+function mk(cid,o){o=o||{};const c=CAT[cid],[w,h]=sizeFor(cid);
+  const n={id:nid(),cid,t:o.t||(c?c.t:cid==='note'?'Note':'Your own part'),s:o.s!=null?o.s:(c?c.s:''),l:c?c.l:(cid==='note'?'note':'x'),x:0,y:0,w,h,later:false,note:''};
+  let x,y;if(o.at){[x,y]=o.at}else if(doc.lanes&&c){y=rowY(c.l);const row=doc.nodes.filter(m=>Math.abs(m.y-y)<60);x=row.length?Math.max(...row.map(m=>m.x+m.w))+(doc.gap||40):180;y+=(112-NH)/2-8}
+  else{const [cx,cy]=o.near||centre();x=cx-w/2;y=cy-h/2}
+  [n.x,n.y]=hits(x,y,w,h)?freeAt(x,y,w,h):[x,y];n.x=Math.round(n.x);n.y=Math.round(n.y);doc.nodes.push(n);return n}
+function addBlock(cid,o){o=o||{};const ex=CAT[cid]&&cid!=='sys'&&cid!=='chan'&&onCanvas(cid);if(ex&&!o.dup){sel=ex.id;selE=null;reveal(ex);commit();msg(CAT[cid].t+' is already on the canvas.');return ex}
+  const n=mk(cid,o);if(o.select!==false){sel=n.id;selE=null}hideEmpty();if(o.commit!==false){commit();reveal(n)}return n}
+function connected(a,b){return doc.edges.find(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a))}
+function addEdge(a,b,o){o=o||{};if(a===b)return null;const ex=connected(a,b);if(ex)return ex;const v=verdict(a,b);
+  const e={id:eid(),a,b,k:o.k||(v.k==='ctl'?'ctl':'data'),l:o.l!=null?o.l:(v.e&&v.e.uses.length?v.e.uses[0][3]:''),later:false};doc.edges.push(e);return e}
+function tryConnect(a,b){if(!a||!b||a===b)return;const ex=connected(a,b);if(ex){selE=ex.id;sel=null;commit();msg('These two are already connected.');return}
+  let v=verdict(a,b);if(v.k==='rev'){[a,b]=[b,a];v=verdict(a,b);msg('Drawn in the direction the data flows in the use cases.')}
+  const e=addEdge(a,b);selE=e.id;sel=null;tab='guide';showTab('guide');commit();
+  if(v.k==='bad')msg('This is a connection to avoid. The guide shows why and the route to use instead.')}
+function useRoute(e,p){const A=byId(e.a),B=byId(e.b);doc.edges=doc.edges.filter(x=>x.id!==e.id);const chain=[A];
+  p.forEach((c,i)=>{let n=c!=='sys'&&c!=='chan'?onCanvas(c):null;if(!n){const t=(i+1)/(p.length+1);n=mk(c,{near:[A.x+A.w/2+(B.x-A.x)*t,A.y+A.h/2+(B.y-A.y)*t+60]})}chain.push(n)});chain.push(B);
+  for(let i=0;i<chain.length-1;i++)addEdge(chain[i].id,chain[i+1].id);selE=null;sel=null;commit();msg('Route added: '+chain.map(n=>n.t).join(' to ')+'.')}
+function delSel(){if(selE){doc.edges=doc.edges.filter(e=>e.id!==selE);selE=null;commit();return}
+  if(sel){doc.nodes=doc.nodes.filter(n=>n.id!==sel);doc.edges=doc.edges.filter(e=>e.a!==sel&&e.b!==sel);sel=null;commit()}}
+
+/* ---------------------------------------------------------------- arrange */
+function arrange(gap){gap=gap||doc.gap||40;doc.gap=gap;const rows={};doc.nodes.forEach(n=>{const l=LORDER.includes(n.l)?n.l:'z';(rows[l]=rows[l]||[]).push(n)});
+  const order=LORDER.filter(l=>rows[l]);let y=40;doc.rows={};
+  order.forEach(l=>{const r=rows[l].sort((a,b)=>a.x-b.x);let x=180;doc.rows[l]=y;r.forEach(n=>{n.x=x;n.y=y+(112-NH)/2-8;x+=n.w+gap});y+=112});
+  if(rows.z){let x=180;rows.z.forEach(n=>{n.x=x;n.y=y+10;x+=n.w+gap})}
+  doc.lanes=true}
+
+/* ---------------------------------------------------------------- drawing */
+function lines(t,max){const w=String(t||'').split(/\s+/),out=[];let a='';w.forEach(x=>{if((a+' '+x).trim().length>max&&a){out.push(a);a=x}else a=(a+' '+x).trim()});if(a)out.push(a);return out}
+function pills(n){const out=[];if(n.later)out.push(['later','#6f6f6f','#f4f4f4']);const ri=runIssue(n);if(ri&&ri.lvl==='warn')out.push(['cloud only','#8e6a00','#fcf4d6']);
+  if(CAT[n.cid]&&CAT[n.cid].hero)out.push(['hero','#0043ce','#edf5ff']);return out}
+function nodeSVG(n,live){const c=n.l==='note'?'#f1c21b':LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
+  const cls=['dzn',n.l==='note'?'note':'',gen?'gen':'',n.later?'later':'',live&&sel===n.id?'sel':'',live&&connFrom===n.id?'src':''].join(' ');
+  const fill=n.l==='note'?'#fddc69':gen?'#fcfcfc':'#ffffff';
+  let s=`<g class="${cls}" data-n="${n.id}" style="--c:${c}" tabindex="0" role="button" aria-label="${esc(n.t)}">`;
+  s+=`<rect class="nb" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${n.l==='note'?'none':c}" stroke-width="1.5"${gen||n.later?' stroke-dasharray="6 4"':''}/>`;
+  if(n.l!=='note')s+=`<rect class="ns" x="${n.x}" y="${n.y}" width="4" height="${n.h}" fill="${c}"/>`;
+  const tl=lines(n.t,n.l==='note'?22:24).slice(0,n.l==='note'?4:2),sl=n.l==='note'?[]:lines(n.s,32).slice(0,1);
+  const lh=15,total=tl.length*lh+(sl.length?13:0),y0=n.y+n.h/2-total/2+11;
+  s+=`<text class="nt" font-size="13.5" font-weight="600" fill="#161616">${tl.map((l,i)=>`<tspan x="${n.x+14}" y="${(y0+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text>`;
+  if(sl.length)s+=`<text class="nsub" x="${n.x+14}" y="${(y0+tl.length*lh+1).toFixed(1)}" font-size="11" fill="#525252">${esc(sl[0])}</text>`;
+  let px=n.x+n.w-6;pills(n).forEach(p=>{const w=p[0].length*5.4+10;px-=w;s+=`<rect x="${px}" y="${n.y-8}" width="${w}" height="15" rx="7.5" fill="${p[2]}" stroke="${p[1]}" stroke-width=".6"/><text class="pill" x="${px+w/2}" y="${n.y+2.5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${p[1]}">${esc(p[0])}</text>`;px-=4});
+  if(live)s+=`<circle class="hd" data-h="${n.id}" cx="${n.x+n.w}" cy="${n.y+n.h/2}" r="6"/>`;
+  return s+'</g>'}
+function clip(n,tx,ty){const cx=n.x+n.w/2,cy=n.y+n.h/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[cx,cy];const sx=dx?(n.w/2)/Math.abs(dx):1e9,sy=dy?(n.h/2)/Math.abs(dy):1e9,s=Math.min(sx,sy);return[cx+dx*s,cy+dy*s]}
+function edgeKind(e){const v=verdict(e.a,e.b);return v.k==='bad'?'bad':e.k}
+function edgeSVG(e,live){const A=byId(e.a),B=byId(e.b);if(!A||!B)return '';const k=edgeKind(e),col=k==='bad'?BAD:k==='ctl'?CTL:ROUTE,da=k==='bad'?' stroke-dasharray="2 4"':k==='ctl'?' stroke-dasharray="6 4"':'';
+  const [x1,y1]=clip(A,B.x+B.w/2,B.y+B.h/2),[x2,y2]=clip(B,A.x+A.w/2,A.y+A.h/2);
+  let s=`<g class="dze ${k}${e.later?' later':''}${live&&selE===e.id?' sel':''}" data-e="${e.id}">`;
+  if(live)s+=`<line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  s+=`<line class="ln" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="2" fill="none"${da}${e.later?' opacity=".45"':''} marker-end="url(#mk-${k})"/>`;
+  if(e.l){const mx=(x1+x2)/2,my=(y1+y2)/2,w=e.l.length*5.7+10;s+=`<rect class="elb" x="${(mx-w/2).toFixed(1)}" y="${(my-9).toFixed(1)}" width="${w.toFixed(1)}" height="16" fill="#fff" opacity=".92"/><text class="el" x="${mx.toFixed(1)}" y="${(my+3).toFixed(1)}" text-anchor="middle" font-size="11" fill="#161616">${esc(e.l)}</text>`}
+  return s+'</g>'}
+function markers(){return [['data',ROUTE],['ctl',CTL],['bad',BAD]].map(([k,c])=>`<marker id="mk-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}
+function bandsSVG(){if(!doc.lanes||!doc.rows||!doc.nodes.length)return '';const x1=Math.max(...doc.nodes.map(n=>n.x+n.w))+40;let s='';
+  Object.entries(doc.rows).forEach(([l,y])=>{if(!doc.nodes.some(n=>n.l===l))return;s+=`<rect class="dzbandr" x="0" y="${y-14}" width="${x1}" height="100" fill="#f2f5fa"/><rect x="0" y="${y-14}" width="4" height="100" fill="${LCOL[l]}"/><text class="dzbandt" x="16" y="${y+38}" font-size="12" font-weight="600" fill="#393939">${esc((LNAME[l]||'').split(':')[0].replace('Customers, partners and staff','People and channels').replace('Customer systems of record','Their systems'))}</text>`});return s}
+function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bandsSVG();$('#dzedges').innerHTML=doc.edges.map(e=>edgeSVG(e,true)).join('');
+  $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0}
+function hideEmpty(){$('#dzempty').hidden=true}
+function setView(v){view=v;cam.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`)}
+function bbox(){if(!doc.nodes.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;doc.nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y-12);x1=Math.max(x1,n.x+n.w);y1=Math.max(y1,n.y+n.h)});
+  if(doc.lanes&&doc.rows){x0=Math.min(x0,0);Object.values(doc.rows).forEach(y=>{y0=Math.min(y0,y-14)})}return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
+function fit(){const b=bbox(),r=svg.getBoundingClientRect();if(!b||!r.width){setView({x:40,y:30,k:.8});return}const k=Math.min(1.2,Math.max(.2,Math.min((r.width-60)/b.w,(r.height-90)/b.h)));
+  setView({x:(r.width-b.w*k)/2-b.x*k,y:Math.max(20,(r.height-40-b.h*k)/2)-b.y*k,k})}
+function reveal(n){const r=svg.getBoundingClientRect(),sx=(n.x+n.w/2)*view.k+view.x,sy=(n.y+n.h/2)*view.k+view.y;if(sx<40||sy<40||sx>r.width-40||sy>r.height-60)setView({x:r.width/2-(n.x+n.w/2)*view.k,y:r.height/2-(n.y+n.h/2)*view.k,k:view.k})}
+function zoomAt(f,cx,cy){const k=Math.min(2.5,Math.max(.15,view.k*f)),r=svg.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}setView({x:cx-(cx-view.x)*k/view.k,y:cy-(cy-view.y)*k/view.k,k})}
+function world(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left-view.x)/view.k,(e.clientY-r.top-view.y)/view.k]}
+
+/* ---------------------------------------------------------------- pointer */
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const h=e.target.closest('.hd'),g=e.target.closest('.dzn'),ed=e.target.closest('.dze');const [wx,wy]=world(e);
+  if(h){drag={t:'link',from:h.dataset.h,sx:wx,sy:wy};svg.setPointerCapture(e.pointerId);return}
+  if(g){const id=g.dataset.n;if(connectMode){if(!connFrom){connFrom=id;render();msg('Now select the block the data goes to.')}else{const a=connFrom;connFrom=null;tryConnect(a,id)}return}
+    sel=id;selE=null;const n=byId(id);drag={t:'move',id,dx:wx-n.x,dy:wy-n.y,moved:false};svg.setPointerCapture(e.pointerId);render();panel();return}
+  if(ed){selE=ed.dataset.e;sel=null;render();panel();return}
+  if(connFrom){connFrom=null}
+  sel=null;selE=null;drag={t:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};svg.classList.add('panning');svg.setPointerCapture(e.pointerId);render();panel()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const [wx,wy]=world(e);
+  if(drag.t==='pan'){setView({x:drag.vx+e.clientX-drag.sx,y:drag.vy+e.clientY-drag.sy,k:view.k});return}
+  if(drag.t==='move'){const n=byId(drag.id);n.x=Math.round((wx-drag.dx)/4)*4;n.y=Math.round((wy-drag.dy)/4)*4;drag.moved=true;
+    $('#dzedges').innerHTML=doc.edges.map(x=>edgeSVG(x,true)).join('');const g=$(`.dzn[data-n="${n.id}"]`);if(g)g.outerHTML=nodeSVG(n,true);if(doc.lanes)$('#dzbands').innerHTML=bandsSVG();return}
+  if(drag.t==='link'){const A=byId(drag.from);$('#dzover').innerHTML=`<line class="dzrubber" x1="${A.x+A.w}" y1="${A.y+A.h/2}" x2="${wx}" y2="${wy}"/>`}});
+function endDrag(e){if(!drag)return;const d=drag;drag=null;svg.classList.remove('panning');$('#dzover').innerHTML='';
+  if(d.t==='move'&&d.moved)commit();
+  if(d.t==='link'){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest('.dzn');if(g&&g.dataset.n!==d.from)tryConnect(d.from,g.dataset.n)}}
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.dzn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=g.dataset.n;selE=null;render();panel();const f=$(`.dzn[data-n="${sel}"]`);if(f)f.focus()}});
+$('#dzcv').addEventListener('dragover',e=>e.preventDefault());
+$('#dzcv').addEventListener('drop',e=>{e.preventDefault();const cid=e.dataTransfer.getData('text/plain');if(!cid)return;const [x,y]=world(e),[w,h]=sizeFor(cid);addBlock(cid,{at:[x-w/2,y-h/2]})});
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}
+  else if((e.key==='Delete'||e.key==='Backspace')&&(sel||selE)){e.preventDefault();delSel()}
+  else if(e.key==='Escape'){if(!$('#dzdlg').hidden)closeDlg();else{connFrom=null;if(connectMode)toggleConnect();render()}}});
+
+/* ---------------------------------------------------------------- palette */
+function palette(){const q=($('#dzq').value||'').trim().toLowerCase();let h='';
+  const match=c=>!q||(c.t+' '+c.s+' '+c.d).toLowerCase().includes(q);
+  const groups=[['Their world',['chan','sys'],'ch'],...D.ibm.map(l=>[LNAME[l],D.cat.filter(c=>c.l===l).map(c=>c.id),l])];
+  groups.forEach(([name,ids,l])=>{const items=ids.map(i=>CAT[i]).filter(match);if(!items.length)return;
+    h+=`<p class="dzgh" style="--c:${LCOL[l]}"><i></i>${esc(name.split(':')[0])}</p>`;
+    h+=items.map(c=>`<button type="button" class="dzpi${onCanvas(c.id)&&c.id!=='sys'&&c.id!=='chan'?' on':''}${c.hero?' hh':''}" draggable="true" data-cid="${c.id}" style="--c:${LCOL[c.l]}" title="${esc(c.d)}"><span class="sw"></span><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span></button>`).join('')});
+  const sh=[['box','Your own part','any system or service not listed'],['note','Note','a sticky note for the room']].filter(x=>!q||x.join(' ').toLowerCase().includes(q));
+  if(sh.length)h+=`<p class="dzgh" style="--c:#525252"><i></i>Shapes</p>`+sh.map(x=>`<button type="button" class="dzpi" draggable="true" data-cid="${x[0]}" style="--c:${x[0]==='note'?'#f1c21b':'#525252'}"><span class="sw"></span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('');
+  $('#dzlist').innerHTML=h||'<p class="dzgh">No block matches</p>'}
+$('#dzlist').addEventListener('click',e=>{const b=e.target.closest('.dzpi');if(b)addBlock(b.dataset.cid)});
+$('#dzlist').addEventListener('dragstart',e=>{const b=e.target.closest('.dzpi');if(b){e.dataTransfer.setData('text/plain',b.dataset.cid);e.dataTransfer.effectAllowed='copy'}});
+$('#dzq').addEventListener('input',palette);
+
+/* ---------------------------------------------------------------- guide */
+function showTab(t){tab=t;['guide','review'].forEach(x=>{$('#tab-'+x).setAttribute('aria-selected',String(x===t));$('#pan-'+x).hidden=x!==t});panel()}
+function panel(){ubtn();if(tab==='guide')$('#pan-guide').innerHTML=guide();else $('#pan-review').innerHTML=reviewHTML()}
+const seg=(act,v,opts)=>`<div class="dzseg" role="group">${opts.map(([k,t])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`;
+function runHTML(n){const R=runs(n.cid);if(!R||R.runs==='any')return '';const cl=R.runs!=='self',sm=R.runs!=='cloud',ri=runIssue(n);
+  return `<h4>Where it runs</h4><div class="dzrun"><span class="tag ${cl?'green':'gray'}">${cl?'✓':'✗'} Managed cloud</span><span class="tag ${sm?'green':'gray'}">${sm?'✓':'✗'} Self-managed</span></div><p>${esc(R.text)}</p>
+  ${R.src.map(s=>`<p class="k"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></p>`).join('')}
+  ${ri?`<div class="dzverdict ${ri.lvl==='warn'?'bad':'caution'}"><b>${esc(ri.t)} · this design runs ${esc(RUNTXT[doc.run].toLowerCase())}</b>${esc(ri.d)}</div>`:''}`}
+function neigh(cid){const out=[];D.conn.forEach(e=>{if(e.a===cid)out.push({o:e.b,dir:'to',e});else if(e.b===cid)out.push({o:e.a,dir:'from',e})});return out.sort((x,y)=>y.e.uses.length-x.e.uses.length)}
+function guideNode(n){const c=CAT[n.cid];let h='';
+  if(!c){return `<p class="k">${n.l==='note'?'Note':'Your own part'}</p><label class="k" for="gt">Title</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}">
+    ${n.l==='note'?'':`<label class="k" for="gs">Subtitle</label><input type="text" id="gs" data-f="s" value="${esc(n.s)}">`}
+    <h4>Notes</h4><textarea rows="4" data-f="note" placeholder="Why it is here, who owns it">${esc(n.note)}</textarea>
+    <div class="dzlinks"><button type="button" class="bx ghost sm" data-act="del">Remove from the design</button></div>`}
+  const gen=n.cid==='sys'||n.cid==='chan';
+  h+=`<p class="k">${esc(LNAME[c.l]||'')}${c.hero?' · IBM hero product':''}</p><h3>${esc(n.t)}</h3><p class="k">${esc(n.s)}</p>`;
+  if(gen)h+=`<label class="k" for="gt">Name</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}"><label class="k" for="gs">What it is</label><input type="text" id="gs" data-f="s" value="${esc(n.s)}">`;
+  h+=`<p>${esc(c.d)}</p>${seg('later',n.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
+  if(!gen){h+=`<div class="dzlinks"><a class="bx tertiary sm" href="index.html#deep-${c.id}">Deep dive on the whiteboard</a>${c.prod.map(([p,nm])=>`<a class="bx tertiary sm" href="products.html#${p}">Product architecture: ${esc(nm)}</a>`).join('')}</div>`;
+    h+=`<p class="k"><a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p>`}
+  h+=runHTML(n);
+  const L=depList(c.id);if(L.length){h+='<h4>What it relies on</h4><ul>'+L.map(d=>`<li class="dzrow"><span class="dzlvl ${d.on?'ok':d.lvl}"></span><span class="t"><b>${esc(d.alts.map(a=>CAT[a].t).join(' or '))}</b> <span class="tag ${d.lvl==='need'?'red':'warm'}">${d.lvl==='need'?'needed':'usually added'}</span><small>${esc(d.why)}</small></span>${d.on?'':`<button type="button" class="bx tertiary sm" data-act="adddep" data-cid="${d.alts[0]}">Add</button>`}</li>`).join('')+'</ul>'}
+  const N=neigh(c.id).filter(x=>x.o!==c.id);
+  if(N.length){h+=`<h4>Connections the use cases make</h4><ul>`+N.slice(0,14).map(x=>{const on=x.o!=='sys'&&x.o!=='chan'?onCanvas(x.o):null,done=on&&connected(n.id,on.id);
+    return `<li class="dzrow"><span class="dzlvl ${done?'ok':x.e.k==='ctl'?'info':''}"></span><span class="t"><b>${x.dir==='to'?'To':'From'} ${esc(CAT[x.o].t)}</b> ${x.e.k==='ctl'?'<span class="tag purple">control</span>':''}<small>${esc(x.e.uses[0][3])} · ${x.e.uses.length} use case${x.e.uses.length>1?'s':''}</small></span>${done?'':`<button type="button" class="bx tertiary sm" data-act="addnb" data-cid="${x.o}" data-dir="${x.dir}">${on?'Connect':'Add'}</button>`}</li>`}).join('')+'</ul>'}
+  h+=`<h4>Notes</h4><textarea rows="3" data-f="note" placeholder="Decisions, owners, open questions">${esc(n.note)}</textarea>`;
+  return h}
+function usesHTML(e){return e.uses.slice(0,6).map(u=>`<div class="dzuse"><span class="who">${esc(u[2])}</span><br><a href="index.html#uc-${esc(u[0])}"><b>${esc(u[1])}</b></a><br><span class="lab">${esc(u[3])}</span><br>${esc(u[4])}</div>`).join('')+(e.uses.length>6?`<p class="k">and ${e.uses.length-6} more use cases</p>`:'')}
+function guideEdge(e){const A=byId(e.a),B=byId(e.b),v=verdict(e.a,e.b);let h=`<p class="k">Connection</p><h3>${esc(A.t)} <span aria-hidden="true">&rarr;</span><span class="sr"> to </span> ${esc(B.t)}</h3>`;
+  if(v.k==='ok'||v.k==='ctl')h+=`<div class="dzverdict ${v.k}"><b>${v.k==='ctl'?'A control link the use cases draw':'A data flow the use cases rely on'}</b>Used in ${v.e.uses.length} use case${v.e.uses.length>1?'s':''} on the whiteboard.</div>`;
+  if(v.av)h+=`<div class="dzverdict ${v.av.lvl==='avoid'&&!v.e?'bad':'caution'}"><b>${v.av.lvl==='avoid'&&!v.e?'A connection to avoid':'Check this connection'}</b>${esc(v.av.why)}</div>`+(v.av.route.length?`<p class="dzroute">Instead: ${esc([A.t,...v.av.route.map(r=>CAT[r].t),B.t].join(' → '))}</p><button type="button" class="bx primary sm" data-act="route" data-r="${v.av.route.join(',')}">Use this route instead</button>`:'')+(v.av.inst?`<p class="dzroute">Instead: ${esc(v.av.inst[2])} → ${esc(CAT[v.av.inst[1]].t)}</p><button type="button" class="bx primary sm" data-act="inst">Draw that instead</button>`:'');
+  if(v.k==='rev')h+=`<div class="dzverdict caution"><b>The use cases run this the other way</b>In the use cases the data flows from ${esc(B.t)} to ${esc(A.t)}.</div><button type="button" class="bx primary sm" data-act="rev">Reverse the direction</button>`;
+  if(v.k==='none')h+=`<div class="dzverdict"><b>Not in any use case on the whiteboard</b>${v.route?'The use cases reach it through '+esc(v.route.map(r=>CAT[r].t).join(', then '))+'.':'Say in the label what it carries, and confirm it in discovery.'}</div>`+(v.route?`<button type="button" class="bx tertiary sm" data-act="route" data-r="${v.route.join(',')}">Use that route</button>`:'');
+  if(v.k==='free')h+=`<div class="dzverdict"><b>Your own connection</b>Say in the label what it carries.</div>`;
+  h+=`<h4>Label</h4><input type="text" data-ef="l" value="${esc(e.l)}" maxlength="40" placeholder="What it carries">`;
+  h+=`<h4>Kind</h4>${seg('ekind',e.k,[['data','Data flow'],['ctl','Control link']])}${seg('elater',e.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
+  h+=`<div class="dzlinks"><button type="button" class="bx ghost sm" data-act="rev">Reverse</button><button type="button" class="bx ghost sm" data-act="del">Delete</button></div>`;
+  const ue=v.e||(v.rev);if(ue&&ue.uses){h+=`<h4>What it carries in the use cases</h4>${usesHTML(ue)}`}
+  return h}
+function guide(){if(selE){const e=doc.edges.find(x=>x.id===selE);if(e)return guideEdge(e)}if(sel){const n=byId(sel);if(n)return guideNode(n)}
+  const nb=doc.nodes.filter(n=>CAT[n.cid]&&D.ibm.includes(CAT[n.cid].l)).length,F=review(),w=F.filter(f=>f.l==='warn').length;
+  return `<p class="k">Design overview</p><h3>${esc(doc.title||'Untitled design')}</h3><p>${doc.nodes.length} parts, ${nb} IBM building blocks, ${doc.edges.length} connections. Runs: ${esc(RUNTXT[doc.run])}.${F.length?` The review has ${w?w+' warning'+(w>1?'s':'')+' and ':''}${F.length-w} suggestion${F.length-w===1?'':'s'}.`:''}</p>
+  ${F.length?`<button type="button" class="bx tertiary sm" data-act="goreview">Open the review</button>`:''}
+  <h4>How it works</h4><ul class="dzhow">
+  <li class="dzrow"><span class="t">Add a block from the list on the left, or drag it onto the canvas. The guide shows what it does, what it relies on, where it runs and how the use cases connect it.</span></li>
+  <li class="dzrow"><span class="t">Drag from the round handle on a block's right edge to another block, or use <b>Connect</b>. Every connection is checked against the ${D.conn.length} connections the use cases make.</span></li>
+  <li class="dzrow"><span class="t">Pick <b>Where it runs</b>. Blocks that are managed cloud only are marked, with the self-managed route.</span></li>
+  <li class="dzrow"><span class="t"><b>Start from a customer</b> loads a customer profile's architecture or one of its use cases, already connected.</span></li></ul>
+  <h4>Design notes</h4><textarea rows="4" data-f="dnote" placeholder="Scope, constraints, who was in the room">${esc(doc.note)}</textarea>`}
+$('#pan-guide').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  const n=sel&&byId(sel),ed=selE&&doc.edges.find(x=>x.id===selE);
+  if(a==='later'&&n){n.later=b.dataset.v==='later';commit()}
+  else if(a==='del')delSel();
+  else if(a==='adddep'&&n){const m=addBlock(b.dataset.cid,{select:false,commit:false,near:[n.x+n.w+160,n.y+n.h/2]});const v=verdict(n.id,m.id),r=verdict(m.id,n.id);if(v.e)addEdge(n.id,m.id);else if(r.e)addEdge(m.id,n.id);commit()}
+  else if(a==='addnb'&&n){const cid=b.dataset.cid;let m=cid!=='sys'&&cid!=='chan'?onCanvas(cid):null;if(!m)m=mk(cid,{near:[n.x+n.w/2+(b.dataset.dir==='to'?230:-230),n.y+n.h/2+40]});
+    if(b.dataset.dir==='to')addEdge(n.id,m.id);else addEdge(m.id,n.id);commit()}
+  else if(a==='route'&&ed)useRoute(ed,b.dataset.r.split(','));
+  else if(a==='inst'&&ed){const v=verdict(ed.a,ed.b),I=v.av.inst,B=byId(ed.b),A=byId(ed.a);doc.edges=doc.edges.filter(x=>x.id!==ed.id);selE=null;
+    const pick=(cid,near,nm)=>(cid==='sys'||cid==='chan')?(doc.nodes.find(n=>n.cid===cid&&n.t===nm)||mk(cid,{t:nm,s:I[3],near})):(onCanvas(cid)||mk(cid,{near}));
+    const x=pick(I[0],[A.x+A.w/2,A.y+A.h/2+140],I[2]),y=pick(I[1],[B.x+B.w/2,B.y+B.h/2],I[2]);addEdge(x.id,y.id);commit();msg('Drawn: '+x.t+' to '+y.t+'.')}
+  else if(a==='rev'&&ed){[ed.a,ed.b]=[ed.b,ed.a];commit()}
+  else if(a==='ekind'&&ed){ed.k=b.dataset.v;commit()}
+  else if(a==='elater'&&ed){ed.later=b.dataset.v==='later';commit()}
+  else if(a==='goreview')showTab('review')});
+$('#pan-guide').addEventListener('input',e=>{const f=e.target.dataset.f,ef=e.target.dataset.ef;
+  if(f==='dnote'){doc.note=e.target.value;quiet();return}
+  const n=sel&&byId(sel);if(f&&n){n[f]=e.target.value;quiet();if(f!=='note'){const g=$(`.dzn[data-n="${n.id}"]`);if(g)g.outerHTML=nodeSVG(n,true)}return}
+  const ed=selE&&doc.edges.find(x=>x.id===selE);if(ef&&ed){ed[ef]=e.target.value;quiet();$('#dzedges').innerHTML=doc.edges.map(x=>edgeSVG(x,true)).join('')}});
+let qT=0;function quiet(){clearTimeout(qT);qT=setTimeout(()=>{const s=JSON.stringify(doc);if(s!==last){UNDO.push(last);REDO=[];last=s;save();ubtn()}},600)}
+
+/* ---------------------------------------------------------------- review */
+function review(){const F=[],has=cid=>!!onCanvas(cid),ibm=doc.nodes.filter(isIBM),T=c=>CAT[c].t;
+  if(!doc.nodes.length)return F;
+  // what each block relies on
+  doc.nodes.forEach(n=>{depList(n.cid).forEach(d=>{if(d.on)return;if(d.lvl==='need')F.push({l:'warn',t:`${n.t} needs ${d.alts.map(T).join(' or ')}`,d:d.why,sel:n.id,add:d.alts[0]})})});
+  // connections to avoid
+  doc.edges.forEach(e=>{const v=verdict(e.a,e.b);if(v.k==='bad')F.push({l:'warn',t:`Avoid ${byId(e.a).t} to ${byId(e.b).t}`,d:v.av.why,selE:e.id})});
+  // where it runs
+  doc.nodes.forEach(n=>{const ri=runIssue(n);if(ri)F.push({l:ri.lvl==='warn'?'warn':'info',t:`${n.t}: ${ri.t.toLowerCase()}`,d:ri.d,sel:n.id})});
+  if((doc.run==='self'||doc.run==='country')&&ibm.length&&!has('pl_ocp'))F.push({l:'warn',t:'Nothing to run it on',d:'A self-managed or in-country design runs the IBM software on Red Hat OpenShift, the same way on premises, at the edge and in a cloud region.',add:'pl_ocp'});
+  if(doc.run==='country'&&ibm.length&&!has('pl_sov'))F.push({l:'info',t:'In-country control',d:'IBM Sovereign Core adds a customer-operated control plane, in-boundary identity and encryption, and continuous compliance evidence.',add:'pl_sov'});
+  if(doc.run==='any'&&ibm.length>=4)F.push({l:'info',t:'Where will it run?',d:'Pick managed cloud, self-managed or in-country above the canvas. It decides which blocks need a self-managed route.'});
+  // supporting services
+  if(ibm.length>=5&&!['op_apptio','op_cloud','op_kube'].some(has))F.push({l:'info',t:'No cost visibility',d:'Apptio, Cloudability and Kubecost give every workload an owner and a cost, in the cloud, on Kubernetes or on premises.',add:'op_kube'});
+  if(ibm.some(n=>['da_wxd','mx_manage','da_cc','da_mdm'].includes(n.cid))&&doc.run!=='cloud'&&!has('pl_fusion'))F.push({l:'info',t:'Backup and recovery',d:'IBM Fusion backs up the data services and Maximo history and recovers them in another site.',add:'pl_fusion'});
+  if(doc.nodes.some(n=>n.cid==='chan')&&ibm.length&&!has('pl_id'))F.push({l:'info',t:'Who signs in?',d:'IBM Verify signs in customers, partners and staff, with consent, and agents act with the signed-in person\'s rights.',add:'pl_id'});
+  if(ibm.length>=3&&!doc.nodes.some(n=>n.cid==='chan'))F.push({l:'info',t:'Who is it for?',d:'Every use case starts or ends with customers, partners, authorities or staff. Add them, so the design is for people, not for the platform.',add:'chan'});
+  // unconnected
+  const lone=ibm.filter(n=>!doc.edges.some(e=>e.a===n.id||e.b===n.id));if(lone.length&&doc.nodes.length>1)F.push({l:'info',t:`${lone.length} block${lone.length>1?'s':''} not connected`,d:lone.map(n=>n.t).join(', ')+'. Every block on the board should carry data or support a block that does.',sel:lone[0].id});
+  // connections no use case makes
+  const unk=doc.edges.filter(e=>verdict(e.a,e.b).k==='none');if(unk.length)F.push({l:'info',t:`${unk.length} connection${unk.length>1?'s':''} not in any use case`,d:'Say in the label what each carries, and confirm it in discovery.',selE:unk[0].id});
+  // hero products
+  const miss=D.heroes.filter(h=>!has(h));if(ibm.length>=5&&miss.length)F.push({l:'info',t:`${miss.length} hero product${miss.length>1?'s':''} not used yet`,d:miss.map(T).join(', ')+'. Each appears in every customer architecture on the whiteboard.',heroes:true});
+  return F}
+function badge(){const F=review(),w=F.filter(f=>f.l==='warn').length,b=$('#dzbadge');b.textContent=w?String(w):F.length?String(F.length):'';b.classList.toggle('info',!w)}
+function reviewHTML(){const F=review();if(!doc.nodes.length)return '<p class="k">Design review</p><h3>Nothing to review yet</h3><p>Add blocks and the review checks them as you go: what each relies on, connections to avoid, where it runs, and the supporting services every customer architecture has.</p>';
+  const w=F.filter(f=>f.l==='warn').length;
+  return `<p class="k">Design review</p><h3>${F.length?`${w} warning${w===1?'':'s'}, ${F.length-w} suggestion${F.length-w===1?'':'s'}`:'Nothing to fix'}</h3>
+  ${F.length?'':'<p>Every block has what it relies on, no connection is one to avoid, and every block runs where the design runs.</p>'}
+  <ul>${F.map((f,i)=>`<li class="dzrow"><span class="dzlvl ${f.l}"></span><span class="t"><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span>${f.add?`<button type="button" class="bx tertiary sm" data-ri="${i}" data-r="add">Add</button>`:f.heroes?`<button type="button" class="bx tertiary sm" data-ri="${i}" data-r="heroes">Add all</button>`:f.sel||f.selE?`<button type="button" class="bx ghost sm" data-ri="${i}" data-r="show">Show</button>`:''}</li>`).join('')}</ul>`}
+$('#pan-review').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;const f=review()[+b.dataset.ri];if(!f)return;
+  if(b.dataset.r==='add'){const n=addBlock(f.add,{select:false,commit:false});const s=f.sel&&byId(f.sel);if(s){const v=verdict(s.id,n.id),r=verdict(n.id,s.id);if(v.e)addEdge(s.id,n.id);else if(r.e)addEdge(n.id,s.id)}commit()}
+  else if(b.dataset.r==='heroes'){D.heroes.forEach(h=>{if(!onCanvas(h))mk(h,{})});if(doc.lanes)arrange();commit();fit()}
+  else{if(f.selE){selE=f.selE;sel=null}else{sel=f.sel;selE=null}const n=sel&&byId(sel);if(n)reveal(n);render();showTab('guide')}});
+
+/* ---------------------------------------------------------------- start from a customer */
+function openDlg(html){$('#dzdlgb').innerHTML=html;$('#dzdlg').hidden=false;const f=$('#dzdlg button');if(f)f.focus()}
+function closeDlg(){$('#dzdlg').hidden=true}
+$('#dzdlg').addEventListener('click',e=>{if(e.target===$('#dzdlg')||e.target.closest('.mclose'))closeDlg()});
+function chooseCustomer(){openDlg(`<p class="k">Start from a customer</p><h2>Which customer?</h2><p>Each one loads with their own channels and systems, connected the way the whiteboard draws them. You can change everything afterwards.</p><div class="dzst-g">${$('.dzst-g').innerHTML}</div>`)}
+function chooseStart(cid){const c=D.starts.find(x=>x.id===cid);if(!c)return;
+  openDlg(`<p class="k">${esc(c.industry)} · ${esc(c.name)}</p><h2>${esc(c.theme)}</h2><p>Load their whole architecture, or one use case end to end.</p>
+  <ul class="dzucl"><li><button type="button" class="full" data-full="${c.id}"><b>Their full architecture</b>Every block their strategy pillars and use cases rely on, with every connection the use cases make.</button></li>
+  ${c.ucs.map(u=>`<li><button type="button" data-uc="${u.id}"><b>${esc(u.name)}</b>${esc(u.q)}</button></li>`).join('')}</ul>`)}
+$('#dzdlgb').addEventListener('click',e=>{const s=e.target.closest('.dzst-c'),f=e.target.closest('[data-full]'),u=e.target.closest('[data-uc]');
+  if(s)chooseStart(s.dataset.c);else if(f){closeDlg();loadFull(f.dataset.full)}else if(u){closeDlg();loadUc(u.dataset.uc)}});
+$('.dzempty .dzst-g').addEventListener('click',e=>{const s=e.target.closest('.dzst-c');if(s)chooseStart(s.dataset.c)});
+function genName(c,n){if(n.startsWith('sy'))return c.sy[n];if(n.startsWith('ch'))return c.ch[n];return null}
+function build(c,ucs,blocks,title){const d=blank();d.title=title;d.from=c.id;const save=doc;doc=d;const map={};
+  const node=n=>{if(map[n])return map[n];const g=n.startsWith('sy')?'sys':n.startsWith('ch')?'chan':n;const nm=genName(c,n);const m=mk(g,nm?{t:nm[0],s:nm[1],at:[0,0]}:{at:[0,0]});map[n]=m;return m};
+  blocks.forEach(node);
+  ucs.forEach(u=>{u.steps.forEach(s=>node(s.n));u.steps.forEach((s,i)=>{u.p[i].forEach(f=>{const a=node(u.steps[f].n),b=node(s.n);if(a!==b&&!connected(a.id,b.id))addEdge(a.id,b.id,{k:'data',l:ucs.length===1?u.lab[i]:''})})});
+    Object.values(u.ctl).forEach(L=>L.forEach(([a,b,lab])=>{const A=node(a),B=node(b);if(!connected(A.id,B.id))addEdge(A.id,B.id,{k:'ctl',l:ucs.length===1?lab:''})}))});
+  doc.nodes.forEach((n,i)=>{n.x=i*10;n.y=0});arrange(ucs.length===1?150:40);const out=doc;doc=save;return out}
+function loadFull(cid){const c=D.starts.find(x=>x.id===cid);if(!c)return;const blocks=[...new Set([...Object.keys(c.ch),...c.pillars.flatMap(p=>p.n),...Object.keys(c.sy)])];
+  replaceDoc(build(c,c.ucs,blocks,c.name+': full architecture'),`Loaded ${c.name}'s full architecture. Select any block or line to see why it is there.`)}
+function loadUc(id){for(const c of D.starts){const u=c.ucs.find(x=>x.id===id);if(u){replaceDoc(build(c,[u],[],u.name),`Loaded the use case "${u.name}" from ${c.name}.`);return}}}
+
+/* ---------------------------------------------------------------- toolbar */
+function toggleConnect(){connectMode=!connectMode;connFrom=null;$('#dzconn').setAttribute('aria-pressed',String(connectMode));svg.classList.toggle('connecting',connectMode);msg(connectMode?'Connect: select the block the data comes from, then the block it goes to. Esc to stop.':'');render()}
+$('#dzconn').addEventListener('click',toggleConnect);
+$('#dznew').addEventListener('click',()=>{if(doc.nodes.length&&!confirmNew())return;replaceDoc(blank(),'New design. The previous one is one Undo away.')});
+function confirmNew(){return true}
+$('#dzfrom').addEventListener('click',chooseCustomer);
+$('#dzundo').addEventListener('click',undo);$('#dzredo').addEventListener('click',redo);$('#dzdel').addEventListener('click',delSel);
+$('#dzarr').addEventListener('click',()=>{if(!doc.nodes.length)return;arrange();commit();fit()});
+$('#dzzi').addEventListener('click',()=>zoomAt(1.2));$('#dzzo').addEventListener('click',()=>zoomAt(1/1.2));$('#dzfit').addEventListener('click',fit);
+$('#dztitle').addEventListener('input',e=>{doc.title=e.target.value;quiet()});
+$('#dzrun').addEventListener('change',e=>{doc.run=e.target.value;commit()});
+$('#tab-guide').addEventListener('click',()=>showTab('guide'));$('#tab-review').addEventListener('click',()=>showTab('review'));
+$('#dzopen').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.nodes))throw 0;replaceDoc(d,'Opened '+f.name+'.')}catch(x){msg('That file is not a design file from this page.')}});e.target.value=''});
+
+/* ---------------------------------------------------------------- share and export */
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+$('#dzshare').addEventListener('click',()=>{const url=location.href.split('#')[0]+'#d='+b64(JSON.stringify(doc));
+  const done=()=>msg('Link copied. It carries the whole design; nothing is uploaded.');
+  if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>{history.replaceState(null,'',url);msg('The link is in the address bar. Copy it from there.')});else{history.replaceState(null,'',url);msg('The link is in the address bar. Copy it from there.')}});
+$('#dzx').addEventListener('click',()=>{const m=$('#dzxm'),o=m.hidden;m.hidden=!o;$('#dzx').setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',e=>{if(!e.target.closest('.dzexp')){$('#dzxm').hidden=true;$('#dzx').setAttribute('aria-expanded','false')}});
+$('#dzxm').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;$('#dzxm').hidden=true;exportAs(b.dataset.x)});
+const fname=ext=>(doc.title||'design').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,60)+'.'+ext;
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function pictureSVG(){const b=bbox()||{x:0,y:0,w:400,h:200},p=30,W=Math.ceil(b.w+2*p),H=Math.ceil(b.h+2*p+30);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x-p} ${b.y-p-30} ${W} ${H}" width="${W}" height="${H}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif"><defs>${markers()}</defs><rect x="${b.x-p}" y="${b.y-p-30}" width="${W}" height="${H}" fill="#fff"/>`+
+  `<text x="${b.x}" y="${b.y-p+4}" font-size="16" font-weight="600" fill="#161616">${esc(doc.title||'Untitled design')}</text>`+bandsSVG()+doc.edges.map(e=>edgeSVG(e,false)).join('')+doc.nodes.map(n=>nodeSVG(n,false)).join('')+'</svg>'}
+function drawio(){const X=s=>esc(s).replace(/\n/g,'&#xa;');let id=2,map={};const cells=[];
+  doc.nodes.forEach(n=>{map[n.id]='v'+(id++);const c=n.l==='note'?'#f1c21b':LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
+    const st=n.l==='note'?'shape=note;whiteSpace=wrap;html=1;fillColor=#fddc69;strokeColor=none;align=left;spacingLeft=8;':`rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=${c};strokeWidth=2;align=left;spacingLeft=10;${gen||n.later?'dashed=1;':''}`;
+    cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b>'+(n.s?'<br><font color="#525252" style="font-size:10px">'+esc(n.s)+'</font>':''))}" style="${st}" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`)});
+  doc.edges.forEach(e=>{const k=edgeKind(e),c=k==='bad'?BAD:k==='ctl'?CTL:ROUTE;cells.push(`<mxCell id="v${id++}" value="${X(e.l||'')}" style="endArrow=block;html=1;strokeColor=${c};strokeWidth=2;${k!=='data'?'dashed=1;':''}fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="${map[e.a]}" target="${map[e.b]}"><mxGeometry relative="1" as="geometry"/></mxCell>`)});
+  return `<mxfile host="Design your own"><diagram name="${X(doc.title||'Design')}"><mxGraphModel grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`}
+function record(){const L=[],F=review(),T=n=>n.t+(n.later?' (later)':'');
+  L.push('# '+(doc.title||'Untitled design'),'',`Decision record from Design your own, ${new Date().toISOString().slice(0,10)}. Runs: ${RUNTXT[doc.run]}.`,'');
+  if(doc.note)L.push('## Notes','',doc.note,'');
+  L.push('## Building blocks','');
+  [...LORDER,'x','note'].forEach(l=>{const ns=doc.nodes.filter(n=>(n.l===l)||(l==='x'&&!LORDER.includes(n.l)&&n.l!=='note'));if(!ns.length)return;
+    L.push('### '+(l==='x'?'Other parts':l==='note'?'Notes on the board':(LNAME[l]||l)),'');
+    ns.forEach(n=>{const c=CAT[n.cid],R=c&&c.run&&c.run.runs!=='any'?c.run:null;L.push(`- **${T(n)}**${n.s?': '+n.s:''}${R?` (runs: ${R.runs==='both'?'managed cloud or self-managed':R.runs==='cloud'?'managed cloud only':'self-managed'})`:''}${n.note?'. '+n.note:''}`)});L.push('')});
+  L.push('## Connections','');
+  doc.edges.forEach(e=>{const A=byId(e.a),B=byId(e.b),v=verdict(e.a,e.b);const why=v.k==='ok'||v.k==='ctl'?`used in ${v.e.uses.length} use case${v.e.uses.length>1?'s':''}`:v.k==='bad'?'to avoid':v.k==='caution'?'to check':v.k==='rev'?'reversed from the use cases':'not in a use case';
+    L.push(`- ${A.t} → ${B.t}${e.l?': '+e.l:''} (${e.k==='ctl'?'control':'data'}, ${why}${e.later?', later':''})`)});
+  L.push('','## Review','');if(!F.length)L.push('Nothing to fix.');F.forEach(f=>L.push(`- ${f.l==='warn'?'Warning':'Suggestion'}: **${f.t}**. ${f.d}`));
+  const src=[];doc.nodes.forEach(n=>{const c=CAT[n.cid];if(c&&c.src.length&&!src.some(s=>s[1]===c.src[1]))src.push(c.src)});
+  if(src.length){L.push('','## Sources','');src.forEach(s=>L.push(`- [${s[0]}](${s[1]})`))}
+  L.push('','Not an official IBM publication. Architecture judgement for discussion; confirm product capabilities on IBM documentation.');return L.join('\n')}
+function exportAs(k){if(!doc.nodes.length){msg('Add something to the design first.');return}
+  if(k==='json')download(fname('json'),JSON.stringify(doc,null,1),'application/json');
+  else if(k==='md')download(fname('md'),record(),'text/markdown');
+  else if(k==='drawio')download(fname('drawio'),drawio(),'application/xml');
+  else if(k==='svg')download(fname('svg'),pictureSVG(),'image/svg+xml');
+  else if(k==='png'){const s=pictureSVG(),img=new Image(),m=s.match(/width="(\d+)" height="(\d+)"/);img.onload=()=>{const c=document.createElement('canvas');c.width=+m[1]*2;c.height=+m[2]*2;const x=c.getContext('2d');x.scale(2,2);x.drawImage(img,0,0);c.toBlob(b=>download(fname('png'),b))};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+  msg('Exported.')}
+
+/* ---------------------------------------------------------------- start */
+function fromHash(){const h=location.hash.slice(1);
+  if(h.startsWith('d=')){try{const d=JSON.parse(unb64(h.slice(2)));if(Array.isArray(d.nodes)){replaceDoc(d,'Opened the design from the link.');history.replaceState(null,'',location.pathname);return true}}catch(e){msg('That link does not hold a design.')}}
+  if(h.startsWith('uc=')){loadUc(decodeURIComponent(h.slice(3)));history.replaceState(null,'',location.pathname);return true}
+  if(h.startsWith('c=')){loadFull(decodeURIComponent(h.slice(2)));history.replaceState(null,'',location.pathname);return true}
+  return false}
+palette();
+if(!fromHash()){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(Array.isArray(d.nodes)){doc=Object.assign(blank(),d);last=JSON.stringify(doc);syncBar();if(doc.nodes.length)msg('Your last design, kept in this browser.')}}}catch(e){}
+  render();panel();palette();requestAnimationFrame(fit)}
+window.addEventListener('hashchange',fromHash);
+window.addEventListener('resize',()=>{if(!doc.nodes.length)return});
+})();
