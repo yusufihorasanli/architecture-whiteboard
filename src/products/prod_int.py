@@ -21,6 +21,7 @@ SRC = {
     "cccont": ("IBM Content Cortex containers: operators, Helm charts and AI services (ibm-ecm on GitHub)", "https://ibm-ecm.github.io/ibm-content-cortex-containers/"),
     "ccrel": ("Releases and patches, IBM Content Cortex containers", "https://ibm-ecm.github.io/ibm-content-cortex-containers/releases.html"),
     "ccdocs": ("IBM Content Cortex 26.0.1 containers documentation, IBM Docs", "https://www.ibm.com/docs/SSL4SY_26.0.1/com.ibm.p8.containers.doc/containers.html"),
+    "ccsaas": ("IBM Content Cortex SaaS, product lifecycle, IBM Support", "https://www.ibm.com/support/pages/node/7287508"),
     "ccaws": ("Enable AI automation for your enterprise content with IBM Content Cortex, AWS blog", "https://aws.amazon.com/blogs/ibm-redhat/enable-ai-automation-for-your-enterprise-content-with-ibm-content-cortex/"),
     "dvccmcp": ("Configuring MCP resources for AI agents, IBM Content Cortex documentation", "https://www.ibm.com/docs/en/content-cortex/26.0.1?topic=tasks-configuring-mcp-resources-ai-agents"),
     "cp4ba26": ("Introducing IBM Cloud Pak for Business Automation 26.0 (FileNet Content Manager renamed IBM Content Cortex), IBM Community", "https://community.ibm.com/community/user/blogs/shipra-shaw/2026/06/26/announcement-introducing-ibm-cloud-pak-for-busines"),
@@ -160,6 +161,7 @@ CC = {
     "deploy": [
         D("cx_rosa", "Customer-managed on ROSA", "cust-cloud", "yes", "Reference architecture on AWS.", own("cust", "cust", "cust", "cust", "cust", "rh", "cloud", "cloud"), src=["ccaws"]),
         D("cx_onp", "On premises on OpenShift or Kubernetes", "onprem", "yes", "Customer-managed with Helm and operators.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["cccont", "ccrel"]),
+        D("cx_saas", "IBM Content Cortex SaaS", "saas", "yes", "IBM-run cloud service, generally available since 15 September 2026; support is part of the cloud service.", own("cust", "shared", "ibm", "ibm", "ibm", "ibm", "ibm", "ibm"), src=["ccsaas"]),
     ],
     "traces": [{"id": "cx_t_agent", "n": "An agent finds and redacts a document",
                 "steps": [("cx_u_agent", "An agent asks for the inspection report through the MCP server, signed in as the user."),
@@ -167,7 +169,7 @@ CC = {
                           ("cx_a_sec", "The engine returns only documents the user may see."),
                           ("cx_u_red", "Personal data is redacted in a copy; the record stays intact."),
                           ("cx_a_ret", "Retention and audit apply to the new copy.")]}],
-    "facts": [("Content Cortex", "26.0.1 IF001", "ccrel"), ("Premium GA", "30 September 2026", "ccprem"), ("Content Navigator", "26.0.0", "ccga")],
+    "facts": [("Content Cortex", "26.0.1 IF001", "ccrel"), ("Premium GA", "30 September 2026", "ccprem"), ("Content Navigator", "26.0.0", "ccga"), ("Content Cortex SaaS GA", "15 September 2026", "ccsaas")],
     "notes": ["FileNet Content Manager is renamed IBM Content Cortex in Cloud Pak for Business Automation 26.0."],
     "src": SRC,
 }

@@ -616,7 +616,7 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.35);
 </style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
-<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
@@ -631,7 +631,7 @@ kbd{display:inline-block;padding:1px 7px;border:1px solid rgba(255,255,255,.35);
 <div class="tabbar"><div class="tabs" role="tablist" aria-label="Mode">
 <button type="button" role="tab" class="tab" id="tab-s" aria-selected="true" aria-controls="architecture-board">Whiteboard session</button>
 <button type="button" role="tab" class="tab" id="tab-e" aria-selected="false" aria-controls="architecture-board">Explore the architecture</button></div>
-<div class="tbtns"><button type="button" class="bx primary sm" id="presb">Present to a customer<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button><button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div></div>
+<div class="tbtns"><a class="bx ghost sm" id="dzlink" href="designer.html">Open in the designer</a><button type="button" class="bx primary sm" id="presb">Present to a customer<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button><button type="button" class="bx ghost sm fsb" id="fsb" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button></div></div>
 <div id="architecture-board" role="tabpanel">
 <ol class="progress" id="progress" aria-label="Session stages"></ol>
 <div class="chiprow" id="exrow" hidden>
@@ -734,7 +734,7 @@ function wrapSticky(g,s){const a=g.querySelector('.nt'),b=g.querySelector('.nsub
   setT(b,'');a.dataset.full=l1}
 
 /* ---- customer */
-function setCustomer(k,opts={}){
+function setCustomer(k,opts={}){const dzl=document.getElementById('dzlink');if(dzl)dzl.href='designer.html#c='+D.customers[k].id;
   stopPlay(); S.c=k; S.pillar=null; S.uc=null; const c=cur(); ST=order(c);
   $$('.stile').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
   $('#sind').textContent=`${c.industry} · ${c.name}`;
@@ -1056,7 +1056,7 @@ function renderSections(){const c=cur();
     return `<article class="uc"><p class="who">${esc(u.pillars.map(id=>c.pillars.find(p=>p.id===id).t).join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>
     <ol class="route" aria-label="Route">${route.map(n=>`<li><span class="tag ${D.nodes[n]?'blue':'gray'}">${esc(title(n))}</span></li>`).join('')}</ol>
     <p class="out">${esc(u.outcome)}</p>${u.svc&&u.svc.length?`<p class="kpis"><b>Always on in the background:</b> ${esc(u.svc.map(([n])=>title(n)).join(', '))}</p>`:''}<p class="kpis"><b>Measure:</b> ${esc(u.kpis.join('; '))}</p>
-    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button></div></article>`}).join('');
+    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button><a class="bx ghost" href="designer.html#uc=${esc(u.id)}">Open in the designer</a></div></article>`}).join('');
   const L=D.ibm;let max=0;const cells=c.pillars.map(p=>{const ucn=c.ucs.filter(u=>u.pillars.includes(p.id)).flatMap(u=>u.steps.map(s=>s.n));
     return L.map(l=>{const ids=[...new Set([...p.n,...ucn])].filter(id=>D.nodes[id]&&D.nodes[id].l===l);
       const w=ids.reduce((a,id)=>a+(p.n.includes(id)?2:0)+ucn.filter(x=>x===id).length,0);max=Math.max(max,w);return {ids,w,core:p.n}})});

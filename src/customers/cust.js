@@ -35,7 +35,7 @@ function wrapSticky(g,s){const a=g.querySelector('.nt'),b=g.querySelector('.nsub
   setT(b,'');a.dataset.full=l1}
 
 /* ---- customer */
-function setCustomer(k,opts={}){
+function setCustomer(k,opts={}){const dzl=document.getElementById('dzlink');if(dzl)dzl.href='designer.html#c='+D.customers[k].id;
   stopPlay(); S.c=k; S.pillar=null; S.uc=null; const c=cur(); ST=order(c);
   $$('.stile').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
   $('#sind').textContent=`${c.industry} · ${c.name}`;
@@ -357,7 +357,7 @@ function renderSections(){const c=cur();
     return `<article class="uc"><p class="who">${esc(u.pillars.map(id=>c.pillars.find(p=>p.id===id).t).join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>
     <ol class="route" aria-label="Route">${route.map(n=>`<li><span class="tag ${D.nodes[n]?'blue':'gray'}">${esc(title(n))}</span></li>`).join('')}</ol>
     <p class="out">${esc(u.outcome)}</p>${u.svc&&u.svc.length?`<p class="kpis"><b>Always on in the background:</b> ${esc(u.svc.map(([n])=>title(n)).join(', '))}</p>`:''}<p class="kpis"><b>Measure:</b> ${esc(u.kpis.join('; '))}</p>
-    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button></div></article>`}).join('');
+    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button><a class="bx ghost" href="designer.html#uc=${esc(u.id)}">Open in the designer</a></div></article>`}).join('');
   const L=D.ibm;let max=0;const cells=c.pillars.map(p=>{const ucn=c.ucs.filter(u=>u.pillars.includes(p.id)).flatMap(u=>u.steps.map(s=>s.n));
     return L.map(l=>{const ids=[...new Set([...p.n,...ucn])].filter(id=>D.nodes[id]&&D.nodes[id].l===l);
       const w=ids.reduce((a,id)=>a+(p.n.includes(id)?2:0)+ucn.filter(x=>x===id).length,0);max=Math.max(max,w);return {ids,w,core:p.n}})});
