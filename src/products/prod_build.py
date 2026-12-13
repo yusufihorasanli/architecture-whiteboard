@@ -6,7 +6,7 @@ every component, the deployment options and who runs each layer, and request pat
 Usage: python3 src/products/prod_build.py
 """
 import html, json, pathlib
-from prod_common import LAYERS, LAYER_IDS, OWNERS, STATUS, CHECKED
+from prod_common import LAYERS, LAYER_IDS, OWNERS, STATUS, CHECKED, REF_LANES, LINK_KINDS, SEC_DOMAINS
 import sys
 from prod_catalog import PRODUCTS, FAMILIES, node_products
 
@@ -56,7 +56,67 @@ for p in PRODUCTS:
             assert cid in ids, (pid, t["id"], "trace step names an unknown component", cid)
             assert text, (pid, t["id"], cid)
     for _, _, s in p["facts"]: assert s in src, (pid, "fact source", s)
+    # reference architecture
+    lanes = {l[0] for l in REF_LANES}
+    nodes = {n["id"]: n for n in p["ref"]["nodes"]}
+    assert len(nodes) == len(p["ref"]["nodes"]), (pid, "duplicate diagram box id")
+    assert len(nodes) >= 8, (pid, "reference diagram needs at least 8 boxes", len(nodes))
+    for n in nodes.values():
+        assert n["lane"] in lanes, (pid, n["id"], "unknown lane", n["lane"])
+        assert 0 <= n["col"] <= 5, (pid, n["id"], "column out of range", n["col"])
+        assert n["ref"] is None or n["ref"] in ids, (pid, n["id"], "diagram box opens an unknown component", n["ref"])
+        assert len(n["n"]) <= 26, (pid, n["id"], "box name longer than 26 characters", n["n"])
+        assert len(n["s"]) <= 30, (pid, n["id"], "box subtitle longer than 30 characters", n["s"])
+    for a in nodes.values():
+        for b in nodes.values():
+            assert a is b or a["lane"] != b["lane"] or abs(a["col"] - b["col"]) >= 1, (pid, "boxes overlap", a["id"], b["id"])
+    seen = {}
+    for n in nodes.values():
+        k = (n["lane"], n["col"]); assert k not in seen, (pid, "two boxes in one place", n["id"], seen.get(k)); seen[k] = n["id"]
+    assert len(p["ref"]["links"]) >= 8, (pid, "reference diagram needs at least 8 connections")
+    for l in p["ref"]["links"]:
+        assert l["a"] in nodes and l["b"] in nodes, (pid, "connection names an unknown box", l)
+        assert l["k"] in LINK_KINDS, (pid, l)
+        assert len(l["t"]) <= 24, (pid, "connection label longer than 24 characters", l["t"])
+    assert {n for l in p["ref"]["links"] for n in (l["a"], l["b"])} == set(nodes), (pid, "unconnected diagram boxes", set(nodes) - {n for l in p["ref"]["links"] for n in (l["a"], l["b"])})
+    assert len(p["planes"]) == 3 and all(a and b for a, b in p["planes"]), (pid, "three planes")
+    assert len(p["dec"]) >= 3 and all(len(x) == 3 for x in p["dec"]), (pid, "three design decisions")
+    assert len(p["topo"]) >= 2, (pid, "two topologies")
+    for t in p["topo"]:
+        assert t["sites"] and t["rto"] and t["rpo"] and t["link"], (pid, t["n"])
+        for s in t["src"]: assert s in src, (pid, t["n"], s)
+    assert len(p["ha"]) >= 4 and all(len(x) == 4 for x in p["ha"]), (pid, "HA and DR rows")
+    for dom, text, s in p["sec"]:
+        assert dom in SEC_DOMAINS, (pid, "unknown security domain", dom)
+        assert s is None or s in src, (pid, "security source", s)
+    assert len({x[0] for x in p["sec"]}) >= 5, (pid, "security covers at least five domains")
+    assert len(p["ints"]) >= 5 and all(x[0] in ("in", "out", "both") and len(x) == 5 for x in p["ints"]), (pid, "interfaces")
+    assert len(p["ops"]) >= 4, (pid, "operations")
+    assert p["traces"], (pid, "at least one request path")
 assert any(p.get("flagship") for p in PRODUCTS), "a flagship product is required"
+
+# ------------------------------------------------------------------ sources each product uses
+def used_src(p):
+    u = []
+    def add(k):
+        if k and k not in u: u.append(k)
+    def walk(c):
+        for k in c["src"]: add(k)
+        for k in c["k"]: walk(k)
+    for cs in p["layers"].values():
+        for c in cs: walk(c)
+    for d in p["deploy"]:
+        for k in d["src"]: add(k)
+    for _, _, k in p["facts"]: add(k)
+    for t in p["topo"]:
+        for k in t["src"]: add(k)
+    for _, _, k in p["sec"]: add(k)
+    for k in p.get("xsrc", []): add(k)
+    return u
+for p in PRODUCTS:
+    keep = used_src(p)
+    for k in keep: assert k in p["src"], (p["id"], k)
+    p["src"] = {k: p["src"][k] for k in keep}
 
 # ------------------------------------------------------------------ data for the script
 def count(cs):
@@ -74,6 +134,9 @@ data = {
                       depth=max(depth(v) for v in p["layers"].values()))
                  for p in PRODUCTS],
     "checked": CHECKED,
+    "lanes": [{"id": a, "n": b} for a, b in REF_LANES],
+    "kinds": LINK_KINDS,
+    "secd": SEC_DOMAINS,
     "wb": {k: v[1] for k, v in NODES.items()},
 }
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -97,6 +160,7 @@ FAMC = {"Asset operations": "#24a148", "AI and agents": "#8a3ffc", "Automation a
         "Integration and events": "#33b1ff", "Data": "#4589ff", "Platform": "#fa4d56", "Storage": "#fa4d56", "Security and sovereignty": "#ee5396", "Systems": "#a6c8ff"}
 for f, _ in runs: assert f in FAMC, f
 tiles = "".join(f'<div class="pfam" style="--fc:{FAMC[f]}"><p class="pfh">{esc(f)}</p><div class="ptiles">{"".join(tile(p) for p in ps)}</div></div>' for f, ps in runs)
+kind_legend = "".join(f'<li class="k-{k}"><i></i>{esc(v)}</li>' for k, v in LINK_KINDS.items())
 owner_legend = "".join(f'<li><i style="--oc:{c}"></i>{esc(n)}</li>' for k, (n, c) in OWNERS.items())
 n_comp = sum(count(v) for p in PRODUCTS for v in p["layers"].values())
 
@@ -115,7 +179,7 @@ page = f"""<!DOCTYPE html>
 <section class="hero ph" id="top"><div class="grid">
 <p class="eyebrow">{len(PRODUCTS)} products, {n_comp} components</p>
 <h1>See how each IBM product is built, from the user down to the hardware</h1>
-<p class="lead">Pick a product. Its architecture is drawn in eight layers, from the people and systems that use it to the processors it runs on. Select any component to drill into what it is made of, and keep going until you reach the pods, data stores and nodes. Then see where it can be installed and who runs each layer.</p>
+<p class="lead">Pick a product. Start with its reference architecture: control and data planes, every connection and the key design decisions. Then drill through eight layers, from the people and systems that use it to the processors it runs on, down to the pods, data stores and nodes. Each product also has its deployment topologies with high availability and disaster recovery, its security controls, every interface and how it is operated.</p>
 <div class="pfams" id="ptiles" role="group" aria-label="Products">{tiles}</div>
 <p class="disc">Versions and component names are taken from IBM, Red Hat and Confluent documentation, release catalogs and announcements, checked on {CHECKED}. Each component links to its sources. Sizing figures are starting points only; final sizing comes from IBM technical specialists.</p>
 </div></section>
@@ -123,18 +187,54 @@ page = f"""<!DOCTYPE html>
 <section class="psec" id="product" aria-labelledby="pname"><div class="grid">
 <div class="phead"><div><p class="eyebrow" id="pfam"></p><h2 id="pname"></h2><p class="pver" id="pver"></p><p class="ssum" id="psum"></p><p class="pwb" id="pwb"></p></div>
 <dl class="facts" id="pfacts"></dl></div>
-<div class="tabs" role="tablist" aria-label="View">
-<button type="button" role="tab" class="tab" id="tab-stack" aria-selected="true" aria-controls="v-stack">Architecture stack</button>
+<div class="tabs ptabs" role="tablist" aria-label="View" id="tabbar">
+<button type="button" role="tab" class="tab" id="tab-ref" aria-selected="true" aria-controls="v-ref">Reference architecture</button>
+<button type="button" role="tab" class="tab" id="tab-stack" aria-selected="false" aria-controls="v-stack">Architecture stack</button>
+<button type="button" role="tab" class="tab" id="tab-res" aria-selected="false" aria-controls="v-res">Topology and resilience</button>
+<button type="button" role="tab" class="tab" id="tab-sec" aria-selected="false" aria-controls="v-sec">Security</button>
+<button type="button" role="tab" class="tab" id="tab-int" aria-selected="false" aria-controls="v-int">Interfaces</button>
 <button type="button" role="tab" class="tab" id="tab-deploy" aria-selected="false" aria-controls="v-deploy">Deployment options</button>
+<button type="button" role="tab" class="tab" id="tab-ops" aria-selected="false" aria-controls="v-ops">Operations</button>
 <button type="button" role="tab" class="tab" id="tab-src" aria-selected="false" aria-controls="v-src">Sources</button></div>
 
-<div id="v-stack" role="tabpanel" aria-labelledby="tab-stack">
+<div id="v-ref" role="tabpanel" aria-labelledby="tab-ref">
+<div class="refhead"><p class="intro">The product as an architect draws it: who uses it, how requests enter, what controls it, what does the work and where state is kept. Numbered connections match the flow table below. Hover a box to trace its connections; select a box to open it in the architecture stack.</p>
+<ul class="klegend">{kind_legend}</ul></div>
+<div class="refsvg" id="refsvg"></div>
+<div class="planes" id="planes"></div>
+<div class="refcols"><div><h3 class="h3s">Connections</h3><div class="twrap"><table class="flows" id="flows"></table></div></div>
+<div><h3 class="h3s">Key design decisions</h3><div class="decs" id="decs"></div><p class="note">Design decisions are professional judgement for a typical enterprise estate, not product requirements. Confirm them against the client's constraints.</p></div></div>
+</div>
+
+<div id="v-stack" role="tabpanel" aria-labelledby="tab-stack" hidden>
 <div class="tools"><div class="srch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 14.3 10.7 10A5.5 5.5 0 1 0 10 10.7l4.3 4.3zM2 6.5A4.5 4.5 0 1 1 6.5 11 4.5 4.5 0 0 1 2 6.5z"/></svg><input id="q" type="search" placeholder="Find a component, pod or data store" aria-label="Find a component"></div>
 <div class="chipset"><span class="lbl" id="tr-l">Follow a request</span><div class="chips" id="trchips" role="group" aria-labelledby="tr-l"></div></div></div>
 <div class="trbar" id="trbar" hidden></div>
 <div class="stackwrap"><div class="stack" id="stack"></div>
 <aside class="drill" id="drill" aria-live="polite"></aside></div>
 <ul class="notes" id="pnotes"></ul>
+</div>
+
+<div id="v-res" role="tabpanel" aria-labelledby="tab-res" hidden>
+<p class="intro">Recommended deployment topologies, from a single site to multi-region, with how each layer stays available and how it is recovered. Recovery time (RTO) and recovery point (RPO) objectives are typical design targets for the topology, not product guarantees.</p>
+<div class="topos" id="topo"></div>
+<h3 class="h3s">High availability, backup and disaster recovery by component</h3>
+<div class="twrap"><table class="grid4" id="ha"></table></div>
+</div>
+
+<div id="v-sec" role="tabpanel" aria-labelledby="tab-sec" hidden>
+<p class="intro">Security architecture by control domain: how people, services and agents are identified, how traffic is protected, how data and keys are handled, and what is recorded for audit.</p>
+<div class="secg" id="sec"></div>
+</div>
+
+<div id="v-int" role="tabpanel" aria-labelledby="tab-int" hidden>
+<p class="intro">Every interface into and out of the product: who it talks to, over which protocol, how the caller is authenticated and why.</p>
+<div class="twrap"><table class="grid4 ints" id="ints"></table></div>
+</div>
+
+<div id="v-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+<p class="intro">Day-two operations: install and upgrade, scaling, observability, backup and sizing inputs.</p>
+<div class="opg" id="ops"></div>
 </div>
 
 <div id="v-deploy" role="tabpanel" aria-labelledby="tab-deploy" hidden>

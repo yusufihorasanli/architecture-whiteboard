@@ -1,0 +1,342 @@
+"""Deep reference architecture for the AI products: IBM watsonx Orchestrate,
+IBM watsonx.governance and Red Hat OpenShift AI."""
+from prod_common import C, N, L, T
+
+DEEP = {}
+
+# ================================================================== watsonx Orchestrate
+DEEP["orchestrate"] = dict(
+    src={
+        "wxsec": ("Security for IBM watsonx on IBM Cloud, IBM Docs", "https://www.ibm.com/docs/en/SSYOK8/wsj/getting-started/security-overview.html"),
+        "wxregion": ("Regional availability of services and features, IBM watsonx documentation", "https://www.ibm.com/docs/en/SSYOK8/wsj/getting-started/regional-datactr.html"),
+        "swhbr": ("IBM Software Hub online backup and restore with IBM Fusion, IBM Docs", "https://www.ibm.com/docs/SSNFH6_5.4.x/hub/admin/online_bar_fusion_spp.html"),
+    },
+    extra={
+        "wo_u_chat": [
+            C("wo_z_chan", "Channels", "web chat, Teams, Slack and more", "The same agents are published to several channels; each channel passes the user's identity to the agent."),
+        ],
+        "wo_a_orchestrator": [
+            C("wo_z_plan", "Planner", "reasoning loop", "Breaks a request into steps, chooses agents and tools, and checks results before answering."),
+            C("wo_z_route", "Agent routing", "collaborators", "Hands work to collaborator agents, including external A2A agents, by their descriptions."),
+            C("wo_z_mem", "Conversation context", "session state", "Keeps the conversation and intermediate results for the session."),
+        ],
+        "wo_a_native": [
+            C("wo_z_inst", "Instructions and style", "behaviour", "Natural-language instructions, reasoning style and guardrail settings per agent."),
+            C("wo_z_llm", "Model binding", "through the AI gateway", "Each agent names its model; the gateway resolves it to any provider."),
+            C("wo_z_ev", "Evaluations", "test sets", "Agents are tested against recorded conversations before release."),
+        ],
+        "wo_a_tool_py": [
+            C("wo_z_conn", "Connections", "OAuth, API key, basic", "Credentials for tools kept per environment; tools never embed secrets."),
+            C("wo_z_oas", "OpenAPI imports", "REST tools", "Operations from an OpenAPI document become tools with typed inputs."),
+        ],
+        "wo_a_flows": [
+            C("wo_z_human", "Human in the loop", "approvals, forms", "Flows pause for user input or approval before a sensitive action."),
+            C("wo_z_branch", "Branches and loops", "deterministic steps", "Predictable steps where free reasoning is not wanted."),
+        ],
+        "wo_s_gw": [
+            C("wo_z_prov", "Model providers", "IBM and third-party", "watsonx.ai, other hosted providers and customer-hosted models behind one API."),
+            C("wo_z_fallback", "Fallback and policies", "resilience and cost", "Fallback models and limits per agent."),
+        ],
+        "wo_s_trace": [
+            C("wo_z_span", "Spans per step", "OpenTelemetry", "Every model call, tool call and handoff recorded as a span with latency and tokens."),
+            C("wo_z_export", "Export", "OTLP", "Traces exported to Instana or another OpenTelemetry backend."),
+        ],
+        "wo_o_runtime": [
+            C("wo_z_api", "Orchestrate API and UI services", "front door", "Serve the chat, builder and REST APIs."),
+            C("wo_z_rt", "Agent runtime services", "execution", "Run agent reasoning loops and flows."),
+            C("wo_z_tr", "Tool runners", "sandboxed", "Run Python tools in isolated containers with only the connections they are given."),
+        ],
+    },
+    ref=dict(nodes=[
+        N("o_user", "users", 0.5, "Business users", "chat and channels", "wo_u_chat"),
+        N("o_bld", "users", 2, "Agent builders", "builder, ADK", "wo_u_build"),
+        N("o_ext", "users", 3.5, "External agents", "A2A", "wo_u_a2a"),
+        N("o_ops", "users", 5, "Admins and risk", "governance", None),
+        N("o_api", "edge", 1.25, "Orchestrate API and UI", "chat, builder, REST", "wo_z_api"),
+        N("o_idp", "edge", 3.5, "Identity", "SSO, Verify, Agent IDs", "wo_s_catalog"),
+        N("o_cat", "ctl", 0.5, "Agent catalogue", "versions, Agent IDs", "wo_s_catalog"),
+        N("o_gw", "ctl", 2, "AI gateway", "model routing", "wo_s_gw"),
+        N("o_mcpgw", "ctl", 3.5, "MCP gateway", "ContextForge, registry", "wo_s_mcpgw"),
+        N("o_gov", "ctl", 5, "watsonx.governance", "evaluation, enforcement", "wo_s_gov"),
+        N("o_orc", "run", 0.5, "Orchestrator agent", "planner, routing", "wo_a_orchestrator"),
+        N("o_ag", "run", 2, "Agents and flows", "custom, prebuilt", "wo_a_agents"),
+        N("o_tools", "run", 3.5, "Tools", "Python, OpenAPI, MCP", "wo_a_tools"),
+        N("o_kn", "run", 5, "Knowledge", "RAG indexes", "wo_a_knowledge"),
+        N("o_pg", "state", 0.5, "PostgreSQL", "agents, sessions", "wo_d_pg"),
+        N("o_vec", "state", 2, "Milvus", "vectors", "wo_d_milvus"),
+        N("o_tr", "state", 3.5, "Traces", "OpenSearch, Jaeger", "wo_d_os"),
+        N("o_llm", "plat", 1, "Model providers", "any model", "wo_z_prov"),
+        N("o_sys", "plat", 3, "Business systems", "Maximo, ERP, ITSM", None),
+        N("o_vault", "plat", 4.5, "Vault", "tool credentials", "wo_s_verify"),
+    ], links=[
+        L("o_user", "o_api", "ask"), L("o_bld", "o_api", "build, deploy", "ctl"), L("o_ext", "o_ag", "A2A tasks"),
+        L("o_api", "o_idp", "authenticate", "ctl"), L("o_api", "o_orc", "start run"), L("o_orc", "o_ag", "delegate"),
+        L("o_orc", "o_gw", "reason", "ctl"), L("o_gw", "o_llm", "inference"), L("o_ag", "o_tools", "call tool"),
+        L("o_tools", "o_mcpgw", "MCP servers", "ctl"), L("o_tools", "o_sys", "act"), L("o_tools", "o_vault", "get credential", "ctl"),
+        L("o_ag", "o_kn", "retrieve"), L("o_kn", "o_vec", "search"), L("o_orc", "o_pg", "session state"),
+        L("o_ag", "o_tr", "spans", "obs"), L("o_tr", "o_gov", "evidence", "obs"), L("o_gov", "o_cat", "approve release", "ctl"),
+        L("o_cat", "o_orc", "published agents", "ctl"), L("o_ops", "o_gov", "policies", "ctl"),
+    ]),
+    planes=[
+        ("Control plane", "Builders publish versioned agents to the catalogue, each with its own Agent ID; the AI gateway decides which model serves each agent; the MCP gateway registers tool servers; watsonx.governance evaluates and approves releases."),
+        ("Data plane", "A user's request enters through a channel, the orchestrator plans, delegates to agents and flows, which call tools and knowledge with the user's or the agent's own credentials."),
+        ("Evidence plane", "Every model call, tool call and handoff is a span in the trace store; traces feed evaluation, enforcement tracking and cost reporting."),
+    ],
+    dec=[
+        ("SaaS or on-premises?", "SaaS for most estates; on-premises on Software Hub where data must not leave the site or the jurisdiction.", "SaaS gives the newest capabilities first; on-premises keeps prompts, tools and traces local."),
+        ("How do agents reach systems?", "Through MCP servers behind the MCP gateway, or OpenAPI tools, with credentials from Vault or connections, never in code.", "One registry of tools with consistent authentication and audit."),
+        ("Which model per agent?", "Choose per agent through the AI gateway, with a fallback model, and evaluate before switching.", "Cost and quality differ by task; the gateway lets the choice change without changing agents."),
+        ("How much autonomy?", "Read-only tools by default; flows with human approval for writes to systems of record.", "Mistakes in writes are costly; approvals are cheap."),
+    ],
+    topo=[
+        T("SaaS in a chosen region", "Most deployments", "IBM runs Orchestrate in a selected IBM Cloud or AWS region; tools reach on-premises systems through secure tunnels or MCP servers the customer hosts.",
+          "Service-managed", "Service-managed",
+          [("IBM SaaS region", ["Orchestrate tenant", "AI gateway, traces"]), ("Customer network", ["MCP servers and APIs", "Systems of record"])],
+          "Private connectivity or secure gateway", src=["wxregion"]),
+        T("On-premises on Software Hub", "Data stays on site", "Orchestrate on OpenShift through Software Hub 5.4 with its data stores in the cluster; models served locally with OpenShift AI or reached through the gateway.",
+          "Hours (restore)", "Backup interval",
+          [("Primary cluster", ["Orchestrate and Software Hub", "PostgreSQL, Redis, Milvus, Kafka"]), ("Backup site", ["Software Hub backups", "Fusion or object storage"])],
+          "Backup Restore Orchestration", src=["swh54", "swhbr"]),
+    ],
+    ha=[
+        ("Orchestrate services", "Replicated pods across nodes (on premises); IBM-managed across zones (SaaS).", "Software Hub backup.", "Restore to another cluster."),
+        ("PostgreSQL", "EDB PostgreSQL cluster with replicas.", "Included in Software Hub backups.", "Restore or replicate."),
+        ("Milvus and knowledge", "Replicated components.", "Rebuild from source documents or back up.", "Re-index in the DR site."),
+        ("Traces", "OpenSearch replicas.", "Retention policy; export to observability.", "Exported copies."),
+    ],
+    sec=[
+        ("Identity and access", "Users sign in with the enterprise IdP; roles separate builders, admins and users; agents carry their own Agent ID.", "agentid"),
+        ("Secrets and keys", "Tool credentials in connections or HashiCorp Vault, issued short-lived; never embedded in tools.", "dvsec"),
+        ("Network", "Tools reach internal systems through MCP servers or private connectivity; the MCP gateway centralises tool access.", "dvgw"),
+        ("Data protection", "Data encrypted in transit and at rest in the SaaS; region choice controls where data is processed.", "wxsec"),
+        ("Audit and compliance", "Every step traced; enforcement tracking proves governance policies were applied.", "govenf"),
+        ("AI and agents", "Agents are evaluated in watsonx.governance before release and monitored after; OWASP agent risks are assessed.", "govsec"),
+    ],
+    ints=[
+        ("in", "Users", "Web chat, embedded chat, collaboration channels", "SSO (SAML/OIDC)", "Conversations"),
+        ("in", "External agents", "A2A protocol", "OAuth or API key", "Agent-to-agent tasks"),
+        ("out", "Tools", "MCP, OpenAPI REST, Python", "Connections, Vault-issued credentials", "Act on systems"),
+        ("out", "Model providers", "AI gateway, OpenAI-compatible APIs", "Provider keys held by the gateway", "Reasoning"),
+        ("out", "Knowledge indexes", "Milvus, Elasticsearch", "Service credentials", "Retrieval"),
+        ("out", "Observability and governance", "OpenTelemetry, watsonx.governance APIs", "Service credentials", "Traces, evaluation"),
+        ("in", "Builders and pipelines", "ADK CLI, REST API", "API key", "Deploy agents and tools"),
+    ],
+    ops=[
+        ("Lifecycle", "Develop with the ADK locally, test with evaluations, promote through draft and live environments."),
+        ("Install (on premises)", "Software Hub 5.4 on OpenShift with the Orchestrate operator; check the ADK and Software Hub compatibility table."),
+        ("Observability", "Traces per run with latency, tokens and tool errors; export to Instana."),
+        ("Cost", "Track tokens per agent through the gateway; Kubecost for on-premises cluster cost."),
+    ],
+)
+
+# ================================================================== watsonx.governance
+DEEP["governance"] = dict(
+    src={"wxsec": ("Security for IBM watsonx on IBM Cloud, IBM Docs", "https://www.ibm.com/docs/en/SSYOK8/wsj/getting-started/security-overview.html")},
+    extra={
+        "gv_a_mrg": [
+            C("gv_z_uc", "AI use case inventory", "every model and agent", "Each AI use case with owner, purpose, risk level and approvals."),
+            C("gv_z_wf", "Lifecycle workflows", "propose, develop, validate, deploy", "Configurable approval stages with evidence attached."),
+        ],
+        "gv_a_rcm": [
+            C("gv_z_reg", "Regulation library", "obligations", "Obligations mapped to controls, for example for the EU AI Act."),
+            C("gv_z_ctl", "Controls and assessments", "questionnaires", "Assessments generate evidence and issues."),
+        ],
+        "gv_a_fact": [
+            C("gv_z_fs", "Factsheets", "metadata capture", "Training data, metrics and deployment details captured automatically from notebooks and pipelines."),
+            C("gv_z_ext", "External models", "other platforms", "Models and agents hosted elsewhere are tracked too."),
+        ],
+        "gv_a_mon": [
+            C("gv_z_q", "Quality and drift", "monitors", "Accuracy, drift in data and predictions, with thresholds and alerts."),
+            C("gv_z_fair", "Fairness and explainability", "monitors", "Bias against monitored groups and explanations of individual outcomes."),
+            C("gv_z_gen", "Generative AI evaluations", "RAG and answer quality", "Faithfulness, relevance, toxicity and personal data detection on prompts and answers."),
+            C("gv_z_agent", "Agent evaluations", "tool use and outcomes", "Evaluates agent runs from traces."),
+        ],
+        "gv_o_svc": [
+            C("gv_z_op", "OpenPages service", "Governance console", "Runs the risk and compliance console."),
+            C("gv_z_os", "OpenScale service", "monitoring", "Runs the monitors and datamart."),
+            C("gv_z_fsv", "AI Factsheets service", "metadata", "Collects lifecycle metadata."),
+        ],
+    },
+    traces=[],
+    ref=dict(nodes=[
+        N("g_risk", "users", 0.5, "Risk and compliance", "officers", "gv_u_risk"),
+        N("g_ds", "users", 2.25, "Builders", "models and agents", "gv_u_ds"),
+        N("g_val", "users", 4, "Validators", "monitoring", "gv_u_val"),
+        N("g_ui", "edge", 2.25, "Governance console", "workflows, dashboards", "gv_a_console"),
+        N("g_api", "edge", 4.25, "Governance APIs", "REST", "gv_s_api"),
+        N("g_inv", "ctl", 0.5, "Use case inventory", "owners, risk", "gv_z_uc"),
+        N("g_reg", "ctl", 2.25, "Regulations, controls", "obligations", "gv_a_rcm"),
+        N("g_enf", "ctl", 4, "Enforcement tracking", "policy proof", "gv_a_enf"),
+        N("g_fs", "run", 0.5, "Factsheets", "lifecycle metadata", "gv_a_fact"),
+        N("g_mon", "run", 2.25, "Monitors", "quality, fairness, drift", "gv_a_mon"),
+        N("g_eval", "run", 4, "Gen AI and agent evals", "answers, tools", "gv_z_gen"),
+        N("g_db", "state", 1, "Governance repository", "records, evidence", "gv_d_db"),
+        N("g_mart", "state", 3, "Monitoring datamart", "payloads, feedback", "gv_d_mart"),
+        N("g_wxo", "plat", 0.5, "watsonx Orchestrate", "agents", None),
+        N("g_dep", "plat", 2.25, "Model deployments", "any platform", "gv_s_ext"),
+        N("g_sec", "plat", 4, "Guardium AI Security", "AI posture", None),
+    ], links=[
+        L("g_risk", "g_ui", "review"), L("g_ds", "g_ui", "register"), L("g_val", "g_ui", "validate"),
+        L("g_ui", "g_inv", "workflow", "ctl"), L("g_inv", "g_reg", "map obligations", "ctl"), L("g_api", "g_fs", "metadata"),
+        L("g_dep", "g_api", "payload logs", "obs"), L("g_wxo", "g_api", "agent traces", "obs"), L("g_mon", "g_mart", "metrics"),
+        L("g_api", "g_mon", "score"), L("g_eval", "g_mart", "results"), L("g_fs", "g_db", "facts"),
+        L("g_enf", "g_wxo", "enforce", "ctl"), L("g_sec", "g_api", "security findings", "obs"), L("g_reg", "g_enf", "policy", "ctl"),
+        L("g_mon", "g_eval", "agent runs"),
+    ]),
+    planes=[
+        ("Control plane", "The Governance console holds the AI use case inventory, regulations, controls and approval workflows; enforcement tracking turns policies into checks on agents."),
+        ("Evaluation plane", "Factsheets capture lifecycle metadata; monitors score quality, fairness and drift; generative AI and agent evaluations score answers and tool use."),
+        ("Evidence store", "The governance repository holds records and evidence; the monitoring datamart holds payloads, feedback and metrics for audit."),
+    ],
+    dec=[
+        ("Govern only IBM models?", "Govern every model and agent, wherever it runs, in one inventory.", "Regulators look at the use case, not the vendor."),
+        ("When to evaluate agents?", "Before release in a test set, and continuously from production traces.", "Behaviour changes with data, prompts and models."),
+        ("Who owns approvals?", "A risk owner per use case, with model validators independent of builders.", "Separation of duties is expected by auditors."),
+    ],
+    topo=[
+        T("SaaS", "Most deployments", "Governance console, factsheets and monitors in an IBM SaaS region; models and agents anywhere send payloads and traces.",
+          "Service-managed", "Service-managed",
+          [("IBM SaaS", ["Governance services"]), ("Model and agent platforms", ["Payload and trace export"])],
+          "HTTPS APIs", src=["gov"]),
+        T("Software Hub on premises", "Regulated estates", "Governance services on OpenShift with their databases; backups to a second site.",
+          "Hours", "Backup interval",
+          [("Primary cluster", ["OpenPages, OpenScale, Factsheets"]), ("Backup site", ["Software Hub backups"])],
+          "Backup and restore", src=["swh54"]),
+    ],
+    ha=[
+        ("Governance console", "Replicated services.", "Database backups.", "Restore in another cluster."),
+        ("Monitors", "Replicated services.", "Datamart backups.", "Restore."),
+        ("Factsheets", "Replicated services.", "Included in backups.", "Restore."),
+        ("Evidence", "Database replicas.", "Retained per policy.", "Restored with the database."),
+    ],
+    sec=[
+        ("Identity and access", "SSO with the enterprise IdP; roles per use case for owners, validators and approvers.", None),
+        ("Data protection", "Payload logs can contain personal data: mask it at source and set retention.", None),
+        ("Audit and compliance", "Every approval and evaluation recorded as evidence against regulation controls.", "govref"),
+        ("AI and agents", "Agent security risks assessed against the OWASP top 10 for agents.", "govsec"),
+        ("Network", "Model platforms push payloads over TLS APIs.", None),
+    ],
+    ints=[
+        ("in", "Model and agent platforms", "REST payload logging, traces", "API keys", "Monitoring input"),
+        ("in", "Notebooks and pipelines", "Factsheets client", "API keys", "Lifecycle metadata"),
+        ("out", "watsonx Orchestrate", "Enforcement APIs", "Service credentials", "Policy checks on agents"),
+        ("in", "Guardium AI Security", "Findings API", "Service credentials", "AI security posture into risk"),
+        ("out", "GRC and ticketing", "REST, exports", "Integration user", "Issues and reports"),
+    ],
+    ops=[
+        ("Onboarding", "Register every AI use case first, then connect monitors and evaluations."),
+        ("Thresholds", "Agree thresholds with risk owners; alerts open issues automatically."),
+        ("Reporting", "Dashboards per business unit and regulation."),
+        ("Install", "SaaS, or Software Hub 5.4 with OpenPages, OpenScale and Factsheets services."),
+    ],
+)
+
+# ================================================================== Red Hat OpenShift AI
+DEEP["openshiftai"] = dict(
+    src={
+        "rhoaiarch": ("Architecture of OpenShift AI Self-Managed, Red Hat documentation (3.3)", "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.3/html/installing_and_uninstalling_openshift_ai_self-managed/architecture-of-openshift-ai-self-managed_install"),
+    },
+    extra={
+        "ra_a_serve": [
+            C("ra_z_isvc", "InferenceService", "KServe CR", "Declares a model, its runtime, replicas and hardware profile.", src=["rhoaiarch"]),
+            C("ra_z_vllm", "vLLM runtime", "LLM serving", "High-throughput serving with paged attention and continuous batching."),
+            C("ra_z_llmd", "llm-d", "distributed inference", "Splits prefill and decode and routes by cache awareness across replicas."),
+            C("ra_z_rt", "Other runtimes", "OpenVINO, custom", "Runtimes for predictive models and custom containers."),
+        ],
+        "ra_a_pipe": [
+            C("ra_z_dsp", "Pipeline server", "per project", "Runs Kubeflow Pipelines with artefacts in S3.", src=["rhoaiarch"]),
+            C("ra_z_sched", "Scheduled runs", "recurring", "Retraining and evaluation on a schedule."),
+        ],
+        "ra_a_train": [
+            C("ra_z_kueue", "Kueue", "quotas and queues", "Shares accelerators fairly across teams and queues jobs."),
+            C("ra_z_ray", "KubeRay", "Ray clusters", "Distributed data processing and tuning."),
+        ],
+        "ra_u_ds": [
+            C("ra_z_dash", "Dashboard", "projects", "Data science projects, workbenches, connections and deployments in one UI.", src=["rhoaiarch"]),
+            C("ra_z_wb", "Workbench images", "Jupyter, code-server", "Images with frameworks preinstalled, on chosen hardware profiles."),
+        ],
+        "ra_s_eval": [
+            C("ra_z_lmeval", "LM evaluation", "benchmarks", "Runs evaluation suites against served models."),
+            C("ra_z_guard", "Guardrails orchestrator", "input and output checks", "Detectors screen prompts and answers."),
+        ],
+        "ra_o_op": [
+            C("ra_z_dsc", "DataScienceCluster CR", "which components", "Enables or disables each component.", src=["rhoaiarch"]),
+            C("ra_z_deps", "Dependencies", "GPU operator, NFD", "Accelerator drivers and node discovery come from their own operators."),
+        ],
+    },
+    traces=[{"id": "ra_t_inf", "n": "An agent calls a model served on OpenShift AI",
+             "steps": [("ra_u_app", "An agent sends an OpenAI-compatible request with its token."),
+                       ("ra_s_gw", "The inference gateway authenticates it and applies rate limits."),
+                       ("ra_z_llmd", "llm-d routes it to the replica with the best cache hit."),
+                       ("ra_z_vllm", "vLLM generates the answer on a GPU node."),
+                       ("ra_s_eval", "Guardrail detectors check the output before it returns.")]}],
+    ref=dict(nodes=[
+        N("r_ds", "users", 0.5, "Data scientists", "workbenches", "ra_u_ds"),
+        N("r_app", "users", 2.25, "Apps and agents", "OpenAI-compatible", "ra_u_app"),
+        N("r_plat", "users", 4, "Platform team", "Models-as-a-Service", "ra_u_maas"),
+        N("r_dash", "edge", 0.5, "Dashboard", "projects", "ra_z_dash"),
+        N("r_gw", "edge", 2.25, "Inference gateway", "auth, rate limits", "ra_s_gw"),
+        N("r_op", "ctl", 0.5, "OpenShift AI operator", "DataScienceCluster", "ra_o_op"),
+        N("r_reg", "ctl", 2.25, "Model registry", "catalog, versions", "ra_a_cat"),
+        N("r_kueue", "ctl", 4, "Kueue and hardware", "quotas, profiles", "ra_z_kueue"),
+        N("r_wb", "run", 0.5, "Workbenches", "Jupyter, code-server", "ra_z_wb"),
+        N("r_srv", "run", 2, "KServe and vLLM", "llm-d", "ra_a_serve"),
+        N("r_pipe", "run", 3.5, "Pipelines and training", "KFP, Trainer v2", "ra_a_pipe"),
+        N("r_eval", "run", 5, "TrustyAI", "evaluation, guardrails", "ra_s_eval"),
+        N("r_s3", "state", 2, "S3 object storage", "models, artefacts", "ra_d_obj"),
+        N("r_gpu", "plat", 1, "GPU nodes", "NVIDIA, AMD, Spyre", "ra_h_gpu"),
+        N("r_ocp", "plat", 3, "Red Hat OpenShift", "platform", "ra_p_ocp"),
+    ], links=[
+        L("r_ds", "r_dash", "open project"), L("r_dash", "r_wb", "start workbench"), L("r_app", "r_gw", "inference"), L("r_plat", "r_reg", "publish models", "ctl"),
+        L("r_gw", "r_srv", "route"), L("r_reg", "r_srv", "deploy version", "ctl"), L("r_kueue", "r_pipe", "admit jobs", "ctl"),
+        L("r_wb", "r_s3", "data and models"), L("r_pipe", "r_s3", "artefacts"), L("r_srv", "r_s3", "load weights"),
+        L("r_srv", "r_eval", "check output"), L("r_srv", "r_gpu", "accelerators"), L("r_op", "r_ocp", "manage components", "ctl"),
+        L("r_pipe", "r_reg", "register model", "ctl"),
+    ]),
+    planes=[
+        ("Control plane", "The OpenShift AI operator enables components through the DataScienceCluster; the registry and catalog govern which models may be deployed; Kueue and hardware profiles allocate accelerators."),
+        ("Data plane", "KServe with vLLM and llm-d serves models behind the inference gateway; workbenches, pipelines and distributed training run as pods on GPU and CPU nodes."),
+        ("Artefact store", "Model weights, pipeline artefacts and datasets live in S3 object storage; registered versions point to them."),
+    ],
+    dec=[
+        ("Shared Models-as-a-Service or per-team serving?", "A platform team runs Models-as-a-Service for shared models; teams serve their own fine-tuned models in their projects.", "Better GPU use and one gateway for keys and quotas."),
+        ("Which accelerators?", "NVIDIA for broad model support; IBM Spyre on Power or Z where data sits there.", "Fit the hardware to where the data and workloads live."),
+        ("Where do models come from?", "Only from the governed catalog and registry, with evaluations recorded in watsonx.governance.", "Keeps model use auditable."),
+    ],
+    topo=[
+        T("Single cluster with GPU pool", "Most deployments", "OpenShift AI on an OpenShift cluster with a dedicated GPU machine pool and S3 storage.",
+          "Minutes (pods rescheduled)", "Zero for models in replicated S3",
+          [("Cluster", ["Control plane", "CPU workers", "GPU worker pool"])],
+          "S3 replicated by ODF or Fusion", src=["rhoaiarch"]),
+        T("Central serving with edge inference", "Sites and in-country", "Train and register centrally; deploy approved models to clusters at sites or in-country.",
+          "Per site", "Models re-deployable from the registry",
+          [("Central cluster", ["Training, registry"]), ("Site clusters", ["Serving only"])],
+          "Model promotion through the registry"),
+    ],
+    ha=[
+        ("Model serving", "Several replicas per InferenceService.", "Weights in S3.", "Redeploy from the registry in another cluster."),
+        ("Registry", "Database replicas.", "Database backups.", "Restore."),
+        ("Pipelines", "Pipeline server per project.", "Artefacts in S3.", "Re-run from definitions in Git."),
+        ("Workbenches", "Single pods with persistent volumes.", "Volume snapshots.", "Restore volumes."),
+    ],
+    sec=[
+        ("Identity and access", "OpenShift OAuth and project RBAC; the gateway authenticates API callers.", "rhoai34"),
+        ("Network", "Network policies per project; models exposed only through the gateway.", None),
+        ("Data protection", "Encrypted S3 and volumes; data never leaves the cluster for in-country serving.", None),
+        ("AI and agents", "Guardrail detectors check prompts and answers; AgentOps gives agents a cryptographic identity.", "rhai34"),
+        ("Platform and supply chain", "Signed images; models scanned and approved in the catalog.", None),
+    ],
+    ints=[
+        ("in", "Applications and agents", "OpenAI-compatible REST through the gateway", "API keys or tokens", "Inference"),
+        ("in", "Data scientists", "Dashboard, Jupyter, code-server", "OpenShift OAuth", "Development"),
+        ("both", "S3 object storage", "S3", "Data connections", "Models and artefacts"),
+        ("out", "Hugging Face and registries", "HTTPS, OCI", "Tokens", "Model sources"),
+        ("out", "watsonx.governance", "Payloads and evaluations", "API keys", "Model governance"),
+    ],
+    ops=[
+        ("Install and upgrade", "Operator from OperatorHub; follow the supported configurations for OpenShift and accelerator versions."),
+        ("GPU capacity", "Hardware profiles and Kueue quotas per team; autoscale GPU machine pools where possible."),
+        ("Observability", "Model latency, throughput and token metrics to Prometheus."),
+        ("Cost", "Kubecost shows GPU cost per project."),
+    ],
+)

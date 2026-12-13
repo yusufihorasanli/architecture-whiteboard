@@ -50,3 +50,43 @@ def D(did, name, kind, status, summary, own, src=(), notes=()):
 
 def own(ux, app, svc, ops, data, plat, infra, hw):
     return dict(zip(LAYER_IDS, (ux, app, svc, ops, data, plat, infra, hw)))
+
+
+# ------------------------------------------------------------------ reference architecture
+# The deep views added to every product (deep_*.py): a reference architecture diagram drawn
+# in lanes, planes, key design decisions, topologies with HA and DR, security controls,
+# interfaces and day-two operations.
+REF_LANES = [
+    ("users", "Users, clients and agents"),
+    ("edge",  "Access and edge"),
+    ("ctl",   "Control and management plane"),
+    ("run",   "Data plane and runtime"),
+    ("state", "State and storage"),
+    ("plat",  "Platform and external services"),
+]
+LINK_KINDS = {
+    "data": "Data or request flow",
+    "ctl":  "Control, configuration or policy",
+    "repl": "Replication or backup",
+    "obs":  "Telemetry, audit or events",
+}
+SEC_DOMAINS = ["Identity and access", "Network", "Data protection", "Secrets and keys",
+               "Audit and compliance", "Platform and supply chain", "AI and agents"]
+
+
+def N(nid, lane, col, name, sub="", ref=None):
+    """One box on the reference diagram. col: 0 to 5 (halves allowed). ref: a component id
+    on the stack that the box opens."""
+    return {"id": nid, "lane": lane, "col": col, "n": name, "s": sub, "ref": ref}
+
+
+def L(a, b, label, kind="data"):
+    """One connection on the reference diagram, from box a to box b."""
+    return {"a": a, "b": b, "t": label, "k": kind}
+
+
+def T(name, use, desc, rto, rpo, sites, link, src=()):
+    """One deployment topology. sites: list of (site name, [what runs there]). link: how the
+    sites are joined (replication, backup, failover)."""
+    return {"n": name, "use": use, "d": desc, "rto": rto, "rpo": rpo,
+            "sites": [{"n": s, "items": list(i)} for s, i in sites], "link": link, "src": list(src)}
