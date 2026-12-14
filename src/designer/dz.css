@@ -30,7 +30,7 @@
 .dzmsg{min-height:20px;margin:var(--sp-02) 0;font-size:.75rem;letter-spacing:.32px;color:var(--text-secondary)}
 
 /* three columns */
-.dzwork{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;height:max(640px,calc(100vh - 150px));border:1px solid var(--border-subtle-00);background:#fff}
+.dzwork{display:grid;grid-template-columns:240px minmax(0,1fr) 288px;height:max(640px,calc(100vh - 150px));border:1px solid var(--border-subtle-00);background:#fff}
 @media (max-width:1100px){.dzwork{grid-template-columns:220px minmax(0,1fr);height:auto}.dzside{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--border-subtle-00);max-height:none}.dzcv{min-height:560px}}
 @media (max-width:700px){.dzwork{grid-template-columns:1fr}.dzpal{max-height:260px}}
 .dzpal{border-right:1px solid var(--border-subtle-00);overflow:auto;padding:var(--sp-03) 0}
@@ -168,3 +168,29 @@
 .dzseg{flex-wrap:wrap}
 .dzleg .lf{border-color:#393939}.dzleg .lr{border-color:#007d79;border-top-style:dashed}.dzleg .lt{border-color:#8d8d8d;border-top-style:dotted}.dzleg .lo{border-color:#0f62fe;border-top-style:dashed}
 .dzblank{position:absolute;left:50%;top:var(--sp-07);transform:translateX(-50%);margin:0;padding:var(--sp-03) var(--sp-05);background:rgba(255,255,255,.95);border:1px dashed var(--border-strong-01);font-size:.875rem;color:var(--text-secondary);pointer-events:none;white-space:nowrap}
+
+/* zoom, full screen and a narrower panel */
+.dzzoom .dzpct{min-width:56px;font-variant-numeric:tabular-nums;font-size:.75rem}
+#dzfs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dzside .dzrow .bx{min-height:28px;padding:0 var(--sp-03)}
+.dzbar .dzin{width:180px}
+.dzwork.noside{grid-template-columns:240px minmax(0,1fr) 0}.dzwork.noside .dzside{display:none}
+.dzside{font-size:.8125rem;line-height:1.4}
+.dzside [role=tabpanel]{padding:var(--sp-04)}
+.dzside h3{font-size:1.0625rem}
+.dzside h4{margin:var(--sp-05) 0 var(--sp-02)}
+.dzside .dzlinks{gap:var(--sp-02) var(--sp-04)}
+.dzside .dzlinks a.lk{font-size:.75rem;color:var(--link-primary,#0f62fe);text-decoration:none}.dzside .dzlinks a.lk:hover{text-decoration:underline}
+.dzside details{margin:var(--sp-04) 0 0;border-top:1px solid var(--border-subtle-00);padding-top:var(--sp-03)}
+.dzside summary{cursor:pointer;font-size:.75rem;font-weight:600;letter-spacing:.32px;text-transform:uppercase;color:var(--text-secondary)}
+.dzside details ul,.dzside details p{margin-top:var(--sp-02)}
+.dzside .dzseg button{height:28px}
+#designer:fullscreen,#designer.dzfull{background:var(--layer-01);padding:var(--sp-03);overflow:hidden}
+#designer.dzfull{position:fixed;inset:0;z-index:50}
+#designer:fullscreen>.grid,#designer.dzfull>.grid{max-width:none;width:100%;height:100%;display:flex;flex-direction:column;padding:0}
+#designer:fullscreen .dzwork,#designer.dzfull .dzwork{flex:1;height:auto;min-height:0}
+#designer:fullscreen .disc,#designer.dzfull .disc{display:none}
+#designer:fullscreen .dzmsg,#designer.dzfull .dzmsg{margin:var(--sp-01) 0}
+@media (max-width:1100px){.dzwork.noside{grid-template-columns:220px minmax(0,1fr)}}
+#dzfs[aria-pressed=true] .ic,#dzfs[aria-pressed=true]{fill:#fff;color:#fff}
+.dzbar .bx.sm{padding:0 10px}.dzbar .dzsep{margin:0}.dzbar .dzsel{padding:0 var(--sp-03)}
