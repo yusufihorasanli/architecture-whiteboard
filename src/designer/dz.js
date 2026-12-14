@@ -239,17 +239,27 @@ function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bands
 let blankMode=false;
 function hideEmpty(){$('#dzempty').hidden=true;$('#dzblank').hidden=true}
 function startBlank(note){blankMode=true;if(doc.nodes.length)replaceDoc(blank(),note||'Blank canvas. The previous design is one Undo away.');else{doc=Object.assign(blank(),{title:doc.title});render();panel();msg(note||'Blank canvas.')}const t=$('#dztitle');if(t)t.focus()}
-function setView(v){view=v;cam.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`)}
+const KMIN=.1,KMAX=3;
+function setView(v){view=v;cam.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`);const z=$('#dzzpct');if(z)z.textContent=Math.round(v.k*100)+'%'}
+/* animated moves for the buttons and keys; wheel, pinch and drag stay direct */
+let anim=0;function glide(to,ms){cancelAnimationFrame(anim);const from=Object.assign({},view),t0=performance.now();ms=ms||180;
+  const step=t=>{const u=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3);setView({x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,k:from.k+(to.k-from.k)*e});if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function zoomTo(k,cx,cy,animate){k=Math.min(KMAX,Math.max(KMIN,k));const r=svg.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}
+  const to={x:cx-(cx-view.x)*k/view.k,y:cy-(cy-view.y)*k/view.k,k};if(animate)glide(to);else{cancelAnimationFrame(anim);setView(to)}}
 function bbox(){if(!doc.nodes.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;doc.nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y-12);x1=Math.max(x1,n.x+n.w);y1=Math.max(y1,n.y+n.h)});
   if(doc.lanes&&doc.rows){x0=Math.min(x0,0);Object.values(doc.rows).forEach(y=>{y0=Math.min(y0,y-14)})}return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
-function fit(){const b=bbox(),r=svg.getBoundingClientRect();if(!b||!r.width){setView({x:40,y:30,k:.8});return}const k=Math.min(1.2,Math.max(.2,Math.min((r.width-60)/b.w,(r.height-90)/b.h)));
-  setView({x:(r.width-b.w*k)/2-b.x*k,y:Math.max(20,(r.height-40-b.h*k)/2)-b.y*k,k})}
+function fit(animate){const b=bbox(),r=svg.getBoundingClientRect();if(!b||!r.width){setView({x:40,y:30,k:.8});return}const k=Math.min(1.2,Math.max(KMIN,Math.min((r.width-60)/b.w,(r.height-90)/b.h)));
+  const to={x:(r.width-b.w*k)/2-b.x*k,y:Math.max(20,(r.height-40-b.h*k)/2)-b.y*k,k};if(animate===true)glide(to,240);else setView(to)}
 function reveal(n){const r=svg.getBoundingClientRect(),sx=(n.x+n.w/2)*view.k+view.x,sy=(n.y+n.h/2)*view.k+view.y;if(sx<40||sy<40||sx>r.width-40||sy>r.height-60)setView({x:r.width/2-(n.x+n.w/2)*view.k,y:r.height/2-(n.y+n.h/2)*view.k,k:view.k})}
-function zoomAt(f,cx,cy){const k=Math.min(2.5,Math.max(.15,view.k*f)),r=svg.getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}setView({x:cx-(cx-view.x)*k/view.k,y:cy-(cy-view.y)*k/view.k,k})}
+function zoomAt(f,cx,cy,animate){zoomTo(view.k*f,cx,cy,animate)}
 function world(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left-view.x)/view.k,(e.clientY-r.top-view.y)/view.k]}
 
 /* ---------------------------------------------------------------- pointer */
-svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const h=e.target.closest('.hd'),g=e.target.closest('.dzn'),ed=e.target.closest('.dze'),fh=e.target.closest('.fh,.fht'),fr=e.target.closest('.fr');const [wx,wy]=world(e);
+const touches=new Map();let pinch=null;
+svg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){const [a,b]=[...touches.values()],r=svg.getBoundingClientRect();
+    drag=null;$('#dzover').innerHTML='';pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),k:view.k,cx:(a[0]+b[0])/2-r.left,cy:(a[1]+b[1])/2-r.top,vx:view.x,vy:view.y};return}}
+  if(e.button===1){e.preventDefault();drag={t:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};svg.classList.add('panning');svg.setPointerCapture(e.pointerId);return}
+  if(e.button!==0)return;cancelAnimationFrame(anim);const h=e.target.closest('.hd'),g=e.target.closest('.dzn'),ed=e.target.closest('.dze'),fh=e.target.closest('.fh,.fht'),fr=e.target.closest('.fr');const [wx,wy]=world(e);
   if(h){drag={t:'link',from:h.dataset.h,sx:wx,sy:wy};svg.setPointerCapture(e.pointerId);return}
   if(fr){sel=fr.dataset.r;selE=null;drag={t:'size',id:sel,moved:false};svg.setPointerCapture(e.pointerId);render();panel();return}
   if(fh){const id=fh.closest('.dzf').dataset.n;if(connectMode){if(!connFrom){connFrom=id;render();msg('Now select where the line goes to.')}else{const a=connFrom;connFrom=null;tryConnect(a,id)}return}
@@ -260,7 +270,10 @@ svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const h=e.target.c
   if(ed){selE=ed.dataset.e;sel=null;render();panel();return}
   if(connFrom){connFrom=null}
   sel=null;selE=null;drag={t:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};svg.classList.add('panning');svg.setPointerCapture(e.pointerId);render();panel()});
-svg.addEventListener('pointermove',e=>{if(!drag)return;const [wx,wy]=world(e);
+svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&touches.has(e.pointerId)){touches.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pinch&&touches.size===2){const [a,b]=[...touches.values()],r=svg.getBoundingClientRect(),k=Math.min(KMAX,Math.max(KMIN,pinch.k*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d)),cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;
+      setView({x:cx-(pinch.cx-pinch.vx)*k/pinch.k,y:cy-(pinch.cy-pinch.vy)*k/pinch.k,k});return}}
+  if(!drag)return;const [wx,wy]=world(e);
   if(drag.t==='pan'){setView({x:drag.vx+e.clientX-drag.sx,y:drag.vy+e.clientY-drag.sy,k:view.k});return}
   if(drag.t==='move'){const n=byId(drag.id);n.x=Math.round((wx-drag.dx)/4)*4;n.y=Math.round((wy-drag.dy)/4)*4;drag.moved=true;
     $('#dzedges').innerHTML=edgesSVG(true);const g=$(`.dzn[data-n="${n.id}"]`);if(g)g.outerHTML=nodeSVG(n,true);if(doc.lanes)$('#dzbands').innerHTML=bandsSVG()+framesSVG(true);return}
@@ -271,8 +284,15 @@ function endDrag(e){if(!drag)return;const d=drag;drag=null;svg.classList.remove(
   if((d.t==='move'||d.t==='frame'||d.t==='size')&&d.moved)commit();
   if(d.t==='link'){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&(el.closest('.dzn')||(el.closest('.fh,.fht,.fb')&&el.closest('.dzf')));if(g&&g.dataset.n!==d.from)tryConnect(d.from,g.dataset.n)}}
 let lastDown={id:null,t:0};
-svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
-svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const untouch=e=>{if(touches.delete(e.pointerId)&&touches.size<2)pinch=null};
+svg.addEventListener('pointerup',e=>{untouch(e);endDrag(e)});svg.addEventListener('pointercancel',e=>{untouch(e);endDrag(e)});
+/* wheel: zooms smoothly at the pointer, in proportion to how far the wheel or trackpad moves (a trackpad pinch zooms faster); Shift + wheel pans */
+svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=svg.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;
+  const dy=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*r.height:e.deltaY,dx=e.deltaMode===1?e.deltaX*33:e.deltaX;
+  if(e.shiftKey){setView({x:view.x-(dx||dy),y:view.y-(dx?dy:0),k:view.k});return}
+  if(e.ctrlKey||e.metaKey)zoomTo(view.k*Math.exp(-Math.max(-60,Math.min(60,dy))*.012),cx,cy);
+  else zoomTo(view.k*Math.exp(-Math.max(-150,Math.min(150,dy))*.0016),cx,cy)},{passive:false});
+svg.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
 svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.dzn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=g.dataset.n;selE=null;render();panel();const f=$(`.dzn[data-n="${sel}"]`);if(f)f.focus()}});
 $('#dzcv').addEventListener('dragover',e=>e.preventDefault());
 $('#dzcv').addEventListener('drop',e=>{e.preventDefault();const cid=e.dataTransfer.getData('text/plain');if(!cid)return;const [x,y]=world(e);
@@ -281,6 +301,12 @@ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLower
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}
   else if((e.key==='Delete'||e.key==='Backspace')&&(sel||selE)){e.preventDefault();delSel()}
+  else if((e.key==='+'||e.key==='=')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();zoomAt(1.25,null,null,true)}
+  else if((e.key==='-'||e.key==='_')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();zoomAt(1/1.25,null,null,true)}
+  else if(e.key==='0'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();fit(true)}
+  else if(e.key==='1'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();zoomTo(1,null,null,true)}
+  else if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();toggleFull()}
+  else if(e.key==='Escape'&&FSEL.classList.contains('dzfull')){FSEL.classList.remove('dzfull');syncFull()}
   else if(e.key==='Escape'){if(!$('#dzdlg').hidden)closeDlg();else{connFrom=null;if(connectMode)toggleConnect();render()}}});
 
 /* ---------------------------------------------------------------- palette */
@@ -315,8 +341,8 @@ function showTab(t){tab=t;['guide','review'].forEach(x=>{$('#tab-'+x).setAttribu
 function panel(){ubtn();if(tab==='guide')$('#pan-guide').innerHTML=guide();else $('#pan-review').innerHTML=reviewHTML()}
 const seg=(act,v,opts)=>`<div class="dzseg" role="group">${opts.map(([k,t])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`;
 function runHTML(n){const R=runs(n.cid);if(!R||R.runs==='any')return '';const cl=R.runs!=='self',sm=R.runs!=='cloud',ri=runIssue(n);
-  return `<h4>Where it runs</h4><div class="dzrun"><span class="tag ${cl?'green':'gray'}">${cl?'✓':'✗'} Managed cloud</span><span class="tag ${sm?'green':'gray'}">${sm?'✓':'✗'} Self-managed</span></div><p>${esc(R.text)}</p>
-  ${R.src.map(s=>`<p class="k"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></p>`).join('')}
+  return `<h4>Where it runs</h4><div class="dzrun"><span class="tag ${cl?'green':'gray'}">${cl?'✓':'✗'} Managed cloud</span><span class="tag ${sm?'green':'gray'}">${sm?'✓':'✗'} Self-managed</span></div>
+  <details><summary>Deployment options</summary><p>${esc(R.text)}</p>${R.src.map(s=>`<p class="k"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></p>`).join('')}</details>
   ${ri?`<div class="dzverdict ${ri.lvl==='warn'?'bad':'caution'}"><b>${esc(ri.t)} · this design runs ${esc(RUNTXT[doc.run].toLowerCase())}</b>${esc(ri.d)}</div>`:''}`}
 function neigh(cid){const out=[];D.conn.forEach(e=>{if(e.a===cid)out.push({o:e.b,dir:'to',e});else if(e.b===cid)out.push({o:e.a,dir:'from',e})});return out.sort((x,y)=>y.e.uses.length-x.e.uses.length)}
 function guideFlow(n){const F=FLOW[n.cid];const outs=doc.edges.filter(e=>e.a===n.id),ins=doc.edges.filter(e=>e.b===n.id);
@@ -334,17 +360,17 @@ function guideFrame(n){const P=n.prod&&PROD[n.prod];
     <div class="dzlinks">${src?`<button type="button" class="bx tertiary sm" data-act="pick" data-n="${src.id}">Select ${esc(src.t)}</button>`:''}<a class="bx tertiary sm" href="products.html#${esc(P.id)}${src&&src.ref?'/'+esc(src.ref):''}">Open on Product Architectures</a><button type="button" class="bx ghost sm" data-act="del">Remove these parts</button></div>`}
   const wb=P.wb.filter(b=>CAT[b]);
   return `<p class="k">Detailed architecture · ${esc(P.f)}</p><h3>${esc(P.n)}</h3><p class="k">${esc(P.v||'')}</p><p>${esc(P.sum)}</p>
-  <div class="dzlinks"><a class="bx tertiary sm" href="products.html#${esc(P.id)}">Open on Product Architectures</a><button type="button" class="bx ghost sm" data-act="del">Remove the details</button></div>
-  <p class="k" style="margin-top:12px">${P.nodes.length} parts in ${n.lanes.length} lanes, ${P.links.length} numbered connections. Select a part for what it does; double-click one marked “parts” to break it down. Drag the title bar to move it all.</p>
-  <h4>Planes</h4><ul>${P.planes.map(([a,b])=>`<li class="dzrow"><span class="t"><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul>
-  <h4>Key design decisions</h4><ul>${P.dec.map(d=>`<li class="dzrow"><span class="t"><b>${esc(d[0])}</b><small>${esc(d[1])}${d[2]?' '+esc(d[2]):''}</small></span></li>`).join('')}</ul>
+  <p class="k">${P.nodes.length} parts in ${n.lanes.length} lanes, ${P.links.length} numbered connections. Double-click a part marked “parts” to break it down.</p>
+  <div class="dzlinks"><a class="lk" href="products.html#${esc(P.id)}">Product Architectures</a><button type="button" class="bx ghost sm" data-act="del">Remove the details</button></div>
+  <details><summary>Planes</summary><ul>${P.planes.map(([a,b])=>`<li class="dzrow"><span class="t"><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul></details>
+  <details><summary>Key design decisions (${P.dec.length})</summary><ul>${P.dec.map(d=>`<li class="dzrow"><span class="t"><b>${esc(d[0])}</b><small>${esc(d[1])}${d[2]?' '+esc(d[2]):''}</small></span></li>`).join('')}</ul></details>
   ${wb.length?`<h4>On the whiteboard</h4><ul>${wb.map(b=>{const on=onCanvas(b);return `<li class="dzrow"><span class="dzlvl ${on?'ok':''}"></span><span class="t"><b>${esc(CAT[b].t)}</b><small>${esc(CAT[b].s)}</small></span>${on?'':`<button type="button" class="bx tertiary sm" data-act="addwb" data-cid="${b}">Add</button>`}</li>`}).join('')}</ul>`:''}
   <h4>Notes</h4><textarea rows="3" data-f="note" placeholder="Sizing, topology, open questions">${esc(n.note)}</textarea>`}
 function guideRc(n){const P=PROD[n.prod],c=COMP[n.prod]&&COMP[n.prod][n.ref],k=partsOf(n),done=doc.nodes.find(m=>m.part===n.id);
   const L=doc.edges.filter(e=>e.cv&&(e.a===n.id||e.b===n.id));
   return `<p class="k">${esc(P?P.n:'')} · ${esc(LANEN[n.lane]||'')}</p><h3>${esc(n.t)}</h3><p class="k">${esc(n.s)}</p>
   ${c?`<p>${esc(c.d)}</p>${c.v?`<span class="tag blue">${esc(c.v)}</span>`:''}`:''}
-  ${k.length?`<h4>Its parts</h4><ul>${k.map(x=>`<li class="dzrow"><span class="t"><b>${esc(x.n)}</b> <small>${esc(x.s)}${x.d?' · '+esc(x.d):''}</small></span></li>`).join('')}</ul>
+  ${k.length?`<h4>Its parts</h4><ul>${k.map(x=>`<li class="dzrow" title="${esc(x.d||'')}"><span class="t"><b>${esc(x.n)}</b> <small>${esc(x.s)}</small></span></li>`).join('')}</ul>
     <div class="dzlinks"><button type="button" class="bx ${done?'tertiary':'primary'} sm" data-act="break">${done?'Show its parts':'Break down on the canvas'}</button></div>`:''}
   ${L.length?`<h4>Connections in the reference architecture</h4><ul>${L.map(e=>{const o=byId(e.a===n.id?e.b:e.a);return `<li class="dzrow"><span class="t"><b>${e.num?e.num+'. ':''}${e.a===n.id?'To':'From'} ${esc(o?o.t:'')}</b><small>${esc(e.l)} · ${esc(KNAME[e.k]||e.k)}</small></span><button type="button" class="bx ghost sm" data-act="pickedge" data-e="${e.id}">Select</button></li>`}).join('')}</ul>`:''}
   <div class="dzlinks">${P?`<a class="bx tertiary sm" href="products.html#${esc(P.id)}${n.ref?'/'+esc(n.ref):''}">Open on Product Architectures</a>`:''}<button type="button" class="bx ghost sm" data-act="del">Remove this part</button></div>
@@ -359,16 +385,16 @@ function guideNode(n){const c=CAT[n.cid];let h='';
   h+=`<p class="k">${esc(LNAME[c.l]||'')}${c.hero?' · IBM hero product':''}</p><h3>${esc(n.t)}</h3><p class="k">${esc(n.s)}</p>`;
   if(gen)h+=`<label class="k" for="gt">Name</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}"><label class="k" for="gs">What it is</label><input type="text" id="gs" data-f="s" value="${esc(n.s)}">`;
   h+=`<p>${esc(c.d)}</p>${seg('later',n.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
-  if(!gen){h+=`<div class="dzlinks"><a class="bx tertiary sm" href="index.html#deep-${c.id}">Deep dive on the whiteboard</a>${c.prod.map(([p,nm])=>`<a class="bx tertiary sm" href="products.html#${p}">Product architecture: ${esc(nm)}</a>`).join('')}</div>`;
-    h+=`<p class="k"><a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p>`}
+  if(!gen)h+=`<div class="dzlinks"><a class="lk" href="index.html#deep-${c.id}">Deep dive</a>${c.prod.map(([p,nm])=>`<a class="lk" href="products.html#${p}">${esc(nm)} architecture</a>`).join('')}<a class="lk" href="${esc(c.src[1])}" target="_blank" rel="noopener" title="${esc(c.src[0])}">Source</a></div>`;
   if(c.prod.length){h+=`<h4>Detailed architecture</h4><ul>`+c.prod.map(([pid,nm])=>{const F=doc.nodes.find(m=>m.l==='frame'&&m.prod===pid&&!m.part),P=PROD[pid];
-      return `<li class="dzrow"><span class="dzlvl ${F?'ok':'info'}"></span><span class="t"><b>${esc(nm)}</b><small>${P?P.nodes.length+' parts, '+P.links.length+' connections, in lanes from users to platform':''}</small></span><button type="button" class="bx ${F?'ghost':'tertiary'} sm" data-act="expand" data-p="${pid}">${F?'Show':'Lay out'}</button></li>`}).join('')+'</ul>'}
+      return `<li class="dzrow"><span class="dzlvl ${F?'ok':'info'}"></span><span class="t"><b>${esc(nm)}</b><small>${P?P.nodes.length+' parts, '+P.links.length+' connections':''}</small></span><button type="button" class="bx ${F?'ghost':'tertiary'} sm" data-act="expand" data-p="${pid}">${F?'Show':'Lay out'}</button></li>`}).join('')+'</ul>'}
   h+=runHTML(n);
   const L=depList(c.id);if(L.length){h+='<h4>What it relies on</h4><ul>'+L.map(d=>`<li class="dzrow"><span class="dzlvl ${d.on?'ok':d.lvl}"></span><span class="t"><b>${esc(d.alts.map(a=>CAT[a].t).join(' or '))}</b> <span class="tag ${d.lvl==='need'?'red':'warm'}">${d.lvl==='need'?'needed':'usually added'}</span><small>${esc(d.why)}</small></span>${d.on?'':`<button type="button" class="bx tertiary sm" data-act="adddep" data-cid="${d.alts[0]}">Add</button>`}</li>`).join('')+'</ul>'}
   const N=neigh(c.id).filter(x=>x.o!==c.id);
-  if(N.length){h+=`<h4>Connections the use cases make</h4><ul>`+N.slice(0,14).map(x=>{const on=x.o!=='sys'&&x.o!=='chan'?onCanvas(x.o):null,done=on&&connected(n.id,on.id);
-    return `<li class="dzrow"><span class="dzlvl ${done?'ok':x.e.k==='ctl'?'info':''}"></span><span class="t"><b>${x.dir==='to'?'To':'From'} ${esc(CAT[x.o].t)}</b> ${x.e.k==='ctl'?'<span class="tag purple">control</span>':''}<small>${esc(x.e.uses[0][3])} · ${x.e.uses.length} use case${x.e.uses.length>1?'s':''}</small></span>${done?'':`<button type="button" class="bx tertiary sm" data-act="addnb" data-cid="${x.o}" data-dir="${x.dir}">${on?'Connect':'Add'}</button>`}</li>`}).join('')+'</ul>'}
-  h+=`<h4>Notes</h4><textarea rows="3" data-f="note" placeholder="Decisions, owners, open questions">${esc(n.note)}</textarea>`;
+  if(N.length){const row=x=>{const on=x.o!=='sys'&&x.o!=='chan'?onCanvas(x.o):null,done=on&&connected(n.id,on.id);
+    return `<li class="dzrow"><span class="dzlvl ${done?'ok':x.e.k==='ctl'?'info':''}"></span><span class="t"><b>${x.dir==='to'?'To':'From'} ${esc(CAT[x.o].t)}</b> ${x.e.k==='ctl'?'<span class="tag purple">control</span>':''}<small>${esc(x.e.uses[0][3])} · ${x.e.uses.length} use case${x.e.uses.length>1?'s':''}</small></span>${done?'':`<button type="button" class="bx tertiary sm" data-act="addnb" data-cid="${x.o}" data-dir="${x.dir}">${on?'Connect':'Add'}</button>`}</li>`};
+    h+=`<h4>Connections the use cases make</h4><ul>${N.slice(0,5).map(row).join('')}</ul>`+(N.length>5?`<details><summary>${Math.min(N.length,14)-5} more</summary><ul>${N.slice(5,14).map(row).join('')}</ul></details>`:'')}
+  h+=`<h4>Notes</h4><textarea rows="2" data-f="note" placeholder="Decisions, owners, open questions">${esc(n.note)}</textarea>`;
   return h}
 function usesHTML(e){return e.uses.slice(0,6).map(u=>`<div class="dzuse"><span class="who">${esc(u[2])}</span><br><a href="index.html#uc-${esc(u[0])}"><b>${esc(u[1])}</b></a><br><span class="lab">${esc(u[3])}</span><br>${esc(u[4])}</div>`).join('')+(e.uses.length>6?`<p class="k">and ${e.uses.length-6} more use cases</p>`:'')}
 function guideEdge(e){const A=byId(e.a),B=byId(e.b),v=verdict(e.a,e.b);let h=`<p class="k">Connection</p><h3>${esc(A.t)} <span aria-hidden="true">&rarr;</span><span class="sr"> to </span> ${esc(B.t)}</h3>`;
@@ -389,14 +415,12 @@ function guide(){if(selE){const e=doc.edges.find(x=>x.id===selE);if(e)return gui
   const nb=doc.nodes.filter(n=>CAT[n.cid]&&D.ibm.includes(CAT[n.cid].l)).length,F=review(),w=F.filter(f=>f.l==='warn').length;
   return `<p class="k">Design overview</p><h3>${esc(doc.title||'Untitled design')}</h3><p>${doc.nodes.length} parts, ${nb} IBM building blocks, ${doc.edges.length} connections. Runs: ${esc(RUNTXT[doc.run])}.${F.length?` The review has ${w?w+' warning'+(w>1?'s':'')+' and ':''}${F.length-w} suggestion${F.length-w===1?'':'s'}.`:''}</p>
   ${F.length?`<button type="button" class="bx tertiary sm" data-act="goreview">Open the review</button>`:''}
-  <h4>How it works</h4><ul class="dzhow">
-  <li class="dzrow"><span class="t">Add a block from the list on the left, or drag it onto the canvas. The guide shows what it does, what it relies on, where it runs and how the use cases connect it.</span></li>
-  <li class="dzrow"><span class="t">Drag from the round handle on a block's right edge to another block, or use <b>Connect</b>. Every connection is checked against the ${D.conn.length} connections the use cases make.</span></li>
-  <li class="dzrow"><span class="t"><b>Flow tools</b> at the top of the list add decisions, loops, merges, parallel paths, waits and groups. Lines out of a decision are labelled Yes and No; a line back to an earlier step is drawn as a loop.</span></li>
-  <li class="dzrow"><span class="t">Adding a product block lays out its <b>detailed architecture</b> from Product Architectures below it: every part in lanes, with numbered connections. Double-click a part to break it down. The products are also at the end of the list.</span></li>
-  <li class="dzrow"><span class="t">Pick <b>Where it runs</b>. Blocks that are managed cloud only are marked, with the self-managed route.</span></li>
-  <li class="dzrow"><span class="t"><b>Start from a customer</b> loads a customer profile's architecture or one of its use cases, already connected.</span></li></ul>
-  <h4>Design notes</h4><textarea rows="4" data-f="dnote" placeholder="Scope, constraints, who was in the room">${esc(doc.note)}</textarea>`}
+  <p class="k" style="margin-top:12px">Select a block or a line to see why it is there.</p>
+  <details><summary>How it works</summary><ul class="dzhow">
+  <li class="dzrow"><span class="t">Click or drag blocks, flow tools and products from the list. A product block brings its detailed architecture; double-click a part to break it down.</span></li>
+  <li class="dzrow"><span class="t">Drag from a block's round handle to another block, or use <b>Connect</b>. Lines are checked against the ${D.conn.length} connections the use cases make; a line back to an earlier step is a loop.</span></li>
+  <li class="dzrow"><span class="t">Zoom with the wheel or a pinch, drag the canvas to pan, <b>0</b> fits, <b>F</b> is full screen.</span></li></ul></details>
+  <h4>Design notes</h4><textarea rows="3" data-f="dnote" placeholder="Scope, constraints, who was in the room">${esc(doc.note)}</textarea>`}
 $('#pan-guide').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   const n=sel&&byId(sel),ed=selE&&doc.edges.find(x=>x.id===selE);
   if(a==='later'&&n){n.later=b.dataset.v==='later';commit()}
@@ -491,7 +515,18 @@ function confirmNew(){return true}
 $('#dzfrom').addEventListener('click',chooseCustomer);
 $('#dzundo').addEventListener('click',undo);$('#dzredo').addEventListener('click',redo);$('#dzdel').addEventListener('click',delSel);
 $('#dzarr').addEventListener('click',()=>{if(!doc.nodes.length)return;arrange();commit();fit()});
-$('#dzzi').addEventListener('click',()=>zoomAt(1.2));$('#dzzo').addEventListener('click',()=>zoomAt(1/1.2));$('#dzfit').addEventListener('click',fit);
+$('#dzzi').addEventListener('click',()=>zoomAt(1.25,null,null,true));$('#dzzo').addEventListener('click',()=>zoomAt(1/1.25,null,null,true));$('#dzfit').addEventListener('click',()=>fit(true));
+$('#dzzpct').addEventListener('click',()=>zoomTo(1,null,null,true));
+/* full screen: the toolbar, list, canvas and panel fill the screen; a fixed layout stands in where the browser has no Fullscreen API */
+const FSEL=$('#designer');function isFull(){return document.fullscreenElement===FSEL||FSEL.classList.contains('dzfull')}
+function syncFull(){const f=isFull();document.body.classList.toggle('dzfs',f);$('#dzfs').setAttribute('aria-pressed',String(f));$('#dzfs').title=f?'Exit full screen (F or Esc)':'Full screen (F)';$('#dzfs .lbl').textContent=f?'Exit full screen':'Full screen';requestAnimationFrame(()=>fit())}
+function toggleFull(){if(isFull()){if(document.fullscreenElement)document.exitFullscreen();else{FSEL.classList.remove('dzfull');syncFull()}}
+  else if(FSEL.requestFullscreen)FSEL.requestFullscreen().catch(()=>{FSEL.classList.add('dzfull');syncFull()});else{FSEL.classList.add('dzfull');syncFull()}}
+$('#dzfs').addEventListener('click',toggleFull);document.addEventListener('fullscreenchange',syncFull);
+/* the right panel can be hidden for more canvas */
+function setSide(open){$('.dzwork').classList.toggle('noside',!open);$('#dzside').setAttribute('aria-pressed',String(open));try{localStorage.setItem('dzSide',open?'on':'off')}catch(e){}}
+$('#dzside').addEventListener('click',()=>{setSide($('.dzwork').classList.contains('noside'));requestAnimationFrame(()=>fit(true))});
+try{if(localStorage.getItem('dzSide')==='off')setSide(false)}catch(e){}
 $('#dztitle').addEventListener('input',e=>{doc.title=e.target.value;quiet()});
 $('#dzrun').addEventListener('change',e=>{doc.run=e.target.value;commit()});
 $('#tab-guide').addEventListener('click',()=>showTab('guide'));$('#tab-review').addEventListener('click',()=>showTab('review'));

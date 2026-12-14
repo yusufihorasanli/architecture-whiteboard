@@ -166,6 +166,7 @@ ICON = {
     "redo": '<path d="M12.5 6H5a3.5 3.5 0 0 0 0 7h3v-1H5a2.5 2.5 0 0 1 0-5h7.5l-2.2 2.1.7.7 3.4-3.3L11 3.2l-.7.7z"/>',
     "del": '<path d="M6 6h1v6H6zm3 0h1v6H9z"/><path d="M2 3v1h1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4h1V3zm2 11V4h8v10zM6 1h4v1H6z"/>',
     "link": '<path d="M9.5 3.5a2.5 2.5 0 0 1 3.5 3.5l-2.5 2.5-.7-.7L12.3 6.3a1.5 1.5 0 0 0-2.1-2.1L7.7 6.7 7 6zM6.5 12.5A2.5 2.5 0 0 1 3 9l2.5-2.5.7.7L3.7 9.7a1.5 1.5 0 0 0 2.1 2.1L8.3 9.3l.7.7zM5.6 9.7l4-4 .7.7-4 4z"/>',
+    "full": '<path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/>',
     "dl": '<path d="M13 7l-.7-.7L8.5 10.1V1h-1v9.1L3.7 6.3 3 7l5 5zM13 12v2H3v-2H2v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2z"/>',
 }
 ic = lambda k: f'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">{ICON[k]}</svg>'
@@ -195,18 +196,20 @@ page = f"""<!DOCTYPE html>
 <div class="dzbar" role="toolbar" aria-label="Design">
 <input id="dztitle" class="dzin" type="text" placeholder="Untitled design" aria-label="Design title" maxlength="80">
 <button type="button" class="bx tertiary sm" id="dznew" title="Start again on a blank canvas">Blank canvas</button>
-<button type="button" class="bx tertiary sm" id="dzfrom">Start from a customer</button>
+<button type="button" class="bx tertiary sm" id="dzfrom" title="Load a customer profile or one of its use cases">From a customer</button>
 <label class="bx tertiary sm dzfile">Open file<input type="file" id="dzopen" accept=".json,application/json" hidden></label>
 <span class="dzsep" aria-hidden="true"></span>
 <button type="button" class="bx ghost sm dzic" id="dzundo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled>{ic("undo")}</button>
 <button type="button" class="bx ghost sm dzic" id="dzredo" aria-label="Redo" title="Redo (Ctrl+Y)" disabled>{ic("redo")}</button>
 <button type="button" class="bx ghost sm dzic" id="dzdel" aria-label="Delete" title="Delete (Del)" disabled>{ic("del")}</button>
 <button type="button" class="bx ghost sm" id="dzconn" aria-pressed="false">Connect</button>
-<button type="button" class="bx ghost sm" id="dzarr">Arrange in layers</button>
+<button type="button" class="bx ghost sm" id="dzarr" title="Arrange the blocks in their layers">Arrange</button>
 <span class="dzsep" aria-hidden="true"></span>
 <label class="dzrl" for="dzrun">Where it runs</label>
 <select id="dzrun" class="dzsel"><option value="any">Not decided</option><option value="cloud">Managed cloud</option><option value="self">Self-managed</option><option value="country">In-country</option></select>
 <span class="dzgrow"></span>
+<button type="button" class="bx ghost sm" id="dzside" aria-pressed="true" title="Show or hide the guide and review panel">Guide panel</button>
+<button type="button" class="bx ghost sm dzic" id="dzfs" aria-pressed="false" aria-label="Full screen" title="Full screen (F)">{ic("full")}<span class="lbl sr">Full screen</span></button>
 <button type="button" class="bx tertiary sm" id="dzshare">Share link{ic("link")}</button>
 <div class="dzexp"><button type="button" class="bx primary sm" id="dzx" aria-expanded="false" aria-controls="dzxm">Export{ic("dl")}</button>
 <ul class="dzxm" id="dzxm" role="menu" hidden>
@@ -232,7 +235,7 @@ page = f"""<!DOCTYPE html>
 <p>Or begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself: a product block brings its detailed architecture with it, and the flow tools add decisions and loops. The guide on the right explains every block and connection.</p>
 <div class="dzst-g">{start_tiles}</div></div>
 <p class="dzblank" id="dzblank" hidden>Blank canvas. Drag a building block, a flow tool or a product here, or click one in the list.</p>
-<div class="dzzoom"><button type="button" class="bx ghost sm" id="dzzo" aria-label="Zoom out">&minus;</button><button type="button" class="bx ghost sm" id="dzzi" aria-label="Zoom in">+</button><button type="button" class="bx ghost sm" id="dzfit">Fit</button></div>
+<div class="dzzoom" role="group" aria-label="Zoom"><button type="button" class="bx ghost sm" id="dzzo" aria-label="Zoom out" title="Zoom out (−)">&minus;</button><button type="button" class="bx ghost sm dzpct" id="dzzpct" title="Zoom to 100% (1)">80%</button><button type="button" class="bx ghost sm" id="dzzi" aria-label="Zoom in" title="Zoom in (+)">+</button><button type="button" class="bx ghost sm" id="dzfit" title="Fit the design (0)">Fit</button></div>
 <ul class="dzleg" aria-label="Legend"><li><i class="ld"></i>Data flow</li><li><i class="lc"></i>Control: governance, security, cost</li><li><i class="lr"></i>Replication</li><li><i class="lt"></i>Telemetry</li><li><i class="lf"></i>Flow</li><li><i class="lo"></i>Loop back</li><li><i class="la"></i>Connection to avoid</li><li><i class="ll"></i>Planned for later</li></ul>
 </div>
 
