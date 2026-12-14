@@ -194,7 +194,7 @@ page = f"""<!DOCTYPE html>
 <section class="dzsec" id="designer" aria-label="Designer"><div class="grid">
 <div class="dzbar" role="toolbar" aria-label="Design">
 <input id="dztitle" class="dzin" type="text" placeholder="Untitled design" aria-label="Design title" maxlength="80">
-<button type="button" class="bx tertiary sm" id="dznew">New</button>
+<button type="button" class="bx tertiary sm" id="dznew" title="Start again on a blank canvas">Blank canvas</button>
 <button type="button" class="bx tertiary sm" id="dzfrom">Start from a customer</button>
 <label class="bx tertiary sm dzfile">Open file<input type="file" id="dzopen" accept=".json,application/json" hidden></label>
 <span class="dzsep" aria-hidden="true"></span>
@@ -227,9 +227,11 @@ page = f"""<!DOCTYPE html>
 <div class="dzcv" id="dzcv">
 <svg id="dzsvg" class="dzsvg" role="application" aria-label="Design canvas. Drag blocks to move them; drag from a block's handle to another block to connect them." tabindex="0">
 <defs id="dzdefs"></defs><g id="dzcam"><g id="dzbands"></g><g id="dzedges"></g><g id="dznodes"></g><g id="dzover"></g></g></svg>
-<div class="dzempty" id="dzempty"><h2>Start with a customer, or with one block</h2>
-<p>Begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself: a product block brings its detailed architecture with it, and the flow tools add decisions and loops. The guide on the right explains every block and connection.</p>
+<div class="dzempty" id="dzempty"><h2>Start with a blank canvas, or from a customer</h2>
+<p><button type="button" class="bx primary" id="dzblankgo">Start with a blank canvas</button></p>
+<p>Or begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself: a product block brings its detailed architecture with it, and the flow tools add decisions and loops. The guide on the right explains every block and connection.</p>
 <div class="dzst-g">{start_tiles}</div></div>
+<p class="dzblank" id="dzblank" hidden>Blank canvas. Drag a building block, a flow tool or a product here, or click one in the list.</p>
 <div class="dzzoom"><button type="button" class="bx ghost sm" id="dzzo" aria-label="Zoom out">&minus;</button><button type="button" class="bx ghost sm" id="dzzi" aria-label="Zoom in">+</button><button type="button" class="bx ghost sm" id="dzfit">Fit</button></div>
 <ul class="dzleg" aria-label="Legend"><li><i class="ld"></i>Data flow</li><li><i class="lc"></i>Control: governance, security, cost</li><li><i class="lr"></i>Replication</li><li><i class="lt"></i>Telemetry</li><li><i class="lf"></i>Flow</li><li><i class="lo"></i>Loop back</li><li><i class="la"></i>Connection to avoid</li><li><i class="ll"></i>Planned for later</li></ul>
 </div>

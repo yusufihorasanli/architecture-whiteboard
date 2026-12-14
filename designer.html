@@ -345,6 +345,7 @@ h2{font-weight:300;font-size:clamp(1.875rem,2.6vw,2.5rem);line-height:1.2;color:
 .dze.repl .ln{stroke:#007d79}.dze.obs .ln{stroke:#8d8d8d}.dze.flow .ln{stroke:#393939}.dze.loop .ln{stroke:#0f62fe}.dze.drill .ln{stroke:#6f6f6f}
 .dzseg{flex-wrap:wrap}
 .dzleg .lf{border-color:#393939}.dzleg .lr{border-color:#007d79;border-top-style:dashed}.dzleg .lt{border-color:#8d8d8d;border-top-style:dotted}.dzleg .lo{border-color:#0f62fe;border-top-style:dashed}
+.dzblank{position:absolute;left:50%;top:var(--sp-07);transform:translateX(-50%);margin:0;padding:var(--sp-03) var(--sp-05);background:rgba(255,255,255,.95);border:1px dashed var(--border-strong-01);font-size:.875rem;color:var(--text-secondary);pointer-events:none;white-space:nowrap}
 </style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
@@ -359,7 +360,7 @@ h2{font-weight:300;font-size:clamp(1.875rem,2.6vw,2.5rem);line-height:1.2;color:
 <section class="dzsec" id="designer" aria-label="Designer"><div class="grid">
 <div class="dzbar" role="toolbar" aria-label="Design">
 <input id="dztitle" class="dzin" type="text" placeholder="Untitled design" aria-label="Design title" maxlength="80">
-<button type="button" class="bx tertiary sm" id="dznew">New</button>
+<button type="button" class="bx tertiary sm" id="dznew" title="Start again on a blank canvas">Blank canvas</button>
 <button type="button" class="bx tertiary sm" id="dzfrom">Start from a customer</button>
 <label class="bx tertiary sm dzfile">Open file<input type="file" id="dzopen" accept=".json,application/json" hidden></label>
 <span class="dzsep" aria-hidden="true"></span>
@@ -392,9 +393,11 @@ h2{font-weight:300;font-size:clamp(1.875rem,2.6vw,2.5rem);line-height:1.2;color:
 <div class="dzcv" id="dzcv">
 <svg id="dzsvg" class="dzsvg" role="application" aria-label="Design canvas. Drag blocks to move them; drag from a block's handle to another block to connect them." tabindex="0">
 <defs id="dzdefs"></defs><g id="dzcam"><g id="dzbands"></g><g id="dzedges"></g><g id="dznodes"></g><g id="dzover"></g></g></svg>
-<div class="dzempty" id="dzempty"><h2>Start with a customer, or with one block</h2>
-<p>Begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself: a product block brings its detailed architecture with it, and the flow tools add decisions and loops. The guide on the right explains every block and connection.</p>
+<div class="dzempty" id="dzempty"><h2>Start with a blank canvas, or from a customer</h2>
+<p><button type="button" class="bx primary" id="dzblankgo">Start with a blank canvas</button></p>
+<p>Or begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself: a product block brings its detailed architecture with it, and the flow tools add decisions and loops. The guide on the right explains every block and connection.</p>
 <div class="dzst-g"><button type="button" class="dzst-c" data-c="port" style="--cc:#8a3ffc"><span class="ci">Ports, terminals and logistics</span><span class="cn">Global Port Operator</span><span class="cm">5 pillars · 8 use cases</span></button><button type="button" class="dzst-c" data-c="hubair" style="--cc:#33b1ff"><span class="ci">Airline and air cargo</span><span class="cn">Network Hub Airline</span><span class="cm">5 pillars · 6 use cases</span></button><button type="button" class="dzst-c" data-c="growair" style="--cc:#08bdba"><span class="ci">Airline and air cargo</span><span class="cn">Growth Hub Airline</span><span class="cm">5 pillars · 6 use cases</span></button><button type="button" class="dzst-c" data-c="airport" style="--cc:#ff7eb6"><span class="ci">Airport operator, current and new hub</span><span class="cn">Hub Airport Operator</span><span class="cm">4 pillars · 6 use cases</span></button></div></div>
+<p class="dzblank" id="dzblank" hidden>Blank canvas. Drag a building block, a flow tool or a product here, or click one in the list.</p>
 <div class="dzzoom"><button type="button" class="bx ghost sm" id="dzzo" aria-label="Zoom out">&minus;</button><button type="button" class="bx ghost sm" id="dzzi" aria-label="Zoom in">+</button><button type="button" class="bx ghost sm" id="dzfit">Fit</button></div>
 <ul class="dzleg" aria-label="Legend"><li><i class="ld"></i>Data flow</li><li><i class="lc"></i>Control: governance, security, cost</li><li><i class="lr"></i>Replication</li><li><i class="lt"></i>Telemetry</li><li><i class="lf"></i>Flow</li><li><i class="lo"></i>Loop back</li><li><i class="la"></i>Connection to avoid</li><li><i class="ll"></i>Planned for later</li></ul>
 </div>
@@ -649,8 +652,10 @@ function markers(){return Object.entries(KCOL).map(([k,c])=>`<marker id="mk-${k}
 function bandsSVG(){if(!doc.lanes||!doc.rows||!doc.nodes.length)return '';const x1=Math.max(...doc.nodes.map(n=>n.x+n.w))+40;let s='';
   Object.entries(doc.rows).forEach(([l,y])=>{if(!doc.nodes.some(n=>n.l===l))return;s+=`<rect class="dzbandr" x="0" y="${y-14}" width="${x1}" height="100" fill="#f2f5fa"/><rect x="0" y="${y-14}" width="4" height="100" fill="${LCOL[l]}"/><text class="dzbandt" x="16" y="${y+38}" font-size="12" font-weight="600" fill="#393939">${esc((LNAME[l]||'').split(':')[0].replace('Customers, partners and staff','People and channels').replace('Customer systems of record','Their systems'))}</text>`});return s}
 function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bandsSVG()+framesSVG(true);$('#dzedges').innerHTML=edgesSVG(true);
-  $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0}
-function hideEmpty(){$('#dzempty').hidden=true}
+  $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0||blankMode;$('#dzblank').hidden=doc.nodes.length>0||!blankMode}
+let blankMode=false;
+function hideEmpty(){$('#dzempty').hidden=true;$('#dzblank').hidden=true}
+function startBlank(note){blankMode=true;if(doc.nodes.length)replaceDoc(blank(),note||'Blank canvas. The previous design is one Undo away.');else{doc=Object.assign(blank(),{title:doc.title});render();panel();msg(note||'Blank canvas.')}const t=$('#dztitle');if(t)t.focus()}
 function setView(v){view=v;cam.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`)}
 function bbox(){if(!doc.nodes.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;doc.nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y-12);x1=Math.max(x1,n.x+n.w);y1=Math.max(y1,n.y+n.h)});
   if(doc.lanes&&doc.rows){x0=Math.min(x0,0);Object.values(doc.rows).forEach(y=>{y0=Math.min(y0,y-14)})}return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
@@ -897,7 +902,8 @@ function loadUc(id){for(const c of D.starts){const u=c.ucs.find(x=>x.id===id);if
 /* ---------------------------------------------------------------- toolbar */
 function toggleConnect(){connectMode=!connectMode;connFrom=null;$('#dzconn').setAttribute('aria-pressed',String(connectMode));svg.classList.toggle('connecting',connectMode);msg(connectMode?'Connect: select the block the data comes from, then the block it goes to. Esc to stop.':'');render()}
 $('#dzconn').addEventListener('click',toggleConnect);
-$('#dznew').addEventListener('click',()=>{if(doc.nodes.length&&!confirmNew())return;replaceDoc(blank(),'New design. The previous one is one Undo away.')});
+$('#dznew').addEventListener('click',()=>{if(doc.nodes.length&&!confirmNew())return;startBlank()});
+$('#dzblankgo').addEventListener('click',()=>startBlank());
 function confirmNew(){return true}
 $('#dzfrom').addEventListener('click',chooseCustomer);
 $('#dzundo').addEventListener('click',undo);$('#dzredo').addEventListener('click',redo);$('#dzdel').addEventListener('click',delSel);
@@ -967,6 +973,7 @@ function exportAs(k){if(!doc.nodes.length){msg('Add something to the design firs
 function fromHash(){const h=location.hash.slice(1);
   if(h.startsWith('d=')){try{const d=JSON.parse(unb64(h.slice(2)));if(Array.isArray(d.nodes)){replaceDoc(d,'Opened the design from the link.');history.replaceState(null,'',location.pathname);return true}}catch(e){msg('That link does not hold a design.')}}
   if(h.startsWith('uc=')){loadUc(decodeURIComponent(h.slice(3)));history.replaceState(null,'',location.pathname);return true}
+  if(h==='blank'||h==='new'){startBlank();history.replaceState(null,'',location.pathname);return true}
   if(h.startsWith('c=')){loadFull(decodeURIComponent(h.slice(2)));history.replaceState(null,'',location.pathname);return true}
   return false}
 palette();

@@ -235,8 +235,10 @@ function markers(){return Object.entries(KCOL).map(([k,c])=>`<marker id="mk-${k}
 function bandsSVG(){if(!doc.lanes||!doc.rows||!doc.nodes.length)return '';const x1=Math.max(...doc.nodes.map(n=>n.x+n.w))+40;let s='';
   Object.entries(doc.rows).forEach(([l,y])=>{if(!doc.nodes.some(n=>n.l===l))return;s+=`<rect class="dzbandr" x="0" y="${y-14}" width="${x1}" height="100" fill="#f2f5fa"/><rect x="0" y="${y-14}" width="4" height="100" fill="${LCOL[l]}"/><text class="dzbandt" x="16" y="${y+38}" font-size="12" font-weight="600" fill="#393939">${esc((LNAME[l]||'').split(':')[0].replace('Customers, partners and staff','People and channels').replace('Customer systems of record','Their systems'))}</text>`});return s}
 function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bandsSVG()+framesSVG(true);$('#dzedges').innerHTML=edgesSVG(true);
-  $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0}
-function hideEmpty(){$('#dzempty').hidden=true}
+  $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0||blankMode;$('#dzblank').hidden=doc.nodes.length>0||!blankMode}
+let blankMode=false;
+function hideEmpty(){$('#dzempty').hidden=true;$('#dzblank').hidden=true}
+function startBlank(note){blankMode=true;if(doc.nodes.length)replaceDoc(blank(),note||'Blank canvas. The previous design is one Undo away.');else{doc=Object.assign(blank(),{title:doc.title});render();panel();msg(note||'Blank canvas.')}const t=$('#dztitle');if(t)t.focus()}
 function setView(v){view=v;cam.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`)}
 function bbox(){if(!doc.nodes.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;doc.nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y-12);x1=Math.max(x1,n.x+n.w);y1=Math.max(y1,n.y+n.h)});
   if(doc.lanes&&doc.rows){x0=Math.min(x0,0);Object.values(doc.rows).forEach(y=>{y0=Math.min(y0,y-14)})}return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
@@ -483,7 +485,8 @@ function loadUc(id){for(const c of D.starts){const u=c.ucs.find(x=>x.id===id);if
 /* ---------------------------------------------------------------- toolbar */
 function toggleConnect(){connectMode=!connectMode;connFrom=null;$('#dzconn').setAttribute('aria-pressed',String(connectMode));svg.classList.toggle('connecting',connectMode);msg(connectMode?'Connect: select the block the data comes from, then the block it goes to. Esc to stop.':'');render()}
 $('#dzconn').addEventListener('click',toggleConnect);
-$('#dznew').addEventListener('click',()=>{if(doc.nodes.length&&!confirmNew())return;replaceDoc(blank(),'New design. The previous one is one Undo away.')});
+$('#dznew').addEventListener('click',()=>{if(doc.nodes.length&&!confirmNew())return;startBlank()});
+$('#dzblankgo').addEventListener('click',()=>startBlank());
 function confirmNew(){return true}
 $('#dzfrom').addEventListener('click',chooseCustomer);
 $('#dzundo').addEventListener('click',undo);$('#dzredo').addEventListener('click',redo);$('#dzdel').addEventListener('click',delSel);
@@ -553,6 +556,7 @@ function exportAs(k){if(!doc.nodes.length){msg('Add something to the design firs
 function fromHash(){const h=location.hash.slice(1);
   if(h.startsWith('d=')){try{const d=JSON.parse(unb64(h.slice(2)));if(Array.isArray(d.nodes)){replaceDoc(d,'Opened the design from the link.');history.replaceState(null,'',location.pathname);return true}}catch(e){msg('That link does not hold a design.')}}
   if(h.startsWith('uc=')){loadUc(decodeURIComponent(h.slice(3)));history.replaceState(null,'',location.pathname);return true}
+  if(h==='blank'||h==='new'){startBlank();history.replaceState(null,'',location.pathname);return true}
   if(h.startsWith('c=')){loadFull(decodeURIComponent(h.slice(2)));history.replaceState(null,'',location.pathname);return true}
   return false}
 palette();

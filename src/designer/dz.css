@@ -167,3 +167,4 @@
 .dze.repl .ln{stroke:#007d79}.dze.obs .ln{stroke:#8d8d8d}.dze.flow .ln{stroke:#393939}.dze.loop .ln{stroke:#0f62fe}.dze.drill .ln{stroke:#6f6f6f}
 .dzseg{flex-wrap:wrap}
 .dzleg .lf{border-color:#393939}.dzleg .lr{border-color:#007d79;border-top-style:dashed}.dzleg .lt{border-color:#8d8d8d;border-top-style:dotted}.dzleg .lo{border-color:#0f62fe;border-top-style:dashed}
+.dzblank{position:absolute;left:50%;top:var(--sp-07);transform:translateX(-50%);margin:0;padding:var(--sp-03) var(--sp-05);background:rgba(255,255,255,.95);border:1px dashed var(--border-strong-01);font-size:.875rem;color:var(--text-secondary);pointer-events:none;white-space:nowrap}
