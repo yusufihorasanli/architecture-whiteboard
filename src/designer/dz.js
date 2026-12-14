@@ -12,6 +12,33 @@ const CONN={};D.conn.forEach(e=>{CONN[e.a+'>'+e.b]=e});
 const AVOID={};D.avoid.forEach(a=>{AVOID[a.a+'>'+a.b]=a});
 const RUNTXT={any:'Not decided',cloud:'Managed cloud',self:'Self-managed',country:'In-country'};
 const KEY='dzDesign',NW=196,NH=62;
+/* flow tools: shapes for decisions, loops, merges and parallel paths */
+const FLOW={
+  f_start:{t:'Start or end',s:'where the flow begins or stops',d:'Start',sh:'pill',w:150,h:46,c:'#198038',f:'#defbe6'},
+  f_step:{t:'Step',s:'an activity or task',d:'Step',sh:'round',w:170,h:56,c:'#393939',f:'#ffffff'},
+  f_dec:{t:'Decision',s:'a question with two or more answers',d:'Decision?',sh:'diamond',w:176,h:96,c:'#b28600',f:'#fcf4d6'},
+  f_loop:{t:'Loop',s:'repeat for each item, or until done',d:'For each item',sh:'hex',w:184,h:60,c:'#0f62fe',f:'#edf5ff'},
+  f_merge:{t:'Merge',s:'paths join again',d:'Merge',sh:'circle',w:40,h:40,c:'#393939',f:'#ffffff'},
+  f_par:{t:'Parallel split or join',s:'paths run at the same time',d:'Parallel',sh:'bar',w:176,h:14,c:'#161616',f:'#161616'},
+  f_wait:{t:'Wait or timer',s:'a delay, a deadline or a schedule',d:'Wait',sh:'clock',w:52,h:52,c:'#8a3ffc',f:'#f6f2ff'},
+  f_data:{t:'Data store',s:'a database, a table or a topic',d:'Data store',sh:'cyl',w:150,h:70,c:'#007d79',f:'#d9fbfb'},
+  f_doc:{t:'Document or form',s:'a file, a form or a report',d:'Document',sh:'doc',w:150,h:64,c:'#6f6f6f',f:'#ffffff'},
+  frame:{t:'Group',s:'a frame around related parts',d:'Group',sh:'frame',w:460,h:280,c:'#8d8d8d',f:'none'}};
+const FLOWHELP={f_start:'Marks where the flow begins and where it stops.',f_step:'One activity: a task a person, a system or an agent does.',
+  f_dec:'Ask a question here and draw one line per answer. The first line out is labelled Yes and the second No; change them in the line\'s label.',
+  f_loop:'Repeats the steps after it for each item, or until a condition holds. Draw the steps it repeats, then a line from the last step back to the loop: it is drawn as a loop back.',
+  f_merge:'Two or more paths join again here, for example after a decision.',f_par:'Paths that leave this bar run at the same time; a second bar where they meet waits for all of them.',
+  f_wait:'The flow waits here: a delay, a deadline, a schedule or an event to arrive.',f_data:'Where the flow reads or writes data.',f_doc:'A document, form or report the flow produces or uses.',
+  frame:'A frame around related parts. Moving the frame moves everything inside it.'};
+/* detailed product architectures, from Product Architectures */
+const PROD={};(D.prods||[]).forEach(p=>{PROD[p.id]=p});
+const COMP={};(D.prods||[]).forEach(p=>{const ix=COMP[p.id]={};const walk=c=>{ix[c.id]=c;(c.k||[]).forEach(walk)};Object.values(p.comp).forEach(walk)});
+const LANEC={users:'#8a3ffc',edge:'#1192e8',ctl:'#a56eff',run:'#0f62fe',state:'#24a148',plat:'#6f6f6f'};
+const LANEN={};(D.lanes||[]).forEach(l=>{LANEN[l[0]]=l[1]});
+const KCOL={data:ROUTE,ctl:CTL,bad:BAD,repl:'#007d79',obs:'#8d8d8d',flow:'#393939',loop:'#0f62fe',drill:'#6f6f6f'};
+const KDASH={ctl:'6 4',bad:'2 4',repl:'9 3 2 3',obs:'2 4',loop:'7 4',drill:'3 3'};
+const KNAME={data:'Data flow',ctl:'Control link',repl:'Replication or backup',obs:'Telemetry or events',flow:'Flow',loop:'Loop back',drill:'Detail'};
+const AUTOKEY='dzAutoDetail';let autoDetail=true;try{autoDetail=localStorage.getItem(AUTOKEY)!=='off'}catch(e){}
 const svg=$('#dzsvg'),cam=$('#dzcam');
 
 /* ---------------------------------------------------------------- document */
@@ -52,68 +79,162 @@ function runIssue(n){const R=runs(n.cid);if(!R||R.runs==='any'||doc.run==='any')
 function depList(cid){return(D.deps[cid]||[]).map(d=>{const alts=d[0].split('|');return{alts,lvl:d[1],why:d[2],on:alts.map(onCanvas).find(Boolean)}})}
 
 /* ---------------------------------------------------------------- adding */
-function sizeFor(cid){return cid==='note'?[180,92]:[NW,NH]}
+function sizeFor(cid){return FLOW[cid]?[FLOW[cid].w,FLOW[cid].h]:cid==='note'?[180,92]:[NW,NH]}
 function rowY(l){const i=LORDER.indexOf(l);return 40+(i<0?LORDER.length:i)*112}
-function hits(x,y,w,h,skip){return doc.nodes.some(n=>n!==skip&&x<n.x+n.w+14&&x+w+14>n.x&&y<n.y+n.h+14&&y+h+14>n.y)}
+function hits(x,y,w,h,skip){return doc.nodes.some(n=>n!==skip&&n.l!=='frame'&&x<n.x+n.w+14&&x+w+14>n.x&&y<n.y+n.h+14&&y+h+14>n.y)}
 function freeAt(x,y,w,h){for(let i=0;i<60;i++){const dx=(i%6)*(w+24),dy=Math.floor(i/6)*(h+26);if(!hits(x+dx,y+dy,w,h))return[x+dx,y+dy]}return[x,y]}
 function centre(){const r=svg.getBoundingClientRect();return[(r.width/2-view.x)/view.k,(r.height/2-view.y)/view.k]}
 function mk(cid,o){o=o||{};const c=CAT[cid],[w,h]=sizeFor(cid);
-  const n={id:nid(),cid,t:o.t||(c?c.t:cid==='note'?'Note':'Your own part'),s:o.s!=null?o.s:(c?c.s:''),l:c?c.l:(cid==='note'?'note':'x'),x:0,y:0,w,h,later:false,note:''};
+  const F=FLOW[cid];const n={id:nid(),cid,t:o.t||(c?c.t:F?F.d:cid==='note'?'Note':'Your own part'),s:o.s!=null?o.s:(c?c.s:''),l:c?c.l:F?(cid==='frame'?'frame':'flow'):(cid==='note'?'note':'x'),x:0,y:0,w,h,later:false,note:''};
   let x,y;if(o.at){[x,y]=o.at}else if(doc.lanes&&c){y=rowY(c.l);const row=doc.nodes.filter(m=>Math.abs(m.y-y)<60);x=row.length?Math.max(...row.map(m=>m.x+m.w))+(doc.gap||40):180;y+=(112-NH)/2-8}
   else{const [cx,cy]=o.near||centre();x=cx-w/2;y=cy-h/2}
-  [n.x,n.y]=hits(x,y,w,h)?freeAt(x,y,w,h):[x,y];n.x=Math.round(n.x);n.y=Math.round(n.y);doc.nodes.push(n);return n}
+  [n.x,n.y]=!o.exact&&cid!=='frame'&&hits(x,y,w,h)?freeAt(x,y,w,h):[x,y];n.x=Math.round(n.x);n.y=Math.round(n.y);doc.nodes.push(n);return n}
 function addBlock(cid,o){o=o||{};const ex=CAT[cid]&&cid!=='sys'&&cid!=='chan'&&onCanvas(cid);if(ex&&!o.dup){sel=ex.id;selE=null;reveal(ex);commit();msg(CAT[cid].t+' is already on the canvas.');return ex}
-  const n=mk(cid,o);if(o.select!==false){sel=n.id;selE=null}hideEmpty();if(o.commit!==false){commit();reveal(n)}return n}
+  const n=mk(cid,o);if(o.select!==false){sel=n.id;selE=null}hideEmpty();
+  if(o.palette&&autoDetail&&CAT[cid]&&CAT[cid].prod.length){const F=expandProduct(CAT[cid].prod[0][0],{from:n});if(F)msg(`Added ${CAT[cid].t} with the detailed architecture of ${PROD[F.prod].n} below it. Turn this off above the list.`)}
+  if(o.commit!==false){commit();reveal(n)}return n}
 function connected(a,b){return doc.edges.find(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a))}
-function addEdge(a,b,o){o=o||{};if(a===b)return null;const ex=connected(a,b);if(ex)return ex;const v=verdict(a,b);
-  const e={id:eid(),a,b,k:o.k||(v.k==='ctl'?'ctl':'data'),l:o.l!=null?o.l:(v.e&&v.e.uses.length?v.e.uses[0][3]:''),later:false};doc.edges.push(e);return e}
+function reaches(a,b){const seen=new Set([a]),q=[a];while(q.length){const x=q.shift();if(x===b)return true;doc.edges.forEach(e=>{if(e.a===x&&e.k!=='drill'&&!seen.has(e.b)){seen.add(e.b);q.push(e.b)}})}return false}
+function flowKind(a,b){const A=byId(a),B=byId(b);if(!A||!B||(A.l!=='flow'&&B.l!=='flow'))return null;return reaches(b,a)||(B.cid==='f_loop'&&doc.edges.some(e=>e.a===B.id))?'loop':'flow'}
+function decLabel(a){const A=byId(a);if(!A||A.cid!=='f_dec')return null;const n=doc.edges.filter(e=>e.a===a).length;return n===0?'Yes':n===1?'No':''}
+/* ---------------------------------------------------------------- detailed product architectures */
+function freeRect(x,y,w,h,skip){const clash=(X,Y)=>doc.nodes.some(n=>n!==skip&&!(skip&&n.grp===skip.id)&&X<n.x+n.w+30&&X+w+30>n.x&&Y<n.y+n.h+30&&Y+h+30>n.y);
+  for(let i=0;i<80;i++){const Y=y+i*40;if(!clash(x,Y))return[x,Y]}return[x,y+80*40]}
+function rootFrame(n){let x=n;while(x&&x.grp){const p=byId(x.grp);if(!p)break;x=p}return x}
+function expandProduct(pid,o){o=o||{};const P=PROD[pid];if(!P)return null;
+  const ex=doc.nodes.find(n=>n.l==='frame'&&n.prod===pid&&!n.part);if(ex){if(o.from&&!connected(o.from.id,ex.id))addEdge(o.from.id,ex.id,{k:'drill',l:'detailed architecture'});return ex}
+  const lanes=D.lanes.map(l=>l[0]).filter(l=>P.nodes.some(n=>n.lane===l)),LW=150,CW=200,BW=178,BH=58,LH=110,HD=40,W=LW+6*CW+10,H=HD+lanes.length*LH+2;
+  let at=o.at;if(!at&&o.from)at=[o.from.x-40,o.from.y+o.from.h+70];if(!at){const [cx,cy]=centre();at=[cx-W/2,cy-H/2]}
+  const [x,y]=freeRect(Math.round(at[0]),Math.round(at[1]),W,H);
+  const F={id:nid(),cid:'frame',l:'frame',prod:pid,t:P.n,s:(P.v?P.v+' · ':'')+'detailed architecture',x,y,w:W,h:H,lanes:lanes.map((l,i)=>[l,HD+i*LH,LH]),later:false,note:''};doc.nodes.push(F);
+  const map={};P.nodes.forEach(r=>{const n={id:nid(),cid:'rc',l:'rc',lane:r.lane,prod:pid,ref:r.ref||'',grp:F.id,t:r.n,s:r.s,x:Math.round(x+LW+r.col*CW+(CW-BW)/2),y:y+HD+lanes.indexOf(r.lane)*LH+(LH-BH)/2,w:BW,h:BH,later:false,note:''};doc.nodes.push(n);map[r.id]=n});
+  P.links.forEach(([a,b,t,k],i)=>{doc.edges.push({id:eid(),a:map[a].id,b:map[b].id,k,l:t,num:i+1,cv:true,later:false})});
+  if(o.from)addEdge(o.from.id,F.id,{k:'drill',l:'detailed architecture'});
+  hideEmpty();return F}
+function addProduct(pid,at){const P=PROD[pid];if(!P)return;const had=doc.nodes.find(n=>n.l==='frame'&&n.prod===pid&&!n.part);const F=expandProduct(pid,{at});sel=F.id;selE=null;commit();
+  if(had){reveal(F);msg(P.n+' is already on the canvas.')}else{showFrame(F);msg(`Laid out ${P.n}: ${P.nodes.length} parts and ${P.links.length} numbered connections. Double-click a part with parts of its own to break it down.`)}}
+function showFrame(F){const r=svg.getBoundingClientRect();const k=Math.min(view.k,Math.max(.25,Math.min((r.width-60)/F.w,(r.height-80)/F.h)));setView({x:(r.width-F.w*k)/2-F.x*k,y:Math.max(20,(r.height-F.h*k)/2-20)-F.y*k,k})}
+function breakDown(n){const kids=partsOf(n);if(!kids.length)return;const ex=doc.nodes.find(m=>m.part===n.id);if(ex){sel=ex.id;selE=null;render();panel();reveal(ex);return}
+  const cols=Math.min(3,kids.length),PW=200,PH=58,G=18,HD=32,W=G+cols*(PW+G),H=HD+G+Math.ceil(kids.length/cols)*(PH+G),R=rootFrame(n);
+  const [x,y]=freeRect(R.l==='frame'?R.x+R.w+60:n.x+n.w+60,Math.max(R.y,n.y-20),W,H);
+  const F={id:nid(),cid:'frame',l:'frame',prod:n.prod,part:n.id,grp:R.l==='frame'?R.id:undefined,t:'Parts of '+n.t,s:PROD[n.prod].sh,x,y,w:W,h:H,later:false,note:''};doc.nodes.push(F);
+  kids.forEach((c,i)=>{doc.nodes.push({id:nid(),cid:'rc',l:'rc',lane:n.lane,prod:n.prod,ref:c.id,grp:F.id,t:c.n,s:c.s,x:x+G+(i%cols)*(PW+G),y:y+HD+G+Math.floor(i/cols)*(PH+G),w:PW,h:PH,later:false,note:''})});
+  doc.edges.push({id:eid(),a:n.id,b:F.id,k:'drill',l:'parts',later:false});sel=F.id;selE=null;commit();reveal(F);msg(`Broke ${n.t} down into ${kids.length} parts.`)}
+function addEdge(a,b,o){o=o||{};if(a===b)return null;const ex=connected(a,b);if(ex)return ex;const v=verdict(a,b),fk=flowKind(a,b),dl=decLabel(a);
+  const e={id:eid(),a,b,k:o.k||fk||(v.k==='ctl'?'ctl':'data'),l:o.l!=null?o.l:dl!=null?dl:(v.e&&v.e.uses.length?v.e.uses[0][3]:''),later:false};doc.edges.push(e);return e}
 function tryConnect(a,b){if(!a||!b||a===b)return;const ex=connected(a,b);if(ex){selE=ex.id;sel=null;commit();msg('These two are already connected.');return}
   let v=verdict(a,b);if(v.k==='rev'){[a,b]=[b,a];v=verdict(a,b);msg('Drawn in the direction the data flows in the use cases.')}
   const e=addEdge(a,b);selE=e.id;sel=null;tab='guide';showTab('guide');commit();
+  if(e.k==='loop')msg('Drawn as a loop back: the flow returns to an earlier step.');
   if(v.k==='bad')msg('This is a connection to avoid. The guide shows why and the route to use instead.')}
 function useRoute(e,p){const A=byId(e.a),B=byId(e.b);doc.edges=doc.edges.filter(x=>x.id!==e.id);const chain=[A];
   p.forEach((c,i)=>{let n=c!=='sys'&&c!=='chan'?onCanvas(c):null;if(!n){const t=(i+1)/(p.length+1);n=mk(c,{near:[A.x+A.w/2+(B.x-A.x)*t,A.y+A.h/2+(B.y-A.y)*t+60]})}chain.push(n)});chain.push(B);
   for(let i=0;i<chain.length-1;i++)addEdge(chain[i].id,chain[i+1].id);selE=null;sel=null;commit();msg('Route added: '+chain.map(n=>n.t).join(' to ')+'.')}
 function delSel(){if(selE){doc.edges=doc.edges.filter(e=>e.id!==selE);selE=null;commit();return}
-  if(sel){doc.nodes=doc.nodes.filter(n=>n.id!==sel);doc.edges=doc.edges.filter(e=>e.a!==sel&&e.b!==sel);sel=null;commit()}}
+  if(sel){const S=byId(sel),gone=new Set([sel]);if(S&&S.l==='frame'&&S.prod)owned(S).forEach(n=>gone.add(n.id));
+    doc.nodes=doc.nodes.filter(n=>!gone.has(n.id));doc.edges=doc.edges.filter(e=>!gone.has(e.a)&&!gone.has(e.b));sel=null;commit();if(gone.size>1)msg('Removed the detailed architecture. Undo brings it back.')}}
 
 /* ---------------------------------------------------------------- arrange */
-function arrange(gap){gap=gap||doc.gap||40;doc.gap=gap;const rows={};doc.nodes.forEach(n=>{const l=LORDER.includes(n.l)?n.l:'z';(rows[l]=rows[l]||[]).push(n)});
+function arrange(gap){gap=gap||doc.gap||40;doc.gap=gap;const rows={};const top=doc.nodes.filter(n=>n.l!=='frame'&&n.l!=='rc'&&!n.grp);
+  const frames=doc.nodes.filter(n=>n.l==='frame'&&!n.grp).sort((a,b)=>a.y-b.y||a.x-b.x),carry=frames.map(F=>[F,members(F).filter(m=>!top.includes(m))]);top.forEach(n=>{const l=LORDER.includes(n.l)?n.l:'z';(rows[l]=rows[l]||[]).push(n)});
   const order=LORDER.filter(l=>rows[l]);let y=40;doc.rows={};
   order.forEach(l=>{const r=rows[l].sort((a,b)=>a.x-b.x);let x=180;doc.rows[l]=y;r.forEach(n=>{n.x=x;n.y=y+(112-NH)/2-8;x+=n.w+gap});y+=112});
-  if(rows.z){let x=180;rows.z.forEach(n=>{n.x=x;n.y=y+10;x+=n.w+gap})}
+  if(rows.z){let x=180;rows.z.forEach(n=>{n.x=x;n.y=y+10;x+=n.w+gap});y+=Math.max(...rows.z.map(n=>n.h))+20}
+  y+=60;carry.forEach(([F,M])=>{const dx=180-F.x,dy=y-F.y;[F,...M].forEach(m=>{m.x+=dx;m.y+=dy});y+=F.h+60});
   doc.lanes=true}
 
 /* ---------------------------------------------------------------- drawing */
 function lines(t,max){const w=String(t||'').split(/\s+/),out=[];let a='';w.forEach(x=>{if((a+' '+x).trim().length>max&&a){out.push(a);a=x}else a=(a+' '+x).trim()});if(a)out.push(a);return out}
-function pills(n){const out=[];if(n.later)out.push(['later','#6f6f6f','#f4f4f4']);const ri=runIssue(n);if(ri&&ri.lvl==='warn')out.push(['cloud only','#8e6a00','#fcf4d6']);
+function partsOf(n){const c=n.l==='rc'&&COMP[n.prod]&&COMP[n.prod][n.ref];return c&&c.k?c.k:[]}
+function pills(n){const out=[];if(n.l==='rc'){const k=partsOf(n);if(k.length&&!doc.nodes.some(m=>m.part===n.id))out.push([k.length+' parts','#0043ce','#edf5ff']);return out}if(n.later)out.push(['later','#6f6f6f','#f4f4f4']);const ri=runIssue(n);if(ri&&ri.lvl==='warn')out.push(['cloud only','#8e6a00','#fcf4d6']);
   if(CAT[n.cid]&&CAT[n.cid].hero)out.push(['hero','#0043ce','#edf5ff']);return out}
-function nodeSVG(n,live){const c=n.l==='note'?'#f1c21b':LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
-  const cls=['dzn',n.l==='note'?'note':'',gen?'gen':'',n.later?'later':'',live&&sel===n.id?'sel':'',live&&connFrom===n.id?'src':''].join(' ');
+function nodeSVG(n,live){if(n.l==='frame')return '';if(n.l==='flow')return flowSVG(n,live);const c=n.l==='note'?'#f1c21b':n.l==='rc'?(LANEC[n.lane]||LCOL.x):LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
+  const cls=['dzn',n.l==='note'?'note':'',n.l==='rc'?'rc':'',gen?'gen':'',n.later?'later':'',live&&sel===n.id?'sel':'',live&&connFrom===n.id?'src':''].join(' ');
   const fill=n.l==='note'?'#fddc69':gen?'#fcfcfc':'#ffffff';
   let s=`<g class="${cls}" data-n="${n.id}" style="--c:${c}" tabindex="0" role="button" aria-label="${esc(n.t)}">`;
   s+=`<rect class="nb" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="${n.l==='note'?'none':c}" stroke-width="1.5"${gen||n.later?' stroke-dasharray="6 4"':''}/>`;
   if(n.l!=='note')s+=`<rect class="ns" x="${n.x}" y="${n.y}" width="4" height="${n.h}" fill="${c}"/>`;
-  const tl=lines(n.t,n.l==='note'?22:24).slice(0,n.l==='note'?4:2),sl=n.l==='note'?[]:lines(n.s,32).slice(0,1);
+  const cw=Math.max(14,Math.floor((n.w-22)/7)),tl=lines(n.t,n.l==='note'?22:cw).slice(0,n.l==='note'?4:2),sl=n.l==='note'?[]:lines(n.s,Math.floor(cw*1.3)).slice(0,1);
   const lh=15,total=tl.length*lh+(sl.length?13:0),y0=n.y+n.h/2-total/2+11;
   s+=`<text class="nt" font-size="13.5" font-weight="600" fill="#161616">${tl.map((l,i)=>`<tspan x="${n.x+14}" y="${(y0+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text>`;
   if(sl.length)s+=`<text class="nsub" x="${n.x+14}" y="${(y0+tl.length*lh+1).toFixed(1)}" font-size="11" fill="#525252">${esc(sl[0])}</text>`;
   let px=n.x+n.w-6;pills(n).forEach(p=>{const w=p[0].length*5.4+10;px-=w;s+=`<rect x="${px}" y="${n.y-8}" width="${w}" height="15" rx="7.5" fill="${p[2]}" stroke="${p[1]}" stroke-width=".6"/><text class="pill" x="${px+w/2}" y="${n.y+2.5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${p[1]}">${esc(p[0])}</text>`;px-=4});
   if(live)s+=`<circle class="hd" data-h="${n.id}" cx="${n.x+n.w}" cy="${n.y+n.h/2}" r="6"/>`;
   return s+'</g>'}
-function clip(n,tx,ty){const cx=n.x+n.w/2,cy=n.y+n.h/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[cx,cy];const sx=dx?(n.w/2)/Math.abs(dx):1e9,sy=dy?(n.h/2)/Math.abs(dy):1e9,s=Math.min(sx,sy);return[cx+dx*s,cy+dy*s]}
-function edgeKind(e){const v=verdict(e.a,e.b);return v.k==='bad'?'bad':e.k}
-function edgeSVG(e,live){const A=byId(e.a),B=byId(e.b);if(!A||!B)return '';const k=edgeKind(e),col=k==='bad'?BAD:k==='ctl'?CTL:ROUTE,da=k==='bad'?' stroke-dasharray="2 4"':k==='ctl'?' stroke-dasharray="6 4"':'';
-  const [x1,y1]=clip(A,B.x+B.w/2,B.y+B.h/2),[x2,y2]=clip(B,A.x+A.w/2,A.y+A.h/2);
-  let s=`<g class="dze ${k}${e.later?' later':''}${live&&selE===e.id?' sel':''}" data-e="${e.id}">`;
-  if(live)s+=`<line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-  s+=`<line class="ln" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="2" fill="none"${da}${e.later?' opacity=".45"':''} marker-end="url(#mk-${k})"/>`;
-  if(e.l){const mx=(x1+x2)/2,my=(y1+y2)/2,w=e.l.length*5.7+10;s+=`<rect class="elb" x="${(mx-w/2).toFixed(1)}" y="${(my-9).toFixed(1)}" width="${w.toFixed(1)}" height="16" fill="#fff" opacity=".92"/><text class="el" x="${mx.toFixed(1)}" y="${(my+3).toFixed(1)}" text-anchor="middle" font-size="11" fill="#161616">${esc(e.l)}</text>`}
+function wrapIn(t,max,n){return lines(t,max).slice(0,n)}
+function textBlock(L,cx,cy,size,weight,fill){const lh=size+2.5,y0=cy-(L.length-1)*lh/2+size*.36;return `<text text-anchor="middle" font-size="${size}" font-weight="${weight}" fill="${fill}">${L.map((l,i)=>`<tspan x="${cx}" y="${(y0+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text>`}
+function flowSVG(n,live){const F=FLOW[n.cid]||FLOW.f_step,x=n.x,y=n.y,w=n.w,h=n.h,cx=x+w/2,cy=y+h/2,st=`fill="${F.f}" stroke="${F.c}" stroke-width="1.6"${n.later?' stroke-dasharray="3 4"':''}`;
+  const cls=['dzn','flow','sh-'+F.sh,n.later?'later':'',live&&sel===n.id?'sel':'',live&&connFrom===n.id?'src':''].join(' ');
+  let s=`<g class="${cls}" data-n="${n.id}" style="--c:${F.c};--f:${F.f}" tabindex="0" role="button" aria-label="${esc(F.t+': '+n.t)}">`,inside=true,max=Math.floor((w-24)/6.8),nl=2;
+  if(F.sh==='pill')s+=`<rect class="nb" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" ${st}/>`;
+  else if(F.sh==='round')s+=`<rect class="nb" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${st}/>`;
+  else if(F.sh==='diamond'){s+=`<polygon class="nb" points="${cx},${y} ${x+w},${cy} ${cx},${y+h} ${x},${cy}" ${st}/>`;max=Math.floor(w*.55/6.8);nl=3}
+  else if(F.sh==='hex'){const k=16;s+=`<polygon class="nb" points="${x+k},${y} ${x+w-k},${y} ${x+w},${cy} ${x+w-k},${y+h} ${x+k},${y+h} ${x},${cy}" ${st}/><path d="M${x+k+4},${cy-5} a6 6 0 1 1 2 8" fill="none" stroke="${F.c}" stroke-width="1.5"/><path d="M${x+k+2},${cy-9} l2 4.5 4.5-1.5" fill="none" stroke="${F.c}" stroke-width="1.5"/>`;max=Math.floor((w-56)/6.8)}
+  else if(F.sh==='circle'){s+=`<circle class="nb" cx="${cx}" cy="${cy}" r="${w/2}" ${st}/>`;inside=false}
+  else if(F.sh==='clock'){s+=`<circle class="nb" cx="${cx}" cy="${cy}" r="${w/2}" ${st}/><circle cx="${cx}" cy="${cy}" r="${w/2-5}" fill="none" stroke="${F.c}" stroke-width="1"/><path d="M${cx},${cy-w/2+10} V${cy} l8 6" fill="none" stroke="${F.c}" stroke-width="1.8" stroke-linecap="round"/>`;inside=false}
+  else if(F.sh==='bar'){s+=`<rect class="nb" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" ${st}/>`;inside=false}
+  else if(F.sh==='cyl'){const e=9;s+=`<path class="nb" d="M${x},${y+e} a${w/2} ${e} 0 0 1 ${w} 0 V${y+h-e} a${w/2} ${e} 0 0 1 -${w} 0 Z" ${st}/><path d="M${x},${y+e} a${w/2} ${e} 0 0 0 ${w} 0" fill="none" stroke="${F.c}" stroke-width="1.6"/>`}
+  else if(F.sh==='doc'){s+=`<path class="nb" d="M${x},${y} H${x+w} V${y+h-8} q-${w/4},-12 -${w/2},0 t-${w/2},0 Z" ${st}/>`}
+  if(inside)s+=textBlock(wrapIn(n.t,max,nl),cx,F.sh==='doc'?cy-4:F.sh==='cyl'?cy+4:cy,13,600,'#161616');
+  else s+=textBlock(wrapIn(n.t,22,2),cx,y+h+14,12,600,'#161616');
+  if(live)s+=`<circle class="hd" data-h="${n.id}" cx="${x+w}" cy="${cy}" r="6"/>`;
   return s+'</g>'}
-function markers(){return [['data',ROUTE],['ctl',CTL],['bad',BAD]].map(([k,c])=>`<marker id="mk-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}
+function frameSVG(n,live){const P=n.prod&&PROD[n.prod],c=P?(n.part?'#4589ff':'#0f62fe'):'#8d8d8d',x=n.x,y=n.y,w=n.w,h=n.h,HD=n.part?32:40;
+  let s=`<g class="dzf${P?' prod':''}${live&&sel===n.id?' sel':''}" data-n="${n.id}" style="--c:${c}">`;
+  s+=`<rect class="fb" x="${x}" y="${y}" width="${w}" height="${h}" fill="${P?'#fbfcfe':'#f4f4f4'}" fill-opacity="${P?1:.45}" stroke="${c}" stroke-width="${live&&sel===n.id?3:1.5}"${P?'':' stroke-dasharray="8 5"'}/>`;
+  (n.lanes||[]).forEach(([l,ry,lh],i)=>{s+=`<rect class="fl" x="${x+1}" y="${y+ry}" width="${w-2}" height="${lh}" fill="${i%2?'#f2f5fa':'#fbfcfe'}"/><rect class="fl" x="${x+1}" y="${y+ry}" width="4" height="${lh}" fill="${LANEC[l]}"/>`+
+    lines(LANEN[l]||l,18).map((t,j,a)=>`<text class="fl" x="${x+16}" y="${(y+ry+lh/2-(a.length-1)*7+j*14+4).toFixed(1)}" font-size="11.5" font-weight="600" fill="#525252">${esc(t)}</text>`).join('')});
+  s+=`<rect class="fh" x="${x}" y="${y}" width="${w}" height="${HD}" fill="${P?(n.part?'#edf5ff':'#d0e2ff'):'#e0e0e0'}"/>`;
+  s+=`<text class="fht" x="${x+14}" y="${y+HD/2+5}" font-size="${n.part?13:15}" font-weight="600" fill="#161616">${esc(n.t)}<tspan font-size="11.5" font-weight="400" fill="#525252" dx="10">${esc(n.s||'')}</tspan></text>`;
+  if(live)s+=`<rect class="fr" data-r="${n.id}" x="${x+w-14}" y="${y+h-14}" width="14" height="14"/>`;
+  return s+'</g>'}
+function framesSVG(live){return doc.nodes.filter(n=>n.l==='frame').sort((a,b)=>depth(a)-depth(b)||b.w*b.h-a.w*a.h).map(n=>frameSVG(n,live)).join('')}
+function depth(n){let d=0,x=n;while(x&&x.grp&&d<9){x=byId(x.grp);d++}return d}
+function owned(F){const out=[],seen=new Set([F.id]);let grew=true;while(grew){grew=false;doc.nodes.forEach(n=>{if(!seen.has(n.id)&&n.grp&&seen.has(n.grp)){seen.add(n.id);out.push(n);grew=true}})}return out}
+function members(F){const out=owned(F),ids=new Set([F.id,...out.map(n=>n.id)]);
+  doc.nodes.forEach(n=>{if(!ids.has(n.id)&&n.x>=F.x&&n.y>=F.y&&n.x+n.w<=F.x+F.w&&n.y+n.h<=F.y+F.h&&!(n.l==='frame'&&n.w*n.h>=F.w*F.h)){out.push(n);ids.add(n.id);if(n.l==='frame')owned(n).forEach(m=>{if(!ids.has(m.id)){out.push(m);ids.add(m.id)}})}});return out}
+function clip(n,tx,ty){const cx=n.x+n.w/2,cy=n.y+n.h/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[cx,cy];const sh=n.l==='flow'&&FLOW[n.cid]?FLOW[n.cid].sh:'rect';
+  if(sh==='diamond'){const s=1/(Math.abs(dx)/(n.w/2)+Math.abs(dy)/(n.h/2));return[cx+dx*s,cy+dy*s]}
+  if(sh==='circle'||sh==='clock'){const s=1/Math.hypot(dx/(n.w/2),dy/(n.h/2));return[cx+dx*s,cy+dy*s]}
+  const sx=dx?(n.w/2)/Math.abs(dx):1e9,sy=dy?(n.h/2)/Math.abs(dy):1e9,s=Math.min(sx,sy);return[cx+dx*s,cy+dy*s]}
+function edgeKind(e){const v=verdict(e.a,e.b);return v.k==='bad'?'bad':e.k}
+/* geometry of every line: straight lines between blocks, curved lines with spread ports inside a detailed architecture, arcs for loops */
+const bez=(p0,c1,c2,p1,t)=>{const u=1-t;return[0,1].map(i=>u*u*u*p0[i]+3*u*u*t*c1[i]+3*u*t*t*c2[i]+t*t*t*p1[i])};
+function layout(){const G={},ports={},cv=[];
+  doc.edges.forEach(e=>{const A=byId(e.a),B=byId(e.b);if(!A||!B)return;
+    if(e.cv){const sd=B.y>=A.y+A.h-4?['b','t']:B.y+B.h<=A.y+4?['t','b']:Math.abs((B.x>A.x?B.x-A.x-A.w:A.x-B.x-B.w))<40?(B.x>A.x?['r','l']:['l','r']):['b','b'];
+      const k={e,A,B,sa:sd[0],sb:sd[1]};cv.push(k);(ports[e.a+sd[0]]=ports[e.a+sd[0]]||[]).push([k,'a']);(ports[e.b+sd[1]]=ports[e.b+sd[1]]||[]).push([k,'b']);return}
+    const [x1,y1]=clip(A,B.x+B.w/2,B.y+B.h/2),[x2,y2]=clip(B,A.x+A.w/2,A.y+A.h/2);
+    if(e.k==='loop'){/* a loop back runs under the steps it repeats, clear of every block in between */
+      const ax=A.x+A.w/2,bx=B.x+B.w/2,ay=A.y+A.h,by=B.y+B.h,lo=Math.min(ax,bx)-10,hi=Math.max(ax,bx)+10;let yy=Math.max(ay,by)+34,moved=true,g=0;
+      while(moved&&g++<30){moved=false;doc.nodes.forEach(n=>{if(n!==A&&n!==B&&n.l!=='frame'&&n.x<hi&&n.x+n.w>lo&&n.y<yy+12&&n.y+n.h>yy-12){yy=n.y+n.h+28;moved=true}})}
+      G[e.id]={d:`M${ax.toFixed(1)},${ay.toFixed(1)} V${yy.toFixed(1)} H${bx.toFixed(1)} V${by.toFixed(1)}`,lx:(ax+bx)/2,ly:yy};return}
+    G[e.id]={d:`M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`,lx:(x1+x2)/2,ly:(y1+y2)/2}});
+  Object.entries(ports).forEach(([key,arr])=>{const vert=/[tb]$/.test(key);arr.sort((p,q)=>{const o=z=>z[1]==='a'?z[0].B:z[0].A;return vert?o(p).x-o(q).x:o(p).y-o(q).y});
+    arr.forEach(([k,end],j)=>{k['f'+end]=arr.length===1?.5:.2+.6*j/(arr.length-1)})});
+  const pt=(N,s,f)=>s==='t'?[N.x+N.w*f,N.y]:s==='b'?[N.x+N.w*f,N.y+N.h]:s==='l'?[N.x,N.y+N.h*f]:[N.x+N.w,N.y+N.h*f],dv=s=>({t:[0,-1],b:[0,1],l:[-1,0],r:[1,0]})[s];
+  const boxes=doc.nodes.filter(n=>n.l!=='frame').map(n=>[n.x-4,n.y-4,n.x+n.w+4,n.y+n.h+4]),placed=[];
+  const ov=(r,rs)=>rs.reduce((a,q)=>a+Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1])),0);
+  cv.forEach(k=>{const p0=pt(k.A,k.sa,k.fa),p1=pt(k.B,k.sb,k.fb),d0=dv(k.sa),d1=dv(k.sb);
+    const dist=k.sa===k.sb?30+Math.min(16,Math.abs(p1[0]-p0[0])/40):Math.max(30,Math.hypot(p1[0]-p0[0],p1[1]-p0[1])*.42);
+    const c1=[p0[0]+d0[0]*dist,p0[1]+d0[1]*dist],c2=[p1[0]+d1[0]*dist,p1[1]+d1[1]*dist];
+    const tw=elabel(k.e).length*5.8+12;let best=null;
+    search:for(const dy of [0,11,-11,20,-20])for(const t of [.5,.42,.58,.34,.66,.26,.74,.18,.82]){const c=bez(p0,c1,c2,p1,t),m=[c[0],c[1]+dy],r=[m[0]-tw/2,m[1]-9,m[0]+tw/2,m[1]+9];
+      const sc=ov(r,placed)*3+ov(r,boxes)*4+Math.abs(t-.5)*40+Math.abs(dy)*3;if(!best||sc<best.sc)best={sc,m,r};if(sc<12)break search}
+    placed.push(best.r);G[k.e.id]={d:`M${p0[0].toFixed(1)},${p0[1].toFixed(1)} C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`,lx:best.m[0],ly:best.m[1]}});
+  return G}
+function elabel(e){return (e.num?e.num+'  ':'')+(e.l||'')}
+function edgeSVG(e,live,G){const g=G[e.id];if(!g)return '';const k=edgeKind(e),col=KCOL[k]||ROUTE,da=KDASH[k]?` stroke-dasharray="${KDASH[k]}"`:'';
+  let s=`<g class="dze ${k}${e.later?' later':''}${live&&selE===e.id?' sel':''}" data-e="${e.id}">`;
+  if(live)s+=`<path class="hit" d="${g.d}"/>`;
+  s+=`<path class="ln" d="${g.d}" stroke="${col}" stroke-width="${e.cv?1.6:2}" fill="none"${da}${e.later?' opacity=".45"':''} marker-end="url(#mk-${k})"/>`;
+  const t=elabel(e);if(t){const w=t.length*(e.cv?5.5:5.7)+10,fs=e.cv?10.5:11;s+=`<rect class="elb" x="${(g.lx-w/2).toFixed(1)}" y="${(g.ly-9).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="${e.cv?8:0}" fill="#fff" opacity=".94"${e.cv?` stroke="${col}" stroke-width=".6"`:''}/><text class="el" x="${g.lx.toFixed(1)}" y="${(g.ly+3).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="#161616">${e.num?`<tspan font-weight="600" fill="${col}">${e.num}</tspan> ${esc(e.l||'')}`:esc(t)}</text>`}
+  return s+'</g>'}
+function edgesSVG(live){const G=layout();return doc.edges.map(e=>edgeSVG(e,live,G)).join('')}
+function markers(){return Object.entries(KCOL).map(([k,c])=>`<marker id="mk-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}
 function bandsSVG(){if(!doc.lanes||!doc.rows||!doc.nodes.length)return '';const x1=Math.max(...doc.nodes.map(n=>n.x+n.w))+40;let s='';
   Object.entries(doc.rows).forEach(([l,y])=>{if(!doc.nodes.some(n=>n.l===l))return;s+=`<rect class="dzbandr" x="0" y="${y-14}" width="${x1}" height="100" fill="#f2f5fa"/><rect x="0" y="${y-14}" width="4" height="100" fill="${LCOL[l]}"/><text class="dzbandt" x="16" y="${y+38}" font-size="12" font-weight="600" fill="#393939">${esc((LNAME[l]||'').split(':')[0].replace('Customers, partners and staff','People and channels').replace('Customer systems of record','Their systems'))}</text>`});return s}
-function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bandsSVG();$('#dzedges').innerHTML=doc.edges.map(e=>edgeSVG(e,true)).join('');
+function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bandsSVG()+framesSVG(true);$('#dzedges').innerHTML=edgesSVG(true);
   $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0}
 function hideEmpty(){$('#dzempty').hidden=true}
 function setView(v){view=v;cam.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`)}
@@ -126,26 +247,34 @@ function zoomAt(f,cx,cy){const k=Math.min(2.5,Math.max(.15,view.k*f)),r=svg.getB
 function world(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left-view.x)/view.k,(e.clientY-r.top-view.y)/view.k]}
 
 /* ---------------------------------------------------------------- pointer */
-svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const h=e.target.closest('.hd'),g=e.target.closest('.dzn'),ed=e.target.closest('.dze');const [wx,wy]=world(e);
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const h=e.target.closest('.hd'),g=e.target.closest('.dzn'),ed=e.target.closest('.dze'),fh=e.target.closest('.fh,.fht'),fr=e.target.closest('.fr');const [wx,wy]=world(e);
   if(h){drag={t:'link',from:h.dataset.h,sx:wx,sy:wy};svg.setPointerCapture(e.pointerId);return}
+  if(fr){sel=fr.dataset.r;selE=null;drag={t:'size',id:sel,moved:false};svg.setPointerCapture(e.pointerId);render();panel();return}
+  if(fh){const id=fh.closest('.dzf').dataset.n;if(connectMode){if(!connFrom){connFrom=id;render();msg('Now select where the line goes to.')}else{const a=connFrom;connFrom=null;tryConnect(a,id)}return}
+    sel=id;selE=null;const F=byId(id);drag={t:'frame',id,dx:wx-F.x,dy:wy-F.y,m:members(F),moved:false};svg.setPointerCapture(e.pointerId);render();panel();return}
   if(g){const id=g.dataset.n;if(connectMode){if(!connFrom){connFrom=id;render();msg('Now select the block the data goes to.')}else{const a=connFrom;connFrom=null;tryConnect(a,id)}return}
-    sel=id;selE=null;const n=byId(id);drag={t:'move',id,dx:wx-n.x,dy:wy-n.y,moved:false};svg.setPointerCapture(e.pointerId);render();panel();return}
+    const now=Date.now(),dbl=lastDown.id===id&&now-lastDown.t<450;lastDown={id,t:now};const n=byId(id);if(dbl&&n&&n.l==='rc'&&partsOf(n).length){lastDown={id:null,t:0};breakDown(n);return}
+    sel=id;selE=null;drag={t:'move',id,dx:wx-n.x,dy:wy-n.y,moved:false};svg.setPointerCapture(e.pointerId);render();panel();return}
   if(ed){selE=ed.dataset.e;sel=null;render();panel();return}
   if(connFrom){connFrom=null}
   sel=null;selE=null;drag={t:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};svg.classList.add('panning');svg.setPointerCapture(e.pointerId);render();panel()});
 svg.addEventListener('pointermove',e=>{if(!drag)return;const [wx,wy]=world(e);
   if(drag.t==='pan'){setView({x:drag.vx+e.clientX-drag.sx,y:drag.vy+e.clientY-drag.sy,k:view.k});return}
   if(drag.t==='move'){const n=byId(drag.id);n.x=Math.round((wx-drag.dx)/4)*4;n.y=Math.round((wy-drag.dy)/4)*4;drag.moved=true;
-    $('#dzedges').innerHTML=doc.edges.map(x=>edgeSVG(x,true)).join('');const g=$(`.dzn[data-n="${n.id}"]`);if(g)g.outerHTML=nodeSVG(n,true);if(doc.lanes)$('#dzbands').innerHTML=bandsSVG();return}
+    $('#dzedges').innerHTML=edgesSVG(true);const g=$(`.dzn[data-n="${n.id}"]`);if(g)g.outerHTML=nodeSVG(n,true);if(doc.lanes)$('#dzbands').innerHTML=bandsSVG()+framesSVG(true);return}
+  if(drag.t==='frame'){const F=byId(drag.id),nx=Math.round((wx-drag.dx)/4)*4,ny=Math.round((wy-drag.dy)/4)*4,dx=nx-F.x,dy=ny-F.y;if(!dx&&!dy)return;[F,...drag.m].forEach(m=>{m.x+=dx;m.y+=dy});drag.moved=true;render();return}
+  if(drag.t==='size'){const F=byId(drag.id);F.w=Math.max(160,Math.round((wx-F.x)/4)*4);F.h=Math.max(80,Math.round((wy-F.y)/4)*4);drag.moved=true;render();return}
   if(drag.t==='link'){const A=byId(drag.from);$('#dzover').innerHTML=`<line class="dzrubber" x1="${A.x+A.w}" y1="${A.y+A.h/2}" x2="${wx}" y2="${wy}"/>`}});
 function endDrag(e){if(!drag)return;const d=drag;drag=null;svg.classList.remove('panning');$('#dzover').innerHTML='';
-  if(d.t==='move'&&d.moved)commit();
-  if(d.t==='link'){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest('.dzn');if(g&&g.dataset.n!==d.from)tryConnect(d.from,g.dataset.n)}}
+  if((d.t==='move'||d.t==='frame'||d.t==='size')&&d.moved)commit();
+  if(d.t==='link'){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&(el.closest('.dzn')||(el.closest('.fh,.fht,.fb')&&el.closest('.dzf')));if(g&&g.dataset.n!==d.from)tryConnect(d.from,g.dataset.n)}}
+let lastDown={id:null,t:0};
 svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
 svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.dzn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=g.dataset.n;selE=null;render();panel();const f=$(`.dzn[data-n="${sel}"]`);if(f)f.focus()}});
 $('#dzcv').addEventListener('dragover',e=>e.preventDefault());
-$('#dzcv').addEventListener('drop',e=>{e.preventDefault();const cid=e.dataTransfer.getData('text/plain');if(!cid)return;const [x,y]=world(e),[w,h]=sizeFor(cid);addBlock(cid,{at:[x-w/2,y-h/2]})});
+$('#dzcv').addEventListener('drop',e=>{e.preventDefault();const cid=e.dataTransfer.getData('text/plain');if(!cid)return;const [x,y]=world(e);
+  if(cid.startsWith('prod:')){addProduct(cid.slice(5),[x-80,y-20]);return}const [w,h]=sizeFor(cid);addBlock(cid,{at:[x-w/2,y-h/2],palette:true,exact:cid==='frame'})});
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}
@@ -153,7 +282,16 @@ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLower
   else if(e.key==='Escape'){if(!$('#dzdlg').hidden)closeDlg();else{connFrom=null;if(connectMode)toggleConnect();render()}}});
 
 /* ---------------------------------------------------------------- palette */
+function flowIcon(cid){const F=FLOW[cid],a=`fill="${F.f==='none'?'none':F.f}" stroke="${F.c}" stroke-width="1.5"`;const sh={
+  pill:`<rect x="3" y="7" width="30" height="14" rx="7" ${a}/>`,round:`<rect x="4" y="6" width="28" height="16" rx="3" ${a}/>`,diamond:`<polygon points="18,2 33,14 18,26 3,14" ${a}/>`,
+  hex:`<polygon points="8,6 28,6 33,14 28,22 8,22 3,14" ${a}/>`,circle:`<circle cx="18" cy="14" r="8" ${a}/>`,bar:`<rect x="4" y="11" width="28" height="6" rx="1" fill="${F.c}"/>`,
+  clock:`<circle cx="18" cy="14" r="10" ${a}/><path d="M18 8v6l4 3" fill="none" stroke="${F.c}" stroke-width="1.5"/>`,cyl:`<path d="M7 7a11 3 0 0 1 22 0v14a11 3 0 0 1-22 0z" ${a}/><path d="M7 7a11 3 0 0 0 22 0" fill="none" stroke="${F.c}" stroke-width="1.5"/>`,
+  doc:`<path d="M6 5h24v15q-6-4-12 0t-12 0z" ${a}/>`,frame:`<rect x="3" y="4" width="30" height="20" fill="none" stroke="${F.c}" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="3" y="4" width="30" height="5" fill="${F.c}" opacity=".35"/>`}[F.sh];
+  return `<svg viewBox="0 0 36 28" aria-hidden="true">${sh}</svg>`}
 function palette(){const q=($('#dzq').value||'').trim().toLowerCase();let h='';
+  const fl=Object.keys(FLOW).filter(k=>!q||(FLOW[k].t+' '+FLOW[k].s+' flow').toLowerCase().includes(q));
+  if(fl.length)h+=`<p class="dzgh" style="--c:#393939"><i></i>Flow tools</p><div class="dzflg">${fl.map(k=>`<button type="button" class="dzfl" draggable="true" data-cid="${k}" title="${esc(FLOW[k].t+': '+FLOW[k].s)}">${flowIcon(k)}<span>${esc(FLOW[k].t.replace(' split or join','').replace(' or timer','').replace(' or form','').replace(' or end','/end'))}</span></button>`).join('')}</div>`;
+  if(!q)h+=`<label class="dzauto"><input type="checkbox" id="dzauto"${autoDetail?' checked':''}><span>Lay out the detailed architecture when I add a product block</span></label>`;
   const match=c=>!q||(c.t+' '+c.s+' '+c.d).toLowerCase().includes(q);
   const groups=[['Their world',['chan','sys'],'ch'],...D.ibm.map(l=>[LNAME[l],D.cat.filter(c=>c.l===l).map(c=>c.id),l])];
   groups.forEach(([name,ids,l])=>{const items=ids.map(i=>CAT[i]).filter(match);if(!items.length)return;
@@ -161,9 +299,13 @@ function palette(){const q=($('#dzq').value||'').trim().toLowerCase();let h='';
     h+=items.map(c=>`<button type="button" class="dzpi${onCanvas(c.id)&&c.id!=='sys'&&c.id!=='chan'?' on':''}${c.hero?' hh':''}" draggable="true" data-cid="${c.id}" style="--c:${LCOL[c.l]}" title="${esc(c.d)}"><span class="sw"></span><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span></button>`).join('')});
   const sh=[['box','Your own part','any system or service not listed'],['note','Note','a sticky note for the room']].filter(x=>!q||x.join(' ').toLowerCase().includes(q));
   if(sh.length)h+=`<p class="dzgh" style="--c:#525252"><i></i>Shapes</p>`+sh.map(x=>`<button type="button" class="dzpi" draggable="true" data-cid="${x[0]}" style="--c:${x[0]==='note'?'#f1c21b':'#525252'}"><span class="sw"></span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('');
+  const ps=(D.prods||[]).filter(p=>!q||(p.n+' '+p.sh+' '+p.f+' '+p.sum).toLowerCase().includes(q));
+  if(ps.length){h+=`<p class="dzgh" style="--c:#0f62fe"><i></i>Detailed product architectures</p><p class="dzph">Each lays out its reference architecture from Product Architectures: every box and numbered connection, in lanes.</p>`;
+    D.fams.forEach(f=>{const g=ps.filter(p=>p.f===f);if(!g.length)return;h+=`<p class="dzfam">${esc(f)}</p>`+g.map(p=>`<button type="button" class="dzpi dzpp${doc.nodes.some(n=>n.l==='frame'&&n.prod===p.id&&!n.part)?' on':''}" draggable="true" data-cid="prod:${p.id}" style="--c:#0f62fe" title="${esc(p.sum)}"><span class="sw"></span><span><b>${esc(p.sh)}</b><small>${esc(p.v||'')} · ${p.nodes.length} parts, ${p.links.length} connections</small></span></button>`).join('')})}
   $('#dzlist').innerHTML=h||'<p class="dzgh">No block matches</p>'}
-$('#dzlist').addEventListener('click',e=>{const b=e.target.closest('.dzpi');if(b)addBlock(b.dataset.cid)});
-$('#dzlist').addEventListener('dragstart',e=>{const b=e.target.closest('.dzpi');if(b){e.dataTransfer.setData('text/plain',b.dataset.cid);e.dataTransfer.effectAllowed='copy'}});
+$('#dzlist').addEventListener('click',e=>{const b=e.target.closest('.dzpi,.dzfl');if(!b)return;const cid=b.dataset.cid;if(cid.startsWith('prod:'))addProduct(cid.slice(5));else addBlock(cid,{palette:true})});
+$('#dzlist').addEventListener('change',e=>{if(e.target.id==='dzauto'){autoDetail=e.target.checked;try{localStorage.setItem(AUTOKEY,autoDetail?'on':'off')}catch(x){}msg(autoDetail?'Adding a product block now lays out its detailed architecture.':'Adding a product block adds the block only. Its guide can still show the detailed architecture.')}});
+$('#dzlist').addEventListener('dragstart',e=>{const b=e.target.closest('.dzpi,.dzfl');if(b){e.dataTransfer.setData('text/plain',b.dataset.cid);e.dataTransfer.effectAllowed='copy'}});
 $('#dzq').addEventListener('input',palette);
 
 /* ---------------------------------------------------------------- guide */
@@ -175,7 +317,38 @@ function runHTML(n){const R=runs(n.cid);if(!R||R.runs==='any')return '';const cl
   ${R.src.map(s=>`<p class="k"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></p>`).join('')}
   ${ri?`<div class="dzverdict ${ri.lvl==='warn'?'bad':'caution'}"><b>${esc(ri.t)} · this design runs ${esc(RUNTXT[doc.run].toLowerCase())}</b>${esc(ri.d)}</div>`:''}`}
 function neigh(cid){const out=[];D.conn.forEach(e=>{if(e.a===cid)out.push({o:e.b,dir:'to',e});else if(e.b===cid)out.push({o:e.a,dir:'from',e})});return out.sort((x,y)=>y.e.uses.length-x.e.uses.length)}
+function guideFlow(n){const F=FLOW[n.cid];const outs=doc.edges.filter(e=>e.a===n.id),ins=doc.edges.filter(e=>e.b===n.id);
+  return `<p class="k">Flow tool · ${esc(F.t)}</p><h3>${esc(n.t)}</h3><p>${esc(FLOWHELP[n.cid])}</p>
+  <label class="k" for="gt">${n.cid==='f_dec'?'Question':n.cid==='f_loop'?'What it repeats over, or until when':'Title'}</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}">
+  ${seg('later',n.later?'later':'now',[['now','In this design'],['later','Planned for later']])}
+  ${outs.length||ins.length?`<h4>Lines</h4><ul>${ins.map(e=>`<li class="dzrow"><span class="t">From <b>${esc(byId(e.a).t)}</b><small>${esc(KNAME[e.k]||e.k)}${e.l?' · '+esc(e.l):''}</small></span><button type="button" class="bx ghost sm" data-act="pickedge" data-e="${e.id}">Select</button></li>`).join('')}${outs.map(e=>`<li class="dzrow"><span class="t">To <b>${esc(byId(e.b).t)}</b><small>${esc(KNAME[e.k]||e.k)}${e.l?' · '+esc(e.l):''}</small></span><button type="button" class="bx ghost sm" data-act="pickedge" data-e="${e.id}">Select</button></li>`).join('')}</ul>`:`<p class="k">Drag from the round handle on its right edge to draw a line out of it.</p>`}
+  <h4>Notes</h4><textarea rows="3" data-f="note" placeholder="Rules, owners, open questions">${esc(n.note)}</textarea>
+  <div class="dzlinks"><button type="button" class="bx ghost sm" data-act="del">Remove from the design</button></div>`}
+function guideFrame(n){const P=n.prod&&PROD[n.prod];
+  if(!P)return `<p class="k">Flow tool · Group</p><h3>${esc(n.t)}</h3><p>${esc(FLOWHELP.frame)} Drag its title bar to move it and the corner to resize it.</p>
+    <label class="k" for="gt">Title</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}"><label class="k" for="gs">Subtitle</label><input type="text" id="gs" data-f="s" value="${esc(n.s)}">
+    <h4>Notes</h4><textarea rows="3" data-f="note" placeholder="What belongs together and why">${esc(n.note)}</textarea><div class="dzlinks"><button type="button" class="bx ghost sm" data-act="del">Remove the frame</button></div>`;
+  if(n.part){const src=byId(n.part),M=owned(n);return `<p class="k">${esc(P.n)} · parts</p><h3>${esc(n.t)}</h3><p>${M.length} parts from the architecture stack on Product Architectures. Double-click a part that has parts of its own to go one level deeper.</p>
+    <div class="dzlinks">${src?`<button type="button" class="bx tertiary sm" data-act="pick" data-n="${src.id}">Select ${esc(src.t)}</button>`:''}<a class="bx tertiary sm" href="products.html#${esc(P.id)}${src&&src.ref?'/'+esc(src.ref):''}">Open on Product Architectures</a><button type="button" class="bx ghost sm" data-act="del">Remove these parts</button></div>`}
+  const wb=P.wb.filter(b=>CAT[b]);
+  return `<p class="k">Detailed architecture · ${esc(P.f)}</p><h3>${esc(P.n)}</h3><p class="k">${esc(P.v||'')}</p><p>${esc(P.sum)}</p>
+  <div class="dzlinks"><a class="bx tertiary sm" href="products.html#${esc(P.id)}">Open on Product Architectures</a><button type="button" class="bx ghost sm" data-act="del">Remove the details</button></div>
+  <p class="k" style="margin-top:12px">${P.nodes.length} parts in ${n.lanes.length} lanes, ${P.links.length} numbered connections. Select a part for what it does; double-click one marked “parts” to break it down. Drag the title bar to move it all.</p>
+  <h4>Planes</h4><ul>${P.planes.map(([a,b])=>`<li class="dzrow"><span class="t"><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul>
+  <h4>Key design decisions</h4><ul>${P.dec.map(d=>`<li class="dzrow"><span class="t"><b>${esc(d[0])}</b><small>${esc(d[1])}${d[2]?' '+esc(d[2]):''}</small></span></li>`).join('')}</ul>
+  ${wb.length?`<h4>On the whiteboard</h4><ul>${wb.map(b=>{const on=onCanvas(b);return `<li class="dzrow"><span class="dzlvl ${on?'ok':''}"></span><span class="t"><b>${esc(CAT[b].t)}</b><small>${esc(CAT[b].s)}</small></span>${on?'':`<button type="button" class="bx tertiary sm" data-act="addwb" data-cid="${b}">Add</button>`}</li>`}).join('')}</ul>`:''}
+  <h4>Notes</h4><textarea rows="3" data-f="note" placeholder="Sizing, topology, open questions">${esc(n.note)}</textarea>`}
+function guideRc(n){const P=PROD[n.prod],c=COMP[n.prod]&&COMP[n.prod][n.ref],k=partsOf(n),done=doc.nodes.find(m=>m.part===n.id);
+  const L=doc.edges.filter(e=>e.cv&&(e.a===n.id||e.b===n.id));
+  return `<p class="k">${esc(P?P.n:'')} · ${esc(LANEN[n.lane]||'')}</p><h3>${esc(n.t)}</h3><p class="k">${esc(n.s)}</p>
+  ${c?`<p>${esc(c.d)}</p>${c.v?`<span class="tag blue">${esc(c.v)}</span>`:''}`:''}
+  ${k.length?`<h4>Its parts</h4><ul>${k.map(x=>`<li class="dzrow"><span class="t"><b>${esc(x.n)}</b> <small>${esc(x.s)}${x.d?' · '+esc(x.d):''}</small></span></li>`).join('')}</ul>
+    <div class="dzlinks"><button type="button" class="bx ${done?'tertiary':'primary'} sm" data-act="break">${done?'Show its parts':'Break down on the canvas'}</button></div>`:''}
+  ${L.length?`<h4>Connections in the reference architecture</h4><ul>${L.map(e=>{const o=byId(e.a===n.id?e.b:e.a);return `<li class="dzrow"><span class="t"><b>${e.num?e.num+'. ':''}${e.a===n.id?'To':'From'} ${esc(o?o.t:'')}</b><small>${esc(e.l)} · ${esc(KNAME[e.k]||e.k)}</small></span><button type="button" class="bx ghost sm" data-act="pickedge" data-e="${e.id}">Select</button></li>`}).join('')}</ul>`:''}
+  <div class="dzlinks">${P?`<a class="bx tertiary sm" href="products.html#${esc(P.id)}${n.ref?'/'+esc(n.ref):''}">Open on Product Architectures</a>`:''}<button type="button" class="bx ghost sm" data-act="del">Remove this part</button></div>
+  <h4>Notes</h4><textarea rows="3" data-f="note" placeholder="Sizing, ownership, open questions">${esc(n.note)}</textarea>`}
 function guideNode(n){const c=CAT[n.cid];let h='';
+  if(n.l==='flow')return guideFlow(n);if(n.l==='frame')return guideFrame(n);if(n.l==='rc')return guideRc(n);
   if(!c){return `<p class="k">${n.l==='note'?'Note':'Your own part'}</p><label class="k" for="gt">Title</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}">
     ${n.l==='note'?'':`<label class="k" for="gs">Subtitle</label><input type="text" id="gs" data-f="s" value="${esc(n.s)}">`}
     <h4>Notes</h4><textarea rows="4" data-f="note" placeholder="Why it is here, who owns it">${esc(n.note)}</textarea>
@@ -186,6 +359,8 @@ function guideNode(n){const c=CAT[n.cid];let h='';
   h+=`<p>${esc(c.d)}</p>${seg('later',n.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
   if(!gen){h+=`<div class="dzlinks"><a class="bx tertiary sm" href="index.html#deep-${c.id}">Deep dive on the whiteboard</a>${c.prod.map(([p,nm])=>`<a class="bx tertiary sm" href="products.html#${p}">Product architecture: ${esc(nm)}</a>`).join('')}</div>`;
     h+=`<p class="k"><a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p>`}
+  if(c.prod.length){h+=`<h4>Detailed architecture</h4><ul>`+c.prod.map(([pid,nm])=>{const F=doc.nodes.find(m=>m.l==='frame'&&m.prod===pid&&!m.part),P=PROD[pid];
+      return `<li class="dzrow"><span class="dzlvl ${F?'ok':'info'}"></span><span class="t"><b>${esc(nm)}</b><small>${P?P.nodes.length+' parts, '+P.links.length+' connections, in lanes from users to platform':''}</small></span><button type="button" class="bx ${F?'ghost':'tertiary'} sm" data-act="expand" data-p="${pid}">${F?'Show':'Lay out'}</button></li>`}).join('')+'</ul>'}
   h+=runHTML(n);
   const L=depList(c.id);if(L.length){h+='<h4>What it relies on</h4><ul>'+L.map(d=>`<li class="dzrow"><span class="dzlvl ${d.on?'ok':d.lvl}"></span><span class="t"><b>${esc(d.alts.map(a=>CAT[a].t).join(' or '))}</b> <span class="tag ${d.lvl==='need'?'red':'warm'}">${d.lvl==='need'?'needed':'usually added'}</span><small>${esc(d.why)}</small></span>${d.on?'':`<button type="button" class="bx tertiary sm" data-act="adddep" data-cid="${d.alts[0]}">Add</button>`}</li>`).join('')+'</ul>'}
   const N=neigh(c.id).filter(x=>x.o!==c.id);
@@ -200,8 +375,11 @@ function guideEdge(e){const A=byId(e.a),B=byId(e.b),v=verdict(e.a,e.b);let h=`<p
   if(v.k==='rev')h+=`<div class="dzverdict caution"><b>The use cases run this the other way</b>In the use cases the data flows from ${esc(B.t)} to ${esc(A.t)}.</div><button type="button" class="bx primary sm" data-act="rev">Reverse the direction</button>`;
   if(v.k==='none')h+=`<div class="dzverdict"><b>Not in any use case on the whiteboard</b>${v.route?'The use cases reach it through '+esc(v.route.map(r=>CAT[r].t).join(', then '))+'.':'Say in the label what it carries, and confirm it in discovery.'}</div>`+(v.route?`<button type="button" class="bx tertiary sm" data-act="route" data-r="${v.route.join(',')}">Use that route</button>`:'');
   if(v.k==='free')h+=`<div class="dzverdict"><b>Your own connection</b>Say in the label what it carries.</div>`;
+  if(e.k==='loop')h+=`<div class="dzverdict ctl"><b>Loop back</b>The flow returns to ${esc(B.t)} and repeats the steps after it.</div>`;
+  if(e.cv&&e.num)h+=`<div class="dzverdict ok"><b>Connection ${e.num} of ${esc(PROD[A.prod]?PROD[A.prod].n:'the product')}</b>${esc(KNAME[e.k]||e.k)}, from its reference architecture on Product Architectures.</div>`;
   h+=`<h4>Label</h4><input type="text" data-ef="l" value="${esc(e.l)}" maxlength="40" placeholder="What it carries">`;
-  h+=`<h4>Kind</h4>${seg('ekind',e.k,[['data','Data flow'],['ctl','Control link']])}${seg('elater',e.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
+  if(A.cid==='f_dec')h+=`<div class="dzlinks" style="margin-top:8px">${['Yes','No','Otherwise'].map(x=>`<button type="button" class="bx ghost sm" data-act="lbl" data-v="${x}">${x}</button>`).join('')}</div>`;
+  h+=`<h4>Kind</h4>${seg('ekind',e.k,[['data','Data flow'],['ctl','Control link'],['repl','Replication'],['obs','Telemetry']])}${seg('ekind',e.k,[['flow','Flow'],['loop','Loop back'],['drill','Detail']])}${seg('elater',e.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
   h+=`<div class="dzlinks"><button type="button" class="bx ghost sm" data-act="rev">Reverse</button><button type="button" class="bx ghost sm" data-act="del">Delete</button></div>`;
   const ue=v.e||(v.rev);if(ue&&ue.uses){h+=`<h4>What it carries in the use cases</h4>${usesHTML(ue)}`}
   return h}
@@ -212,6 +390,8 @@ function guide(){if(selE){const e=doc.edges.find(x=>x.id===selE);if(e)return gui
   <h4>How it works</h4><ul class="dzhow">
   <li class="dzrow"><span class="t">Add a block from the list on the left, or drag it onto the canvas. The guide shows what it does, what it relies on, where it runs and how the use cases connect it.</span></li>
   <li class="dzrow"><span class="t">Drag from the round handle on a block's right edge to another block, or use <b>Connect</b>. Every connection is checked against the ${D.conn.length} connections the use cases make.</span></li>
+  <li class="dzrow"><span class="t"><b>Flow tools</b> at the top of the list add decisions, loops, merges, parallel paths, waits and groups. Lines out of a decision are labelled Yes and No; a line back to an earlier step is drawn as a loop.</span></li>
+  <li class="dzrow"><span class="t">Adding a product block lays out its <b>detailed architecture</b> from Product Architectures below it: every part in lanes, with numbered connections. Double-click a part to break it down. The products are also at the end of the list.</span></li>
   <li class="dzrow"><span class="t">Pick <b>Where it runs</b>. Blocks that are managed cloud only are marked, with the self-managed route.</span></li>
   <li class="dzrow"><span class="t"><b>Start from a customer</b> loads a customer profile's architecture or one of its use cases, already connected.</span></li></ul>
   <h4>Design notes</h4><textarea rows="4" data-f="dnote" placeholder="Scope, constraints, who was in the room">${esc(doc.note)}</textarea>`}
@@ -229,11 +409,17 @@ $('#pan-guide').addEventListener('click',e=>{const b=e.target.closest('[data-act
   else if(a==='rev'&&ed){[ed.a,ed.b]=[ed.b,ed.a];commit()}
   else if(a==='ekind'&&ed){ed.k=b.dataset.v;commit()}
   else if(a==='elater'&&ed){ed.later=b.dataset.v==='later';commit()}
-  else if(a==='goreview')showTab('review')});
+  else if(a==='goreview')showTab('review');
+  else if(a==='lbl'&&ed){ed.l=b.dataset.v;commit()}
+  else if(a==='pickedge'){selE=b.dataset.e;sel=null;render();panel()}
+  else if(a==='pick'){sel=b.dataset.n;selE=null;const m=byId(sel);render();panel();if(m)reveal(m)}
+  else if(a==='break'&&n)breakDown(n);
+  else if(a==='expand'&&n){const F=expandProduct(b.dataset.p,{from:n});sel=F.id;selE=null;commit();showFrame(F)}
+  else if(a==='addwb'&&n){const m=addBlock(b.dataset.cid,{select:false,commit:false,at:[n.x,n.y-NH-60]});if(!connected(m.id,n.id))addEdge(m.id,n.id,{k:'drill',l:'detailed architecture'});commit()}});
 $('#pan-guide').addEventListener('input',e=>{const f=e.target.dataset.f,ef=e.target.dataset.ef;
   if(f==='dnote'){doc.note=e.target.value;quiet();return}
   const n=sel&&byId(sel);if(f&&n){n[f]=e.target.value;quiet();if(f!=='note'){const g=$(`.dzn[data-n="${n.id}"]`);if(g)g.outerHTML=nodeSVG(n,true)}return}
-  const ed=selE&&doc.edges.find(x=>x.id===selE);if(ef&&ed){ed[ef]=e.target.value;quiet();$('#dzedges').innerHTML=doc.edges.map(x=>edgeSVG(x,true)).join('')}});
+  const ed=selE&&doc.edges.find(x=>x.id===selE);if(ef&&ed){ed[ef]=e.target.value;quiet();$('#dzedges').innerHTML=edgesSVG(true)}});
 let qT=0;function quiet(){clearTimeout(qT);qT=setTimeout(()=>{const s=JSON.stringify(doc);if(s!==last){UNDO.push(last);REDO=[];last=s;save();ubtn()}},600)}
 
 /* ---------------------------------------------------------------- review */
@@ -321,23 +507,35 @@ const fname=ext=>(doc.title||'design').replace(/[^\w\- ]+/g,'').trim().replace(/
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function pictureSVG(){const b=bbox()||{x:0,y:0,w:400,h:200},p=30,W=Math.ceil(b.w+2*p),H=Math.ceil(b.h+2*p+30);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x-p} ${b.y-p-30} ${W} ${H}" width="${W}" height="${H}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif"><defs>${markers()}</defs><rect x="${b.x-p}" y="${b.y-p-30}" width="${W}" height="${H}" fill="#fff"/>`+
-  `<text x="${b.x}" y="${b.y-p+4}" font-size="16" font-weight="600" fill="#161616">${esc(doc.title||'Untitled design')}</text>`+bandsSVG()+doc.edges.map(e=>edgeSVG(e,false)).join('')+doc.nodes.map(n=>nodeSVG(n,false)).join('')+'</svg>'}
+  `<text x="${b.x}" y="${b.y-p+4}" font-size="16" font-weight="600" fill="#161616">${esc(doc.title||'Untitled design')}</text>`+bandsSVG()+framesSVG(false)+edgesSVG(false)+doc.nodes.map(n=>nodeSVG(n,false)).join('')+'</svg>'}
+const DIOSH={pill:'rounded=1;arcSize=50;',round:'rounded=1;arcSize=12;',diamond:'rhombus;',hex:'shape=hexagon;perimeter=hexagonPerimeter2;size=0.09;',circle:'ellipse;',clock:'ellipse;',bar:'rounded=0;',cyl:'shape=cylinder3;boundedLbl=1;size=8;',doc:'shape=document;boundedLbl=1;size=0.2;'};
 function drawio(){const X=s=>esc(s).replace(/\n/g,'&#xa;');let id=2,map={};const cells=[];
-  doc.nodes.forEach(n=>{map[n.id]='v'+(id++);const c=n.l==='note'?'#f1c21b':LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
+  doc.nodes.filter(n=>n.l==='frame').sort((a,b)=>depth(a)-depth(b)).forEach(n=>{map[n.id]='v'+(id++);const P=n.prod&&PROD[n.prod];
+    cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b> '+esc(n.s||''))}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${P?'#fbfcfe':'none'};strokeColor=${P?'#0f62fe':'#8d8d8d'};${P?'':'dashed=1;'}verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`);
+    (n.lanes||[]).forEach(([l,ry,lh],i)=>cells.push(`<mxCell id="v${id++}" value="${X(LANEN[l]||l)}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${i%2?'#f2f5fa':'#fbfcfe'};strokeColor=none;align=left;spacingLeft=14;fontSize=11;fontStyle=1;fontColor=#525252;" vertex="1" parent="1"><mxGeometry x="${n.x+1}" y="${n.y+ry}" width="${n.w-2}" height="${lh}" as="geometry"/></mxCell>`))});
+  doc.nodes.filter(n=>n.l!=='frame').forEach(n=>{map[n.id]='v'+(id++);const Fl=n.l==='flow'&&FLOW[n.cid];
+    if(Fl){const out=Fl.sh==='circle'||Fl.sh==='clock'||Fl.sh==='bar';cells.push(`<mxCell id="${map[n.id]}" value="${X(n.t)}" style="${DIOSH[Fl.sh]}whiteSpace=wrap;html=1;fillColor=${Fl.f};strokeColor=${Fl.c};strokeWidth=2;fontStyle=1;${out?'labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;':''}" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`);return}
+    const c=n.l==='note'?'#f1c21b':n.l==='rc'?(LANEC[n.lane]||LCOL.x):LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
     const st=n.l==='note'?'shape=note;whiteSpace=wrap;html=1;fillColor=#fddc69;strokeColor=none;align=left;spacingLeft=8;':`rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=${c};strokeWidth=2;align=left;spacingLeft=10;${gen||n.later?'dashed=1;':''}`;
     cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b>'+(n.s?'<br><font color="#525252" style="font-size:10px">'+esc(n.s)+'</font>':''))}" style="${st}" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`)});
-  doc.edges.forEach(e=>{const k=edgeKind(e),c=k==='bad'?BAD:k==='ctl'?CTL:ROUTE;cells.push(`<mxCell id="v${id++}" value="${X(e.l||'')}" style="endArrow=block;html=1;strokeColor=${c};strokeWidth=2;${k!=='data'?'dashed=1;':''}fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="${map[e.a]}" target="${map[e.b]}"><mxGeometry relative="1" as="geometry"/></mxCell>`)});
+  doc.edges.forEach(e=>{const k=edgeKind(e),c=KCOL[k]||ROUTE;cells.push(`<mxCell id="v${id++}" value="${X(elabel(e))}" style="endArrow=block;html=1;strokeColor=${c};strokeWidth=2;${KDASH[k]?'dashed=1;':''}${e.cv||k==='loop'?'curved=1;':''}fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="${map[e.a]}" target="${map[e.b]}"><mxGeometry relative="1" as="geometry"/></mxCell>`)});
   return `<mxfile host="Design your own"><diagram name="${X(doc.title||'Design')}"><mxGraphModel grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`}
 function record(){const L=[],F=review(),T=n=>n.t+(n.later?' (later)':'');
   L.push('# '+(doc.title||'Untitled design'),'',`Decision record from Design your own, ${new Date().toISOString().slice(0,10)}. Runs: ${RUNTXT[doc.run]}.`,'');
   if(doc.note)L.push('## Notes','',doc.note,'');
   L.push('## Building blocks','');
-  [...LORDER,'x','note'].forEach(l=>{const ns=doc.nodes.filter(n=>(n.l===l)||(l==='x'&&!LORDER.includes(n.l)&&n.l!=='note'));if(!ns.length)return;
-    L.push('### '+(l==='x'?'Other parts':l==='note'?'Notes on the board':(LNAME[l]||l)),'');
+  [...LORDER,'x','flow','note'].forEach(l=>{const ns=doc.nodes.filter(n=>(n.l===l)||(l==='flow'&&n.l==='frame'&&!n.prod)||(l==='x'&&!LORDER.includes(n.l)&&!['note','flow','rc','frame'].includes(n.l)));if(!ns.length)return;
+    L.push('### '+(l==='x'?'Other parts':l==='flow'?'Flow':l==='note'?'Notes on the board':(LNAME[l]||l)),'');
     ns.forEach(n=>{const c=CAT[n.cid],R=c&&c.run&&c.run.runs!=='any'?c.run:null;L.push(`- **${T(n)}**${n.s?': '+n.s:''}${R?` (runs: ${R.runs==='both'?'managed cloud or self-managed':R.runs==='cloud'?'managed cloud only':'self-managed'})`:''}${n.note?'. '+n.note:''}`)});L.push('')});
+  const PF=doc.nodes.filter(n=>n.l==='frame'&&n.prod&&!n.part);if(PF.length){L.push('## Detailed product architectures','');
+    PF.forEach(F=>{const P=PROD[F.prod],M=owned(F).filter(n=>n.l==='rc'),ids=new Set(M.map(n=>n.id));L.push(`### ${P.n}${P.v?' ('+P.v+')':''}`,'',P.sum,'');
+      (F.lanes||[]).forEach(([l])=>{const ns=M.filter(n=>n.lane===l&&n.grp===F.id);if(ns.length)L.push(`- ${LANEN[l]}: ${ns.map(n=>n.t).join(', ')}`)});
+      M.filter(n=>n.grp!==F.id).length&&L.push(`- Broken down further: ${M.filter(n=>n.grp!==F.id).map(n=>n.t).join(', ')}`);
+      L.push('','Connections:','');doc.edges.filter(e=>e.cv&&ids.has(e.a)).forEach(e=>L.push(`${e.num||'-'}. ${byId(e.a).t} → ${byId(e.b).t}: ${e.l} (${(KNAME[e.k]||e.k).toLowerCase()})`));
+      L.push('',`Source: Product Architectures, ${P.n}.`,'')})}
   L.push('## Connections','');
-  doc.edges.forEach(e=>{const A=byId(e.a),B=byId(e.b),v=verdict(e.a,e.b);const why=v.k==='ok'||v.k==='ctl'?`used in ${v.e.uses.length} use case${v.e.uses.length>1?'s':''}`:v.k==='bad'?'to avoid':v.k==='caution'?'to check':v.k==='rev'?'reversed from the use cases':'not in a use case';
-    L.push(`- ${A.t} → ${B.t}${e.l?': '+e.l:''} (${e.k==='ctl'?'control':'data'}, ${why}${e.later?', later':''})`)});
+  doc.edges.filter(e=>!e.cv).forEach(e=>{const A=byId(e.a),B=byId(e.b),v=verdict(e.a,e.b);const why=v.k==='ok'||v.k==='ctl'?`used in ${v.e.uses.length} use case${v.e.uses.length>1?'s':''}`:v.k==='bad'?'to avoid':v.k==='caution'?'to check':v.k==='rev'?'reversed from the use cases':v.k==='free'?'your own':'not in a use case';
+    L.push(`- ${A.t} → ${B.t}${e.l?': '+e.l:''} (${(KNAME[e.k]||e.k).toLowerCase()}, ${why}${e.later?', later':''})`)});
   L.push('','## Review','');if(!F.length)L.push('Nothing to fix.');F.forEach(f=>L.push(`- ${f.l==='warn'?'Warning':'Suggestion'}: **${f.t}**. ${f.d}`));
   const src=[];doc.nodes.forEach(n=>{const c=CAT[n.cid];if(c&&c.src.length&&!src.some(s=>s[1]===c.src[1]))src.push(c.src)});
   if(src.length){L.push('','## Sources','');src.forEach(s=>L.push(`- [${s[0]}](${s[1]})`))}

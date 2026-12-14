@@ -15,7 +15,8 @@ sys.path.insert(0, str(HERE.parent / "products"))
 from cust_model import LAYERS, IBM_LAYERS, NODES, PSRC, HEROES  # noqa: E402
 from cust_content import CUSTOMERS  # noqa: E402
 from cust_story import STORY, LABELS  # noqa: E402
-from prod_catalog import PRODUCTS, node_products  # noqa: E402
+from prod_catalog import PRODUCTS, FAMILIES, node_products  # noqa: E402
+from prod_common import REF_LANES, LINK_KINDS  # noqa: E402
 import dz_rules as R  # noqa: E402
 
 OUT = ROOT / "designer.html"
@@ -110,8 +111,48 @@ for c in CUSTOMERS:
                        ch={k: list(v) for k, v in c["ch"].items()}, sy={k: [v[0], v[1]] for k, v in c["sy"].items()},
                        pillars=[dict(t=p["t"], n=p["n"]) for p in c["pillars"]], lead=c.get("lead"), inuse=list(c.get("inuse", {})), ucs=ucs))
 
+# ------------------------------------------------------------------ detailed product architectures
+# Reused from Product Architectures (prod_catalog, built from the deep_*.py reference architectures):
+# the lane diagram, its numbered links, the planes and the design decisions, plus each box's
+# component from the architecture stack with two levels of its parts, so the designer can lay a
+# product out on the grid and break a box down further. Nothing is copied by hand.
+def _find(cs, cid):
+    for c in cs:
+        if c["id"] == cid: return c
+        f = _find(c["k"], cid)
+        if f: return f
+
+
+def _trim(c, depth):
+    o = dict(id=c["id"], n=c["n"], s=c["s"], d=c["d"])
+    if c.get("v"): o["v"] = c["v"]
+    if c["k"] and depth: o["k"] = [_trim(k, depth - 1) for k in c["k"]]
+    elif c["k"]: o["more"] = len(c["k"])
+    return o
+
+
+prods = []
+for p in PRODUCTS:
+    comp = {}
+    for n in p["ref"]["nodes"]:
+        if n["ref"]:
+            c = next((f for cs in p["layers"].values() if (f := _find(cs, n["ref"]))), None)
+            assert c, (p["id"], "reference box names an unknown component", n["ref"])
+            comp[n["ref"]] = _trim(c, 2)
+    ids = {n["id"] for n in p["ref"]["nodes"]}
+    for l in p["ref"]["links"]:
+        assert l["a"] in ids and l["b"] in ids and l["k"] in LINK_KINDS, (p["id"], "reference link", l)
+    for b in p["wb"]: assert b in CAT, (p["id"], "whiteboard block", b)
+    prods.append(dict(id=p["id"], n=p["name"], sh=p["short"], f=p["family"], v=p["version"], sum=p["summary"],
+                      wb=p["wb"], nodes=[dict(id=n["id"], lane=n["lane"], col=n["col"], n=n["n"], s=n["s"], ref=n["ref"]) for n in p["ref"]["nodes"]],
+                      links=[[l["a"], l["b"], l["t"], l["k"]] for l in p["ref"]["links"]],
+                      planes=[list(x) for x in p["planes"]], dec=[list(x) for x in p["dec"]], comp=comp))
+for c in cat:
+    for pid, _ in c["prod"]: assert any(x["id"] == pid for x in prods), (c["id"], pid)
+
 data = dict(layers=[[l[0], l[1], l[2]] for l in LAYERS if l[0] != "st"], ibm=IBM_LAYERS, cat=cat, conn=list(conn.values()),
-            avoid=avoid, deps=R.DEPS, heroes=HEROES, starts=starts)
+            avoid=avoid, deps=R.DEPS, heroes=HEROES, starts=starts,
+            prods=prods, fams=FAMILIES, lanes=[list(l) for l in REF_LANES], kinds=LINK_KINDS)
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 # ------------------------------------------------------------------ page
@@ -145,9 +186,9 @@ page = f"""<!DOCTYPE html>
 <nav aria-label="Pages"><a href="index.html">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html" aria-current="page">Design your own</a></nav></div></header>
 
 <section class="hero dzh" id="top"><div class="grid">
-<p class="eyebrow">{len(NODES)} building blocks, {n_conn} connections from {n_uc} use cases</p>
+<p class="eyebrow">{len(NODES)} building blocks, {n_conn} connections from {n_uc} use cases, {len(prods)} detailed product architectures</p>
 <h1>Design your own architecture, one block at a time</h1>
-<p class="lead">Add the same building blocks the whiteboard uses and connect them. Each connection is checked against the use cases: you see what it carries, which use cases rely on it, and which route works when a connection is one to avoid. Pick where it runs, read the review, then export it.</p>
+<p class="lead">Add the same building blocks the whiteboard uses and connect them. Draw the flow with decisions, loops and parallel paths, and see any product's detailed architecture laid out on the grid when you add it. Each connection is checked against the use cases: you see what it carries, which use cases rely on it, and which route works when a connection is one to avoid. Pick where it runs, read the review, then export it.</p>
 </div></section>
 
 <section class="dzsec" id="designer" aria-label="Designer"><div class="grid">
@@ -187,10 +228,10 @@ page = f"""<!DOCTYPE html>
 <svg id="dzsvg" class="dzsvg" role="application" aria-label="Design canvas. Drag blocks to move them; drag from a block's handle to another block to connect them." tabindex="0">
 <defs id="dzdefs"></defs><g id="dzcam"><g id="dzbands"></g><g id="dzedges"></g><g id="dznodes"></g><g id="dzover"></g></g></svg>
 <div class="dzempty" id="dzempty"><h2>Start with a customer, or with one block</h2>
-<p>Begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself. The guide on the right explains every block and connection.</p>
+<p>Begin from one of the four customer profiles: their full architecture or one use case, already connected. Or add a block from the list and build it up yourself: a product block brings its detailed architecture with it, and the flow tools add decisions and loops. The guide on the right explains every block and connection.</p>
 <div class="dzst-g">{start_tiles}</div></div>
 <div class="dzzoom"><button type="button" class="bx ghost sm" id="dzzo" aria-label="Zoom out">&minus;</button><button type="button" class="bx ghost sm" id="dzzi" aria-label="Zoom in">+</button><button type="button" class="bx ghost sm" id="dzfit">Fit</button></div>
-<ul class="dzleg" aria-label="Legend"><li><i class="ld"></i>Data flow</li><li><i class="lc"></i>Control: governance, security, cost</li><li><i class="la"></i>Connection to avoid</li><li><i class="ll"></i>Planned for later</li></ul>
+<ul class="dzleg" aria-label="Legend"><li><i class="ld"></i>Data flow</li><li><i class="lc"></i>Control: governance, security, cost</li><li><i class="lr"></i>Replication</li><li><i class="lt"></i>Telemetry</li><li><i class="lf"></i>Flow</li><li><i class="lo"></i>Loop back</li><li><i class="la"></i>Connection to avoid</li><li><i class="ll"></i>Planned for later</li></ul>
 </div>
 
 <aside class="dzside" aria-label="Guide and review">
