@@ -50,6 +50,7 @@ function selectProduct(id, keepHash) {
     ? P.traces.map(t => `<button type="button" class="chip ucp" data-t="${t.id}" aria-pressed="false">${esc(t.n)}</button>`).join('')
     : '<span class="none">No request path drawn for this product yet</span>';
   renderStack(); renderDrill(); renderDeploy(); renderSources(); renderTrace();
+  renderRef(); renderRes(); renderSec(); renderInts(); renderOps();
   if (!keepHash) setHash();
 }
 
@@ -168,6 +169,117 @@ function renderSources() {
   $('#srcl').innerHTML = Object.values(P.src).map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
 }
 
+
+/* ---------------------------------------------------------------- reference architecture */
+const LANEC = {users: '#8a3ffc', edge: '#1192e8', ctl: '#a56eff', run: '#0f62fe', state: '#24a148', plat: '#6f6f6f'};
+const KINDC = {data: '#0f62fe', ctl: '#8a3ffc', repl: '#007d79', obs: '#8d8d8d'};
+const KDASH = {data: '', ctl: '6 4', repl: '9 3 2 3', obs: '2 4'};
+const svgEsc = esc;
+function wrapText(t, max) {
+  const w = String(t).split(' '), out = [''];
+  w.forEach(x => { const cur = out[out.length - 1]; if ((cur + ' ' + x).trim().length > max && cur) out.push(x); else out[out.length - 1] = (cur + ' ' + x).trim(); });
+  return out;
+}
+function renderRef() {
+  const R = P.ref, lanes = D.lanes.filter(l => R.nodes.some(n => n.lane === l.id));
+  const W = 1200, LW = 150, PADR = 12, COLW = (W - LW - PADR) / 6, NW = COLW - 16, NH = 66, LH = 124, TOP = 14;
+  const li = Object.fromEntries(lanes.map((l, i) => [l.id, i]));
+  const pos = {};
+  R.nodes.forEach(n => { pos[n.id] = {x: LW + n.col * COLW + (COLW - NW) / 2, y: TOP + li[n.lane] * LH + (LH - NH) / 2, n}; });
+  const H = TOP * 2 + lanes.length * LH;
+  // ports: spread connections that leave or enter the same side of a box
+  const side = (a, b) => li[a.n.lane] === li[b.n.lane] ? ['b', 'b'] : li[a.n.lane] < li[b.n.lane] ? ['b', 't'] : ['t', 'b'];
+  const ports = {};
+  const links = R.links.map((l, i) => { const A = pos[l.a], B = pos[l.b], [sa, sb] = side(A, B); return {l, i, A, B, sa, sb}; });
+  links.forEach(k => { (ports[k.l.a + k.sa] = ports[k.l.a + k.sa] || []).push([k, 'a']); (ports[k.l.b + k.sb] = ports[k.l.b + k.sb] || []).push([k, 'b']); });
+  Object.entries(ports).forEach(([key, arr]) => {
+    const vert = /[tb]$/.test(key);
+    arr.sort((p, q) => { const o = x => x[1] === 'a' ? x[0].B : x[0].A; return vert ? o(p).x - o(q).x : o(p).y - o(q).y; });
+    arr.forEach(([k, end], j) => { const f = arr.length === 1 ? 0.5 : 0.2 + 0.6 * j / (arr.length - 1); k['f' + end] = f; });
+  });
+  const pt = (P0, s, f) => s === 't' ? [P0.x + NW * f, P0.y] : s === 'b' ? [P0.x + NW * f, P0.y + NH] : s === 'l' ? [P0.x, P0.y + NH * f] : [P0.x + NW, P0.y + NH * f];
+  const dirv = s => ({t: [0, -1], b: [0, 1], l: [-1, 0], r: [1, 0]})[s];
+  const boxes = Object.values(pos).map(p => [p.x - 4, p.y - 4, p.x + NW + 4, p.y + NH + 4]);
+  const placed = [];
+  const ov = (r, rs) => rs.reduce((a, q) => a + Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1])), 0);
+  const bez = (p0, c1, c2, p1, t) => { const u = 1 - t; return [0, 1].map(i => u * u * u * p0[i] + 3 * u * u * t * c1[i] + 3 * u * t * t * c2[i] + t * t * t * p1[i]); };
+  let paths = '', labels = '';
+  links.forEach(k => {
+    const p0 = pt(k.A, k.sa, k.fa), p1 = pt(k.B, k.sb, k.fb), d0 = dirv(k.sa), d1 = dirv(k.sb);
+    const dist = k.sa === k.sb ? 30 + Math.min(16, Math.abs(p1[0] - p0[0]) / 40) : Math.max(36, Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * 0.42);
+    const c1 = [p0[0] + d0[0] * dist, p0[1] + d0[1] * dist], c2 = [p1[0] + d1[0] * dist, p1[1] + d1[1] * dist];
+    const d = `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+    const kd = k.l.k, num = k.i + 1, txt = `${num}  ${k.l.t}`, tw = txt.length * 5.9 + 14;
+    let best = null;
+    search: for (const dy of [0, 12, -12, 22, -22]) for (const t of [.5, .42, .58, .34, .66, .26, .74, .18, .82, .12, .88]) {
+      const c = bez(p0, c1, c2, p1, t), m = [c[0], c[1] + dy], r = [m[0] - tw / 2, m[1] - 10, m[0] + tw / 2, m[1] + 10];
+      const sc = ov(r, placed) * 3 + ov(r, boxes) * 4 + Math.abs(t - .5) * 40 + Math.abs(dy) * 3;
+      if (!best || sc < best.sc) best = {sc, m, r};
+      if (sc < 12) break search;
+    }
+    const lp = best.m; placed.push(best.r);
+    const ttl = `${num}. ${pos[k.l.a].n.n} to ${pos[k.l.b].n.n}: ${k.l.t} (${D.kinds[kd]})`;
+    paths += `<g class="rl k-${kd}" data-i="${k.i}" data-a="${k.l.a}" data-b="${k.l.b}"><title>${svgEsc(ttl)}</title><path class="hl" d="${d}"/><path class="ln" d="${d}" stroke="${KINDC[kd]}" stroke-dasharray="${KDASH[kd]}" marker-end="url(#ar-${kd})"/></g>`;
+    labels += `<g class="rlb k-${kd}" data-i="${k.i}" data-a="${k.l.a}" data-b="${k.l.b}" transform="translate(${lp[0].toFixed(1)},${lp[1].toFixed(1)})"><rect x="${(-tw / 2).toFixed(1)}" y="-9" width="${tw.toFixed(1)}" height="18" rx="9"/><text y="3.5" text-anchor="middle"><tspan class="nm">${num}</tspan> ${svgEsc(k.l.t)}</text><title>${svgEsc(ttl)}</title></g>`;
+  });
+  const laneBg = lanes.map((l, i) => `<g class="lane"><rect x="0" y="${TOP + i * LH}" width="${W}" height="${LH}" fill="${i % 2 ? '#f7f9fc' : '#fff'}"/><rect x="0" y="${TOP + i * LH}" width="4" height="${LH}" fill="${LANEC[l.id]}"/>
+    ${wrapText(l.n, 20).map((t, j, a) => `<text class="lt" x="16" y="${TOP + i * LH + LH / 2 - (a.length - 1) * 8 + j * 16 + 4}">${svgEsc(t)}</text>`).join('')}</g>`).join('')
+    + `<line x1="${LW - 8}" y1="${TOP}" x2="${LW - 8}" y2="${H - TOP}" stroke="#e0e0e0"/>`;
+  const nodes = Object.values(pos).map(p => {
+    const n = p.n, nl = wrapText(n.n, 20), sl = n.s ? wrapText(n.s, 27) : [];
+    const ty = p.y + NH / 2 + 2 - ((nl.length + sl.length) - 1) * 7;
+    return `<g class="rn${n.ref ? ' go' : ''}" data-n="${n.id}"${n.ref ? ` data-ref="${n.ref}" tabindex="0" role="button" aria-label="${svgEsc(n.n)}: open in the architecture stack"` : ''}>
+      <rect class="nb" x="${p.x}" y="${p.y}" width="${NW}" height="${NH}" rx="2"/><rect x="${p.x}" y="${p.y}" width="${NW}" height="3" fill="${LANEC[n.lane]}"/>
+      ${nl.map((t, j) => `<text class="nn" x="${p.x + NW / 2}" y="${ty + j * 14 + 4}" text-anchor="middle">${svgEsc(t)}</text>`).join('')}
+      ${sl.map((t, j) => `<text class="ns" x="${p.x + NW / 2}" y="${ty + (nl.length + j) * 14 + 3}" text-anchor="middle">${svgEsc(t)}</text>`).join('')}
+      ${n.ref ? `<path class="ng" d="M${p.x + NW - 13},${p.y + 9} l4,4 -4,4" />` : ''}</g>`;
+  }).join('');
+  const defs = Object.keys(KINDC).map(k => `<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${KINDC[k]}"/></marker>`).join('');
+  $('#refsvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reference architecture of ${svgEsc(P.name)}"><defs>${defs}</defs>${laneBg}<g class="rls">${paths}</g>${nodes}<g class="rlbs">${labels}</g></svg>`;
+  $('#planes').innerHTML = P.planes.map(([n, t], i) => `<div class="plane pl-${i}"><p class="k">${esc(n)}</p><p>${esc(t)}</p></div>`).join('');
+  $('#flows').innerHTML = `<thead><tr><th>#</th><th>From</th><th>To</th><th>What travels</th><th>Kind</th></tr></thead><tbody>${R.links.map((l, i) => `<tr data-i="${i}"><td class="fn">${i + 1}</td><td>${esc(pos[l.a].n.n)}</td><td>${esc(pos[l.b].n.n)}</td><td>${esc(l.t)}</td><td><span class="kd k-${l.k}"><i></i>${esc(D.kinds[l.k])}</span></td></tr>`).join('')}</tbody>`;
+  $('#decs').innerHTML = P.dec.map(([q, r, w], i) => `<div class="dec"><p class="dq"><span>ADR ${String(i + 1).padStart(2, '0')}</span>${esc(q)}</p><p class="dr">${esc(r)}</p><p class="dw">${esc(w)}</p></div>`).join('');
+}
+function focusRef(nid, li) {
+  const svg = $('#refsvg svg'); if (!svg) return;
+  const on = nid != null || li != null;
+  svg.classList.toggle('focus', on);
+  svg.querySelectorAll('.rl,.rlb').forEach(g => g.classList.toggle('on', li != null ? g.dataset.i === String(li) : nid != null && (g.dataset.a === nid || g.dataset.b === nid)));
+  const conn = new Set();
+  if (nid != null) { conn.add(nid); svg.querySelectorAll('.rl').forEach(g => { if (g.dataset.a === nid || g.dataset.b === nid) { conn.add(g.dataset.a); conn.add(g.dataset.b); } }); }
+  if (li != null) { const l = P.ref.links[li]; conn.add(l.a); conn.add(l.b); }
+  svg.querySelectorAll('.rn').forEach(g => g.classList.toggle('on', conn.has(g.dataset.n)));
+  document.querySelectorAll('#flows tbody tr').forEach(r => r.classList.toggle('on', li != null ? r.dataset.i === String(li) : nid != null && [P.ref.links[+r.dataset.i].a, P.ref.links[+r.dataset.i].b].includes(nid)));
+}
+function openFromRef(ref) {
+  showTab('tab-stack');
+  openPath(fullPath(ref));
+  const b = document.querySelector(`#stack .cc[data-id="${topOf(ref)}"]`);
+  if (b) b.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+/* ---------------------------------------------------------------- resilience, security, interfaces, operations */
+function renderRes() {
+  $('#topo').innerHTML = P.topo.map(t => `<article class="topo"><header><p class="k">${esc(t.use)}</p><h4>${esc(t.n)}</h4>
+    <dl class="rr"><div><dt>RTO</dt><dd>${esc(t.rto)}</dd></div><div><dt>RPO</dt><dd>${esc(t.rpo)}</dd></div></dl></header>
+    <div class="sites">${t.sites.map((s, i) => `${i ? `<div class="slink"><span>${esc(t.link)}</span></div>` : ''}<div class="site"><p class="sn">${esc(s.n)}</p><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+    ${t.sites.length === 1 ? `<p class="slink1">${esc(t.link)}</p>` : ''}
+    <p class="td">${esc(t.d)}</p>${t.src.length ? `<ul class="dsrc">${srcLinks(t.src)}</ul>` : ''}</article>`).join('');
+  $('#ha').innerHTML = `<thead><tr><th>Component</th><th>High availability</th><th>Backup and restore</th><th>Disaster recovery</th></tr></thead><tbody>${P.ha.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody>`;
+}
+function renderSec() {
+  const by = {};
+  P.sec.forEach(([d, t, s]) => (by[d] = by[d] || []).push([t, s]));
+  $('#sec').innerHTML = D.secd.filter(d => by[d]).map((d, i) => `<section class="secd sd-${D.secd.indexOf(d)}"><h4><span>${String(D.secd.indexOf(d) + 1).padStart(2, '0')}</span>${esc(d)}</h4><ul>${by[d].map(([t, s]) => `<li>${esc(t)}${s && P.src[s] ? ` <a href="${esc(P.src[s].u)}" target="_blank" rel="noopener" title="${esc(P.src[s].t)}">source</a>` : ''}</li>`).join('')}</ul></section>`).join('');
+}
+const DIRT = {in: 'Inbound', out: 'Outbound', both: 'Both ways'};
+function renderInts() {
+  $('#ints').innerHTML = `<thead><tr><th>Direction</th><th>Counterpart</th><th>Protocol and format</th><th>Authentication</th><th>Purpose</th></tr></thead><tbody>${P.ints.map(r => `<tr><td><span class="dir d-${r[0]}">${esc(DIRT[r[0]])}</span></td><th scope="row">${esc(r[1])}</th><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody>`;
+}
+function renderOps() {
+  $('#ops').innerHTML = P.ops.map(([t, x]) => `<div class="opc"><p class="k">${esc(t)}</p><p>${esc(x)}</p></div>`).join('');
+}
+
 /* ---------------------------------------------------------------- hash */
 function setHash() {
   const h = '#' + [P.id].concat(path).join('/');
@@ -178,7 +290,7 @@ function fromHash() {
   const p = D.products.find(x => x.id === parts[0]) || D.products.find(x => x.flagship) || D.products[0];
   selectProduct(p.id, true);
   const last = parts.slice(1).filter(id => idx[id]).pop();
-  if (last) openPath(fullPath(last)); else setHash();
+  if (last) { showTab('tab-stack'); openPath(fullPath(last)); } else setHash();
 }
 
 /* ---------------------------------------------------------------- events */
@@ -199,6 +311,7 @@ $('#trchips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   const t = P.traces.find(x => x.id === b.dataset.t);
   trace = trace && trace.id === t.id ? null : t; step = 0;
+  if (trace) showTab('tab-stack');
   if (!trace) path = [];
   renderTrace(); if (!trace) renderDrill();
 });
@@ -210,8 +323,22 @@ $('#trbar').addEventListener('click', e => {
 });
 $('#dm').addEventListener('click', e => { const r = e.target.closest('tr[data-d]'); if (r) showDeploy(+r.dataset.d); });
 $('#dm').addEventListener('keydown', e => { const r = e.target.closest('tr[data-d]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showDeploy(+r.dataset.d); } });
-const tabs = [['tab-stack', 'v-stack'], ['tab-deploy', 'v-deploy'], ['tab-src', 'v-src']];
-tabs.forEach(([t, v]) => $('#' + t).addEventListener('click', () => tabs.forEach(([t2, v2]) => { $('#' + t2).setAttribute('aria-selected', String(t2 === t)); $('#' + v2).hidden = v2 !== v; })));
+const tabs = [...document.querySelectorAll('#product [role=tab]')].map(b => [b.id, b.getAttribute('aria-controls')]);
+function showTab(t) { tabs.forEach(([t2, v2]) => { $('#' + t2).setAttribute('aria-selected', String(t2 === t)); $('#' + v2).hidden = t2 !== t; }); }
+tabs.forEach(([t]) => $('#' + t).addEventListener('click', () => showTab(t)));
+$('#tabbar').addEventListener('keydown', e => {
+  const i = tabs.findIndex(([t]) => t === e.target.id); if (i < 0) return;
+  const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : -1;
+  if (j >= 0) { e.preventDefault(); showTab(tabs[j][0]); $('#' + tabs[j][0]).focus(); }
+});
+const svgHost = $('#refsvg');
+svgHost.addEventListener('mouseover', e => { const n = e.target.closest('.rn'), l = e.target.closest('.rl,.rlb'); if (n) focusRef(n.dataset.n); else if (l) focusRef(null, +l.dataset.i); });
+svgHost.addEventListener('mouseleave', () => focusRef());
+svgHost.addEventListener('click', e => { const n = e.target.closest('.rn.go'); if (n) openFromRef(n.dataset.ref); });
+svgHost.addEventListener('keydown', e => { const n = e.target.closest('.rn.go'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFromRef(n.dataset.ref); } });
+svgHost.addEventListener('focusin', e => { const n = e.target.closest('.rn'); if (n) focusRef(n.dataset.n); });
+$('#flows').addEventListener('mouseover', e => { const r = e.target.closest('tr[data-i]'); if (r) focusRef(null, +r.dataset.i); });
+$('#flows').addEventListener('mouseleave', () => focusRef());
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, select, textarea')) return;
   if (e.key === 'Escape') { if (trace) { trace = null; renderTrace(); } openPath([]); }
