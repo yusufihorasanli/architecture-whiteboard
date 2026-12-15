@@ -16,7 +16,7 @@ const NAME=id=>(D.n[id]||D.cust[id]||EST[id]||{}).t||id;
 const S={pill:'',hl:new Set(),sel:null,plat:null,walk:null,step:0,ind:D.inds[0][0],timer:null};
 
 /* ---------------------------------------------------------------- layout */
-const W=1480,H=1180,G=20;
+const W=1480,H=1180;
 const R={ // area rectangles
   users:[20,16,1440,60],
   build:[20,96,290,204],trust:[330,96,820,204],models:[1170,96,290,204],
@@ -145,14 +145,14 @@ function walksWith(id){const out=[];for(const [ind,ws] of Object.entries(D.walks
 const INDN=Object.fromEntries(D.inds);
 function walkLinks(id){const ws=walksWith(id);return ws.length?`<h4>In these request walks</h4><p class="dws">${ws.map(([ind,w])=>`<button type="button" class="bx ghost sm" data-walk="${ind}|${w.id}">${esc(INDN[ind])}: ${esc(w.t)}</button>`).join('')}</p>`:'';}
 function nodeHTML(id){const n=D.n[id];
-  const plats=D.est.filter(e=>e.ibm.some(x=>x[0]===id));const gaps=D.gaps.filter(g=>g[3].includes(id));
+  const plats=D.est.filter(e=>e.ibm.some(x=>x[0]===id));const gaps=D.gaps.filter(g=>g.fix.some(f=>f[0]===id));
   return `<p class="eyebrow">${esc(n.a==='cp'?'Control plane: watsonx Orchestrate':ANAME[n.a])}</p><h2>${esc(n.t)}</h2>
   <p class="dtags"><span class="tag" style="background:${PCOL[n.p]}22;color:#161616;border-left:3px solid ${PCOL[n.p]}">IBM pillar: ${esc(PNAME[n.p])}</span><span class="tag ${/preview|planned|announced/i.test(n.st)?'warm':'green'}">${esc(n.st)}</span></p>
   <h4>The gap it fills</h4><p class="dgap">${esc(n.gap)}</p>
   <h4>What it does for your agents</h4><ul>${n.does.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
   <h4>Interfaces</h4><p>${n.ifc.map(i=>`<span class="tag gray">${esc(i)}</span>`).join('')}</p>
   ${plats.length?`<h4>How it connects to your platforms</h4><ul class="dpl">${plats.map(e=>`<li>${nchip(e.id)} ${esc(e.ibm.find(x=>x[0]===id)[1])}</li>`).join('')}</ul>`:''}
-  ${gaps.length?`<h4>Gaps it helps fill</h4><ul>${gaps.map(g=>`<li><a href="#gap-${g[0]}" data-g="${g[0]}">${esc(g[1])}</a></li>`).join('')}</ul>`:''}
+  ${gaps.length?`<h4>Gaps it helps fill</h4><ul>${gaps.map(g=>`<li><a href="#gaps" data-g="${g.id}">${esc(g.t)}</a></li>`).join('')}</ul>`:''}
   ${walkLinks(id)}
   ${n.prod?`<p class="dpa"><a class="bx secondary sm" href="products.html#${n.prod}">Product architecture: ${esc(D.prods[n.prod])}</a></p>`:''}
   ${srcList(n.src)}`;}
@@ -179,17 +179,15 @@ function pick(id){if(S.walk){const i=S.walk.steps.findIndex(s=>s[0]===id);if(i>=
   S.sel=id;
   if(EST[id]&&!S.walk){S.plat=id;EST[id].ibm.forEach(([n])=>{S.hl.add(n);link(id,n,'p','plk',0.08)});S.hl.add(id);}
   apply();openDrawer(D.n[id]?nodeHTML(id):EST[id]?platHTML(id):custHTML(id));
-  db.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>closeDrawer()));}
+  db.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{closeDrawer();gShow(D.gaps.findIndex(g=>g.id===a.dataset.g))}));}
 
 /* ---------------------------------------------------------------- filters, gaps, chips */
 $$('#pfilter .chip').forEach(c=>c.addEventListener('click',()=>{S.pill=c.dataset.pf;apply()}));
 $$('.otile').forEach(c=>c.addEventListener('click',()=>{S.pill=S.pill===c.dataset.pill?'':c.dataset.pill;apply();$('#map').scrollIntoView({behavior:'smooth'})}));
 $('#oclear').addEventListener('click',()=>{S.pill='';reset()});
-function showGap(gid){const g=D.gaps.find(x=>x[0]===gid);reset(true);S.hl=new Set(g[3]);apply();
-  openDrawer(`<p class="eyebrow">Gap ${D.gaps.indexOf(g)+1} of ${D.gaps.length}</p><h2>${esc(g[1])}</h2><p>${esc(g[2])}</p><h4>IBM fills it with</h4><ul class="dpl">${g[3].map(n=>`<li>${nchip(n)} ${esc(D.n[n].s)}</li>`).join('')}</ul>`);
+function showGap(gid){const g=D.gaps.find(x=>x.id===gid);reset(true);S.hl=new Set(g.fix.map(f=>f[0]));apply();
+  openDrawer(`<p class="eyebrow">Gap ${D.gaps.indexOf(g)+1} of ${D.gaps.length}</p><h2>${esc(g.t)}</h2><p>${esc(g.risk)}</p><h4>IBM closes it with</h4><ul class="dpl">${g.fix.map(([n,h])=>`<li>${nchip(n)} ${esc(h)}</li>`).join('')}</ul>`);
   $('#map').scrollIntoView({behavior:'smooth'});}
-$$('.gshow').forEach(b=>b.addEventListener('click',()=>showGap(b.dataset.gap)));
-$$('.gapc').forEach(c=>c.id='gap-'+c.dataset.gap);
 $$('main .ochip, section .ochip').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.n)));
 
 /* ---------------------------------------------------------------- walks */
@@ -223,7 +221,7 @@ $('#wstop').addEventListener('click',()=>reset());
 function stopPlay(){if(S.timer){clearInterval(S.timer);S.timer=null}$('#wplay').setAttribute('aria-pressed','false');$('#wplay').textContent='Play';}
 $('#wplay').addEventListener('click',()=>{if(S.timer){stopPlay();return}$('#wplay').setAttribute('aria-pressed','true');$('#wplay').textContent='Pause';
   S.timer=setInterval(()=>{if(!S.walk||S.step>=S.walk.steps.length-1){stopPlay();return}go(S.step+1)},3400);});
-document.addEventListener('keydown',e=>{if(!S.walk||e.target.closest('input,textarea,select'))return;
+document.addEventListener('keydown',e=>{if(!S.walk||G.pres||e.target.closest('input,textarea,select'))return;
   if(e.key==='ArrowRight'){e.preventDefault();go(S.step+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(S.step-1)}});
 
 /* ---------------------------------------------------------------- full screen */
@@ -233,10 +231,60 @@ ofs.addEventListener('click',()=>{if(document.fullscreenElement===sec){document.
   if(sec.requestFullscreen)sec.requestFullscreen().catch(()=>{sec.classList.add('fs');fsLabel()});else{sec.classList.add('fs');fsLabel()}});
 document.addEventListener('fullscreenchange',fsLabel);
 
+
+/* ---------------------------------------------------------------- the gaps: board, viewer and presenter */
+const TH=Object.fromEntries(D.themes.map(t=>[t[0],t]));
+const G={i:0,pres:false};
+const num=i=>String(i+1).padStart(2,'0');
+$('#gboard').innerHTML=D.themes.map(([k,t,l,c])=>`<div class="gtheme" style="--tc:${c}"><p class="gtt">${esc(t)}</p><p class="gtl">${esc(l)}</p><ol>${D.gaps.map((g,i)=>g.th===k?`<li><button type="button" class="gbtn" data-gi="${i}" aria-pressed="false"><span>${num(i)}</span>${esc(g.t)}</button></li>`:'').join('')}</ol></div>`).join('');
+$$('#gboard .gbtn').forEach(b=>b.addEventListener('click',()=>gShow(+b.dataset.gi)));
+function miniMap(ids){const c=svg.cloneNode(true);c.removeAttribute('id');c.setAttribute('class','omap gmini hasHl');c.setAttribute('aria-hidden','true');
+  c.querySelector('.gover').innerHTML='';c.querySelectorAll('.obadge').forEach(b=>b.innerHTML='');
+  c.querySelectorAll('.on').forEach(g=>{g.removeAttribute('tabindex');g.classList.remove('sel','cur','vis','dim');g.classList.toggle('hl',ids.includes(g.dataset.id));
+    const k=ids.indexOf(g.dataset.id);if(k>=0){const [x,y]=pos[g.dataset.id];const b=g.querySelector('.obadge');el('circle',{cx:x+2,cy:y+2,r:13,class:'gmb'},b);const t=el('text',{x:x+2,y:y+7,'text-anchor':'middle',class:'gmt'},b);t.textContent=k+1;}});
+  return c;}
+function gHTML(i,big){const g=D.gaps[i],th=TH[g.th];
+  return `<div class="gv-top" style="--tc:${th[3]}"><p class="gv-k"><span class="gv-n">${num(i)}<small> / ${D.gaps.length}</small></span><span class="gv-th">${esc(th[1])}</span></p>
+  <h3 class="gv-t">${esc(g.t)}</h3><blockquote class="gv-ask"><span>Ask the customer</span>${esc(g.ask)}</blockquote></div>
+  <div class="gv-cols"><div class="gv-l">
+   <div class="gv-blk gv-risk"><h4>Without an operating model</h4><p>${esc(g.risk)}</p></div>
+   <div class="gv-blk gv-ex"><h4>What it looks like</h4><p>${esc(g.ex)}</p></div>
+   <div class="gv-out"><h4>With IBM</h4><p>${esc(g.out)}</p><p class="gv-kpi"><b>Measure:</b> ${esc(g.kpi)}</p></div>
+  </div><div class="gv-r"><h4>How IBM closes it</h4><ol class="gv-fix">${g.fix.map(([n,h],k)=>`<li style="--d:${k}"><span class="gv-fn">${k+1}</span><div><button type="button" class="gv-p" data-n="${n}" style="--pc:${PCOL[D.n[n].p]}">${esc(D.n[n].t)}</button><p>${esc(h)}</p></div></li>`).join('')}</ol>
+   <div class="gv-map"></div>${big?'':`<p class="gv-act"><button type="button" class="bx ghost sm" data-showgap="${g.id}">Show on the full map</button></p>`}</div></div>`;}
+function bindG(root,big){root.querySelectorAll('.gv-p').forEach(b=>b.addEventListener('click',()=>{if(big)gClose();pick(b.dataset.n)}));
+  root.querySelectorAll('[data-showgap]').forEach(b=>b.addEventListener('click',()=>showGap(b.dataset.showgap)));
+  root.querySelector('.gv-map').appendChild(miniMap(D.gaps[G.i].fix.map(f=>f[0])));}
+function gShow(i){G.i=(i+D.gaps.length)%D.gaps.length;const v=$('#gview');
+  v.innerHTML=gHTML(G.i,false)+`<div class="gv-nav"><button type="button" class="bx secondary sm" id="gvprev">Previous gap</button><button type="button" class="bx primary sm" id="gvnext">Next gap</button></div>`;
+  v.style.setProperty('--tc',TH[D.gaps[G.i].th][3]);bindG(v,false);
+  $('#gvprev').addEventListener('click',()=>gShow(G.i-1));$('#gvnext').addEventListener('click',()=>gShow(G.i+1));
+  $$('#gboard .gbtn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gi===G.i)));
+  if(G.pres)gStage();}
+/* presenter: a dark full-screen stage, one gap per frame */
+const stage=$('#gstage');
+function gStage(){const b=$('#gsbody');b.innerHTML=gHTML(G.i,true);b.style.setProperty('--tc',TH[D.gaps[G.i].th][3]);bindG(b,true);b.classList.remove('anim');void b.offsetWidth;b.classList.add('anim');
+  $('#gsdots').innerHTML=D.themes.map(([k,t,,c])=>`<span class="gsd" style="--tc:${c}"><em>${esc(t)}</em>${D.gaps.map((g,i)=>g.th===k?`<button type="button" data-gi="${i}" aria-label="Gap ${i+1}: ${esc(g.t)}" class="${i===G.i?'on':i<G.i?'past':''}"></button>`:'').join('')}</span>`).join('');
+  $$('#gsdots button').forEach(x=>x.addEventListener('click',()=>gShow(+x.dataset.gi)));
+  $('#gsprev').disabled=G.i===0;$('#gsnext').textContent=G.i===D.gaps.length-1?'Finish':'Next';}
+function gOpen(i){G.pres=true;stage.hidden=false;document.body.classList.add('gsopen');gShow(i==null?G.i:i);if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});$('#gsnext').focus();}
+function gClose(){if(!G.pres)return;G.pres=false;stage.hidden=true;document.body.classList.remove('gsopen');if(document.fullscreenElement===stage)document.exitFullscreen().catch(()=>{});$('#gview').scrollIntoView({block:'nearest'});}
+$('#gpres').addEventListener('click',()=>gOpen(0));
+$('#gsprev').addEventListener('click',()=>gShow(G.i-1));
+$('#gsnext').addEventListener('click',()=>{if(G.i===D.gaps.length-1)gClose();else gShow(G.i+1)});
+$('#gsclose').addEventListener('click',gClose);
+document.addEventListener('fullscreenchange',()=>{if(G.pres&&!document.fullscreenElement)gClose()});
+document.addEventListener('keydown',e=>{if(!G.pres)return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();if(G.i<D.gaps.length-1)gShow(G.i+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();gShow(G.i-1<0?0:G.i-1)}
+  else if(e.key==='Escape'){e.preventDefault();gClose()}
+  else if(e.key==='Home'){gShow(0)}else if(e.key==='End'){gShow(D.gaps.length-1)}});
+
 /* ---------------------------------------------------------------- start */
+gShow(0);
 setInd(S.ind);apply();
 const h=decodeURIComponent(location.hash.slice(1));
 if(h.startsWith('w=')){const id=h.slice(2);for(const [ind,ws] of Object.entries(D.walks))if(ws.some(w=>w.id===id)){setInd(ind);startWalk(id)}}
 else if(h.startsWith('n=')&&(D.n[h.slice(2)]||EST[h.slice(2)]))pick(h.slice(2));
-else if(h.startsWith('gap=')&&D.gaps.some(g=>g[0]===h.slice(4)))showGap(h.slice(4));
+else if(h.startsWith('gap=')&&D.gaps.some(g=>g.id===h.slice(4))){gShow(D.gaps.findIndex(g=>g.id===h.slice(4)));$('#gaps').scrollIntoView()}
 })();

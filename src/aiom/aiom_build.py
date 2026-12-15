@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds aiom.html, the AI Operating Model tab: the customer's own agent estate in the centre, IBM's
 AI Operating Model capabilities around it, each tied to the enterprise gap it fills, with request walks
-per industry, the agent lifecycle, who owns what, maturity, a first 180 days plan and sources.
+per industry, the agent lifecycle, open standards and sources.
 
 Usage: python3 src/aiom/aiom_build.py
 Reads aiom_content.py, the shared sources in cust_model.PSRC and the product ids in prod_catalog.
@@ -38,8 +38,13 @@ for k, n in C.N.items():
 for s in C.CP["src"]: assert s in SRC, s
 for e in C.EST:
     for nid, _ in e["ibm"]: assert nid in C.N, (e["id"], nid)
-for gid, _, _, ns in C.GAPS:
-    for nid in ns: assert nid in C.N, (gid, nid)
+TH = {t[0] for t in C.THEMES}
+for g in C.GAPS:
+    assert g["th"] in TH, (g["id"], g["th"])
+    for k in ("t", "ask", "risk", "ex", "out", "kpi"): assert g[k], (g["id"], k)
+    for nid, how in g["fix"]: assert nid in C.N and how, (g["id"], nid)
+assert len({g["id"] for g in C.GAPS}) == len(C.GAPS)
+for t in C.THEMES: assert any(g["th"] == t[0] for g in C.GAPS), t[0]
 for ind, walks in C.WALKS.items():
     assert ind in dict(C.INDUSTRIES), ind
     for w in walks:
@@ -50,19 +55,16 @@ for ind, walks in C.WALKS.items():
             assert s[4] in ("data", "ctl", "tel"), (w["id"], s[4])
 for st in C.LIFE:
     for nid in st[2]: assert nid in C.N, (st[0], nid)
-for row in C.RACI:
-    assert len(row[1]) == len(C.ROLES), row[0]
-    assert row[1].count("A") == 1, ("exactly one Accountable", row[0])
 for s in C.STANDARDS: assert s[2] in SRC, s
 # every IBM block must fill at least one gap or appear in a walk
-used = {n for g in C.GAPS for n in g[3]} | {s[0] for ws in C.WALKS.values() for w in ws for s in w["steps"]}
+used = {n for g in C.GAPS for n, _ in g["fix"]} | {s[0] for ws in C.WALKS.values() for w in ws for s in w["steps"]}
 for k in C.N: assert k in used or C.N[k]["a"] == "models", f"block {k} fills no gap and is in no walk"
 
 # ------------------------------------------------------------------ data for the page
 used_src = set(C.CP["src"]) | {s for n in C.N.values() for s in n["src"]} | {s[2] for s in C.STANDARDS}
 data = dict(
     areas=[list(a) for a in C.AREAS], pillars=[list(p) for p in C.PILLARS], cp=C.CP, n=C.N, cust=C.CUST,
-    est=C.EST, gaps=[list(g) for g in C.GAPS], walks=C.WALKS, inds=[list(i) for i in C.INDUSTRIES],
+    est=C.EST, gaps=C.GAPS, themes=[list(t) for t in C.THEMES], walks=C.WALKS, inds=[list(i) for i in C.INDUSTRIES],
     life=[list(x) for x in C.LIFE], src={k: list(SRC[k]) for k in sorted(used_src)}, prods=PIDS,
 )
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -88,26 +90,10 @@ pillar_tiles = "".join(
     f'<button type="button" class="stile otile" data-pill="{k}" aria-pressed="false" style="--cc:{c}"><span class="ci">IBM pillar</span><span class="cn">{esc(t)}</span>'
     f'<span class="ct">{esc(d)}</span><span class="cm">{sum(1 for n in C.N.values() if n["p"] == k)} capabilities on the map</span></button>' for k, t, c, d in C.PILLARS)
 
-gap_cards = "".join(
-    f'<article class="gapc" data-gap="{g}"><p class="gnum">{i + 1:02d}</p><h3>{esc(t)}</h3><p>{esc(d)}</p>'
-    f'<p class="gfill">IBM fills it with</p><div class="ochips">{chips(ns)}</div>'
-    f'<button type="button" class="bx ghost sm gshow" data-gap="{g}">Show on the map</button></article>' for i, (g, t, d, ns) in enumerate(C.GAPS))
-
-plat_rows = "".join(
-    f'<tr><th scope="row"><b>{esc(e["t"])}</b><small>{esc(e["s"])}</small></th><td>{esc(e["n"])}</td><td>{esc(e["lim"])}</td>'
-    f'<td><ul>{"".join(f"<li><button type=button class=ochip data-n={nid}>{esc(NAME[nid])}</button> {esc(how)}</li>" for nid, how in e["ibm"])}</ul></td></tr>' for e in C.EST)
-
 life_steps = "".join(
     f'<li class="lstep"><span class="lnum">{i + 1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><div class="ochips">{chips(ns)}</div>'
     f'<dl><dt>Evidence</dt><dd>{esc(ev)}</dd><dt>Owner</dt><dd>{esc(ow)}</dd></dl></li>' for i, (t, d, ns, ev, ow) in enumerate(C.LIFE))
 
-raci_head = "".join(f'<th scope="col"><span>{esc(r)}</span></th>' for r in C.ROLES)
-raci_rows = "".join(
-    f'<tr><th scope="row">{esc(a)}</th>{"".join(f"<td class=r{v or 0}>{v}</td>" for v in vals)}</tr>' for a, vals in C.RACI)
-
-mat = "".join(f'<li><span class="mlv">Level {l}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><p class="mfoc"><b>IBM focus:</b> {esc(f)}</p></li>' for l, t, d, f in C.MATURITY)
-kpis = "".join(f'<div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div>' for t, d in C.KPIS)
-plan = "".join(f'<li><p class="eyebrow">{esc(w)}</p><h3>{esc(t)}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in xs)}</ul></li>' for w, t, xs in C.PLAN)
 stds = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p><p class="ssrc">{src_link(k)}</p></li>' for t, d, k in C.STANDARDS)
 srcs = "".join(f'<li>{src_link(k)}</li>' for k in sorted(used_src, key=lambda k: SRC[k][0].lower()))
 ind_tabs = "".join(f'<button type="button" role="tab" class="tab" data-ind="{k}" aria-selected="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t) in enumerate(C.INDUSTRIES))
@@ -137,6 +123,14 @@ page = f"""<!DOCTYPE html>
 <p class="disc">An architecture for discussion, not a statement of IBM support for any third-party platform. Connections to other vendors' platforms are marked as IBM-stated where an IBM source names that platform; the rest are open-protocol patterns to confirm in discovery. Status lines quote IBM sources and their dates; capabilities are at different release stages. No customer is named.</p>
 </div></section>
 
+<section class="gsec" id="gaps" aria-labelledby="gapsh"><div class="grid">
+<div class="ghead"><div><p class="eyebrow">Why an operating model</p><h2 id="gapsh">{len(C.GAPS)} gaps between a pilot and production</h2>
+<p class="intro">Every agent platform closes these gaps inside its own walls. A company with several platforms needs them closed once, across all of them. Pick a gap to see the question to ask, what goes wrong, how IBM closes it and what to measure, or present them one by one.</p></div>
+<button type="button" class="bx primary gpres" id="gpres">Present the gaps<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button></div>
+<div class="gboard" id="gboard" role="group" aria-label="Gaps by theme"></div>
+<article class="gview" id="gview" aria-live="polite"></article>
+</div></section>
+
 <section class="band layer osec" id="map" aria-labelledby="maph"><div class="grid">
 <div class="sthead"><div><p class="eyebrow">The architecture</p><h2 id="maph">Your agents in the centre, IBM around them</h2>
 <p class="ssum">The agent platforms stay where they are and keep their own strengths. watsonx Orchestrate wraps them as the agentic control plane. Around it, each area answers one question an enterprise must answer before agents can scale. Select any box for what it does, the gap it fills, its interfaces, status and sources. Select a platform to see how IBM connects to it.</p></div>
@@ -159,42 +153,10 @@ page = f"""<!DOCTYPE html>
 </div>
 </div></section>
 
-<section class="band" id="gaps" aria-labelledby="gapsh"><div class="grid">
-<p class="eyebrow">Why an operating model</p><h2 id="gapsh">{len(C.GAPS)} gaps between a pilot and production</h2>
-<p class="intro">Each agent platform solves these inside its own walls. An enterprise with several platforms needs them solved once, across all of them. Every gap below names the IBM capabilities that fill it; select one to see it on the map.</p>
-<div class="gapg">{gap_cards}</div>
-</div></section>
-
-<section class="band layer" id="platforms" aria-labelledby="plath"><div class="grid">
-<p class="eyebrow">The centre of the map</p><h2 id="plath">What each agent platform brings, and what IBM adds</h2>
-<p class="intro">Keep each platform for what it does well. IBM adds what spans them. Connections stated in an IBM source are listed with that source on the map; the rest use open protocols (A2A, MCP, OpenTelemetry, OAuth) and need confirming in discovery.</p>
-<div class="tblw"><table class="otbl"><thead><tr><th scope="col">Platform</th><th scope="col">What it does well</th><th scope="col">Where it stops in a mixed estate</th><th scope="col">What IBM adds</th></tr></thead><tbody>{plat_rows}</tbody></table></div>
-</div></section>
-
 <section class="band" id="lifecycle" aria-labelledby="lifeh"><div class="grid">
 <p class="eyebrow">From idea to retirement</p><h2 id="lifeh">The life of one agent, with the evidence each step leaves</h2>
 <p class="intro">An agent is a service with an owner, a version and a retirement date, wherever it was built. Each stage leaves evidence that watsonx.governance keeps.</p>
 <ol class="life">{life_steps}</ol>
-</div></section>
-
-<section class="band layer" id="owners" aria-labelledby="ownh"><div class="grid">
-<p class="eyebrow">People and decisions</p><h2 id="ownh">Who owns what</h2>
-<p class="intro">Technology does not make an operating model on its own. Each activity has exactly one accountable role (A); R is responsible, C consulted, I informed. Adapt the roles to the customer's organisation.</p>
-<div class="tblw"><table class="raci"><thead><tr><th scope="col">Activity</th>{raci_head}</tr></thead><tbody>{raci_rows}</tbody></table></div>
-</div></section>
-
-<section class="band" id="maturity" aria-labelledby="math"><div class="grid">
-<p class="eyebrow">Where the customer is, and what to measure</p><h2 id="math">Four levels of maturity</h2>
-<ol class="mat">{mat}</ol>
-<h3 class="kh">Measures to agree with the business</h3>
-<dl class="kpis">{kpis}</dl>
-<p class="disc">Baselines and targets are agreed with the customer; no figures are implied.</p>
-</div></section>
-
-<section class="band layer" id="plan" aria-labelledby="planh"><div class="grid">
-<p class="eyebrow">Getting started</p><h2 id="planh">The first 180 days</h2>
-<p class="intro">Start with one service that has a business owner and a measure. Prove it, then make the controls the way every agent is run.</p>
-<ol class="plan">{plan}</ol>
 </div></section>
 
 <section class="band" id="standards" aria-labelledby="stdh"><div class="grid">
@@ -208,6 +170,8 @@ page = f"""<!DOCTYPE html>
 <p class="intro">Built from IBM announcements, product pages and IBM Developer articles, with the open standards' own pages. Starting point: an executive architecture deck on IBM's AI Operating Model, generalised here with no customer named.</p>
 <ul class="srcl">{srcs}</ul>
 </div></section>
+
+<div class="gstage" id="gstage" role="dialog" aria-modal="true" aria-label="Present the gaps" hidden><div class="gsbar"><div class="gsdots" id="gsdots"></div><div class="gsbtn"><button type="button" class="bx ghost sm" id="gsprev">Previous</button><button type="button" class="bx primary sm" id="gsnext">Next</button><button type="button" class="bx ghost sm" id="gsclose">Close (Esc)</button></div></div><div class="gsbody" id="gsbody"></div></div>
 
 <aside class="odrawer" id="odrawer" aria-label="Details" hidden><button type="button" class="mclose" id="oclose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7 11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg></button><div id="odb"></div></aside>
 
