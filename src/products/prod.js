@@ -284,7 +284,7 @@ function renderFig() {
   }
   const zones = F.zones.map(z => `<section class="fz z-${z.tone}" style="--w:${z.w}" aria-label="${esc(z.n)}">
     <div class="fzb"></div><h4 class="fzh">${esc(z.n)}</h4>
-    <div class="fzbody"><div class="fzmain">${z.actor ? `<div class="fzact">${actor(z.actor)}</div>` : ''}${z.rows.map(row).join('')}</div>${z.aside ? `<div class="fzaside">${actor(z.aside)}</div>` : ''}</div>
+    <div class="fzbody"><div class="fzmain">${z.actor ? `<div class="fzact">${item(z.actor)}</div>` : ''}${z.rows.map(row).join('')}</div>${z.aside ? `<div class="fzaside">${item(z.aside)}</div>` : ''}</div>
     ${z.base.length ? `<div class="fzbase${z.aside ? ' wa' : ''}">${z.base.map(item).join('')}</div>` : ''}</section>`).join('');
   $('#fig').innerHTML = `<p class="figt">${esc(F.title)}</p><div class="figin">${zones}</div>`;
   $('#figcap').textContent = F.caption;

@@ -66,6 +66,53 @@ for p in PRODUCTS:
         p[k] = d[k]
 assert set(DEEP) == {p["id"] for p in PRODUCTS}, ("deep content for unknown products", set(DEEP) - {p["id"] for p in PRODUCTS})
 
+# ------------------------------------------------------------------ overview illustrations
+# Sovereign Core's figure lives in deep_sec.py; the others are in figs.py. A box that names a
+# component (ref) takes its name, description, sources and parts from it when they are not given.
+import figs
+for _pid, _f in figs.FIGS.items():
+    _p = next((q for q in PRODUCTS if q["id"] == _pid), None)
+    assert _p, ("illustration for an unknown product", _pid)
+    assert not _p.get("fig"), ("illustration given twice", _pid)
+    _p["fig"] = _f
+
+
+def _fill_fig(p):
+    n = [0]
+    def fill(x):
+        if x is None: return
+        n[0] += 1
+        if not x["id"]: x["id"] = "f%d" % n[0]
+        c = None
+        if x["ref"]:
+            c = next((f for cs in p["layers"].values() if (f := _find(cs, x["ref"]))), None)
+            assert c, (p["id"], "illustration names an unknown component", x["ref"])
+        if c:
+            if not x["n"]: x["n"] = c["n"]
+            if not x["d"]: x["d"] = c["d"]
+            if not x["src"]: x["src"] = list(c["src"])
+            if x["chips"] is None and x["t"] != "actor":
+                x["chips"] = [k["n"] for k in c["k"] if len(k["n"]) <= 26][:4]
+            if x["t"] == "actor" and not x["s"]: x["s"] = c["s"]
+        if x["chips"] is None: x["chips"] = []
+        assert x["n"], (p["id"], x["id"], "illustration box needs a name")
+        for r in x.get("rows", []):
+            for y in r: fill(y)
+    for z in p["fig"]["zones"]:
+        fill(z["actor"]); fill(z["aside"])
+        for r in z["rows"]:
+            for y in r: fill(y)
+        for y in z["base"]: fill(y)
+    f = p["fig"]
+    if not f.get("caption"):
+        t = p["src"][f["src"][0]][0] if f["src"] and f["src"][0] in p["src"] else "IBM documentation"
+        f["caption"] = ("Drawn in the style of IBM's own overview figures, from " + t +
+                        ". The parts in each box come from the architecture stack and its sources.")
+
+
+for p in PRODUCTS:
+    if p.get("fig"): _fill_fig(p)
+
 def node_products():
     """Whiteboard block id -> list of (product id, short name)."""
     m = {}

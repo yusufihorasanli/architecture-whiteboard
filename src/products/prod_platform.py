@@ -21,6 +21,8 @@ SRC = {
     "intelhub": ("IBM Integration Intelligence Hub gives AI the context to act, not just access, IBM, 26 October 2026", "https://www.ibm.com/new/announcements/ibm-integration-intelligence-hub-gives-ai-the-context-to-act-not-just-access"),
     "wmhi": ("IBM webMethods Hybrid Integration: integration for the agentic AI era, IBM", "https://www.ibm.com/new/announcements/introducing-webmethods-hybrid-integration"),
     "ocp422": ("What's new for developers in Red Hat OpenShift 4.22, Red Hat Developer, 14 July 2026", "https://developers.redhat.com/articles/2026/07/14/whats-new-developers-red-hat-openshift-4-22"),
+    "ocp50": ("Red Hat OpenShift 5 transforms hybrid cloud operations with real-time intelligence and zero trust security, Red Hat, 9 November 2026", "https://redhat.com/en/about/press-releases/red-hat-openshift-5-transforms-hybrid-cloud-operations-real-time-intelligence-and-zero-trust-security"),
+    "ocp50rn": ("OpenShift Container Platform 5.0 release notes, Red Hat", "https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes"),
     "ocp422rn": ("OpenShift Container Platform 4.22 release notes, Red Hat", "https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes"),
     "fusmx": ("Support matrix for IBM Fusion SDS versions, IBM Support", "https://www.ibm.com/support/pages/support-matrix-ibm-fusion-sds-versions"),
     "fusion": ("IBM Fusion", "https://www.ibm.com/products/storage-fusion"),
@@ -149,11 +151,12 @@ WM = {
 # ================================================================== Red Hat OpenShift
 OCP = {
     "id": "openshift", "name": "Red Hat OpenShift", "short": "OpenShift", "family": "Platform",
-    "version": "4.22", "versionNote": "OpenShift 4.22 (Kubernetes 1.35, CRI-O 1.35); 4.22 is an EUS release",
+    "version": "5.0", "versionNote": "OpenShift 5.0 (generally available 9 November 2026; latest update 5.0.3); 4.22 (Kubernetes 1.35, CRI-O 1.35) remains the extended update support release",
     "summary": "Enterprise Kubernetes platform that every IBM software product on this page runs on: same platform on premises, on every major cloud and on x86, Arm, Power and Z.",
     "layers": {
         "ux": [
             C("oc_u_con", "Web console", "admin and developer", "Dynamic plug-ins move to React 18 and PatternFly 6 in 4.22.", src=["ocp422"]),
+            C("oc_u_ls", "OpenShift Lightspeed", "agent, new in 5", "In OpenShift 5, Lightspeed moves from a conversational assistant to an agent that troubleshoots on its own and assesses update risk; OpenShift 5 also supports MCP servers.", src=["ocp50"], tag="new"),
             C("oc_u_cli", "oc CLI and APIs", "automation", "Kubernetes and OpenShift APIs for GitOps and pipelines."),
         ],
         "app": [
@@ -168,7 +171,7 @@ OCP = {
             C("oc_s_obs", "Monitoring and logging", "Prometheus, Loki", "Cluster and user workload monitoring."),
         ],
         "ops": [
-            C("oc_o_cp", "Control plane", "API server, etcd, controllers", "Three control-plane nodes, or hosted control planes."),
+            C("oc_o_cp", "Control plane", "API server, etcd, controllers", "Three control-plane nodes, or hosted control planes. OpenShift 5 adds post-quantum cryptography for control plane communications and hardened multi-tenancy for sovereign deployments.", src=["ocp50"]),
             C("oc_o_job", "JobSet and DRA", "batch and AI", "JobSet GA; dynamic resource allocation for partitionable devices in tech preview.", src=["ocp422"]),
             C("oc_o_crio", "CRI-O 1.35", "container runtime", "Lazy image pulling speeds start-up of large AI images.", src=["ocp422"]),
         ],
@@ -190,7 +193,7 @@ OCP = {
         D("oc_z", "IBM Z and LinuxONE", "z", "yes", "OpenShift on s390x in LPARs or z/VM and KVM guests.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["ocp422rn"]),
         D("oc_p", "IBM Power", "power", "yes", "OpenShift on ppc64le in PowerVM LPARs.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["ocp422rn"]),
     ],
-    "traces": [], "facts": [("OpenShift", "4.22", "ocp422"), ("Kubernetes", "1.35", "ocp422"), ("Service Mesh", "3.4 (Istio 1.30)", "ocp422")],
+    "traces": [], "facts": [("OpenShift", "5.0", "ocp50"), ("Extended update support", "4.22 (Kubernetes 1.35)", "ocp422"), ("Service Mesh", "3.4 (Istio 1.30)", "ocp422")],
     "notes": [], "src": SRC,
 }
 

@@ -9,6 +9,9 @@ SRC = {
     "rhoai33": ("Red Hat OpenShift AI Self-Managed 3.3 release notes: new features", "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.3/html/release_notes/new-features-and-enhancements_relnotes"),
     "rhoai34": ("Scaling enterprise AI: delivering Models-as-a-Service with Red Hat OpenShift AI 3.4, Red Hat blog, 14 May 2026", "https://www.redhat.com/en/blog/scaling-enterprise-ai-delivering-models-service-openshift-ai-34"),
     "rhai34": ("Red Hat unites builders and operators on the agentic future with Red Hat AI, Red Hat, 12 May 2026", "https://www.redhat.com/en/about/press-releases/red-hat-unites-builders-and-operators-agentic-future-major-advancements-red-hat-ai"),
+    "rhai35": ("Red Hat puts safety and observability at the core of enterprise AI with Red Hat AI 3.5, Red Hat, 9 September 2026", "https://www.redhat.com/en/about/press-releases/red-hat-puts-safety-and-observability-core-enterprise-ai-red-hat-ai-35"),
+    "rhoai35rn": ("Red Hat OpenShift AI Self-Managed 3.5 release notes", "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes"),
+    "rhoaicfg": ("Red Hat OpenShift AI: supported configurations for 3.x, Red Hat Customer Portal", "https://access.redhat.com/articles/rhoai-supported-configs"),
     "rhoai34rn": ("Red Hat OpenShift AI Self-Managed 3.4 release notes", "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.4/html/release_notes"),
     "cp4ba26": ("Introducing IBM Cloud Pak for Business Automation 26.0, IBM Community, 26 June 2026", "https://community.ibm.com/community/user/blogs/shipra-shaw/2026/06/26/announcement-introducing-ibm-cloud-pak-for-busines"),
     "cp4ba26if": ("Readme for IBM Cloud Pak for Business Automation 26.0.0 IF004, IBM Support", "https://www.ibm.com/support/pages/node/7286024"),
@@ -67,7 +70,7 @@ SW_DEPLOY = lambda p, src: [
 # ================================================================== Red Hat OpenShift AI
 RHOAI = {
     "id": "openshiftai", "name": "Red Hat OpenShift AI", "short": "OpenShift AI", "family": "AI and agents", "wb": ["ai_rhai"],
-    "version": "3.4", "versionNote": "OpenShift AI Self-Managed 3.4, part of Red Hat AI 3.4 (announced 12 May 2026, available later that month); any model",
+    "version": "3.5", "versionNote": "OpenShift AI Self-Managed 3.5, part of Red Hat AI 3.5 (generally available 9 September 2026; latest update 3.5.5); runs on OpenShift 4.19.9 to 4.22 and 5.0; any model",
     "summary": "The customer's own AI platform on OpenShift: workbenches, pipelines, distributed training and model serving for any model, with distributed inference through llm-d and vLLM.",
     "layers": {
         "ux": [
@@ -76,20 +79,20 @@ RHOAI = {
             C("ra_u_maas", "Models-as-a-Service", "GA in 3.4", "Platform teams publish curated models behind OpenAI-compatible endpoints with self-service API keys, token quotas and rate limits; showback and external model routing are in technology preview.", src=["rhoai34"], tag="new"),
         ],
         "app": [
-            C("ra_a_serve", "Model serving", "KServe, vLLM, llm-d", "Serves any model; llm-d distributes inference and prioritises interactive over background requests on one endpoint; speculative decoding is GA in 3.4.", src=["rhai3", "rhai34"]),
-            C("ra_a_agentops", "AgentOps", "tracing, evaluation, agent identity", "Tracing, observability, evaluation, cryptographic agent identity and lifecycle for agents; Red Hat AI 3.4 also adds an MCP catalog.", src=["rhai34"], tag="new"),
-            C("ra_a_train", "Distributed training", "Kubeflow Trainer v2", "Kubeflow Trainer v2 is GA in 3.3 and replaces Training Operator v1 for PyTorch.", src=["rhoai33"], tag="new"),
+            C("ra_a_serve", "Model serving", "KServe, vLLM, llm-d", "Serves any model; llm-d distributes inference and prioritises interactive over background requests on one endpoint; speculative decoding is GA in 3.4; in 3.5 distributed inference with llm-d is GA, with priority-aware serving and the Responses API.", src=["rhai3", "rhai34", "rhai35", "rhoai35rn"]),
+            C("ra_a_agentops", "AgentOps", "tracing, evaluation, agent identity", "Tracing, observability, evaluation, cryptographic agent identity and lifecycle for agents; Red Hat AI 3.4 also adds an MCP catalog, and 3.5 adds MLflow visual agentic tracing and AI Hub agent templates.", src=["rhai34", "rhai35"], tag="new"),
+            C("ra_a_train", "Distributed training", "Kubeflow Trainer v2", "Kubeflow Trainer v2 is GA in 3.3 and replaces Training Operator v1 for PyTorch; 3.5 adds fair-share GPU scheduling.", src=["rhoai33", "rhai35"], tag="new"),
             C("ra_a_pipe", "Pipelines", "data science pipelines", "Repeatable training and evaluation workflows."),
             C("ra_a_cat", "Model catalog and registry", "governed models", "Admins can hide or disallow models; public Hugging Face models deploy through hf:.", src=["rhoai33"]),
         ],
         "svc": [
             C("ra_s_gw", "AI inference gateway", "Red Hat Connectivity Link", "Comes with Models-as-a-Service; authentication through Authorino is in technology preview.", src=["rhoai34"]),
             C("ra_s_hw", "Hardware profiles", "GA since 3.3", "Target accelerator or CPU nodes for workbenches, serving and pipelines.", src=["rhoai33"], tag="new"),
-            C("ra_s_eval", "Evaluation and guardrails", "TrustyAI", "Model evaluation and safety checks."),
+            C("ra_s_eval", "Evaluation and guardrails", "TrustyAI, EvalHub", "Model evaluation and safety checks; 3.5 makes EvalHub GA for safety evaluation before deployment, with Garak-based automated red teaming and NeMo Guardrails.", src=["rhai35", "rhoai35rn"], tag="new"),
         ],
         "ops": [C("ra_o_op", "OpenShift AI operator", "components", "Installs and manages the platform components; ModelMesh and KServe Serverless mode are deprecated in 3.3.", src=["rhoai33"])],
         "data": [C("ra_d_obj", "S3 object storage", "models and artefacts", "Model weights, pipeline artefacts and datasets.")],
-        "plat": [C("ra_p_ocp", "Red Hat OpenShift", "self-managed or cloud service", "Runs on OpenShift; also available as a cloud service.", src=["rhoai"])],
+        "plat": [C("ra_p_ocp", "Red Hat OpenShift", "4.19.9 to 4.22 and 5.0", "OpenShift AI 3.5 runs on OpenShift 4.19.9 and later, 4.20, 4.21, 4.22 and 5.0; also available as a cloud service.", src=["rhoai", "rhoaicfg"])],
         "infra": [C("ra_i_any", "On premises, cloud or edge", "in-country", "Wherever OpenShift runs, including sovereign environments.")],
         "hw": [
             C("ra_h_gpu", "Accelerators", "NVIDIA, AMD, Intel Gaudi, IBM Spyre", "vLLM-Gaudi 1.23 and IBM Spyre on Power are supported in 3.3.", src=["rhoai33"]),
@@ -100,7 +103,7 @@ RHOAI = {
         D("ra_cloud", "Cloud service", "managed", "yes", "Red Hat-managed service on a managed OpenShift.", own("cust", "cust", "rh", "rh", "cust", "rh", "cloud", "cloud"), src=["rhoai"]),
         D("ra_power", "IBM Power with Spyre", "power", "yes", "Model serving with Spyre on Power is GA in 3.3.", own("cust", "cust", "cust", "cust", "cust", "cust", "cust", "cust"), src=["rhoai33"]),
     ],
-    "traces": [], "facts": [("OpenShift AI", "3.4", "rhoai34rn"), ("Red Hat AI 3.4 announced", "12 May 2026", "rhai34")], "notes": ["Every customer chooses its own models."], "src": SRC,
+    "traces": [], "facts": [("OpenShift AI", "3.5", "rhoai35rn"), ("Red Hat AI 3.5 generally available", "9 September 2026", "rhai35")], "notes": ["Every customer chooses its own models."], "src": SRC,
 }
 
 # ================================================================== Business Automation Workflow
