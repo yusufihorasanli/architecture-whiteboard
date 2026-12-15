@@ -129,7 +129,7 @@ N = {
                     does=["Records who owns each agent, its lifecycle status and the authority granted to it.",
                           "Works with Vault to enforce least-privilege access and revoke access in real time."],
                     ifc=["Identity and authorisation context", "Vault integration"], st="Generally available, 27 October 2026.", prod="verify", src=["agentid", "govsec"]),
-    "vault": dict(a="trust", p="automation", feat=True, t="HashiCorp Vault", s="an account and short-lived credentials per agent",
+    "vault": dict(a="trust", p="automation", t="HashiCorp Vault", s="an account and short-lived credentials per agent",
                   gap="API keys sit in prompts, configuration files and agent platforms, shared between agents and never rotated; when one leaks, nobody knows what it opened.",
                   does=["Vault 2.2 gives each agent its own secured account and renews its credentials automatically; adds post-quantum encryption.",
                         "Issues dynamic, short-lived credentials per task for clouds, databases and APIs; each comes with a lease, so it expires on its own and can be revoked at once (Vault 2.0 added dynamic credentials across major clouds and automated rotation).",
@@ -236,7 +236,7 @@ N = {
                           "Tokens and modelled cost by model, service and workflow; inference, embedding and vector retrieval latency.",
                           "Evaluations of accuracy, relevance and consistency; root cause for slow retrieval, fallback loops and model saturation."],
                     ifc=["OpenTelemetry", "Agents and sensors", "Webhooks"], st="Generally available.", prod="instana", src=["instai", "dvotel"]),
-    "concert": dict(a="ops", p="automation", feat=True, t="IBM Concert", s="operate every agent service across domains",
+    "concert": dict(a="ops", p="automation", t="IBM Concert", s="operate every agent service across domains",
                     gap="Agents depend on dozens of services; incidents, vulnerabilities and capacity are handled one tool and one team at a time, so a shared failure stops many agents before anyone connects the dots.",
                     does=["Correlates signals across applications, infrastructure, networks and AI agents without replacing existing tools: cross-domain understanding, context-driven decisions, coordinated execution with human oversight.",
                           "Observe: full-stack observability including AI agents and LLMs (prompts, responses, latency, dependencies).",
@@ -286,13 +286,6 @@ N = {
                does=["Runs inference next to core transactions (z17 with the Telum II processor, Power11) and keeps those systems of record authoritative."],
                ifc=["z/OS Connect APIs", "MQ"], st="z17 and Power11 generally available.", prod="z", src=[]),
 }
-
-# --------------------------------------------------------------------------- the two capabilities given most weight on the page
-# id, the role in one line, the question it answers for the customer
-SPOT = [
-    ("vault", "Control", "Every agent acts with its own account and a credential made for this task, which expires on its own, can be revoked in an instant and leaves an audit trail."),
-    ("concert", "Operate", "Every agent service is run like any critical service: its dependencies, exposures, incidents and resilience in one view, with approved fixes coordinated across teams."),
-]
 
 # --------------------------------------------------------------------------- the customer's side (dashed, not IBM)
 CUST = {

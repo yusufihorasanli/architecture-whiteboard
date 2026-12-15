@@ -36,8 +36,6 @@ for k, n in C.N.items():
     for s in n["src"]: assert s in SRC, (k, s)
     assert n["does"] and n["gap"] and n["st"], k
 for s in C.CP["src"]: assert s in SRC, s
-for sid, _, _ in C.SPOT: assert C.N[sid].get("feat"), sid
-assert {k for k, n in C.N.items() if n.get("feat")} == {s[0] for s in C.SPOT}
 for e in C.EST:
     for nid, _ in e["ibm"]: assert nid in C.N, (e["id"], nid)
 TH = {t[0] for t in C.THEMES}
@@ -100,25 +98,6 @@ ind_tabs = "".join(f'<button type="button" role="tab" class="tab" data-ind="{k}"
 pill_chips = '<button type="button" class="chip" data-pf="" aria-pressed="true">All capabilities</button>' + "".join(
     f'<button type="button" class="chip" data-pf="{k}" aria-pressed="false"><i style="background:{c}"></i>{esc(t)}</button>' for k, t, c, _ in C.PILLARS)
 
-def gapbtn(g):
-    i = C.GAPS.index(g)
-    return f'<button type="button" class="spg" data-gi="{i}"><b>{i + 1:02d}</b> {esc(g["t"])}</button>'
-
-
-def spot(sid, role, why):
-    n = C.N[sid]
-    ngap = [g for g in C.GAPS if any(f[0] == sid for f in g["fix"])]
-    nwalk = sum(1 for ws in C.WALKS.values() for w in ws for st in w["steps"] if st[0] == sid)
-    life = [l[0] for l in C.LIFE if sid in l[2]]
-    return (f'<article class="spc" data-n="{sid}"><p class="sprole">{esc(role)}</p><h3>{esc(n["t"])}</h3><p class="spsub">{esc(n["s"])}</p>'
-            f'<p class="spwhy">{esc(why)}</p><ul>{"".join(f"<li>{esc(d)}</li>" for d in n["does"])}</ul>'
-            f'<dl class="spst"><div><dt>{len(ngap)}</dt><dd>of the {len(C.GAPS)} gaps it helps close</dd></div><div><dt>{nwalk}</dt><dd>steps in the request walks</dd></div><div><dt>{len(life)}</dt><dd>lifecycle stages: {esc(", ".join(life))}</dd></div></dl>'
-            f'<p class="spgap">{"".join(gapbtn(g) for g in ngap)}</p>'
-            f'<p class="spstat">{esc(n["st"])}</p>'
-            f'<p class="spbtn"><button type="button" class="bx primary sm spmap" data-n="{sid}">Show on the map</button><a class="bx tertiary sm" href="products.html#{n["prod"]}">Product architecture</a></p></article>')
-
-
-spots = "".join(spot(*x) for x in C.SPOT)
 n_ibm = len(C.N)
 n_walk_steps = sum(len(w["steps"]) for ws in C.WALKS.values() for w in ws)
 
@@ -148,12 +127,6 @@ page = f"""<!DOCTYPE html>
 <button type="button" class="bx primary gpres" id="gpres">Present the gaps<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button></div>
 <div class="gboard" id="gboard" role="group" aria-label="Gaps by theme"></div>
 <article class="gview" id="gview" aria-live="polite"></article>
-</div></section>
-
-<section class="spsec" id="spotlight" aria-labelledby="sph"><div class="grid">
-<p class="eyebrow">Where to put the weight</p><h2 id="sph">Control and operate: HashiCorp Vault and IBM Concert</h2>
-<p class="intro">Two capabilities carry the most weight once agents leave the pilot. Vault decides what any agent, on any platform, is able to open. Concert keeps every agent service running and safe across the systems it depends on. Both work with the platforms and tools the customer already has.</p>
-<div class="spg2">{spots}</div>
 </div></section>
 
 <section class="band layer osec" id="map" aria-labelledby="maph"><div class="grid">
