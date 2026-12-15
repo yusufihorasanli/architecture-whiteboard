@@ -26,17 +26,6 @@ SRC = {
     "atco": ("IBM Apptio AI TCO & Usage", "https://www.apptio.com/solutions/itfm/ai-tco-and-usage/"),
     "sovai": ("IBM Sovereign Core: the new end-to-end system for sovereign AI, IBM", "https://www.ibm.com/new/announcements/ibm-sovereign-core-the-new-end-to-end-system-for-sovereign-ai"),
     "bobp": ("IBM Bob, AI development partner, IBM", "https://www.ibm.com/products/ai-coding-agent"),
-    # open standards and official frameworks (not IBM claims)
-    "mcp": ("Model Context Protocol specification", "https://modelcontextprotocol.io/"),
-    "a2a": ("Agent2Agent (A2A) protocol, Linux Foundation project", "https://a2a-protocol.org/"),
-    "otel": ("OpenTelemetry semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/"),
-    "owasp": ("OWASP Top 10 for LLM and generative AI applications", "https://genai.owasp.org/llm-top-10/"),
-    "nist": ("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
-    "iso42001": ("ISO/IEC 42001: AI management system", "https://www.iso.org/standard/42001"),
-    "euaia": ("Regulation (EU) 2024/1689, the AI Act, EUR-Lex", "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"),
-    "rfc8693": ("RFC 8693: OAuth 2.0 Token Exchange", "https://www.rfc-editor.org/rfc/rfc8693"),
-    "spiffe": ("SPIFFE: secure workload identity", "https://spiffe.io/"),
-    "iceberg": ("Apache Iceberg", "https://iceberg.apache.org/"),
 }
 
 # --------------------------------------------------------------------------- IBM's four pillars
@@ -609,17 +598,4 @@ LIFE = [
     ("Run", "Every request passes the gateway; traces, tokens, cost and guardrail events are recorded.", ["gw", "trace", "instana"], "Traces, guardrail events, approvals", "SRE and operations"),
     ("Improve", "Drift, failures and cost per outcome drive the next change; AgentOps proposes test cases.", ["trace", "apptio", "concert"], "Change backlog, cost per outcome", "Agent product team, FinOps"),
     ("Retire", "The agent is withdrawn, its credentials revoked and its evidence kept.", ["cont", "agentid", "gov"], "Revocation record, retained evidence", "Business service owner"),
-]
-
-# --------------------------------------------------------------------------- open standards the model relies on
-STANDARDS = [
-    ("MCP", "How agents reach tools and context. Gateways govern it; Real-Time Context Engine and Content Cortex serve it.", "mcp"),
-    ("A2A", "How agents on different platforms call each other. Orchestrate registers external agents from their AgentCard (A2A 0.3.0).", "a2a"),
-    ("OpenTelemetry", "How every platform reports traces, tokens and latency into one view.", "otel"),
-    ("OAuth 2.0 Token Exchange", "How a user's authority is narrowed and passed to an agent acting on their behalf.", "rfc8693"),
-    ("SPIFFE", "A common pattern for workload identity of agent services.", "spiffe"),
-    ("Apache Iceberg", "Open tables shared by Confluent Tableflow, watsonx.data and other engines.", "iceberg"),
-    ("OWASP Top 10 for LLM applications", "The threat list the governed catalog and security tests align to.", "owasp"),
-    ("NIST AI RMF and ISO/IEC 42001", "Management frameworks for AI risk and an AI management system.", "nist"),
-    ("EU AI Act", "Regulation with obligations by risk class; a summary, not legal advice.", "euaia"),
 ]

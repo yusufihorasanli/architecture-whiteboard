@@ -123,11 +123,7 @@
 .lstep dl{margin:var(--sp-03) 0 0;font-size:.75rem;letter-spacing:.32px}
 .lstep dt{color:var(--text-helper)}.lstep dd{margin:0 0 var(--sp-02)}
 
-/* standards and sources */
-.stds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp-04)}
-.stds li{background:var(--layer-01);padding:var(--sp-05)}
-.stds p{font-size:.875rem;line-height:1.43;margin:0 0 var(--sp-03)}
-.ssrc{font-size:.75rem!important}
+/* sources */
 .srcl{columns:2 420px;column-gap:var(--sp-08);margin:0;padding-left:1.1rem;font-size:.875rem;line-height:1.5}
 .srcl li{break-inside:avoid;margin:0 0 var(--sp-03)}
 @media (max-width:672px){.hero .otiles{grid-template-columns:minmax(0,1fr)}}

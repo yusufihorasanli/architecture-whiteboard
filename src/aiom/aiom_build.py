@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds aiom.html, the AI Operating Model tab: the customer's own agent estate in the centre, IBM's
 AI Operating Model capabilities around it, each tied to the enterprise gap it fills, with request walks
-per industry, the agent lifecycle, open standards and sources.
+per industry, the agent lifecycle and sources.
 
 Usage: python3 src/aiom/aiom_build.py
 Reads aiom_content.py, the shared sources in cust_model.PSRC and the product ids in prod_catalog.
@@ -55,13 +55,12 @@ for ind, walks in C.WALKS.items():
             assert s[4] in ("data", "ctl", "tel"), (w["id"], s[4])
 for st in C.LIFE:
     for nid in st[2]: assert nid in C.N, (st[0], nid)
-for s in C.STANDARDS: assert s[2] in SRC, s
 # every IBM block must fill at least one gap or appear in a walk
 used = {n for g in C.GAPS for n, _ in g["fix"]} | {s[0] for ws in C.WALKS.values() for w in ws for s in w["steps"]}
 for k in C.N: assert k in used or C.N[k]["a"] == "models", f"block {k} fills no gap and is in no walk"
 
 # ------------------------------------------------------------------ data for the page
-used_src = set(C.CP["src"]) | {s for n in C.N.values() for s in n["src"]} | {s[2] for s in C.STANDARDS}
+used_src = set(C.CP["src"]) | {s for n in C.N.values() for s in n["src"]}
 data = dict(
     areas=[list(a) for a in C.AREAS], pillars=[list(p) for p in C.PILLARS], cp=C.CP, n=C.N, cust=C.CUST,
     est=C.EST, gaps=C.GAPS, themes=[list(t) for t in C.THEMES], walks=C.WALKS, inds=[list(i) for i in C.INDUSTRIES],
@@ -94,7 +93,6 @@ life_steps = "".join(
     f'<li class="lstep"><span class="lnum">{i + 1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><div class="ochips">{chips(ns)}</div>'
     f'<dl><dt>Evidence</dt><dd>{esc(ev)}</dd><dt>Owner</dt><dd>{esc(ow)}</dd></dl></li>' for i, (t, d, ns, ev, ow) in enumerate(C.LIFE))
 
-stds = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p><p class="ssrc">{src_link(k)}</p></li>' for t, d, k in C.STANDARDS)
 srcs = "".join(f'<li>{src_link(k)}</li>' for k in sorted(used_src, key=lambda k: SRC[k][0].lower()))
 ind_tabs = "".join(f'<button type="button" role="tab" class="tab" data-ind="{k}" aria-selected="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t) in enumerate(C.INDUSTRIES))
 pill_chips = '<button type="button" class="chip" data-pf="" aria-pressed="true">All capabilities</button>' + "".join(
@@ -159,15 +157,9 @@ page = f"""<!DOCTYPE html>
 <ol class="life">{life_steps}</ol>
 </div></section>
 
-<section class="band" id="standards" aria-labelledby="stdh"><div class="grid">
-<p class="eyebrow">Open by design</p><h2 id="stdh">Standards the model relies on</h2>
-<p class="intro">Open protocols are what let IBM sit around platforms it does not own. Regulation entries are summaries, not legal advice.</p>
-<ul class="stds">{stds}</ul>
-</div></section>
-
 <section class="band layer" id="sources" aria-labelledby="srch"><div class="grid">
 <p class="eyebrow">Checked on 15 December 2026</p><h2 id="srch">Sources</h2>
-<p class="intro">Built from IBM announcements, product pages and IBM Developer articles, with the open standards' own pages. Starting point: an executive architecture deck on IBM's AI Operating Model, generalised here with no customer named.</p>
+<p class="intro">Built from IBM announcements, product pages and IBM Developer articles. Starting point: an executive architecture deck on IBM's AI Operating Model, generalised here with no customer named.</p>
 <ul class="srcl">{srcs}</ul>
 </div></section>
 
