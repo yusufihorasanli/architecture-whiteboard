@@ -6,7 +6,7 @@ every component, the deployment options and who runs each layer, and request pat
 Usage: python3 src/products/prod_build.py
 """
 import html, json, pathlib
-from prod_common import LAYERS, LAYER_IDS, OWNERS, STATUS, CHECKED, REF_LANES, LINK_KINDS, SEC_DOMAINS
+from prod_common import LAYERS, LAYER_IDS, OWNERS, STATUS, CHECKED, REF_LANES, LINK_KINDS, SEC_DOMAINS, FIG_TONES, ZONE_TONES
 import sys
 from prod_catalog import PRODUCTS, FAMILIES, node_products
 
@@ -93,6 +93,26 @@ for p in PRODUCTS:
     assert len(p["ints"]) >= 5 and all(x[0] in ("in", "out", "both") and len(x) == 5 for x in p["ints"]), (pid, "interfaces")
     assert len(p["ops"]) >= 4, (pid, "operations")
     assert p["traces"], (pid, "at least one request path")
+    # overview illustration (optional)
+    if p.get("fig"):
+        f = p["fig"]
+        assert f["title"] and f["caption"] and f["zones"], (pid, "illustration needs a title, caption and zones")
+        for s in f["src"]: assert s in src, (pid, "illustration source", s)
+        fids = set()
+        def fcheck(x):
+            assert x["id"] not in fids, (pid, "duplicate illustration id", x["id"]); fids.add(x["id"])
+            assert x["ref"] is None or x["ref"] in ids, (pid, x["id"], "illustration box opens an unknown component", x["ref"])
+            if x["t"] != "actor": assert x["tone"] in FIG_TONES, (pid, x["id"], "unknown tone", x["tone"])
+            if x["t"] == "box" and x["tone"] != "more": assert x["d"], (pid, x["id"], "illustration box needs a description")
+            for s in x["src"]: assert s in src, (pid, x["id"], "unknown source", s)
+            assert all(len(c) <= 26 for c in x["chips"]), (pid, x["id"], "illustration chip longer than 26 characters")
+            for r in x.get("rows", []):
+                assert r, (pid, x["id"], "empty row")
+                for y in r: fcheck(y)
+        for z in f["zones"]:
+            assert z["tone"] in ZONE_TONES, (pid, z["n"], z["tone"])
+            for x in [z["actor"], z["aside"]] + z["base"] + [y for r in z["rows"] for y in r]:
+                if x: fcheck(x)
 assert any(p.get("flagship") for p in PRODUCTS), "a flagship product is required"
 
 # ------------------------------------------------------------------ sources each product uses
@@ -112,6 +132,7 @@ def used_src(p):
         for k in t["src"]: add(k)
     for _, _, k in p["sec"]: add(k)
     for k in p.get("xsrc", []): add(k)
+    for k in (p.get("fig") or {}).get("src", []): add(k)
     return u
 for p in PRODUCTS:
     keep = used_src(p)
@@ -188,6 +209,7 @@ page = f"""<!DOCTYPE html>
 <div class="phead"><div><p class="eyebrow" id="pfam"></p><h2 id="pname"></h2><p class="pver" id="pver"></p><p class="ssum" id="psum"></p><p class="pwb" id="pwb"></p></div>
 <dl class="facts" id="pfacts"></dl></div>
 <div class="tabs ptabs" role="tablist" aria-label="View" id="tabbar">
+<button type="button" role="tab" class="tab" id="tab-fig" aria-selected="false" aria-controls="v-fig" hidden>Overview</button>
 <button type="button" role="tab" class="tab" id="tab-ref" aria-selected="true" aria-controls="v-ref">Reference architecture</button>
 <button type="button" role="tab" class="tab" id="tab-stack" aria-selected="false" aria-controls="v-stack">Architecture stack</button>
 <button type="button" role="tab" class="tab" id="tab-res" aria-selected="false" aria-controls="v-res">Topology and resilience</button>
@@ -196,6 +218,13 @@ page = f"""<!DOCTYPE html>
 <button type="button" role="tab" class="tab" id="tab-deploy" aria-selected="false" aria-controls="v-deploy">Deployment options</button>
 <button type="button" role="tab" class="tab" id="tab-ops" aria-selected="false" aria-controls="v-ops">Operations</button>
 <button type="button" role="tab" class="tab" id="tab-src" aria-selected="false" aria-controls="v-src">Sources</button></div>
+
+<div id="v-fig" role="tabpanel" aria-labelledby="tab-fig" hidden>
+<div class="fighead"><p class="intro">The product drawn the way IBM draws it in its own overview figure: which zone each part sits in, who works where, what the product boundary holds and what it runs on. Select any box to see what it does and the parts it holds, then open it in the architecture stack.</p></div>
+<figure class="figw"><div class="fig" id="fig"></div><figcaption class="figcap" id="figcap"></figcaption></figure>
+<h3 class="h3s">Every part of the illustration</h3>
+<ol class="figparts" id="figparts"></ol>
+</div>
 
 <div id="v-ref" role="tabpanel" aria-labelledby="tab-ref">
 <div class="refhead"><p class="intro">The product as an architect draws it: who uses it, how requests enter, what controls it, what does the work and where state is kept. Numbered connections match the flow table below. Hover a box to trace its connections; select a box to open it in the architecture stack.</p>
@@ -245,7 +274,7 @@ page = f"""<!DOCTYPE html>
 </div>
 
 <div id="v-src" role="tabpanel" aria-labelledby="tab-src" hidden>
-<ul class="srcl" id="srcl"></ul>
+<ol class="srcl" id="srcl"></ol>
 <p class="note">Sources were checked on {CHECKED}. Product capabilities, versions and packaging change often; confirm them on IBM documentation before quoting them to a client.</p>
 </div>
 </div></section>

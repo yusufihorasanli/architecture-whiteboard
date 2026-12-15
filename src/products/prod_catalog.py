@@ -60,6 +60,7 @@ for p in PRODUCTS:
         c["k"] = c["k"] + list(kids)
     p["traces"] = p["traces"] + list(d.get("traces", []))
     p["xsrc"] = list(d.get("src", {})) + list(d.get("xsrc", []))
+    p["fig"] = d.get("fig")  # optional overview illustration
     for k in DEEP_KEYS:
         assert k in d, (p["id"], "deep content misses", k)
         p[k] = d[k]

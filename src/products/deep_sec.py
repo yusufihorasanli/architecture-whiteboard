@@ -1,6 +1,6 @@
 """Deep reference architecture for the security and sovereignty products: HashiCorp Vault,
 IBM Guardium Data Security Center, IBM Sovereign Core and IBM Verify."""
-from prod_common import C, N, L, T
+from prod_common import C, N, L, T, FB, FG, FA, FZ
 
 DEEP = {}
 
@@ -300,9 +300,24 @@ DEEP["guardium"] = dict(
 
 # ================================================================== IBM Sovereign Core
 DEEP["sovereign"] = dict(
-    src={},
+    src={
+        "sovarch": ("Architecture overview, IBM Sovereign Core documentation (Figure 1)", "https://www.ibm.com/docs/en/sovereign-core/1.0.0?topic=overview-architecture"),
+        "sovintro": ("Introducing IBM Sovereign Core: a new software foundation for sovereignty, IBM", "https://www.ibm.com/new/announcements/introducing-ibm-sovereign-core-a-new-software-foundation-for-sovereignty"),
+        "sovai": ("IBM Sovereign Core creates AI-ready sovereign environments with verifiable control, IBM", "https://www.ibm.com/new/announcements/ibm-sovereign-core-the-new-end-to-end-system-for-sovereign-ai"),
+        "sovcat": ("The extensible catalog, a core building block of the Sovereign Core, IBM Community, 30 April 2026", "https://community.ibm.com/community/user/blogs/shikha-srivastava1/2026/04/30/extensible-catalog"),
+    },
+    add={"app": [
+        C("sv_a_ten", "Workloads (tenant plane)", "Tenant 1 to N", "Each line of business works in its own tenant, with only the catalog services approved for it; the platform account (Tenant 0) runs the service brokers, product instances and metering.",
+          C("sv_z_tn", "Business tenants", "Tenant 1 to N", "Isolated tenants for lines of business, each seeing only the services approved for it.", src=["sovcat"]),
+          C("sv_z_t0", "Platform account", "Tenant 0", "Runs the product service brokers and product instances, and submits metering records.", src=["sovcat"]),
+          C("sv_z_brk", "Service brokers", "Open Service Broker API", "A common service broker manages instance lifecycles through a broker for each service.", src=["sovcat"]),
+          C("sv_z_met", "Metering service", "usage per instance", "Collects usage for each service instance; the records stay inside the boundary.", src=["sovcat"]),
+          src=["sovarch", "sovcat"]),
+    ]},
     extra={
         "sv_o_cp": [
+            C("sv_z_portal", "Portal", "AI-infused experience", "The user experience of the control plane, for platform and tenant administrators.", src=["sovintro"]),
+            C("sv_z_orch", "Secure orchestration and operations", "platform workflows", "Automates the coordination of platform workflows: multi-tenant management, access control, security management, observability and usage tracking.", src=["sovintro", "sovcat"]),
             C("sv_z_lc", "Lifecycle manager", "install, update, patch", "Applies updates the customer has approved, from a mirrored catalog inside the boundary."),
             C("sv_z_pol", "Policy engine", "placement and residency", "Enforces where workloads and data may run and who may operate them."),
             C("sv_z_iam", "Operator access control", "customer-held", "Only customer-approved, in-country staff get operational access; access is time-bound and logged."),
@@ -322,7 +337,12 @@ DEEP["sovereign"] = dict(
             C("sv_z_kms", "Keys and secrets", "customer-held keys", "Encryption keys and secrets stay under customer control, optionally in an HSM."),
             C("sv_z_log", "Logging and monitoring", "local", "Logs, metrics and audit records are stored and analysed inside the boundary."),
         ],
+        "sv_p_rh": [
+            C("sv_z_virt", "Hardware optionality", "OpenShift and OpenShift Virtualization", "Abstracts the infrastructure so containers and virtual machines run on the hardware the customer chooses.", src=["sovintro"]),
+        ],
         "sv_a_cat": [
+            C("sv_z_entries", "Out-of-the-box entries", "clusters, AI, data, VMs", "Clusters, AI inferencing, agentic services, data stores and virtual machines (technology preview).", src=["sovcat"]),
+            C("sv_z_byop", "Bring Your Own Product", "catalog extensibility", "Build a broker on the Open Service Broker API, package images and Helm charts, copy them to the in-boundary registry, register the service and approve it for tenants.", src=["sovcat"]),
             C("sv_z_svc", "Platform services", "databases, messaging, AI", "IBM and Red Hat services packaged to run inside the boundary; catalog grew by 24 entries in 1.2.", src=["sov12"]),
         ],
     },
@@ -404,6 +424,44 @@ DEEP["sovereign"] = dict(
         ("Partners", "Approved in-country partners can run the platform under the customer's control.", ),
     ],
 )
+
+# Overview illustration: Figure 1 of the Sovereign Core architecture overview, redrawn, with the
+# parts each box holds taken from IBM's announcements and the IBM Community catalog article.
+DEEP["sovereign"]["fig"] = dict(
+    title="IBM Sovereign Core architecture",
+    caption="Redrawn from Figure 1 of the IBM Sovereign Core architecture overview. The parts listed in each box come from IBM's announcements and the IBM Community article on the catalog.",
+    src=["sovarch", "sovcat", "sovintro", "sovai"],
+    zones=[
+        FZ("Low trust zone", "low", [
+            [FB("f_lz", "Landing zone", "Where central IT, or the service provider, works from to install and manage the platform. It sits outside the high trust zone, on its own customer hardware.", src=["sovarch"])],
+        ], actor=FA("f_it", "Central IT (or provider)", "Platform management", "The team that runs the platform: installs and updates it, approves what the catalog offers and manages tenants. It can be the customer's own IT or an approved in-country provider.", ref="sv_u_ops", src=["sovarch", "sov"]),
+           base=[FB("f_chw", "Customer hardware", "Hardware for the landing zone, separate from the hardware inside the high trust zone.", tone="hw", src=["sovarch"])], w=1),
+        FZ("High trust zone", "high", [
+            [FG("f_cp", "Central administration (control plane)", [
+                [FB("f_portal", "Portal: AI-infused Sovereign Core experience", "The user experience of the control plane: one console, inside the boundary, for platform and tenant administrators.", ref="sv_z_portal", src=["sovintro"])],
+                [FB("f_comp", "Compliance center", "Governance, risk and compliance: monitors controls continuously, detects drift and produces audit-ready evidence on demand, for control and tenant environments.", ref="sv_a_comp",
+                    chips=["160+ preloaded frameworks", "Continuous monitoring", "Evidence on demand"], src=["sovintro", "sovai"]),
+                 FB("f_ai", "AI", "Governed AI execution: models, inference and agents run inside the boundary, out of the box or brought by the customer, without access by an outside provider.", ref="sv_a_ai",
+                    chips=["Models", "Inference", "Agents", "Red Hat AI"], src=["sovai", "sov"]),
+                 FB("f_cat", "Catalog", "A curated, extensible registry of services. The platform team approves what each tenant may see; tenants browse and deploy those services themselves.", ref="sv_a_cat",
+                    chips=["Clusters", "AI inferencing", "Agentic", "Datastore", "VM (preview)", "Bring Your Own Product"], src=["sovcat", "sov12"]),
+                 FG("f_ten", "Workloads (tenant plane)", [
+                    [FB("f_t1", "Tenant 1", "A line of business with its own isolated tenant and the catalog services approved for it.", ref="sv_z_tn", tone="tenant", src=["sovarch"]),
+                     FB("f_t2", "Tenant 2", "Another isolated tenant; each tenant sees only the services approved for it.", ref="sv_z_tn", tone="tenant", src=["sovarch", "sovcat"]),
+                     FB("f_tm", "…", "", tone="more", w=.3),
+                     FB("f_tn", "Tenant N", "Tenants are added as lines of business, or a service provider's clients, come on board.", ref="sv_z_tn", tone="tenant", src=["sovarch"])],
+                 ], desc="Where the workloads run, one tenant per line of business. Behind the tenants, the platform account (Tenant 0) runs the service brokers, the product instances and metering.", ref="sv_a_ten", tone="group", src=["sovarch", "sovcat"], w=3)],
+                [FB("f_orch", "Secure orchestration and operations", "Automates the coordination of platform workflows and keeps the platform secure: multi-tenant management, access control, security management, observability and usage tracking.", ref="sv_z_orch",
+                    chips=["Multi-tenant management", "Access control", "Security management", "Observability", "Usage tracking"], src=["sovintro", "sovcat"])],
+                [FB("f_hwo", "Hardware optionality", "Abstracts the infrastructure with Red Hat OpenShift and OpenShift Virtualization, so containers and virtual machines run on the hardware the customer chooses.", ref="sv_z_virt",
+                    chips=["Red Hat OpenShift", "OpenShift Virtualization"], src=["sovintro"])],
+            ], desc="The control plane, operated by the customer inside the sovereign boundary: provisioning, configuration and lifecycle of the platform and its tenants.", ref="sv_o_cp", src=["sovarch", "sovai"])],
+        ], aside=FA("f_lob", "LOB admin", "Workloads", "A line-of-business administrator who deploys and runs workloads in their own tenant, from the services the catalog offers them.", ref="sv_z_tn", src=["sovarch", "sovcat"]),
+           base=[FB("f_cpsn", "Customer provided compute, storage and network", "Sovereign Core runs on infrastructure the customer provides. IBM Fusion is a validated option with compute, storage and networking pre-integrated.", ref="sv_i_part", tone="hw",
+                    chips=["IBM Fusion (validated)", "Partner hardware"], src=["sovarch", "sovfus"])], w=5),
+    ],
+)
+
 
 # ================================================================== IBM Verify
 DEEP["verify"] = dict(
