@@ -50,7 +50,7 @@ function selectProduct(id, keepHash) {
     ? P.traces.map(t => `<button type="button" class="chip ucp" data-t="${t.id}" aria-pressed="false">${esc(t.n)}</button>`).join('')
     : '<span class="none">No request path drawn for this product yet</span>';
   renderStack(); renderDrill(); renderDeploy(); renderSources(); renderTrace();
-  renderRef(); renderRes(); renderSec(); renderInts(); renderOps();
+  renderRef(); renderRes(); renderSec(); renderInts(); renderOps(); renderFig();
   if (!keepHash) setHash();
 }
 
@@ -258,6 +258,51 @@ function openFromRef(ref) {
   if (b) b.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
+/* ---------------------------------------------------------------- overview illustration */
+// Redraws IBM's own overview figure for a product (P.fig): zones side by side, people, nested
+// frames and boxes, hardware underneath. Each part is numbered and explained in the list below.
+const PERSON = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5"/><circle class="h" cx="16" cy="12.5" r="4.2"/><path class="h" d="M8.8 24.2c1.2-3.8 4-5.6 7.2-5.6s6 1.8 7.2 5.6"/></svg>';
+let figList = [], figSel = null;
+function renderFig() {
+  const F = P.fig, tab = $('#tab-fig');
+  tab.hidden = !F;
+  if (!F) { if (tab.getAttribute('aria-selected') === 'true') showTab('tab-ref'); $('#fig').innerHTML = ''; return; }
+  figList = []; figSel = null;
+  const num = x => { if (x.tone === 'more') return ''; figList.push(x); x.no = figList.length; return `<span class="fno" aria-hidden="true">${x.no}</span>`; };
+  const chips = x => x.chips.length ? `<span class="fchips">${x.chips.map(c => `<span>${esc(c)}</span>`).join('')}</span>` : '';
+  const btn = (x, cls, inner) => `<div class="${cls}" style="--w:${x.w || 1}" data-f="${x.id}" role="button" tabindex="0" aria-label="${esc(x.n)}: what it does">${inner}</div>`;
+  const actor = x => btn(x, 'fa', `${num(x)}<span class="fai">${PERSON}</span><b>${esc(x.n)}</b><span>${esc(x.s)}</span>`);
+  const row = r => `<div class="frow">${r.map(item).join('')}</div>`;
+  function item(x) {
+    if (x.t === 'actor') return actor(x);
+    if (x.t === 'group') {
+      const n = num(x);
+      return `<div class="fg t-${x.tone}" style="--w:${x.w || 1}" data-f="${x.id}"><div class="fgh" role="button" tabindex="0" aria-label="${esc(x.n)}: what it does">${n}${esc(x.n)}</div>${x.rows.map(row).join('')}</div>`;
+    }
+    if (x.tone === 'more') return `<div class="fb t-more" style="--w:${x.w}" aria-hidden="true">${esc(x.n)}</div>`;
+    return btn(x, `fb t-${x.tone}`, `${num(x)}<span class="fbn">${esc(x.n)}</span>${chips(x)}`);
+  }
+  const zones = F.zones.map(z => `<section class="fz z-${z.tone}" style="--w:${z.w}" aria-label="${esc(z.n)}">
+    <div class="fzb"></div><h4 class="fzh">${esc(z.n)}</h4>
+    <div class="fzbody"><div class="fzmain">${z.actor ? `<div class="fzact">${actor(z.actor)}</div>` : ''}${z.rows.map(row).join('')}</div>${z.aside ? `<div class="fzaside">${actor(z.aside)}</div>` : ''}</div>
+    ${z.base.length ? `<div class="fzbase${z.aside ? ' wa' : ''}">${z.base.map(item).join('')}</div>` : ''}</section>`).join('');
+  $('#fig').innerHTML = `<p class="figt">${esc(F.title)}</p><div class="figin">${zones}</div>`;
+  $('#figcap').textContent = F.caption;
+  $('#figparts').innerHTML = figList.map(x => {
+    const c = x.ref && idx[x.ref] ? idx[x.ref].c : null;
+    return `<li class="fpc" data-f="${x.id}"><p class="fph"><span class="fno">${x.no}</span><span>${esc(x.n)}${x.s ? `<em>${esc(x.s)}</em>` : ''}</span></p>
+      <p>${esc(x.d)}</p>${x.chips.length ? `<ul class="fpch">${x.chips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <p class="fpf">${c ? `<button type="button" class="fgo" data-ref="${x.ref}">Open ${esc(c.n)} in the architecture stack <span aria-hidden="true">→</span></button>` : ''}
+      ${x.src.some(k => P.src[k]) ? `<span class="fps">Sources ${x.src.filter(k => P.src[k]).map(k => `<a href="${esc(P.src[k].u)}" target="_blank" rel="noopener" title="${esc(P.src[k].t)}">${Object.keys(P.src).indexOf(k) + 1}</a>`).join(' ')}</span>` : ''}</p></li>`;
+  }).join('');
+}
+function selectFig(id, scroll) {
+  figSel = figSel === id ? null : id;
+  document.querySelectorAll('#fig [data-f], #figparts [data-f]').forEach(e => e.classList.toggle('on', e.dataset.f === figSel));
+  $('#fig').classList.toggle('focus', !!figSel);
+  if (figSel && scroll) { const c = document.querySelector(`#figparts [data-f="${figSel}"]`); if (c) c.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+}
+
 /* ---------------------------------------------------------------- resilience, security, interfaces, operations */
 function renderRes() {
   $('#topo').innerHTML = P.topo.map(t => `<article class="topo"><header><p class="k">${esc(t.use)}</p><h4>${esc(t.n)}</h4>
@@ -290,11 +335,11 @@ function fromHash() {
   const p = D.products.find(x => x.id === parts[0]) || D.products.find(x => x.flagship) || D.products[0];
   selectProduct(p.id, true);
   const last = parts.slice(1).filter(id => idx[id]).pop();
-  if (last) { showTab('tab-stack'); openPath(fullPath(last)); } else setHash();
+  if (last) { showTab('tab-stack'); openPath(fullPath(last)); } else { showTab(P.fig ? 'tab-fig' : 'tab-ref'); setHash(); }
 }
 
 /* ---------------------------------------------------------------- events */
-$('#ptiles').addEventListener('click', e => { const t = e.target.closest('.ptile'); if (t) { selectProduct(t.dataset.p); $('#product').scrollIntoView({behavior: 'smooth'}); } });
+document.querySelectorAll('.ptiles').forEach(g => g.addEventListener('click', e => { const t = e.target.closest('.ptile'); if (t) { const wasRef = $('#tab-ref').getAttribute('aria-selected') === 'true'; selectProduct(t.dataset.p); if (P.fig && wasRef) showTab('tab-fig'); $('#product').scrollIntoView({behavior: 'smooth'}); } }));
 $('#stack').addEventListener('click', e => {
   const b = e.target.closest('.cc'); if (!b) return;
   if (trace) { trace = null; renderTrace(); }
@@ -327,9 +372,9 @@ const tabs = [...document.querySelectorAll('#product [role=tab]')].map(b => [b.i
 function showTab(t) { tabs.forEach(([t2, v2]) => { $('#' + t2).setAttribute('aria-selected', String(t2 === t)); $('#' + v2).hidden = t2 !== t; }); }
 tabs.forEach(([t]) => $('#' + t).addEventListener('click', () => showTab(t)));
 $('#tabbar').addEventListener('keydown', e => {
-  const i = tabs.findIndex(([t]) => t === e.target.id); if (i < 0) return;
-  const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : -1;
-  if (j >= 0) { e.preventDefault(); showTab(tabs[j][0]); $('#' + tabs[j][0]).focus(); }
+  const vis = tabs.filter(([t]) => !$('#' + t).hidden), i = vis.findIndex(([t]) => t === e.target.id); if (i < 0) return;
+  const j = e.key === 'ArrowRight' ? (i + 1) % vis.length : e.key === 'ArrowLeft' ? (i + vis.length - 1) % vis.length : -1;
+  if (j >= 0) { e.preventDefault(); showTab(vis[j][0]); $('#' + vis[j][0]).focus(); }
 });
 const svgHost = $('#refsvg');
 svgHost.addEventListener('mouseover', e => { const n = e.target.closest('.rn'), l = e.target.closest('.rl,.rlb'); if (n) focusRef(n.dataset.n); else if (l) focusRef(null, +l.dataset.i); });
@@ -344,6 +389,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (trace) { trace = null; renderTrace(); } openPath([]); }
   if (trace && e.key === 'ArrowRight' && step < trace.steps.length - 1) { step++; renderTrace(); }
   if (trace && e.key === 'ArrowLeft' && step > 0) { step--; renderTrace(); }
+});
+const figHost = $('#fig');
+figHost.addEventListener('click', e => { const f = e.target.closest('[role=button]'); if (f) selectFig(f.closest('[data-f]').dataset.f, true); });
+figHost.addEventListener('keydown', e => { const f = e.target.closest('[role=button]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectFig(f.closest('[data-f]').dataset.f, true); } });
+$('#figparts').addEventListener('click', e => {
+  const g = e.target.closest('.fgo'); if (g) { openFromRef(g.dataset.ref); return; }
+  if (e.target.closest('a')) return;
+  const c = e.target.closest('.fpc'); if (c) selectFig(c.dataset.f);
 });
 window.addEventListener('hashchange', fromHash);
 fromHash();

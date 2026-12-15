@@ -90,3 +90,38 @@ def T(name, use, desc, rto, rpo, sites, link, src=()):
     sites are joined (replication, backup, failover)."""
     return {"n": name, "use": use, "d": desc, "rto": rto, "rpo": rpo,
             "sites": [{"n": s, "items": list(i)} for s, i in sites], "link": link, "src": list(src)}
+
+
+# ------------------------------------------------------------------ overview illustration
+# An optional "fig" on a product's deep content redraws IBM's own overview figure for the
+# product: trust zones side by side, each with the people who work there, nested frames and
+# boxes, and the hardware underneath. Every box can open a component on the stack (ref) and
+# lists the parts it holds (chips). prod.js draws it; prod_build.py checks it.
+FIG_TONES = ("part", "group", "frame", "tenant", "more", "hw")
+ZONE_TONES = ("low", "high", "neutral")
+
+
+def FB(fid, name, desc, ref=None, chips=(), tone="part", src=(), w=1):
+    """One box. tone: part (grey box), tenant (blue box inside a tenant group), more (an
+    ellipsis between repeated boxes), hw (hardware under the frame). w: relative width in its row."""
+    return {"id": fid, "t": "box", "n": name, "d": desc, "ref": ref, "chips": list(chips),
+            "tone": tone, "src": list(src), "w": w}
+
+
+def FG(fid, name, rows, desc="", ref=None, tone="frame", src=(), w=1, chips=()):
+    """A titled container of rows (a row is a list of FB or FG). tone: frame (outlined, the
+    product boundary) or group (tinted, such as the tenant plane)."""
+    return {"id": fid, "t": "group", "n": name, "rows": [list(r) for r in rows], "d": desc, "ref": ref,
+            "tone": tone, "src": list(src), "w": w, "chips": list(chips)}
+
+
+def FA(fid, name, role, desc, ref=None, src=()):
+    """A person or team drawn with an icon, such as the platform operator."""
+    return {"id": fid, "t": "actor", "n": name, "s": role, "d": desc, "ref": ref, "chips": [], "src": list(src)}
+
+
+def FZ(name, tone, rows, actor=None, aside=None, base=(), w=1):
+    """One zone, drawn as a column with a coloured band. actor: drawn above the rows; aside:
+    drawn to the right of them; base: boxes under the frame (the hardware)."""
+    return {"n": name, "tone": tone, "rows": [list(r) for r in rows], "actor": actor, "aside": aside,
+            "base": list(base), "w": w}
