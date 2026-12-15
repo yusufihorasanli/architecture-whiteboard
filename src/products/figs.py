@@ -37,13 +37,17 @@ _fig("maximo", "IBM Maximo Application Suite 9.2 architecture", ["mastech", "mas
 ])
 
 # ================================================================== AI and agents
-_fig("orchestrate", "IBM watsonx Orchestrate architecture", ["orch", "wxoonprem", "orchgw"], [
+_fig("orchestrate", "IBM watsonx Orchestrate architecture", ["acp", "orchgw", "agentid", "orch"], [
     FZ(USERS, "cust", [[B("wo_u_ext")], [B("wo_u_build")]], actor=A("wo_u_chat", "Business users", "chat, embedded"), w=1.25),
     FZ("IBM SaaS or the customer's Software Hub", "high", [[G("wo_o_op", "watsonx Orchestrate", [
         [B("wo_a_agents"), B("wo_a_tools"), B("wo_a_knowledge")],
-        [B("wo_s_gw"), B("wo_s_mcpgw"), B("wo_s_catalog"), B("wo_s_obs")],
+        [G("wo_s_acp", "Agentic control plane", [
+            [B("wo_s_gw", chips=["Third-party agents", "Models", "MCP servers"]), B("wo_z_disc", chips=["Tech preview", "Bedrock, Foundry, Gemini"]), B("wo_z_gcat", chips=["Versions", "Evaluation data"]), B("wo_z_eval", chips=["Generally available", "Before and after release"])],
+            [B("wo_z_cont", chips=["Tech preview", "Sandbox", "Kill switch"]), B("wo_z_aops", chips=["Announced 27 Oct 2026"]), B("wo_z_pol", chips=["Content Guardrails", "Agent Access overview"]), B("wo_a_flows", chips=["Decision tables", "Schedules"])],
+        ], tone="group")],
+        [B("wo_s_mcpgw"), B("wo_s_catalog"), B("wo_s_obs"), B("wo_z_ops")],
         [B("wo_d_stores"), B("wo_d_obj")],
-    ], desc="The agentic control plane: agents, their tools and knowledge, the AI and MCP gateways, the agent catalogue and tracing.")]],
+    ], desc="Agents, their tools and knowledge, and the agentic control plane that governs agents built on any platform.")]],
         base=[B("wo_i_saas", tone="hw"), B("wo_i_onprem", tone="hw")], w=5),
 ])
 
