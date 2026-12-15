@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds aiom.html, the AI Operating Model tab: the customer's own agent estate in the centre, IBM's
 AI Operating Model capabilities around it, each tied to the enterprise gap it fills, with request walks
-per industry, the agent lifecycle, open standards and sources.
+per industry, the agent lifecycle and sources.
 
 Usage: python3 src/aiom/aiom_build.py
 Reads aiom_content.py, the shared sources in cust_model.PSRC and the product ids in prod_catalog.
@@ -36,6 +36,8 @@ for k, n in C.N.items():
     for s in n["src"]: assert s in SRC, (k, s)
     assert n["does"] and n["gap"] and n["st"], k
 for s in C.CP["src"]: assert s in SRC, s
+for sid, _, _ in C.SPOT: assert C.N[sid].get("feat"), sid
+assert {k for k, n in C.N.items() if n.get("feat")} == {s[0] for s in C.SPOT}
 for e in C.EST:
     for nid, _ in e["ibm"]: assert nid in C.N, (e["id"], nid)
 TH = {t[0] for t in C.THEMES}
@@ -55,13 +57,12 @@ for ind, walks in C.WALKS.items():
             assert s[4] in ("data", "ctl", "tel"), (w["id"], s[4])
 for st in C.LIFE:
     for nid in st[2]: assert nid in C.N, (st[0], nid)
-for s in C.STANDARDS: assert s[2] in SRC, s
 # every IBM block must fill at least one gap or appear in a walk
 used = {n for g in C.GAPS for n, _ in g["fix"]} | {s[0] for ws in C.WALKS.values() for w in ws for s in w["steps"]}
 for k in C.N: assert k in used or C.N[k]["a"] == "models", f"block {k} fills no gap and is in no walk"
 
 # ------------------------------------------------------------------ data for the page
-used_src = set(C.CP["src"]) | {s for n in C.N.values() for s in n["src"]} | {s[2] for s in C.STANDARDS}
+used_src = set(C.CP["src"]) | {s for n in C.N.values() for s in n["src"]}
 data = dict(
     areas=[list(a) for a in C.AREAS], pillars=[list(p) for p in C.PILLARS], cp=C.CP, n=C.N, cust=C.CUST,
     est=C.EST, gaps=C.GAPS, themes=[list(t) for t in C.THEMES], walks=C.WALKS, inds=[list(i) for i in C.INDUSTRIES],
@@ -94,12 +95,30 @@ life_steps = "".join(
     f'<li class="lstep"><span class="lnum">{i + 1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><div class="ochips">{chips(ns)}</div>'
     f'<dl><dt>Evidence</dt><dd>{esc(ev)}</dd><dt>Owner</dt><dd>{esc(ow)}</dd></dl></li>' for i, (t, d, ns, ev, ow) in enumerate(C.LIFE))
 
-stds = "".join(f'<li><h3>{esc(t)}</h3><p>{esc(d)}</p><p class="ssrc">{src_link(k)}</p></li>' for t, d, k in C.STANDARDS)
 srcs = "".join(f'<li>{src_link(k)}</li>' for k in sorted(used_src, key=lambda k: SRC[k][0].lower()))
 ind_tabs = "".join(f'<button type="button" role="tab" class="tab" data-ind="{k}" aria-selected="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t) in enumerate(C.INDUSTRIES))
 pill_chips = '<button type="button" class="chip" data-pf="" aria-pressed="true">All capabilities</button>' + "".join(
     f'<button type="button" class="chip" data-pf="{k}" aria-pressed="false"><i style="background:{c}"></i>{esc(t)}</button>' for k, t, c, _ in C.PILLARS)
 
+def gapbtn(g):
+    i = C.GAPS.index(g)
+    return f'<button type="button" class="spg" data-gi="{i}"><b>{i + 1:02d}</b> {esc(g["t"])}</button>'
+
+
+def spot(sid, role, why):
+    n = C.N[sid]
+    ngap = [g for g in C.GAPS if any(f[0] == sid for f in g["fix"])]
+    nwalk = sum(1 for ws in C.WALKS.values() for w in ws for st in w["steps"] if st[0] == sid)
+    life = [l[0] for l in C.LIFE if sid in l[2]]
+    return (f'<article class="spc" data-n="{sid}"><p class="sprole">{esc(role)}</p><h3>{esc(n["t"])}</h3><p class="spsub">{esc(n["s"])}</p>'
+            f'<p class="spwhy">{esc(why)}</p><ul>{"".join(f"<li>{esc(d)}</li>" for d in n["does"])}</ul>'
+            f'<dl class="spst"><div><dt>{len(ngap)}</dt><dd>of the {len(C.GAPS)} gaps it helps close</dd></div><div><dt>{nwalk}</dt><dd>steps in the request walks</dd></div><div><dt>{len(life)}</dt><dd>lifecycle stages: {esc(", ".join(life))}</dd></div></dl>'
+            f'<p class="spgap">{"".join(gapbtn(g) for g in ngap)}</p>'
+            f'<p class="spstat">{esc(n["st"])}</p>'
+            f'<p class="spbtn"><button type="button" class="bx primary sm spmap" data-n="{sid}">Show on the map</button><a class="bx tertiary sm" href="products.html#{n["prod"]}">Product architecture</a></p></article>')
+
+
+spots = "".join(spot(*x) for x in C.SPOT)
 n_ibm = len(C.N)
 n_walk_steps = sum(len(w["steps"]) for ws in C.WALKS.values() for w in ws)
 
@@ -107,7 +126,7 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Operating Model</title>
-<meta name="description" content="IBM's AI Operating Model around the agents a company already runs: Copilot, Bedrock, Gemini, Agentforce, ServiceNow, SAP, open frameworks and its own agents in the centre, with watsonx Orchestrate, watsonx.governance, Guardium AI Security, Agent Identity, Vault, watsonx.data, Confluent, DataPower Interact Gateway, Instana, Concert, Apptio and Sovereign Core around them, each tied to the gap it fills.">
+<meta name="description" content="IBM's AI Operating Model around the agents a company already runs: Copilot, Bedrock, Gemini, Agentforce, ServiceNow, SAP, open frameworks and its own agents in the centre, with watsonx Orchestrate, HashiCorp Vault, IBM Concert, watsonx.governance, Agent Identity, watsonx.data, Confluent, DataPower Interact Gateway, Instana, Apptio and Sovereign Core around them, each tied to the gap it fills.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
@@ -129,6 +148,12 @@ page = f"""<!DOCTYPE html>
 <button type="button" class="bx primary gpres" id="gpres">Present the gaps<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button></div>
 <div class="gboard" id="gboard" role="group" aria-label="Gaps by theme"></div>
 <article class="gview" id="gview" aria-live="polite"></article>
+</div></section>
+
+<section class="spsec" id="spotlight" aria-labelledby="sph"><div class="grid">
+<p class="eyebrow">Where to put the weight</p><h2 id="sph">Control and operate: HashiCorp Vault and IBM Concert</h2>
+<p class="intro">Two capabilities carry the most weight once agents leave the pilot. Vault decides what any agent, on any platform, is able to open. Concert keeps every agent service running and safe across the systems it depends on. Both work with the platforms and tools the customer already has.</p>
+<div class="spg2">{spots}</div>
 </div></section>
 
 <section class="band layer osec" id="map" aria-labelledby="maph"><div class="grid">
@@ -159,15 +184,9 @@ page = f"""<!DOCTYPE html>
 <ol class="life">{life_steps}</ol>
 </div></section>
 
-<section class="band" id="standards" aria-labelledby="stdh"><div class="grid">
-<p class="eyebrow">Open by design</p><h2 id="stdh">Standards the model relies on</h2>
-<p class="intro">Open protocols are what let IBM sit around platforms it does not own. Regulation entries are summaries, not legal advice.</p>
-<ul class="stds">{stds}</ul>
-</div></section>
-
 <section class="band layer" id="sources" aria-labelledby="srch"><div class="grid">
 <p class="eyebrow">Checked on 15 December 2026</p><h2 id="srch">Sources</h2>
-<p class="intro">Built from IBM announcements, product pages and IBM Developer articles, with the open standards' own pages. Starting point: an executive architecture deck on IBM's AI Operating Model, generalised here with no customer named.</p>
+<p class="intro">Built from IBM announcements, product pages and IBM Developer articles. Starting point: an executive architecture deck on IBM's AI Operating Model, generalised here with no customer named.</p>
 <ul class="srcl">{srcs}</ul>
 </div></section>
 

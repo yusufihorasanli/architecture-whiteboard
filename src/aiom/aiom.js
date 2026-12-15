@@ -85,7 +85,7 @@ area('dsrc','Yours: data','',"#8d8d8d",true);area('sor','Yours: systems of recor
 // nodes
 function node(id){const [x,y,w,h]=pos[id];const ibm=D.n[id],est=EST[id],cust=D.cust[id];
   const kind=ibm?(ibm.a==='cp'?'cpn':'ibm'):est?'est':'cust';
-  const g=el('g',{class:'on '+kind,'data-id':id,tabindex:0,role:'button','aria-label':NAME(id)+': details'},gN);
+  const g=el('g',{class:'on '+kind+(ibm&&ibm.feat?' feat':''),'data-id':id,tabindex:0,role:'button','aria-label':NAME(id)+': details'},gN);
   const col=ibm?PCOL[ibm.p]:'#8d8d8d';
   el('rect',{x,y,width:w,height:h,rx:kind==='cpn'?16:3,class:'onb',style:`--c:${col}`},g);
   if(kind==='ibm')el('rect',{x,y,width:4,height:h,fill:col,class:'ons'},g);
@@ -104,8 +104,9 @@ function node(id){const [x,y,w,h]=pos[id];const ibm=D.n[id],est=EST[id],cust=D.c
   if(w>600&&h<50){const t=el('text',{x:tx,y:y+h/2+5,class:'ont'},g);t.textContent=it.t;const t2=el('tspan',{class:'ons2',dx:12},t);t2.textContent=it.s;}
   else tl.forEach((l,i)=>{const t=el('text',{x:tx,y:ty+i*lh,class:'ont',...anchor},g);t.textContent=l;});
   if(!(w>600&&h<50))sl.slice(0,subN).forEach((l,i)=>{const t=el('text',{x:tx,y:ty+tl.length*lh+i*14,class:'ons2',...anchor},g);t.textContent=(i===subN-1&&subN<sl.length)?l.replace(/\W*\w*$/,'')+'…':l;});
-  if(kind==='ibm'&&w>100){const b=el('circle',{cx:x+w-10,cy:y+10,r:4,fill:col,class:'opd'},g);el('title',{},b).textContent='IBM pillar: '+PNAME[ibm.p];}
-  if(kind==='ibm'||kind==='cpn'){if(ibm.st&&/preview/i.test(ibm.st)){const p=el('text',{x:x+w-(kind==='ibm'?20:10),y:y+h-7,class:'oprev','text-anchor':'end'},g);p.textContent=/private preview/i.test(ibm.st)?'private preview':/tech preview/i.test(ibm.st)?'tech preview':'preview';}}
+  if(ibm&&ibm.feat){const r=el('g',{class:'ofeat'},g);el('rect',{x:x+w-44,y:y-8,width:40,height:16,rx:8},r);const t=el('text',{x:x+w-24,y:y+4,'text-anchor':'middle'},r);t.textContent='KEY';}
+  if(kind==='ibm'&&w>100&&!ibm.feat){const b=el('circle',{cx:x+w-10,cy:y+10,r:4,fill:col,class:'opd'},g);el('title',{},b).textContent='IBM pillar: '+PNAME[ibm.p];}
+  if(kind==='ibm'||kind==='cpn'){if(ibm.st&&/preview/i.test(ibm.st)&&!/generally available|GA;/i.test(ibm.st)){const p=el('text',{x:x+w-(kind==='ibm'?20:10),y:y+h-7,class:'oprev','text-anchor':'end'},g);p.textContent=/private preview/i.test(ibm.st)?'private preview':/tech preview/i.test(ibm.st)?'tech preview':'preview';}}
   el('g',{class:'obadge'},g);
   g.addEventListener('click',()=>pick(id));
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(id)}});
@@ -147,7 +148,7 @@ function walkLinks(id){const ws=walksWith(id);return ws.length?`<h4>In these req
 function nodeHTML(id){const n=D.n[id];
   const plats=D.est.filter(e=>e.ibm.some(x=>x[0]===id));const gaps=D.gaps.filter(g=>g.fix.some(f=>f[0]===id));
   return `<p class="eyebrow">${esc(n.a==='cp'?'Control plane: watsonx Orchestrate':ANAME[n.a])}</p><h2>${esc(n.t)}</h2>
-  <p class="dtags"><span class="tag" style="background:${PCOL[n.p]}22;color:#161616;border-left:3px solid ${PCOL[n.p]}">IBM pillar: ${esc(PNAME[n.p])}</span><span class="tag ${/preview|planned|announced/i.test(n.st)?'warm':'green'}">${esc(n.st)}</span></p>
+  <p class="dtags"><span class="tag" style="background:${PCOL[n.p]}22;color:#161616;border-left:3px solid ${PCOL[n.p]}">IBM pillar: ${esc(PNAME[n.p])}</span><span class="tag ${/generally available|GA;/i.test(n.st)?'green':/preview|planned|announced/i.test(n.st)?'warm':'green'}">${esc(n.st)}</span></p>
   <h4>The gap it fills</h4><p class="dgap">${esc(n.gap)}</p>
   <h4>What it does for your agents</h4><ul>${n.does.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
   <h4>Interfaces</h4><p>${n.ifc.map(i=>`<span class="tag gray">${esc(i)}</span>`).join('')}</p>
@@ -279,6 +280,10 @@ document.addEventListener('keydown',e=>{if(!G.pres)return;
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();gShow(G.i-1<0?0:G.i-1)}
   else if(e.key==='Escape'){e.preventDefault();gClose()}
   else if(e.key==='Home'){gShow(0)}else if(e.key==='End'){gShow(D.gaps.length-1)}});
+
+/* spotlight */
+$$('.spmap').forEach(b=>b.addEventListener('click',()=>{pick(b.dataset.n);$('#map').scrollIntoView({behavior:'smooth'})}));
+$$('.spg').forEach(b=>b.addEventListener('click',()=>{gShow(+b.dataset.gi);$('#gview').scrollIntoView({behavior:'smooth',block:'start'})}));
 
 /* ---------------------------------------------------------------- start */
 gShow(0);
