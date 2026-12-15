@@ -310,7 +310,7 @@
 .fz{flex:var(--w) 1 0;display:flex;flex-direction:column;padding:0 var(--sp-05) var(--sp-02);min-width:0}
 .fz+.fz{border-left:3px solid #161616}
 .fzb{height:14px;margin:0 calc(-1 * var(--sp-05))}
-.z-low .fzb{background:#ffb3b8}.z-high .fzb{background:#9ef0f0}.z-neutral .fzb{background:#e0e0e0}
+.z-low .fzb{background:#ffb3b8}.z-high .fzb{background:#9ef0f0}.z-neutral .fzb{background:#e0e0e0}.z-cust .fzb{background:#c6c6c6}.z-ibm .fzb{background:#a6c8ff}
 .fzh{margin:var(--sp-04) 0 var(--sp-06);text-align:center;font-size:1.125rem;font-weight:600;letter-spacing:0;color:#161616}
 .fzbody{flex:1;display:flex;gap:var(--sp-05);align-items:stretch}
 .fzmain{flex:1;display:flex;flex-direction:column;gap:var(--sp-04);min-width:0}

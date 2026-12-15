@@ -98,24 +98,24 @@ def T(name, use, desc, rto, rpo, sites, link, src=()):
 # boxes, and the hardware underneath. Every box can open a component on the stack (ref) and
 # lists the parts it holds (chips). prod.js draws it; prod_build.py checks it.
 FIG_TONES = ("part", "group", "frame", "tenant", "more", "hw")
-ZONE_TONES = ("low", "high", "neutral")
+ZONE_TONES = ("low", "high", "neutral", "ibm", "cust")
 
 
-def FB(fid, name, desc, ref=None, chips=(), tone="part", src=(), w=1):
+def FB(fid, name, desc="", ref=None, chips=None, tone="part", src=(), w=1):
     """One box. tone: part (grey box), tenant (blue box inside a tenant group), more (an
     ellipsis between repeated boxes), hw (hardware under the frame). w: relative width in its row."""
-    return {"id": fid, "t": "box", "n": name, "d": desc, "ref": ref, "chips": list(chips),
+    return {"id": fid, "t": "box", "n": name, "d": desc, "ref": ref, "chips": None if chips is None else list(chips),
             "tone": tone, "src": list(src), "w": w}
 
 
-def FG(fid, name, rows, desc="", ref=None, tone="frame", src=(), w=1, chips=()):
+def FG(fid, name, rows, desc="", ref=None, tone="frame", src=(), w=1, chips=None):
     """A titled container of rows (a row is a list of FB or FG). tone: frame (outlined, the
     product boundary) or group (tinted, such as the tenant plane)."""
     return {"id": fid, "t": "group", "n": name, "rows": [list(r) for r in rows], "d": desc, "ref": ref,
-            "tone": tone, "src": list(src), "w": w, "chips": list(chips)}
+            "tone": tone, "src": list(src), "w": w, "chips": None if chips is None else list(chips)}
 
 
-def FA(fid, name, role, desc, ref=None, src=()):
+def FA(fid, name, role, desc="", ref=None, src=()):
     """A person or team drawn with an icon, such as the platform operator."""
     return {"id": fid, "t": "actor", "n": name, "s": role, "d": desc, "ref": ref, "chips": [], "src": list(src)}
 
@@ -125,3 +125,18 @@ def FZ(name, tone, rows, actor=None, aside=None, base=(), w=1):
     drawn to the right of them; base: boxes under the frame (the hardware)."""
     return {"n": name, "tone": tone, "rows": [list(r) for r in rows], "actor": actor, "aside": aside,
             "base": list(base), "w": w}
+
+
+# Short forms for the figures in figs.py: the id is given when the figure is filled in, and a
+# box with a ref and no name, description, sources or chips takes them from its component
+# (chips: the names of its parts, up to six).
+def B(ref, name=None, desc="", chips=None, tone="part", w=1, src=()):
+    return FB(None, name, desc, ref, chips, tone, src, w)
+
+
+def G(ref, name, rows, desc="", tone="frame", w=1, chips=None, src=()):
+    return FG(None, name, rows, desc, ref, tone, src, w, chips)
+
+
+def A(ref, name=None, role="", desc="", src=()):
+    return FA(None, name, role, desc, ref, src)

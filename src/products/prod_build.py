@@ -220,7 +220,7 @@ page = f"""<!DOCTYPE html>
 <button type="button" role="tab" class="tab" id="tab-src" aria-selected="false" aria-controls="v-src">Sources</button></div>
 
 <div id="v-fig" role="tabpanel" aria-labelledby="tab-fig" hidden>
-<div class="fighead"><p class="intro">The product drawn the way IBM draws it in its own overview figure: which zone each part sits in, who works where, what the product boundary holds and what it runs on. Select any box to see what it does and the parts it holds, then open it in the architecture stack.</p></div>
+<div class="fighead"><p class="intro">The product drawn in the style of IBM's own overview figures (Sovereign Core is redrawn from its Figure 1): which zone each part sits in, who works where, what the product boundary holds and what it runs on. Select any box to see what it does and the parts it holds, then open it in the architecture stack.</p></div>
 <figure class="figw"><div class="fig" id="fig"></div><figcaption class="figcap" id="figcap"></figcaption></figure>
 <h3 class="h3s">Every part of the illustration</h3>
 <ol class="figparts" id="figparts"></ol>
