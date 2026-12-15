@@ -7,6 +7,7 @@ Live pages:
 - Whiteboarding: https://yusufihorasanli.github.io/architecture-whiteboard/whiteboarding.html
 - Product Architectures: https://yusufihorasanli.github.io/architecture-whiteboard/products.html
 - Design your own: https://yusufihorasanli.github.io/architecture-whiteboard/designer.html
+- AI Operating Model: https://yusufihorasanli.github.io/architecture-whiteboard/aiom.html
 
 ## Product Architectures
 
@@ -67,3 +68,7 @@ python3 src/build.py
 | `src/whiteboarding/wb2_build.py` | Assembles `whiteboarding.html`: `python3 src/whiteboarding/wb2_build.py index.html "" whiteboarding.html` |
 
 Personal project by Yusuf Horasanli. Not an official IBM publication.
+
+## AI Operating Model
+
+`aiom.html` draws IBM's AI Operating Model around the agents a company already runs. The customer's agent platforms sit in the centre, inside the watsonx Orchestrate agentic control plane; trust, build, models, data and context, action and integration, operations and economics, and the hybrid foundation sit around them. Select any box for the gap it fills, what it does, its interfaces, status and sources; select a platform to see how IBM connects to it; walk a request for aviation, airports or transportation. Rebuild with `python3 src/aiom/aiom_build.py`; content is in `src/aiom/aiom_content.py`.
