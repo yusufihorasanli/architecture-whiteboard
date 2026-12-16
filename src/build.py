@@ -7,6 +7,7 @@ from model import W, H, NODES, EDGES, INFO, UCS, SOURCES
 from industries import INDUSTRIES, R as REGSRC
 from samples import GENERIC, industry_samples
 from screens import CSS as SCR_CSS
+from gate import gate  # password prompt on every page
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "reference.html"
 esc = lambda s: html.escape(s, quote=True)
@@ -405,5 +406,5 @@ page = f"""<!DOCTYPE html>
 <script>{JS}</script>
 </body></html>
 """
-OUT.write_text(page, encoding="utf-8")
+OUT.write_text(gate(page), encoding="utf-8")
 print("wrote", OUT, len(page), "bytes")

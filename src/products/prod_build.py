@@ -17,6 +17,8 @@ esc = lambda s: html.escape(s, quote=True)
 
 sys.path.insert(0, str(ROOT / "src" / "customers"))
 from cust_model import NODES
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gate import gate  # noqa: E402  password prompt on every page
 
 # every block on the Architecture Whiteboard maps to at least one product
 _np = node_products()
@@ -283,5 +285,5 @@ page = f"""<!DOCTYPE html>
 <script>{JS}</script>
 </body></html>
 """
-OUT.write_text(page, encoding="utf-8")
+OUT.write_text(gate(page), encoding="utf-8")
 print("wrote", OUT, len(page), "bytes,", len(PRODUCTS), "products,", n_comp, "components")
