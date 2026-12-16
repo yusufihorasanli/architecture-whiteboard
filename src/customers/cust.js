@@ -172,7 +172,7 @@ function setStage(i,opts={}){stopPlay();S.stage=Math.max(0,Math.min(ST.length-1,
 }
 function sidePillarsList(){const c=cur();
   side.innerHTML=`<p class="k">The notes on the board</p><p>${c.pillars.map((p,i)=>`<span class="tag warm">${i+1}. ${esc(p.t)}</span>`).join('')}</p>
-  <p class="srcp">Each note's full wording and its source are under <a href="#strategy">Their strategy</a>, below the board.</p>`}
+  <p class="srcp">Select a note on the board for its full wording and source.</p>`}
 function sideSystems(){const c=cur();
   side.innerHTML=`<p class="k">What they run today</p><h3>Systems of record</h3><div class="cols"><div>${Object.values(c.sy).slice(0,3).map(sysBlock).join('')}</div><div>${Object.values(c.sy).slice(3).map(sysBlock).join('')}</div></div>`}
 function sysBlock(v){const c=cur();return `<p class="mini">${esc(v.t)}</p><p>${esc(v.s)} ${v.st==='stated'?'<span class="tag green">Publicly stated</span>':'<span class="tag gray">Typical, to confirm</span>'}</p>${v.src?`<p class="srcp">${srcLink(c,v.src)}</p>`:''}`}
@@ -194,7 +194,7 @@ function sidePillar(i){const c=cur(),p=c.pillars[i];
   <p class="srcp">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p></div>
   <div><p class="mini">What it asks of the architecture</p><p>${esc(p.asks)}</p>
   <p class="mini">Building blocks it depends on</p><p>${p.n.map(n=>`<span class="tag blue">${esc(title(n))}</span>`).join('')}</p>
-  ${ucs.length?`<p class="mini">Use cases for this pillar</p><div class="acts">${ucs.map(([u,k])=>`<button type="button" class="bx tertiary sm" data-play="${k}">${esc(u.name)}</button>`).join('')}</div>`:'<p class="mini">No use case yet for this pillar; see the roadmap.</p>'}</div></div>`}
+  ${ucs.length?`<p class="mini">Use cases for this pillar</p><div class="acts">${ucs.map(([u,k])=>`<button type="button" class="bx tertiary sm" data-play="${k}">${esc(u.name)}</button>`).join('')}</div>`:'<p class="mini">No use case yet for this pillar.</p>'}</div></div>`}
 function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S.step];
   const pn=u.pillars.map(id=>c.pillars.find(p=>p.id===id).t);
   const inSession=S.mode==='session';
@@ -346,29 +346,21 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
   if(S.uc!==null){if(e.key==='ArrowRight'){stopPlay();go(S.step+1)}else if(e.key==='ArrowLeft'){stopPlay();go(S.step-1)}}
   else if(S.mode==='session'){const r=$('#architecture').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')setStage(S.stage+1);else if(e.key==='ArrowLeft')setStage(S.stage-1)}}});
 
-/* ---- sections below the board */
+/* ---- use case below the board: one at a time, chosen from a selection box */
+let ucPick=0;
 function renderSections(){const c=cur();
   $$('.stile').forEach((b,i)=>b.style.setProperty('--cc',D.customers[i].accent));
-  $('#pgrid').innerHTML=`<div class="pghd" aria-hidden="true"><span></span><span>What ${esc(c.name)} wants</span><span>What it asks of the architecture</span></div>`+c.pillars.map((p,i)=>`<article class="pc"><span class="pn">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.t)}</h3>
-    <div class="said"><span class="lab sr">What ${esc(c.name)} wants</span><p>${esc(p.said)}</p><p class="srcs">${p.src.map(s=>srcLink(c,s)).join('<br>')}</p></div>
-    <div class="asks"><span class="lab sr">What it asks of the architecture</span><p>${esc(p.asks)}</p></div>
-    <div class="go"><button type="button" class="bx ghost" data-showp="${i}">Trace on the board${ARROW}</button></div></article>`).join('');
-  $('#ucgrid').innerHTML=c.ucs.map((u,k)=>{const route=[];u.steps.forEach(s=>{if(route[route.length-1]!==s.n)route.push(s.n)});
-    return `<article class="uc"><p class="who">${esc(u.pillars.map(id=>c.pillars.find(p=>p.id===id).t).join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>
+  if(ucPick>=c.ucs.length)ucPick=0;
+  $('#ucsel').innerHTML=c.ucs.map((u,k)=>`<option value="${k}"${k===ucPick?' selected':''}>${esc(u.name)}</option>`).join('');
+  renderUc()}
+function renderUc(){const c=cur(),k=ucPick,u=c.ucs[k];const route=[];u.steps.forEach(s=>{if(route[route.length-1]!==s.n)route.push(s.n)});
+  $('#ucgrid').innerHTML=`<article class="uc"><p class="who">${esc(u.pillars.map(id=>c.pillars.find(p=>p.id===id).t).join(' · '))}</p><h3>${esc(u.name)}</h3><p class="q">${esc(u.q)}</p>
     <ol class="route" aria-label="Route">${route.map(n=>`<li><span class="tag ${D.nodes[n]?'blue':'gray'}">${esc(title(n))}</span></li>`).join('')}</ol>
     <p class="out">${esc(u.outcome)}</p>${u.svc&&u.svc.length?`<p class="kpis"><b>Always on in the background:</b> ${esc(u.svc.map(([n])=>title(n)).join(', '))}</p>`:''}<p class="kpis"><b>Measure:</b> ${esc(u.kpis.join('; '))}</p>
-    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button><a class="bx ghost" href="designer.html#uc=${esc(u.id)}">Open in the designer</a></div></article>`}).join('');
-  const L=D.ibm;let max=0;const cells=c.pillars.map(p=>{const ucn=c.ucs.filter(u=>u.pillars.includes(p.id)).flatMap(u=>u.steps.map(s=>s.n));
-    return L.map(l=>{const ids=[...new Set([...p.n,...ucn])].filter(id=>D.nodes[id]&&D.nodes[id].l===l);
-      const w=ids.reduce((a,id)=>a+(p.n.includes(id)?2:0)+ucn.filter(x=>x===id).length,0);max=Math.max(max,w);return {ids,w,core:p.n}})});
-  $('#mx').innerHTML=`<thead><tr><th scope="col">Pillar</th>${L.map(l=>`<th scope="col" class="l-${l}">${esc(layerName(l))}</th>`).join('')}</tr></thead><tbody>`+
-    c.pillars.map((p,i)=>`<tr><th scope="row">${esc(p.t)}</th>${cells[i].map((x,j)=>x.ids.length?`<td class="l-${L[j]}" style="--v:${(x.w/max).toFixed(2)}">${x.ids.map(id=>`<span>${x.core.includes(id)?'<b>':''}${esc(D.nodes[id].t)}${x.core.includes(id)?'</b>':''}</span>`).join('')}</td>`:`<td class="empty l-${L[j]}"><span class="sr">none</span></td>`).join('')}</tr>`).join('')+'</tbody>';
-  $('#rm').innerHTML=c.roadmap.map(r=>`<div class="rmc"><h3>${esc(r.h)}</h3><ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
-  $('#cx').innerHTML=c.coexist.map(x=>`<article class="cxc"><h3>${esc(x.who)}</h3><p>${esc(x.what)}</p><p class="s">${x.src.map(s=>srcLink(c,s)).join('<br>')}</p><p><b>Where IBM fits:</b> ${esc(x.fit)}</p></article>`).join('');
-}
+    <div class="acts"><button type="button" class="bx primary" data-present="uc:${k}">Present${PLAY}</button><button type="button" class="bx ghost" data-showu="${k}">Play on the board</button><a class="bx ghost" href="designer.html#uc=${esc(u.id)}">Open in the designer</a></div></article>`}
+$('#ucsel').addEventListener('change',e=>{ucPick=+e.target.value;renderUc()});
 function toBoard(){$('#architecture-board').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-showp]');if(a){if(S.mode!=='explore')setMode('explore');S.pillar=null;selectPillar(+a.dataset.showp);toBoard();return}
-  const b=e.target.closest('[data-showu]');if(b){if(S.mode!=='explore')setMode('explore');selectUc(+b.dataset.showu);toBoard()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-showu]');if(b){if(S.mode!=='explore')setMode('explore');selectUc(+b.dataset.showu);toBoard()}});
 
 /* ---- presenter mode: a dark stage, a camera that follows each step, large plain captions */
 const P={on:false,kind:null,i:null,f:0,frames:[],vb:null,anim:0,timer:null,tech:false};
