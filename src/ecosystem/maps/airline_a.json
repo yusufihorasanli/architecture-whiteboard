@@ -1,0 +1,1318 @@
+{
+ "label": "Gulf airline A",
+ "industry": "Aviation",
+ "summary": "A large long-haul network airline with a dedicated cargo division and an in-house engineering organisation. Its estate mixes in-house airline systems built by a large group IT team, long-standing mainframe and managed services, specialist aviation vendors for flight planning, crew, loyalty and cargo pricing, and a growing two-cloud platform with enterprise-wide generative AI for staff.",
+ "domains": [
+  {
+   "id": "channels",
+   "name": "Channels and digital",
+   "systems": [
+    {
+     "id": "web_app",
+     "name": "Website and mobile app",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Direct booking, manage booking, check-in and loyalty self-service for passengers.",
+     "detail": [
+      "Built and run by the group IT organisation",
+      "An older vendor web booking engine is assumed replaced",
+      "Calls reservations, pricing and loyalty services"
+     ],
+     "ev": []
+    },
+    {
+     "id": "ndc_gateway",
+     "name": "NDC gateway for trade partners",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Gives travel agencies and aggregators NDC offers and orders directly from the airline.",
+     "detail": [
+      "Built on IATA NDC",
+      "Offers richer content than classic fares",
+      "Used by aggregators and online agencies"
+     ],
+     "ev": [
+      "E14"
+     ]
+    },
+    {
+     "id": "gds_ndc",
+     "name": "GDS and NDC distribution",
+     "vendor": "Amadeus, Sabre, Travelport",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Sells the airline's flights through the three global distribution systems, including NDC content.",
+     "detail": [
+      "Distribution agreements with all three",
+      "NDC content and servicing on each GDS"
+     ],
+     "ev": [
+      "E16",
+      "E17",
+      "E18"
+     ]
+    },
+    {
+     "id": "tpconnects",
+     "name": "NDC technology partner",
+     "vendor": "TPConnects",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Certified technology partner that connects sellers to the airline's NDC offers.",
+     "detail": [
+      "Aggregator and API layer for agencies"
+     ],
+     "ev": [
+      "E15"
+     ]
+    },
+    {
+     "id": "rcb",
+     "name": "Rich Content and Branding",
+     "vendor": "Travelport",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Shows branded fares and cabin content to agents in the GDS.",
+     "detail": [
+      "Long-term agreement extended",
+      "Merchandising in the agency channel"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "biometric",
+     "name": "Integrated biometric path",
+     "vendor": "In-house integration",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Lets passengers check in, clear border control, enter lounges and board by face recognition.",
+     "detail": [
+      "Integrated with airport and border systems",
+      "Vendor of the biometric engine not stated"
+     ],
+     "ev": [
+      "E29"
+     ]
+    },
+    {
+     "id": "cargo_markets",
+     "name": "Cargo digital marketplaces",
+     "vendor": "cargo.one, WebCargo, CargoAi, Pelicargo",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Let freight forwarders search, quote and book cargo capacity online.",
+     "detail": [
+      "Several marketplaces live in parallel",
+      "Fed by cargo pricing and capacity"
+     ],
+     "ev": [
+      "E40",
+      "E41",
+      "E43",
+      "E44"
+     ]
+    },
+    {
+     "id": "cargo_equote",
+     "name": "Cargo self-service quoting",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Gives forwarders instant cargo quotes on the cargo website.",
+     "detail": [
+      "Front end for the cargo pricing engine"
+     ],
+     "ev": [
+      "E42"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Revenue, distribution and PSS",
+   "systems": [
+    {
+     "id": "pss",
+     "name": "Reservations and inventory (PSS)",
+     "vendor": "In-house with Travelport IT services",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Holds bookings, seat inventory and tickets for the passenger business.",
+     "detail": [
+      "A long-standing IT services agreement with Travelport exists; scope to confirm",
+      "Not a public customer of a packaged PSS",
+      "Feeds departure control, loyalty and revenue accounting"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "tp_pricing",
+     "name": "Pricing, shopping and ticket rebooking",
+     "vendor": "Travelport",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Prices fares, returns shopping results and reissues tickets after changes.",
+     "detail": [
+      "Provided under the extended IT agreement",
+      "Used by direct and indirect channels"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "rm",
+     "name": "Passenger revenue management",
+     "vendor": "PROS (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Forecasts demand and sets seat availability by fare class across the network.",
+     "detail": [
+      "Vendor training programme run jointly with the RM team",
+      "System name to confirm"
+     ],
+     "ev": [
+      "E39"
+     ]
+    },
+    {
+     "id": "schedule",
+     "name": "Schedule planning",
+     "vendor": "Sabre",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Builds and optimises the flight schedule.",
+     "detail": [
+      "Selected for a scheduling upgrade some years ago",
+      "Current version to confirm"
+     ],
+     "ev": [
+      "E19"
+     ]
+    },
+    {
+     "id": "cargo_pricing",
+     "name": "Cargo pricing and quoting",
+     "vendor": "PROS",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Sets dynamic cargo prices and produces quotes across sales channels.",
+     "detail": [
+      "PROS Smart Price Optimisation and Management",
+      "PROS Smart Configure Price Quote",
+      "Feeds marketplaces and self-service quoting"
+     ],
+     "ev": [
+      "E8"
+     ]
+    },
+    {
+     "id": "cargo_mgmt",
+     "name": "Cargo management system",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Runs cargo booking, routing, air waybills, load planning and disruption handling.",
+     "detail": [
+      "Built in-house by cargo and IT specialists",
+      "Java-based",
+      "Current version to confirm"
+     ],
+     "ev": [
+      "E7"
+     ]
+    },
+    {
+     "id": "rev_acct",
+     "name": "Passenger revenue accounting",
+     "vendor": "In-house or vendor",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Settles ticket sales, interline billing and revenue recognition.",
+     "detail": [
+      "Typical for a network carrier",
+      "Feeds the general ledger"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Flight operations, crew and ground",
+   "systems": [
+    {
+     "id": "ops_control",
+     "name": "Operations control and disruption management",
+     "vendor": "In-house (to confirm)",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Tracks the day of operation and recovers the schedule when disruption hits.",
+     "detail": [
+      "Large central operations centre",
+      "Vendor not found in public sources"
+     ],
+     "ev": []
+    },
+    {
+     "id": "crew_roster",
+     "name": "Crew rostering optimisation",
+     "vendor": "Jeppesen (Boeing)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Builds optimised monthly rosters for pilots and cabin crew.",
+     "detail": [
+      "Jeppesen Crew Rostering",
+      "Crew pairing tool to confirm"
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "lido_flight",
+     "name": "Flight planning",
+     "vendor": "Lufthansa Systems Lido Flight 4D",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Calculates flight plans, routes and fuel for every flight.",
+     "detail": [
+      "Lido Flight 4D",
+      "Airport mapping data",
+      "Long-term partnership extended"
+     ],
+     "ev": [
+      "E20",
+      "E22"
+     ]
+    },
+    {
+     "id": "lido_mpilot",
+     "name": "Electronic charts for pilots",
+     "vendor": "Lufthansa Systems Lido mPilot",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives pilots charts in the cockpit with live turbulence data.",
+     "detail": [
+      "Integrated with IATA Turbulence Aware data"
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "ge_flight",
+     "name": "Flight efficiency analytics",
+     "vendor": "GE Aerospace",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Analyses flight data to help pilots save fuel.",
+     "detail": [
+      "Pilot-facing analytics",
+      "Uses flight data records"
+     ],
+     "ev": [
+      "E23"
+     ]
+    },
+    {
+     "id": "dcs",
+     "name": "Departure control",
+     "vendor": "In-house (to confirm)",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Handles check-in, load control and boarding at the hub and outstations.",
+     "detail": [
+      "Typical for this carrier type; vendor not found"
+     ],
+     "ev": []
+    },
+    {
+     "id": "turnaround",
+     "name": "Turnaround management app",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Coordinates turnaround tasks to cut departure delays at the hub.",
+     "detail": [
+      "Mobile app for ground teams"
+     ],
+     "ev": [
+      "E28"
+     ]
+    },
+    {
+     "id": "baggage",
+     "name": "Baggage tracking and tracing",
+     "vendor": "In-house; SITA WorldTracer typical",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Tracks bags at each step and traces mishandled bags.",
+     "detail": [
+      "Certified for IATA Resolution 753 tracking",
+      "WorldTracer use is assumed"
+     ],
+     "ev": [
+      "E30",
+      "E48"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "Engineering and maintenance",
+   "systems": [
+    {
+     "id": "maximo",
+     "name": "IBM Maximo",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Manages assets and maintenance work; scope across aircraft, components and facilities to confirm.",
+     "detail": [
+      "In use for enterprise asset management for several years",
+      "In-house developers maintain it",
+      "Version and move to Maximo Application Suite to confirm"
+     ],
+     "ev": [
+      "E5",
+      "E38"
+     ],
+     "prod": "maximo"
+    },
+    {
+     "id": "etechlog",
+     "name": "Electronic technical log and digital maintenance management",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Records defects and maintenance sign-offs digitally, approved by the aviation regulator.",
+     "detail": [
+      "Rolled out across the fleet",
+      "Replaces paper technical logs",
+      "Lets engineers act on faults before landing"
+     ],
+     "ev": [
+      "E26",
+      "E27"
+     ]
+    },
+    {
+     "id": "skywise",
+     "name": "Airbus Skywise Fleet Performance+ and Core X3",
+     "vendor": "Airbus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Predicts component failures on Airbus aircraft from sensor data.",
+     "detail": [
+      "Predictive maintenance",
+      "Fleet-wide data platform from the manufacturer"
+     ],
+     "ev": [
+      "E24"
+     ]
+    },
+    {
+     "id": "boeing_digital",
+     "name": "Boeing digital maintenance solutions",
+     "vendor": "Boeing Global Services",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives health monitoring and maintenance insight for Boeing aircraft.",
+     "detail": [
+      "Agreement on digitally focused maintenance solutions"
+     ],
+     "ev": [
+      "E25"
+     ]
+    },
+    {
+     "id": "reliability",
+     "name": "Reliability information management",
+     "vendor": "Ramco Systems",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Tracks component and fleet reliability for engineering.",
+     "detail": [
+      "Five-year master supply agreement",
+      "May since be superseded"
+     ],
+     "ev": [
+      "E10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "name": "Loyalty, CRM and contact centre",
+   "systems": [
+    {
+     "id": "loyalty",
+     "name": "Loyalty platform",
+     "vendor": "IBS Software iLoyal",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the frequent flyer programme: accruals, redemptions, tiers and partners.",
+     "detail": [
+      "Cloud-native SaaS",
+      "API-first",
+      "Shared with a partner carrier and many non-air partners"
+     ],
+     "ev": [
+      "E2"
+     ]
+    },
+    {
+     "id": "salesforce",
+     "name": "Salesforce CRM",
+     "vendor": "Salesforce",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Holds customer and trade profiles, cases and marketing journeys.",
+     "detail": [
+      "Several in-house Salesforce roles advertised",
+      "Clouds in use to confirm"
+     ],
+     "ev": [
+      "E37"
+     ]
+    },
+    {
+     "id": "contact_centre",
+     "name": "Contact centre",
+     "vendor": "Genesys",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Routes calls, chats and messages to agents worldwide.",
+     "detail": [
+      "Vendor customer story names the airline",
+      "Linked to CRM and reservations"
+     ],
+     "ev": [
+      "E35"
+     ]
+    },
+    {
+     "id": "cx_assistant",
+     "name": "Digital customer assistant",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Answers common questions in web, app and messaging channels.",
+     "detail": [
+      "Likely built with generative AI under the AI centre of excellence"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "Finance, HR and procurement",
+   "systems": [
+    {
+     "id": "oracle_ebs",
+     "name": "Oracle E-Business Suite",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Group finance, procurement, order management and parts of HR.",
+     "detail": [
+      "Implemented group-wide by in-house IT with Oracle",
+      "Current release or cloud move to confirm"
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "successfactors",
+     "name": "SAP SuccessFactors",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Employee records and benefits administration.",
+     "detail": [
+      "Employee Central Global Benefits",
+      "Other modules to confirm"
+     ],
+     "ev": [
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "id": "opentext_vim",
+     "name": "OpenText Vendor Invoice Management",
+     "vendor": "OpenText",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Automates supplier invoice capture and approval.",
+     "detail": [
+      "Usually runs on SAP ERP; SAP finance in part of the group to confirm"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "ixr",
+     "name": "Immersive XR training platform",
+     "vendor": "AWS",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Cabin crew training and onboarding in virtual cabins.",
+     "detail": [
+      "Spatial computing and AI on AWS",
+      "Streamed to headsets, tablets and phones"
+     ],
+     "ev": [
+      "E4"
+     ]
+    },
+    {
+     "id": "m365",
+     "name": "Microsoft 365 and Teams",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Email, collaboration and documents for staff.",
+     "detail": [
+      "Typical; a vendor customer video exists"
+     ],
+     "ev": [
+      "E46"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integration and events",
+   "systems": [
+    {
+     "id": "tibco",
+     "name": "TIBCO integration",
+     "vendor": "TIBCO",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Main enterprise service bus between core airline systems.",
+     "detail": [
+      "Named in middleware support job postings"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "mq",
+     "name": "IBM MQ",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "inferred",
+     "role": "Reliable messaging between mainframe and distributed systems.",
+     "detail": [
+      "Named as WebSphere MQ in job postings"
+     ],
+     "ev": [
+      "E12"
+     ],
+     "prod": "mq"
+    },
+    {
+     "id": "solace",
+     "name": "Solace event brokers",
+     "vendor": "Solace",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Publishes operational events to many consumers.",
+     "detail": [
+      "Named in job postings"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "kafka",
+     "name": "Kafka event streaming",
+     "vendor": "Apache Kafka (distribution unknown)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Streams events for analytics and digital services.",
+     "detail": [
+      "Named in job postings"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "api_gw",
+     "name": "API gateways",
+     "vendor": "Google Apigee, Kong",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Expose and secure APIs for apps, partners and NDC.",
+     "detail": [
+      "Both named in job postings"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "snaplogic",
+     "name": "SnapLogic iPaaS",
+     "vendor": "SnapLogic",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Connects SaaS applications such as CRM and HR.",
+     "detail": [
+      "Named in job postings"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "typeb",
+     "name": "Industry messaging (Type B)",
+     "vendor": "SITA",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Exchanges movement, load and booking messages with airports and other airlines.",
+     "detail": [
+      "Typical for every airline"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "data_ai",
+   "name": "Data and AI",
+   "systems": [
+    {
+     "id": "chatgpt",
+     "name": "ChatGPT Enterprise",
+     "vendor": "OpenAI",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Generative AI assistant for staff across the airline.",
+     "detail": [
+      "Enterprise-wide deployment",
+      "AI centre of excellence and champion network",
+      "Sandbox environments for prototypes"
+     ],
+     "ev": [
+      "E3"
+     ]
+    },
+    {
+     "id": "edp",
+     "name": "Enterprise data and analytics platform",
+     "vendor": "Cloud (vendor to confirm)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Central store for operational, commercial and customer data.",
+     "detail": [
+      "Data engineering team advertises roles",
+      "Platform vendor not found"
+     ],
+     "ev": []
+    },
+    {
+     "id": "bi",
+     "name": "MicroStrategy (Strategy) BI",
+     "vendor": "Strategy",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Dashboards and reports for business users.",
+     "detail": [
+      "Vendor customer story names the airline"
+     ],
+     "ev": [
+      "E36"
+     ]
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning models",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Forecasts and predictions for operations, maintenance and commerce.",
+     "detail": [
+      "Built by in-house data science teams",
+      "Uses manufacturer data platforms for aircraft"
+     ],
+     "ev": [
+      "E3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "name": "Cloud, hosting and IT operations",
+   "systems": [
+    {
+     "id": "z",
+     "name": "IBM Z mainframe",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Hosts long-standing core airline workloads.",
+     "detail": [
+      "In use for decades",
+      "Covered by IBM services agreements"
+     ],
+     "ev": [
+      "E32"
+     ],
+     "prod": "z"
+    },
+    {
+     "id": "ibm_services",
+     "name": "IBM managed infrastructure and private cloud",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "IBM runs data centre infrastructure and a private cloud under multi-year agreements.",
+     "detail": [
+      "Large technology services agreement",
+      "Earlier private cloud managed services deal",
+      "Current scope to confirm"
+     ],
+     "ev": [
+      "E31",
+      "E33"
+     ]
+    },
+    {
+     "id": "dc",
+     "name": "Colocated data centre",
+     "vendor": "Colocation provider",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Houses the group's on-premises servers in a solar-powered facility.",
+     "detail": [
+      "Moved into colocation"
+     ],
+     "ev": [
+      "E34"
+     ]
+    },
+    {
+     "id": "aws",
+     "name": "AWS",
+     "vendor": "AWS",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Public cloud for new digital and training workloads.",
+     "detail": [
+      "Used for the XR training platform",
+      "EKS named in job postings"
+     ],
+     "ev": [
+      "E4",
+      "E13"
+     ]
+    },
+    {
+     "id": "azure",
+     "name": "Microsoft Azure",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Second public cloud.",
+     "detail": [
+      "AKS and Azure named in job postings"
+     ],
+     "ev": [
+      "E12",
+      "E13"
+     ]
+    },
+    {
+     "id": "openshift",
+     "name": "Red Hat OpenShift",
+     "vendor": "Red Hat",
+     "kind": "ibm",
+     "status": "inferred",
+     "role": "Container platform for in-house applications on premises.",
+     "detail": [
+      "Named with Kubernetes, EKS and AKS in a platform job posting"
+     ],
+     "ev": [
+      "E13"
+     ],
+     "prod": "openshift"
+    },
+    {
+     "id": "servicenow",
+     "name": "ServiceNow",
+     "vendor": "ServiceNow",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "IT service management: incidents, changes and requests.",
+     "detail": [
+      "Named in operations job postings"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "observability",
+     "name": "Observability tools",
+     "vendor": "Dynatrace, Splunk, AppDynamics, Datadog",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Monitor application performance and logs.",
+     "detail": [
+      "Several tools named; Dynatrace appears most often"
+     ],
+     "ev": [
+      "E12",
+      "E13"
+     ]
+    },
+    {
+     "id": "devsecops",
+     "name": "DevSecOps toolchain",
+     "vendor": "GitLab, Argo CD, Nexus",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Builds, tests and deploys in-house software.",
+     "detail": [
+      "GitLab CI/CD and Argo CD named",
+      "Liquibase for database changes"
+     ],
+     "ev": [
+      "E13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Identity and security",
+   "systems": [
+    {
+     "id": "vault",
+     "name": "HashiCorp Vault",
+     "vendor": "HashiCorp (IBM)",
+     "kind": "ibm",
+     "status": "inferred",
+     "role": "Stores and rotates secrets for applications and pipelines.",
+     "detail": [
+      "Named in a DevSecOps platform job posting"
+     ],
+     "ev": [
+      "E13"
+     ],
+     "prod": "vault"
+    },
+    {
+     "id": "wiz",
+     "name": "Wiz",
+     "vendor": "Wiz",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Cloud security posture across AWS and Azure.",
+     "detail": [
+      "Named in a DevSecOps platform job posting"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "siem",
+     "name": "Security analytics (Splunk)",
+     "vendor": "Splunk",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Collects logs for security monitoring.",
+     "detail": [
+      "Splunk named in job postings; SIEM use assumed"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "sonar",
+     "name": "SonarQube",
+     "vendor": "Sonar",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Scans in-house code for flaws.",
+     "detail": [
+      "Named in a DevSecOps job posting"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "entra",
+     "name": "Workforce identity",
+     "vendor": "Microsoft Entra ID",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Staff sign-on to Microsoft 365 and business applications.",
+     "detail": [
+      "Typical with Microsoft 365"
+     ],
+     "ev": []
+    },
+    {
+     "id": "ciam",
+     "name": "Customer identity",
+     "vendor": "In-house or vendor",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Sign-in for web, app and loyalty members.",
+     "detail": [
+      "Typical"
+     ],
+     "ev": []
+    },
+    {
+     "id": "pam",
+     "name": "Privileged access management",
+     "vendor": "Vendor (to confirm)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Controls administrator access to core systems.",
+     "detail": [
+      "Typical"
+     ],
+     "ev": []
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "from": "web_app",
+   "to": "pss",
+   "label": "Bookings, changes and ticket issue",
+   "status": "inferred"
+  },
+  {
+   "from": "ndc_gateway",
+   "to": "tp_pricing",
+   "label": "Offer and order requests",
+   "status": "inferred"
+  },
+  {
+   "from": "gds_ndc",
+   "to": "pss",
+   "label": "Agency bookings and tickets",
+   "status": "confirmed"
+  },
+  {
+   "from": "schedule",
+   "to": "pss",
+   "label": "Published schedule and capacity",
+   "status": "inferred"
+  },
+  {
+   "from": "rm",
+   "to": "pss",
+   "label": "Seat availability by fare class",
+   "status": "inferred"
+  },
+  {
+   "from": "pss",
+   "to": "rev_acct",
+   "label": "Flown coupons and sales",
+   "status": "inferred"
+  },
+  {
+   "from": "rev_acct",
+   "to": "oracle_ebs",
+   "label": "Revenue journal entries",
+   "status": "inferred"
+  },
+  {
+   "from": "pss",
+   "to": "dcs",
+   "label": "Passenger lists and seat maps",
+   "status": "inferred"
+  },
+  {
+   "from": "dcs",
+   "to": "biometric",
+   "label": "Boarding and identity checks",
+   "status": "inferred"
+  },
+  {
+   "from": "pss",
+   "to": "loyalty",
+   "label": "Flown segments for mileage accrual",
+   "status": "inferred"
+  },
+  {
+   "from": "loyalty",
+   "to": "salesforce",
+   "label": "Member tier and activity",
+   "status": "inferred"
+  },
+  {
+   "from": "contact_centre",
+   "to": "salesforce",
+   "label": "Interactions and case updates",
+   "status": "inferred"
+  },
+  {
+   "from": "schedule",
+   "to": "crew_roster",
+   "label": "Flights to crew",
+   "status": "inferred"
+  },
+  {
+   "from": "ops_control",
+   "to": "lido_flight",
+   "label": "Flight details for planning",
+   "status": "inferred"
+  },
+  {
+   "from": "lido_flight",
+   "to": "lido_mpilot",
+   "label": "Flight plans and charts to cockpit",
+   "status": "inferred"
+  },
+  {
+   "from": "ops_control",
+   "to": "crew_roster",
+   "label": "Disruption crew changes",
+   "status": "inferred"
+  },
+  {
+   "from": "turnaround",
+   "to": "ops_control",
+   "label": "Turnaround milestones and delays",
+   "status": "inferred"
+  },
+  {
+   "from": "etechlog",
+   "to": "maximo",
+   "label": "Defects and maintenance sign-offs",
+   "status": "inferred"
+  },
+  {
+   "from": "skywise",
+   "to": "maximo",
+   "label": "Predicted failures as work requests",
+   "status": "inferred"
+  },
+  {
+   "from": "maximo",
+   "to": "ops_control",
+   "label": "Aircraft availability and deferred defects",
+   "status": "inferred"
+  },
+  {
+   "from": "cargo_pricing",
+   "to": "cargo_markets",
+   "label": "Cargo rates and quotes",
+   "status": "confirmed"
+  },
+  {
+   "from": "cargo_markets",
+   "to": "cargo_mgmt",
+   "label": "Cargo bookings",
+   "status": "inferred"
+  },
+  {
+   "from": "cargo_mgmt",
+   "to": "ops_control",
+   "label": "Cargo load and payload data",
+   "status": "inferred"
+  },
+  {
+   "from": "z",
+   "to": "tibco",
+   "label": "Core transactions via messaging",
+   "status": "inferred"
+  },
+  {
+   "from": "pss",
+   "to": "edp",
+   "label": "Bookings and sales history",
+   "status": "inferred"
+  },
+  {
+   "from": "ops_control",
+   "to": "edp",
+   "label": "Flight and delay events",
+   "status": "inferred"
+  },
+  {
+   "from": "edp",
+   "to": "bi",
+   "label": "Curated data for dashboards",
+   "status": "inferred"
+  },
+  {
+   "from": "successfactors",
+   "to": "entra",
+   "label": "Joiners, movers and leavers",
+   "status": "inferred"
+  }
+ ],
+ "ibm_fit": [
+  {
+   "product": "orchestrate",
+   "domain": "customer",
+   "where": "Agents that act across the contact centre, CRM, reservations and loyalty, governed in one place next to the staff assistant, for rebooking and refunds during disruption.",
+   "connects": [
+    "contact_centre",
+    "salesforce",
+    "pss",
+    "loyalty",
+    "chatgpt"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "data_ai",
+   "where": "One inventory, risk and evaluation record for generative AI use cases and machine learning models, including the staff assistant and maintenance predictions.",
+   "connects": [
+    "chatgpt",
+    "ml",
+    "skywise"
+   ]
+  },
+  {
+   "product": "decisionopt",
+   "domain": "operations",
+   "where": "Optimisation for schedule recovery that weighs aircraft, crew legality and passenger connections, fed by operations control, crew rostering and Maximo availability.",
+   "connects": [
+    "ops_control",
+    "crew_roster",
+    "maximo"
+   ]
+  },
+  {
+   "product": "odm",
+   "domain": "operations",
+   "where": "Business rules for re-accommodation, compensation and crew legality kept outside application code, called by operations control and the contact centre.",
+   "connects": [
+    "ops_control",
+    "contact_centre",
+    "crew_roster"
+   ]
+  },
+  {
+   "product": "confluent",
+   "domain": "integration",
+   "where": "A governed event backbone for flight, passenger, bag and cargo events beside TIBCO and Solace, replacing self-run Kafka clusters.",
+   "connects": [
+    "kafka",
+    "tibco",
+    "solace",
+    "ops_control",
+    "cargo_mgmt"
+   ]
+  },
+  {
+   "product": "wxdata",
+   "domain": "data_ai",
+   "where": "An open lakehouse on Iceberg for operational, commercial and engineering data, queried in place by BI and data science.",
+   "connects": [
+    "edp",
+    "bi",
+    "ml"
+   ]
+  },
+  {
+   "product": "wxdintel",
+   "domain": "data_ai",
+   "where": "Data catalogue, lineage and quality for passenger and loyalty data used by analytics and AI.",
+   "connects": [
+    "edp",
+    "loyalty",
+    "salesforce"
+   ]
+  },
+  {
+   "product": "concert",
+   "domain": "platform",
+   "where": "Application risk and resilience insight across the mainframe, OpenShift and public cloud, linked to ServiceNow and the observability tools.",
+   "connects": [
+    "servicenow",
+    "observability",
+    "openshift",
+    "z"
+   ]
+  },
+  {
+   "product": "apptio",
+   "domain": "platform",
+   "where": "Technology cost transparency across IBM services, colocation and public cloud for the group IT organisation.",
+   "connects": [
+    "ibm_services",
+    "aws",
+    "azure",
+    "dc"
+   ]
+  },
+  {
+   "product": "kubecost",
+   "domain": "platform",
+   "where": "Cost per workload on OpenShift, EKS and AKS clusters.",
+   "connects": [
+    "openshift",
+    "aws",
+    "azure"
+   ]
+  },
+  {
+   "product": "terraform",
+   "domain": "platform",
+   "where": "One provisioning workflow for AWS, Azure and OpenShift, using the Vault already in use for secrets.",
+   "connects": [
+    "aws",
+    "azure",
+    "openshift",
+    "vault"
+   ]
+  },
+  {
+   "product": "guardium",
+   "domain": "security",
+   "where": "Data activity monitoring and data security posture for passenger and payment data in reservations, loyalty and the data platform.",
+   "connects": [
+    "pss",
+    "loyalty",
+    "edp",
+    "siem"
+   ]
+  },
+  {
+   "product": "envizi",
+   "domain": "corporate",
+   "where": "Fuel and emissions data from flight planning and finance in one sustainability ledger for reporting.",
+   "connects": [
+    "lido_flight",
+    "ge_flight",
+    "oracle_ebs"
+   ]
+  }
+ ]
+}

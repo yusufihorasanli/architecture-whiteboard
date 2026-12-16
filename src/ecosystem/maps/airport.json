@@ -1,0 +1,1390 @@
+{
+ "label": "Gulf hub airport operator",
+ "industry": "Airports",
+ "summary": "A state-owned operator of a very large international hub and a second airport under expansion. Its estate is cloud-first: a cloud AODB and resource management suite, an in-house real-time operations platform and an operations analytics platform sit at the centre, with Oracle HR, Maximo for assets, outsourced baggage operations and a workforce identity platform that also serves partners.",
+ "domains": [
+  {
+   "id": "channels",
+   "name": "Channels and digital",
+   "systems": [
+    {
+     "id": "web_cms",
+     "name": "Airport website and content management",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Publishes flight, guest and corporate information on the public website.",
+     "detail": [
+      "Web content management in place for over a decade",
+      "Hosts webchat for the contact centre",
+      "Marketing automation and digital advertising tools sit alongside it"
+     ],
+     "ev": [
+      "E16",
+      "E23"
+     ]
+    },
+    {
+     "id": "pax_app",
+     "name": "Mobile flight information app",
+     "vendor": "AirportLabs",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives passengers and staff real-time flight status on a phone.",
+     "detail": [
+      "Co-created with the AODB vendor",
+      "Reads flight data from the AODB"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "mobile_order",
+     "name": "Mobile food and retail ordering",
+     "vendor": "Servy",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Lets guests order food and retail by QR code or the Wi-Fi landing page, with delivery to the gate.",
+     "detail": [
+      "No app download needed",
+      "Payments through Adyen",
+      "Retail and food partners fulfil orders"
+     ],
+     "ev": [
+      "E30"
+     ]
+    },
+    {
+     "id": "wayfinding",
+     "name": "Atrius Personal Wayfinder",
+     "vendor": "Acuity Brands",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Provides indoor maps and wayfinding inside the terminals.",
+     "detail": [
+      "Embedded in the mobile ordering service"
+     ],
+     "ev": [
+      "E30"
+     ]
+    },
+    {
+     "id": "fids",
+     "name": "VisionAir FIDS",
+     "vendor": "VisionAir",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Drives flight information displays across the terminals.",
+     "detail": [
+      "Fed by the AODB",
+      "Also drives queue screens with security wait times"
+     ],
+     "ev": [
+      "E1",
+      "E9"
+     ]
+    },
+    {
+     "id": "guest_wifi",
+     "name": "Guest Wi-Fi service",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives guests free Wi-Fi and a landing page into digital services.",
+     "detail": [
+      "Hosted on the public cloud",
+      "Access points monitored for congestion and rogue hotspots"
+     ],
+     "ev": [
+      "E20",
+      "E9"
+     ]
+    },
+    {
+     "id": "chatbot",
+     "name": "Chatbot and automated flight status",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Answers flight status questions without an agent.",
+     "detail": [
+      "Runs on webchat and messaging channels",
+      "Hands over to contact centre agents"
+     ],
+     "ev": [
+      "E16",
+      "E23"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Aeronautical and non-aero commercial",
+   "systems": [
+    {
+     "id": "aero_billing",
+     "name": "Aeronautical and passenger charges billing",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Calculates and invoices passenger and aircraft charges to airlines.",
+     "detail": [
+      "Automated invoicing with a home carrier went live recently",
+      "Built with the government digital authority",
+      "Takes movements and passenger counts from the AODB"
+     ],
+     "ev": [
+      "E6"
+     ]
+    },
+    {
+     "id": "parking",
+     "name": "Car park access control and payment",
+     "vendor": "Parking concessionaire",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs car park access, payment and pre-booking under a long concession.",
+     "detail": [
+      "Operated and maintained by the concessionaire",
+      "Regional toll e-wallet accepted for parking payments"
+     ],
+     "ev": [
+      "E28",
+      "E29"
+     ]
+    },
+    {
+     "id": "concessions",
+     "name": "Retail and food concession management",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Manages concession contracts, sales reporting and turnover rent.",
+     "detail": [
+      "Typical for a large hub airport",
+      "Feeds revenue into finance"
+     ],
+     "ev": []
+    },
+    {
+     "id": "adyen",
+     "name": "Adyen payments",
+     "vendor": "Adyen",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Processes card and wallet payments for digital ordering.",
+     "detail": [
+      "Used by the mobile ordering service"
+     ],
+     "ev": [
+      "E30"
+     ]
+    },
+    {
+     "id": "property",
+     "name": "Property and lease management",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Manages leases for offices, lounges and commercial space on campus.",
+     "detail": [
+      "Typical for an airport landlord with many tenants",
+      "Links to finance for rent billing"
+     ],
+     "ev": []
+    },
+    {
+     "id": "utility_billing",
+     "name": "Tenant energy metering and recharge",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Measures tenant and partner energy use to recharge and reduce cost.",
+     "detail": [
+      "Several thousand smart meters across the campus"
+     ],
+     "ev": [
+      "E4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Airport operations (AODB, resources, baggage, security)",
+   "systems": [
+    {
+     "id": "aodb",
+     "name": "SkyCore AODB",
+     "vendor": "AirportLabs",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Holds the master record of every flight and its operational events.",
+     "detail": [
+      "Cloud-hosted",
+      "Feeds displays, resource management, billing and the operations platform",
+      "Replaced an earlier AODB"
+     ],
+     "ev": [
+      "E1",
+      "E2"
+     ]
+    },
+    {
+     "id": "rms",
+     "name": "Allegra RMS",
+     "vendor": "AirportLabs",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Plans and allocates stands, gates, check-in desks and carousels.",
+     "detail": [
+      "Co-created with the AODB vendor",
+      "Works from AODB flight data"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "ops_platform",
+     "name": "In-house real-time operations platform",
+     "vendor": "In-house (with AirportLabs)",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Gives the operations centre live situational awareness across the airfield and terminals.",
+     "detail": [
+      "Collects data from more than fifty own and partner systems",
+      "Shows aircraft and vehicle movements, stand status and turnaround milestones",
+      "Generates alerts and performance analysis",
+      "Underpins A-CDM and total airport management"
+     ],
+     "ev": [
+      "E1",
+      "E3"
+     ]
+    },
+    {
+     "id": "turnaround_ai",
+     "name": "Assaia TurnaroundControl",
+     "vendor": "Assaia",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Uses computer vision on stand cameras to track turnaround milestones and predict delays.",
+     "detail": [
+      "Deployed with the home carriers and the ground handler",
+      "Feeds milestones to the operations platform"
+     ],
+     "ev": [
+      "E6",
+      "E7"
+     ]
+    },
+    {
+     "id": "bhs",
+     "name": "Baggage handling system and controls",
+     "vendor": "Siemens Logistics",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Moves and sorts bags through a very long multi-terminal baggage system.",
+     "detail": [
+      "Operated and maintained by Siemens under a KPI-based contract",
+      "Covers both airports and a cargo handling facility",
+      "Each bag produces hundreds of data points"
+     ],
+     "ev": [
+      "E8",
+      "E9",
+      "E22"
+     ]
+    },
+    {
+     "id": "screening",
+     "name": "Checkpoint screening with AI-assisted detection",
+     "vendor": "Smiths Detection",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Screens cabin bags with automatic detection so passengers keep liquids and laptops in bags.",
+     "detail": [
+      "Large rollout across all terminals",
+      "Contract placed by a sister government engineering entity",
+      "Lane data reaches the operations analytics platform"
+     ],
+     "ev": [
+      "E11",
+      "E12"
+     ]
+    },
+    {
+     "id": "smart_gates",
+     "name": "Biometric smart gates and smart corridor",
+     "vendor": "Immigration authority (vendor not named)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Clears passengers at passport control by face recognition.",
+     "detail": [
+      "Owned and run by the immigration authority",
+      "Airport hosts the gates and shares queue data"
+     ],
+     "ev": [
+      "E13",
+      "E14"
+     ]
+    },
+    {
+     "id": "acdm",
+     "name": "A-CDM milestone sharing",
+     "vendor": "AODB and operations platform",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Shares target off-block and start-up times between airport, airlines, handler and air traffic control.",
+     "detail": [
+      "The real-time platform is described as a step to A-CDM",
+      "No separate A-CDM product named"
+     ],
+     "ev": [
+      "E3"
+     ]
+    },
+    {
+     "id": "cupps",
+     "name": "Common-use check-in and self-service",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Provides shared check-in, bag drop and boarding workstations for airlines.",
+     "detail": [
+      "Typical for a large hub",
+      "No public vendor found"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "Engineering, maintenance and assets",
+   "systems": [
+    {
+     "id": "maximo",
+     "name": "IBM Maximo",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Manages maintenance work and assets for the engineering service units.",
+     "detail": [
+      "In use since the mid-2010s",
+      "Version and move to Maximo Application Suite not confirmed",
+      "Covers facilities, airfield and terminal equipment"
+     ],
+     "ev": [
+      "E15",
+      "E16"
+     ],
+     "prod": "maximo"
+    },
+    {
+     "id": "bms",
+     "name": "Building management and energy systems",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Controls HVAC, lighting and energy plant across terminals.",
+     "detail": [
+      "Typical for large terminals",
+      "Energy is tracked by smart meters"
+     ],
+     "ev": [
+      "E4"
+     ]
+    },
+    {
+     "id": "digital_twin",
+     "name": "Airport digital twin and predictive operations",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Models terminal and airside flows to plan resources and act before delays.",
+     "detail": [
+      "Stated aim in the airport's own partnership material",
+      "Draws on real-time dashboards and predictive algorithms"
+     ],
+     "ev": [
+      "E31"
+     ]
+    },
+    {
+     "id": "bhs_maint",
+     "name": "Baggage system maintenance and spares",
+     "vendor": "Siemens Logistics",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs predictive and preventive maintenance and spares for the baggage system.",
+     "detail": [
+      "Part of the outsourced operations contract"
+     ],
+     "ev": [
+      "E8"
+     ]
+    },
+    {
+     "id": "iot_sensors",
+     "name": "Terminal IoT sensors",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Counts footfall and fixture use in washrooms and queues to drive cleaning and design.",
+     "detail": [
+      "Data goes into the operations analytics platform"
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "cad_bim",
+     "name": "Capital projects, CAD and BIM",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Holds design and as-built models for expansion programmes.",
+     "detail": [
+      "Typical for a hub with a large expansion programme"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "name": "Guest service and contact centre",
+   "systems": [
+    {
+     "id": "contact_centre",
+     "name": "Omnichannel contact centre",
+     "vendor": "Teleperformance (outsourced)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Answers guests around the clock by phone, email, webchat, social media and messaging.",
+     "detail": [
+      "Routes cases automatically to the airline, handler, immigration, customs and transport authority"
+     ],
+     "ev": [
+      "E23"
+     ]
+    },
+    {
+     "id": "d365_cs",
+     "name": "Microsoft Dynamics 365 Customer Service",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Manages guest cases and accounts.",
+     "detail": [
+      "Rollout announced as the next phase after the cloud move",
+      "Current use not confirmed"
+     ],
+     "ev": [
+      "E20"
+     ]
+    },
+    {
+     "id": "feedback",
+     "name": "Guest feedback and surveys",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Captures satisfaction scores at touchpoints.",
+     "detail": [
+      "Typical for an airport measured on guest experience"
+     ],
+     "ev": []
+    },
+    {
+     "id": "community_app",
+     "name": "Airport community app",
+     "vendor": "AirportLabs",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives airport workers and partners operational updates and services.",
+     "detail": [
+      "Used by tens of thousands of campus workers",
+      "Sign-in through the workforce identity platform"
+     ],
+     "ev": [
+      "E1",
+      "E5"
+     ]
+    },
+    {
+     "id": "marketing",
+     "name": "Marketing automation and digital advertising",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs guest campaigns and digital advertising.",
+     "detail": [
+      "Category listed in a vendor customer database"
+     ],
+     "ev": [
+      "E16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "Corporate: finance, HR and procurement",
+   "systems": [
+    {
+     "id": "oracle_hcm",
+     "name": "Oracle Cloud HCM",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs core HR, performance, talent, recruiting and onboarding.",
+     "detail": [
+      "Standard cloud modules extended on Oracle PaaS",
+      "Rolled out company-wide in under six months",
+      "Recruiting module added later"
+     ],
+     "ev": [
+      "E17",
+      "E16"
+     ]
+    },
+    {
+     "id": "oracle_paas",
+     "name": "Oracle Cloud PaaS extensions",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts custom HR extensions on top of the cloud HR modules.",
+     "detail": [
+      "Built and integrated in-house"
+     ],
+     "ev": [
+      "E17"
+     ]
+    },
+    {
+     "id": "erp_fin",
+     "name": "Finance ERP (general ledger, payables, receivables)",
+     "vendor": "Oracle (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Keeps the books, pays suppliers and collects airline and tenant receivables.",
+     "detail": [
+      "Oracle HR and planning suggest an Oracle finance core",
+      "Not named in any public source"
+     ],
+     "ev": []
+    },
+    {
+     "id": "hyperion",
+     "name": "Oracle Hyperion Planning",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Supports budgeting and financial planning.",
+     "detail": [
+      "Live for over a decade",
+      "May have moved to Oracle EPM Cloud"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "jaggaer",
+     "name": "JAGGAER",
+     "vendor": "JAGGAER",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs sourcing, spend analytics and procurement planning.",
+     "detail": [
+      "Dashboards track projects from RFP to contract",
+      "Embeds ESG criteria in procurement",
+      "Joined to a government e-procurement network"
+     ],
+     "ev": [
+      "E18",
+      "E19"
+     ]
+    },
+    {
+     "id": "wfm",
+     "name": "Workforce management and rostering",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Plans shifts for operations and service staff.",
+     "detail": [
+      "Category listed in a vendor customer database"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "ecm",
+     "name": "Enterprise content management",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Stores controlled documents and records.",
+     "detail": [
+      "In place for over a decade"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "box",
+     "name": "Box",
+     "vendor": "Box",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Shares files with staff and partners in the cloud.",
+     "detail": [
+      "Adopted to reduce load on back-office systems",
+      "Access through the workforce identity platform"
+     ],
+     "ev": [
+      "E4",
+      "E25"
+     ]
+    },
+    {
+     "id": "m365",
+     "name": "Microsoft 365",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Provides email, collaboration, SharePoint and intranet.",
+     "detail": [
+      "Includes SharePoint and Yammer",
+      "An intranet app runs on the public cloud"
+     ],
+     "ev": [
+      "E20",
+      "E4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integration and events",
+   "systems": [
+    {
+     "id": "int_hub",
+     "name": "Operational integration hub",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Moves flight, resource and event messages between the AODB and more than fifty systems.",
+     "detail": [
+      "Implied by the real-time platform's many feeds",
+      "An infrastructure integration team exists"
+     ],
+     "ev": [
+      "E3",
+      "E32"
+     ]
+    },
+    {
+     "id": "partner_feeds",
+     "name": "Partner data feeds (airline, handler, air traffic control)",
+     "vendor": "Various",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Brings schedules, movement messages and turnaround data from partners.",
+     "detail": [
+      "Typical AODB inputs: schedules, MVT, LDM, ATC times",
+      "Partners also sign in through the identity platform"
+     ],
+     "ev": [
+      "E3",
+      "E5"
+     ]
+    },
+    {
+     "id": "api_mgmt",
+     "name": "API management",
+     "vendor": "Not named (Azure likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Publishes flight and service APIs to apps and partners.",
+     "detail": [
+      "Cloud-first estate on Azure makes Azure API Management likely"
+     ],
+     "ev": []
+    },
+    {
+     "id": "gov_integ",
+     "name": "Government data exchange",
+     "vendor": "Government shared services",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Exchanges data with immigration, customs and the digital authority.",
+     "detail": [
+      "Billing built with the government digital authority",
+      "Contact centre routes cases to government bodies"
+     ],
+     "ev": [
+      "E6",
+      "E23"
+     ]
+    },
+    {
+     "id": "edi_b2b",
+     "name": "Supplier and procurement e-network",
+     "vendor": "JAGGAER / government e-procurement",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Connects suppliers for tenders and orders.",
+     "detail": [
+      "Run through the procurement platform"
+     ],
+     "ev": [
+      "E18",
+      "E19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data_ai",
+   "name": "Data, analytics and AI",
+   "systems": [
+    {
+     "id": "splunk",
+     "name": "Splunk",
+     "vendor": "Splunk (Cisco)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Powers the operations centre analytics on queues, security lanes, baggage, Wi-Fi and sensors.",
+     "detail": [
+      "Ingests data from cameras, X-ray lanes, metal detectors, bag tags and Wi-Fi",
+      "Machine learning forecasts bag loads hours ahead to set carousels and staff",
+      "Shared with police and security teams"
+     ],
+     "ev": [
+      "E9",
+      "E10",
+      "E4"
+     ]
+    },
+    {
+     "id": "bi",
+     "name": "Analytics and BI platform",
+     "vendor": "Not named (Power BI likely)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives management dashboards and reports.",
+     "detail": [
+      "New BI tool went live recently",
+      "Microsoft estate makes Power BI likely"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "queue_ai",
+     "name": "Queue measurement with 3D cameras",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Counts people in queues to measure wait times.",
+     "detail": [
+      "Feeds queue screens and Splunk"
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "pred_ops",
+     "name": "Predictive operations models",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Predicts passenger and baggage flows to plan resources and incident response.",
+     "detail": [
+      "Linked to the digital twin aim",
+      "Uses AI-driven insights across airside and landside"
+     ],
+     "ev": [
+      "E31"
+     ]
+    },
+    {
+     "id": "data_lake",
+     "name": "Cloud data lake",
+     "vendor": "Microsoft (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Stores operational history for analytics and model training.",
+     "detail": [
+      "Typical with a cloud-first Azure estate"
+     ],
+     "ev": []
+    },
+    {
+     "id": "gen_ai",
+     "name": "Generative AI assistants",
+     "vendor": "Microsoft (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Helps staff with search, service desk and guest answers.",
+     "detail": [
+      "Leadership stated plans to automate service-desk requests with AI"
+     ],
+     "ev": [
+      "E4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "name": "Cloud, infrastructure and IT service",
+   "systems": [
+    {
+     "id": "azure",
+     "name": "Microsoft Azure",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts mission-critical operational and guest systems in the public cloud.",
+     "detail": [
+      "Moved early to the cloud for real-time operations",
+      "Hosts e-services, Wi-Fi and the intranet"
+     ],
+     "ev": [
+      "E20",
+      "E1"
+     ]
+    },
+    {
+     "id": "vcf",
+     "name": "VMware Cloud Foundation private cloud",
+     "vendor": "Broadcom VMware",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the on-premises private cloud for workloads kept on site.",
+     "detail": [
+      "Virtualisation since the late 2000s",
+      "Covers compute, storage and network functions"
+     ],
+     "ev": [
+      "E26",
+      "E33"
+     ]
+    },
+    {
+     "id": "servicenow",
+     "name": "ServiceNow",
+     "vendor": "ServiceNow",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs IT service management and the service desk.",
+     "detail": [
+      "Adopted early in the cloud move",
+      "Enterprise service management engineers on staff",
+      "AI automation of service-desk requests planned"
+     ],
+     "ev": [
+      "E4",
+      "E5",
+      "E24"
+     ]
+    },
+    {
+     "id": "apm",
+     "name": "Application performance monitoring",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Monitors the performance of critical applications.",
+     "detail": [
+      "Category listed in a vendor customer database"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "cdn",
+     "name": "Content delivery and cloud storage",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Serves web content and stores data in the cloud.",
+     "detail": [
+      "Several hosting, storage and CDN services listed"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "network",
+     "name": "Campus network and Wi-Fi",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Connects terminals, airfield, partners and devices.",
+     "detail": [
+      "Typical for a multi-terminal campus",
+      "Access points monitored by Splunk"
+     ],
+     "ev": [
+      "E9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Identity and security",
+   "systems": [
+    {
+     "id": "okta",
+     "name": "Okta Workforce Identity",
+     "vendor": "Okta",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives staff and partners one sign-on with MFA to cloud and operations apps.",
+     "detail": [
+      "SSO, Universal Directory, Adaptive MFA and Lifecycle Management",
+      "Dozens of cloud apps provisioned automatically",
+      "Ground handler, police and immigration staff sign in through it",
+      "SAML is a standard RFP requirement"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "ad",
+     "name": "Active Directory",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Holds the legacy on-premises directory.",
+     "detail": [
+      "Synchronised with the cloud identity platform"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "vdefend",
+     "name": "VMware vDefend Firewall with ATP",
+     "vendor": "Broadcom VMware",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Segments the private cloud and inspects east-west traffic.",
+     "detail": [
+      "Distributed IDS and IPS",
+      "Part of a zero trust approach"
+     ],
+     "ev": [
+      "E26"
+     ]
+    },
+    {
+     "id": "ngfw",
+     "name": "Next-generation firewall",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Protects the perimeter of the network.",
+     "detail": [
+      "Recently replaced"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "soc",
+     "name": "Security operations centre (with state cyber centre)",
+     "vendor": "Government cyber centre and in-house",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Monitors threats and shares security events with the state cyber operations centre.",
+     "detail": [
+      "A dedicated cybersecurity leader was recently appointed",
+      "SIEM product not named"
+     ],
+     "ev": [
+      "E5",
+      "E27"
+     ]
+    },
+    {
+     "id": "pacs",
+     "name": "Physical access control",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Controls staff and partner access to restricted zones.",
+     "detail": [
+      "Category listed in a vendor customer database"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "vms",
+     "name": "Video management and CCTV",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Records and streams camera video for security and operations.",
+     "detail": [
+      "On-premises security and video traffic apps",
+      "Cameras also used for turnaround AI and queue counts"
+     ],
+     "ev": [
+      "E5",
+      "E9"
+     ]
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "from": "partner_feeds",
+   "to": "aodb",
+   "label": "Schedules, movements and ATC times",
+   "status": "inferred"
+  },
+  {
+   "from": "aodb",
+   "to": "rms",
+   "label": "Flights for stand and gate allocation",
+   "status": "confirmed"
+  },
+  {
+   "from": "aodb",
+   "to": "fids",
+   "label": "Flight status for displays",
+   "status": "confirmed"
+  },
+  {
+   "from": "aodb",
+   "to": "pax_app",
+   "label": "Live flight status to phones",
+   "status": "confirmed"
+  },
+  {
+   "from": "aodb",
+   "to": "ops_platform",
+   "label": "Flight events and milestones",
+   "status": "confirmed"
+  },
+  {
+   "from": "turnaround_ai",
+   "to": "ops_platform",
+   "label": "Turnaround milestones and delay predictions",
+   "status": "confirmed"
+  },
+  {
+   "from": "rms",
+   "to": "ops_platform",
+   "label": "Stand and gate allocations",
+   "status": "inferred"
+  },
+  {
+   "from": "bhs",
+   "to": "splunk",
+   "label": "Bag tag and conveyor events",
+   "status": "confirmed"
+  },
+  {
+   "from": "screening",
+   "to": "splunk",
+   "label": "Lane throughput and alarm trends",
+   "status": "confirmed"
+  },
+  {
+   "from": "queue_ai",
+   "to": "splunk",
+   "label": "Queue counts and wait times",
+   "status": "confirmed"
+  },
+  {
+   "from": "iot_sensors",
+   "to": "splunk",
+   "label": "Washroom and footfall sensor data",
+   "status": "confirmed"
+  },
+  {
+   "from": "splunk",
+   "to": "fids",
+   "label": "Security wait times for queue screens",
+   "status": "confirmed"
+  },
+  {
+   "from": "splunk",
+   "to": "rms",
+   "label": "Forecast bag load for carousels",
+   "status": "confirmed"
+  },
+  {
+   "from": "aodb",
+   "to": "aero_billing",
+   "label": "Movements and passenger counts for charges",
+   "status": "inferred"
+  },
+  {
+   "from": "aero_billing",
+   "to": "erp_fin",
+   "label": "Airline invoices and receivables",
+   "status": "inferred"
+  },
+  {
+   "from": "parking",
+   "to": "erp_fin",
+   "label": "Parking revenue settlement",
+   "status": "inferred"
+  },
+  {
+   "from": "jaggaer",
+   "to": "erp_fin",
+   "label": "Awarded contracts and purchase orders",
+   "status": "inferred"
+  },
+  {
+   "from": "oracle_hcm",
+   "to": "okta",
+   "label": "Joiners, movers and leavers",
+   "status": "inferred"
+  },
+  {
+   "from": "okta",
+   "to": "servicenow",
+   "label": "Single sign-on and provisioning",
+   "status": "confirmed"
+  },
+  {
+   "from": "okta",
+   "to": "splunk",
+   "label": "Partner and staff sign-in to analytics",
+   "status": "confirmed"
+  },
+  {
+   "from": "maximo",
+   "to": "erp_fin",
+   "label": "Maintenance costs and spare parts",
+   "status": "inferred"
+  },
+  {
+   "from": "bms",
+   "to": "maximo",
+   "label": "Equipment alarms to work orders",
+   "status": "inferred"
+  },
+  {
+   "from": "bhs_maint",
+   "to": "maximo",
+   "label": "Baggage system faults and repairs",
+   "status": "inferred"
+  },
+  {
+   "from": "contact_centre",
+   "to": "d365_cs",
+   "label": "Guest cases and contact history",
+   "status": "inferred"
+  },
+  {
+   "from": "chatbot",
+   "to": "contact_centre",
+   "label": "Escalated guest conversations",
+   "status": "confirmed"
+  },
+  {
+   "from": "ops_platform",
+   "to": "digital_twin",
+   "label": "Live operational state",
+   "status": "inferred"
+  },
+  {
+   "from": "vms",
+   "to": "soc",
+   "label": "Security video events",
+   "status": "inferred"
+  },
+  {
+   "from": "vdefend",
+   "to": "soc",
+   "label": "East-west intrusion alerts",
+   "status": "inferred"
+  },
+  {
+   "from": "hyperion",
+   "to": "erp_fin",
+   "label": "Budgets and forecasts",
+   "status": "inferred"
+  }
+ ],
+ "ibm_fit": [
+  {
+   "product": "maximo",
+   "domain": "assets",
+   "where": "Move the existing Maximo to Maximo Application Suite with Monitor, Health and Predict, taking baggage system, building and airfield equipment data into one asset health view next to the outsourced baggage maintenance.",
+   "connects": [
+    "maximo",
+    "bhs_maint",
+    "bms",
+    "iot_sensors"
+   ]
+  },
+  {
+   "product": "orchestrate",
+   "domain": "operations",
+   "where": "Agents that read the AODB, resource plan and turnaround predictions to propose stand and gate changes, and draft guest messages, with people approving.",
+   "connects": [
+    "aodb",
+    "rms",
+    "turnaround_ai",
+    "contact_centre"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "data_ai",
+   "where": "Inventory, risk and monitoring for the AI already in use (turnaround vision, bag forecasting, screening detection) and new agents.",
+   "connects": [
+    "turnaround_ai",
+    "splunk",
+    "pred_ops",
+    "screening"
+   ]
+  },
+  {
+   "product": "confluent",
+   "domain": "integration",
+   "where": "An event backbone for flight, bag, queue and turnaround events shared by the AODB, operations platform, analytics and partners.",
+   "connects": [
+    "aodb",
+    "ops_platform",
+    "partner_feeds",
+    "int_hub",
+    "splunk"
+   ]
+  },
+  {
+   "product": "cp4i",
+   "domain": "integration",
+   "where": "Govern partner and government APIs (flight status, billing, data exchange) with API Connect and DataPower in front of the AODB and billing.",
+   "connects": [
+    "api_mgmt",
+    "gov_integ",
+    "aero_billing",
+    "aodb"
+   ]
+  },
+  {
+   "product": "wxdata",
+   "domain": "data_ai",
+   "where": "An open lakehouse on Iceberg holding operational history from Splunk, the AODB and the baggage system for planning models and the digital twin.",
+   "connects": [
+    "splunk",
+    "aodb",
+    "data_lake",
+    "digital_twin"
+   ]
+  },
+  {
+   "product": "odm",
+   "domain": "operations",
+   "where": "Business rules for stand and gate allocation constraints and aeronautical charge calculation, kept outside application code.",
+   "connects": [
+    "rms",
+    "aero_billing"
+   ]
+  },
+  {
+   "product": "decisionopt",
+   "domain": "operations",
+   "where": "Optimisation of stand, gate and carousel plans and staff rosters against forecast flows.",
+   "connects": [
+    "rms",
+    "wfm",
+    "pred_ops"
+   ]
+  },
+  {
+   "product": "instana",
+   "domain": "platform",
+   "where": "Full-stack observability of the AODB, operations platform and guest apps across Azure and the private cloud, complementing APM.",
+   "connects": [
+    "apm",
+    "azure",
+    "vcf",
+    "ops_platform"
+   ]
+  },
+  {
+   "product": "concert",
+   "domain": "platform",
+   "where": "Application risk and certificate view across the cloud and private cloud estate, raising work in ServiceNow.",
+   "connects": [
+    "servicenow",
+    "azure",
+    "vcf"
+   ]
+  },
+  {
+   "product": "apptio",
+   "domain": "corporate",
+   "where": "Cost transparency for IT spend across public cloud, private cloud and SaaS, tied to finance budgets.",
+   "connects": [
+    "azure",
+    "vcf",
+    "hyperion"
+   ]
+  },
+  {
+   "product": "verify",
+   "domain": "security",
+   "where": "Customer identity for guest apps and digital services, alongside the workforce identity platform.",
+   "connects": [
+    "pax_app",
+    "mobile_order",
+    "okta"
+   ]
+  },
+  {
+   "product": "guardium",
+   "domain": "security",
+   "where": "Data activity monitoring and data security posture for billing, HR and operational databases, feeding the SOC.",
+   "connects": [
+    "aero_billing",
+    "oracle_hcm",
+    "soc"
+   ]
+  },
+  {
+   "product": "openshift",
+   "domain": "platform",
+   "where": "A common container platform on the private cloud for in-house operational apps and models that must stay on site.",
+   "connects": [
+    "vcf",
+    "ops_platform",
+    "pred_ops"
+   ]
+  }
+ ]
+}

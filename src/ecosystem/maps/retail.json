@@ -1,0 +1,1411 @@
+{
+ "label": "Gulf retail group",
+ "industry": "Retail",
+ "summary": "A multi-brand retail group across fashion, home, electronics and value retail, with hospitality and leisure units and a coalition loyalty programme. Its core runs on an Oracle Retail and Oracle ERP estate hosted in Oracle Cloud, with a headless commerce platform and the data platform on Microsoft Azure and generative AI pilots on Google Cloud. A new store POS, item-level RFID and a cloud supply chain network are being rolled out.",
+ "domains": [
+  {
+   "id": "channels",
+   "name": "E-commerce and apps",
+   "systems": [
+    {
+     "id": "broadleaf",
+     "name": "Broadleaf Commerce",
+     "vendor": "Broadleaf",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Headless commerce platform behind the brand websites and apps.",
+     "detail": [
+      "Microservice-based, API-first, cloud-native and headless (MACH).",
+      "Self-managed on Microsoft Azure.",
+      "One back-office console for all brands.",
+      "Multi-region database kept in sync."
+     ],
+     "ev": [
+      "E5",
+      "E6"
+     ]
+    },
+    {
+     "id": "amplience",
+     "name": "Amplience CMS, Dynamic Media and DAM",
+     "vendor": "Amplience",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Headless content management and image delivery for the brand sites and apps.",
+     "detail": [
+      "Headless CMS for pages and campaigns.",
+      "Digital asset management and dynamic media delivery.",
+      "Feeds content into the commerce front ends."
+     ],
+     "ev": [
+      "E7"
+     ]
+    },
+    {
+     "id": "brand_apps",
+     "name": "Brand mobile apps",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Separate iOS and Android shopping apps for each brand.",
+     "detail": [
+      "Built on the commerce platform APIs.",
+      "Push and in-app messages through the engagement platform.",
+      "Loyalty sign-in and points shown in the app."
+     ],
+     "ev": [
+      "E25"
+     ]
+    },
+    {
+     "id": "virtual_tryon",
+     "name": "AI virtual try-on",
+     "vendor": "Google Cloud",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Generative AI virtual try-on for a fashion brand's shoppers.",
+     "detail": [
+      "Runs on Google Cloud AI services.",
+      "Shown in the brand's digital channels.",
+      "Exact model services not stated."
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "cdn",
+     "name": "Cloudflare CDN",
+     "vendor": "Cloudflare",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Content delivery in front of the brand websites.",
+     "detail": [
+      "Caches pages and images close to shoppers.",
+      "Web application firewall and bot protection likely used alongside."
+     ],
+     "ev": [
+      "E19"
+     ]
+    },
+    {
+     "id": "tag_mgr",
+     "name": "Google Tag Manager and web analytics",
+     "vendor": "Google",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Tags and measures shopper behaviour on the websites.",
+     "detail": [
+      "Tag Manager confirmed; web analytics product inferred.",
+      "Feeds campaign and conversion data to marketing."
+     ],
+     "ev": [
+      "E19"
+     ]
+    },
+    {
+     "id": "site_search",
+     "name": "Site search and product discovery",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Search, filters and ranking on the brand sites.",
+     "detail": [
+      "Typical add-on to a headless commerce platform.",
+      "Product not named in public sources."
+     ],
+     "ev": []
+    },
+    {
+     "id": "payment_gw",
+     "name": "Payment gateway",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Takes card and wallet payments online.",
+     "detail": [
+      "Must meet PCI DSS, which the IT team names in job postings.",
+      "Connected to order management and finance."
+     ],
+     "ev": [
+      "E9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Merchandising, pricing and POS",
+   "systems": [
+    {
+     "id": "ora_rms",
+     "name": "Oracle Retail Merchandising System",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Item, supplier, purchase order and stock ledger master for the retail brands.",
+     "detail": [
+      "Core of the retail estate for many years.",
+      "Feeds price, POS and warehouse systems.",
+      "Developers and support still hired for it."
+     ],
+     "ev": [
+      "E1",
+      "E2",
+      "E4",
+      "E9",
+      "E27"
+     ]
+    },
+    {
+     "id": "ora_rpm",
+     "name": "Oracle Retail Price Management",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Sets regular, clearance and promotional prices.",
+     "detail": [
+      "Works on RMS items and locations.",
+      "Sends prices to stores and the commerce platform."
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "ora_resa",
+     "name": "Oracle Retail Sales Audit",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Audits store sales transactions before they reach merchandising and finance.",
+     "detail": [
+      "Takes POS transaction logs (RTLOG).",
+      "Posts audited sales to RMS and the general ledger."
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "jm_pos",
+     "name": "Jumpmind Commerce POS",
+     "vendor": "Jumpmind",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Store point of sale on fixed tills, mobile devices and RFID self-checkout.",
+     "detail": [
+      "Being rolled out store by store across the group.",
+      "Replaces the older Oracle POS.",
+      "Endless aisle through the order management system."
+     ],
+     "ev": [
+      "E8",
+      "E9"
+     ]
+    },
+    {
+     "id": "jm_promote",
+     "name": "Jumpmind Promote",
+     "vendor": "Jumpmind",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "One promotions engine for stores and other channels.",
+     "detail": [
+      "Linked to the loyalty programme.",
+      "Linked to AI and price optimisation tools."
+     ],
+     "ev": [
+      "E8"
+     ]
+    },
+    {
+     "id": "ora_pos_legacy",
+     "name": "Oracle Retail POS, Xstore, Back Office and Central Office",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Older store POS and store back office, now being replaced.",
+     "detail": [
+      "Still supported by the IT team.",
+      "Being retired as the new POS rolls out."
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "ora_planning",
+     "name": "Oracle Retail demand forecasting and planning",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Demand forecasting and merchandise planning for the brands.",
+     "detail": [
+      "Selected with the merchandising suite.",
+      "Current version not stated in recent sources."
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "price_opt",
+     "name": "AI pricing and markdown optimisation",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Recommends prices and markdowns using AI.",
+     "detail": [
+      "The POS vendor says its promotions engine connects to it.",
+      "Vendor not named."
+     ],
+     "ev": [
+      "E8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Supply chain, warehouses and stores",
+   "systems": [
+    {
+     "id": "e2open",
+     "name": "E2open supply chain network",
+     "vendor": "E2open",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Supplier collaboration, transport planning and trade compliance for imported goods.",
+     "detail": [
+      "Purchase order collaboration with suppliers.",
+      "Transport planning and execution.",
+      "Customs and trade compliance to cut clearance delays.",
+      "Cloud service replacing older tools."
+     ],
+     "ev": [
+      "E14",
+      "E15"
+     ]
+    },
+    {
+     "id": "dematic",
+     "name": "Dematic distribution centre automation",
+     "vendor": "Dematic",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Automated storage, sorting and picking in the main distribution centre.",
+     "detail": [
+      "Serves both store replenishment and online orders.",
+      "Warehouse control software from the same vendor inferred."
+     ],
+     "ev": [
+      "E20"
+     ]
+    },
+    {
+     "id": "ora_wms",
+     "name": "Oracle Retail Warehouse Management",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Warehouse management for distribution centres.",
+     "detail": [
+      "Named in an older source with the merchandising suite.",
+      "May since have been replaced or narrowed."
+     ],
+     "ev": [
+      "E4"
+     ]
+    },
+    {
+     "id": "rfid",
+     "name": "Item-level RFID platform",
+     "vendor": "SML",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "RFID tagging and cloud RFID software across stores and distribution centres.",
+     "detail": [
+      "Item tags applied at source.",
+      "Stock counts, receiving and shipping checks.",
+      "Feeds RFID self-checkout at the POS."
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "oms",
+     "name": "Order management system",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Takes online and endless-aisle orders and decides where to fulfil them.",
+     "detail": [
+      "Its existence is confirmed by the POS vendor; product not named.",
+      "Links commerce, POS, warehouse and stores."
+     ],
+     "ev": [
+      "E8"
+     ]
+    },
+    {
+     "id": "store_inv",
+     "name": "Store inventory management",
+     "vendor": "Oracle or RFID vendor",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Store receiving, counts and transfers.",
+     "detail": [
+      "Usually comes with the merchandising suite.",
+      "Uses RFID counts."
+     ],
+     "ev": []
+    },
+    {
+     "id": "wfm",
+     "name": "Store workforce scheduling",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Plans store staff shifts against footfall and sales.",
+     "detail": [
+      "Large store workforce across many countries.",
+      "Feeds time data to HR and payroll."
+     ],
+     "ev": []
+    },
+    {
+     "id": "lastmile",
+     "name": "Last-mile delivery and click-and-collect",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Home delivery and in-store pickup for online orders.",
+     "detail": [
+      "Carriers and own fleet.",
+      "Status sent back to order management and customer apps."
+     ],
+     "ev": []
+    },
+    {
+     "id": "hotel_pms",
+     "name": "Hotel property management",
+     "vendor": "Likely Oracle OPERA",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Reservations, rooms and front desk for the group's hotels.",
+     "detail": [
+      "Typical regional choice for hotel groups.",
+      "Not confirmed by any public source."
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "Store and facility assets, energy",
+   "systems": [
+    {
+     "id": "cafm",
+     "name": "Facilities and maintenance management",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Work orders and planned maintenance for stores, offices and warehouses.",
+     "detail": [
+      "Cooling, lighting, lifts, fire systems and fit-out.",
+      "Contractor work tracked per site."
+     ],
+     "ev": []
+    },
+    {
+     "id": "bms",
+     "name": "Building management and energy metering",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Controls and meters cooling and lighting in large stores and warehouses.",
+     "detail": [
+      "Cooling is the largest energy load in the region.",
+      "Vendor and coverage unknown."
+     ],
+     "ev": []
+    },
+    {
+     "id": "esg_report",
+     "name": "Sustainability and emissions reporting",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Collects energy and emissions data for the group sustainability report.",
+     "detail": [
+      "The group publishes a sustainability report.",
+      "No reporting tool named; likely spreadsheets and consultants."
+     ],
+     "ev": [
+      "E26",
+      "E30"
+     ]
+    },
+    {
+     "id": "dc_equip_maint",
+     "name": "Distribution centre equipment maintenance",
+     "vendor": "Dematic service or not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Keeps conveyors, sorters and shuttles running.",
+     "detail": [
+      "Follows from the automated distribution centre.",
+      "Probably vendor service contract plus own engineers."
+     ],
+     "ev": [
+      "E20"
+     ]
+    },
+    {
+     "id": "device_mgmt",
+     "name": "Store device and mobile POS management",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Enrols, updates and secures thousands of POS and handheld devices.",
+     "detail": [
+      "Needed for mobile POS and RFID handhelds.",
+      "Product not named."
+     ],
+     "ev": [
+      "E8"
+     ]
+    },
+    {
+     "id": "capex_projects",
+     "name": "Store fit-out and capex projects",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Tracks non-trade projects such as store fit-outs and capital spend.",
+     "detail": [
+      "Runs in Oracle Cloud ERP.",
+      "Automated vendor onboarding and capex control."
+     ],
+     "ev": [
+      "E3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "name": "CRM, loyalty and marketing",
+   "systems": [
+    {
+     "id": "loyalty",
+     "name": "Group coalition loyalty platform",
+     "vendor": "Not public",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Earns and burns points across the group's retail, leisure and hospitality brands and outside partners.",
+     "detail": [
+      "Points exchange with fuel, telecom, travel, ride-hailing and fintech partners.",
+      "Linked to the promotions engine at the POS.",
+      "Platform vendor not public."
+     ],
+     "ev": [
+      "E8",
+      "E23"
+     ]
+    },
+    {
+     "id": "moengage",
+     "name": "MoEngage customer engagement",
+     "vendor": "MoEngage",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Push, in-app, email and web messages and journeys across the brand apps and sites.",
+     "detail": [
+      "Omnichannel flows and smart recommendations.",
+      "Used by retail and leisure units."
+     ],
+     "ev": [
+      "E17",
+      "E18",
+      "E31"
+     ]
+    },
+    {
+     "id": "cdp",
+     "name": "Customer data and single customer view",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Joins loyalty, online and store customer records.",
+     "detail": [
+      "Implied by the loyalty programme and data architecture hiring.",
+      "No product named."
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "contact_centre",
+     "name": "Contact centre",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Handles calls, chat and messaging for orders and loyalty.",
+     "detail": [
+      "Covers many brands and countries.",
+      "Vendor not named."
+     ],
+     "ev": []
+    },
+    {
+     "id": "case_mgmt",
+     "name": "Customer service case management",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Tracks complaints, returns and loyalty queries.",
+     "detail": [
+      "Linked to order management and loyalty."
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "ERP, finance, HR and procurement",
+   "systems": [
+    {
+     "id": "ora_ebs",
+     "name": "Oracle E-Business Suite R12",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Long-standing ERP for finance and trade accounting.",
+     "detail": [
+      "Changed for VAT compliance.",
+      "Receives audited sales and merchandise costs."
+     ],
+     "ev": [
+      "E2",
+      "E3"
+     ]
+    },
+    {
+     "id": "ora_erp_cloud",
+     "name": "Oracle Cloud ERP",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Cloud financials and non-trade procurement.",
+     "detail": [
+      "Invoice processing with OCR.",
+      "Automated supplier onboarding.",
+      "VAT compliance across the store network."
+     ],
+     "ev": [
+      "E3"
+     ]
+    },
+    {
+     "id": "ora_hcm",
+     "name": "Oracle HCM Cloud",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Core HR, compensation, benefits and absence.",
+     "detail": [
+      "Extracts, fast formulas and data loads.",
+      "Reporting in OTBI and BI Publisher.",
+      "Integrations through Oracle Integration Cloud."
+     ],
+     "ev": [
+      "E10"
+     ]
+    },
+    {
+     "id": "ibm_pa",
+     "name": "IBM Planning Analytics",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Budgeting, consolidation and financial planning for the retail business.",
+     "detail": [
+      "Long-standing use.",
+      "Takes actuals from the ERP."
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "gworkspace",
+     "name": "Google Workspace",
+     "vendor": "Google",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Email and collaboration for one regional unit.",
+     "detail": [
+      "Recorded for one country unit.",
+      "Other units may use Microsoft 365 (not confirmed)."
+     ],
+     "ev": [
+      "E19"
+     ]
+    },
+    {
+     "id": "m365",
+     "name": "Microsoft 365",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Email and collaboration for other units.",
+     "detail": [
+      "Implied by the Azure tenant and Azure DevOps.",
+      "Not confirmed."
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integration and events",
+   "systems": [
+    {
+     "id": "oic",
+     "name": "Oracle Integration Cloud",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Integrates the Oracle cloud applications with each other and with other systems.",
+     "detail": [
+      "REST and SOAP integrations.",
+      "HR and ERP data flows."
+     ],
+     "ev": [
+      "E10"
+     ]
+    },
+    {
+     "id": "logic_apps",
+     "name": "Azure Logic Apps and Data API builder",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Integrations and data APIs on the Azure side.",
+     "detail": [
+      "Used by the data platform team.",
+      "Exposes data as APIs."
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "automic",
+     "name": "Workload automation (UC4, now Broadcom Automic)",
+     "vendor": "Broadcom",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Schedules batch jobs between the merchandising suite, ERP and older systems.",
+     "detail": [
+      "Named in an older source.",
+      "Current use not confirmed."
+     ],
+     "ev": [
+      "E4"
+     ]
+    },
+    {
+     "id": "events",
+     "name": "Event streaming",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Moves sales, stock and customer events between systems in near real time.",
+     "detail": [
+      "Architecture hiring asks for Kafka or Event Hubs skills.",
+      "Product in use not named."
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "supplier_edi",
+     "name": "Supplier and logistics network",
+     "vendor": "E2open",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Exchanges orders, shipment and customs documents with suppliers and carriers.",
+     "detail": [
+      "Part of the supply chain network service."
+     ],
+     "ev": [
+      "E14"
+     ]
+    },
+    {
+     "id": "partner_api",
+     "name": "Loyalty partner APIs",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Exchanges points with outside partners.",
+     "detail": [
+      "Partner points exchanges are confirmed; the interface is not described."
+     ],
+     "ev": [
+      "E23"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data_ai",
+   "name": "Data, analytics and AI",
+   "systems": [
+    {
+     "id": "databricks",
+     "name": "Azure Databricks",
+     "vendor": "Databricks / Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Data engineering and analytics on the lake.",
+     "detail": [
+      "Pipelines and transformations.",
+      "Works on Azure Data Lake Storage."
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "synapse",
+     "name": "Azure Synapse Analytics",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Data warehouse for reporting.",
+     "detail": [
+      "Fed by Data Factory and Databricks."
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "adf",
+     "name": "Azure Data Factory",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Moves data from operational systems into the lake.",
+     "detail": [
+      "Batch pipelines from merchandising, ERP and commerce."
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "adls",
+     "name": "Azure Data Lake Storage and Azure SQL Database",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Storage for the data lake and serving databases.",
+     "detail": [
+      "Raw and curated zones."
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "bi",
+     "name": "Power BI and Qlik",
+     "vendor": "Microsoft / Qlik",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Dashboards for trading, stores and management.",
+     "detail": [
+      "Two BI tools in use.",
+      "Reads the warehouse and lake."
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "ora_bi",
+     "name": "Oracle OTBI and BI Publisher",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Operational reports inside the Oracle cloud applications.",
+     "detail": [
+      "HR and finance reporting."
+     ],
+     "ev": [
+      "E10"
+     ]
+    },
+    {
+     "id": "gcp_ai",
+     "name": "Google Cloud AI services",
+     "vendor": "Google",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Generative AI behind the virtual try-on.",
+     "detail": [
+      "Shows a second cloud used for AI."
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "data_gov",
+     "name": "Master data, metadata and data quality",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Product and customer master data, lineage and quality rules.",
+     "detail": [
+      "Architecture hiring asks for MDM, lineage and PCI-aware governance.",
+      "Suggests a gap or a programme starting."
+     ],
+     "ev": [
+      "E12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "name": "Cloud, hosting and IT operations",
+   "systems": [
+    {
+     "id": "oci",
+     "name": "Oracle Cloud Infrastructure",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts most core business applications, including the merchandising suite and ERP.",
+     "detail": [
+      "Most core applications moved from own data centres.",
+      "Two regions used.",
+      "Interconnected with Azure."
+     ],
+     "ev": [
+      "E2"
+     ]
+    },
+    {
+     "id": "azure",
+     "name": "Microsoft Azure",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts the commerce platform and the data platform.",
+     "detail": [
+      "Self-managed commerce deployment.",
+      "Interconnected with Oracle cloud."
+     ],
+     "ev": [
+      "E2",
+      "E5",
+      "E11"
+     ]
+    },
+    {
+     "id": "gcp",
+     "name": "Google Cloud",
+     "vendor": "Google",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts AI customer experiences.",
+     "detail": [
+      "Used at least for virtual try-on."
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "devops",
+     "name": "Azure DevOps and Jira",
+     "vendor": "Microsoft / Atlassian",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Code, pipelines and work tracking for IT teams.",
+     "detail": [
+      "Used by POS and data teams."
+     ],
+     "ev": [
+      "E9",
+      "E11"
+     ]
+    },
+    {
+     "id": "aks",
+     "name": "Kubernetes for commerce microservices",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Runs the commerce microservices.",
+     "detail": [
+      "Implied by a self-managed microservice platform on Azure."
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "itsm",
+     "name": "IT service management",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Incidents, changes and requests for stores and offices.",
+     "detail": [
+      "ITIL practices named in job postings.",
+      "Tool not named."
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "store_net",
+     "name": "Store network and Wi-Fi",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Connects stores, tills and handhelds to the clouds.",
+     "detail": [
+      "Store Wi-Fi plans reported for one brand."
+     ],
+     "ev": [
+      "E32"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security and identity",
+   "systems": [
+    {
+     "id": "abnormal",
+     "name": "Abnormal AI email security",
+     "vendor": "Abnormal AI",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Stops phishing, account takeover and supplier invoice fraud by email.",
+     "detail": [
+      "Behaviour-based AI on the mail tenant.",
+      "Reduced manual work for the security operations team."
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "pci",
+     "name": "Cardholder data protection (PCI DSS)",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Keeps card data out of scope or protected in POS and online payments.",
+     "detail": [
+      "PCI DSS named in job postings.",
+      "Tokenisation and segmentation tools not named."
+     ],
+     "ev": [
+      "E9",
+      "E12"
+     ]
+    },
+    {
+     "id": "entra",
+     "name": "Microsoft Entra ID",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Workforce identity and single sign-on.",
+     "detail": [
+      "Implied by the Azure estate."
+     ],
+     "ev": []
+    },
+    {
+     "id": "soc",
+     "name": "Security operations and SIEM",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Monitors alerts across clouds, stores and endpoints.",
+     "detail": [
+      "A security operations team exists.",
+      "SIEM product not named."
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "endpoint",
+     "name": "Endpoint and store device security",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Protects laptops, POS and handhelds.",
+     "detail": [
+      "Standard for an estate of this size."
+     ],
+     "ev": []
+    },
+    {
+     "id": "waf",
+     "name": "Web application firewall and bot protection",
+     "vendor": "Cloudflare",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Protects the brand websites and APIs.",
+     "detail": [
+      "Typical with the CDN already in use."
+     ],
+     "ev": [
+      "E19"
+     ]
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "from": "ora_rms",
+   "to": "ora_rpm",
+   "label": "items, locations and cost",
+   "status": "confirmed"
+  },
+  {
+   "from": "ora_rpm",
+   "to": "jm_pos",
+   "label": "prices and price changes",
+   "status": "inferred"
+  },
+  {
+   "from": "jm_promote",
+   "to": "jm_pos",
+   "label": "promotions applied at checkout",
+   "status": "confirmed"
+  },
+  {
+   "from": "loyalty",
+   "to": "jm_promote",
+   "label": "member offers and points rules",
+   "status": "confirmed"
+  },
+  {
+   "from": "jm_pos",
+   "to": "ora_resa",
+   "label": "store sales transaction logs",
+   "status": "inferred"
+  },
+  {
+   "from": "ora_resa",
+   "to": "ora_rms",
+   "label": "audited sales and stock updates",
+   "status": "inferred"
+  },
+  {
+   "from": "ora_resa",
+   "to": "ora_ebs",
+   "label": "audited sales to the ledger",
+   "status": "inferred"
+  },
+  {
+   "from": "jm_pos",
+   "to": "oms",
+   "label": "endless-aisle orders",
+   "status": "confirmed"
+  },
+  {
+   "from": "broadleaf",
+   "to": "oms",
+   "label": "online orders for fulfilment",
+   "status": "inferred"
+  },
+  {
+   "from": "oms",
+   "to": "dematic",
+   "label": "pick and pack requests",
+   "status": "inferred"
+  },
+  {
+   "from": "oms",
+   "to": "lastmile",
+   "label": "delivery and pickup orders",
+   "status": "inferred"
+  },
+  {
+   "from": "ora_rms",
+   "to": "e2open",
+   "label": "purchase orders to suppliers",
+   "status": "inferred"
+  },
+  {
+   "from": "e2open",
+   "to": "supplier_edi",
+   "label": "shipment and customs documents",
+   "status": "confirmed"
+  },
+  {
+   "from": "e2open",
+   "to": "ora_wms",
+   "label": "expected inbound shipments",
+   "status": "inferred"
+  },
+  {
+   "from": "rfid",
+   "to": "store_inv",
+   "label": "item-level stock counts",
+   "status": "inferred"
+  },
+  {
+   "from": "store_inv",
+   "to": "ora_rms",
+   "label": "store stock adjustments",
+   "status": "inferred"
+  },
+  {
+   "from": "amplience",
+   "to": "broadleaf",
+   "label": "content and product images",
+   "status": "inferred"
+  },
+  {
+   "from": "ora_rms",
+   "to": "broadleaf",
+   "label": "product catalogue and stock",
+   "status": "inferred"
+  },
+  {
+   "from": "broadleaf",
+   "to": "moengage",
+   "label": "shopper behaviour and events",
+   "status": "inferred"
+  },
+  {
+   "from": "loyalty",
+   "to": "partner_api",
+   "label": "points exchange with partners",
+   "status": "confirmed"
+  },
+  {
+   "from": "ora_ebs",
+   "to": "ibm_pa",
+   "label": "actuals for budgeting",
+   "status": "inferred"
+  },
+  {
+   "from": "ora_hcm",
+   "to": "oic",
+   "label": "employee and payroll data",
+   "status": "confirmed"
+  },
+  {
+   "from": "adf",
+   "to": "adls",
+   "label": "operational data into the lake",
+   "status": "confirmed"
+  },
+  {
+   "from": "adls",
+   "to": "databricks",
+   "label": "raw data for transformation",
+   "status": "confirmed"
+  },
+  {
+   "from": "databricks",
+   "to": "synapse",
+   "label": "curated sales and stock data",
+   "status": "confirmed"
+  },
+  {
+   "from": "synapse",
+   "to": "bi",
+   "label": "trading and store dashboards",
+   "status": "confirmed"
+  },
+  {
+   "from": "ora_erp_cloud",
+   "to": "capex_projects",
+   "label": "supplier onboarding and capex approvals",
+   "status": "confirmed"
+  }
+ ],
+ "ibm_fit": [
+  {
+   "product": "confluent",
+   "domain": "integration",
+   "where": "Shares sales, stock, order and loyalty events across the new POS, order management, commerce platform and RFID platform in real time, where nightly batch from the merchandising suite is too slow for endless aisle and online stock promises.",
+   "connects": [
+    "jm_pos",
+    "oms",
+    "broadleaf",
+    "rfid",
+    "ora_rms",
+    "events"
+   ]
+  },
+  {
+   "product": "maximo",
+   "domain": "assets",
+   "where": "Gives one maintenance system for stores, offices and the automated distribution centre: cooling, lighting and conveyor assets, planned and condition-based work, and contractor work orders, with spend posted to the ERP.",
+   "connects": [
+    "cafm",
+    "bms",
+    "dc_equip_maint",
+    "ora_erp_cloud"
+   ]
+  },
+  {
+   "product": "envizi",
+   "domain": "assets",
+   "where": "Collects energy, cooling and fuel data per site into one emissions record for the group sustainability report, replacing manual collection.",
+   "connects": [
+    "esg_report",
+    "bms",
+    "ora_erp_cloud"
+   ]
+  },
+  {
+   "product": "orchestrate",
+   "domain": "customer",
+   "where": "Agents for store staff and customer service that act across order management, the loyalty platform, POS and HR, such as order status, returns and points queries, within the existing contact centre.",
+   "connects": [
+    "oms",
+    "loyalty",
+    "contact_centre",
+    "ora_hcm"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "data_ai",
+   "where": "Inventories and monitors the AI already in use, such as virtual try-on and price optimisation, with risk, bias and drift checks and records for privacy rules.",
+   "connects": [
+    "virtual_tryon",
+    "price_opt",
+    "gcp_ai"
+   ]
+  },
+  {
+   "product": "mdm",
+   "domain": "data_ai",
+   "where": "One master record for products and customers across brands, feeding the merchandising suite, commerce platform, loyalty platform and engagement platform; fills the gap the architecture hiring points to.",
+   "connects": [
+    "data_gov",
+    "ora_rms",
+    "broadleaf",
+    "loyalty",
+    "cdp"
+   ]
+  },
+  {
+   "product": "wxdintel",
+   "domain": "data_ai",
+   "where": "Catalogue, lineage and data quality over the Azure lake and Oracle sources, with PCI and privacy classification of customer and card-related data.",
+   "connects": [
+    "adls",
+    "databricks",
+    "synapse",
+    "data_gov"
+   ]
+  },
+  {
+   "product": "wxdata",
+   "domain": "data_ai",
+   "where": "Open lakehouse query across the Azure lake, Oracle cloud data and Google Cloud without copying, giving AI agents governed access to trading and customer data.",
+   "connects": [
+    "adls",
+    "databricks",
+    "ora_rms"
+   ]
+  },
+  {
+   "product": "instana",
+   "domain": "platform",
+   "where": "Full-stack tracing of the commerce microservices, POS services and integrations, so a slow checkout is traced to the failing service.",
+   "connects": [
+    "broadleaf",
+    "aks",
+    "jm_pos",
+    "oic"
+   ]
+  },
+  {
+   "product": "cloudability",
+   "domain": "platform",
+   "where": "One view of spend across Oracle cloud, Azure and Google Cloud, by brand and team, with commitments and rightsizing.",
+   "connects": [
+    "oci",
+    "azure",
+    "gcp"
+   ]
+  },
+  {
+   "product": "apptio",
+   "domain": "corporate",
+   "where": "IT cost and value by brand and service, joined to the financial plan in the existing planning tool.",
+   "connects": [
+    "ibm_pa",
+    "oci",
+    "azure"
+   ]
+  },
+  {
+   "product": "vault",
+   "domain": "security",
+   "where": "Secrets, keys and dynamic credentials for the commerce microservices and integrations, helping keep payment-adjacent services within PCI scope rules.",
+   "connects": [
+    "aks",
+    "broadleaf",
+    "payment_gw",
+    "pci"
+   ]
+  },
+  {
+   "product": "guardium",
+   "domain": "security",
+   "where": "Monitors and classifies access to customer and payment-related data in the Oracle and Azure databases and feeds alerts to the security operations team.",
+   "connects": [
+    "ora_rms",
+    "adls",
+    "pci",
+    "soc"
+   ]
+  },
+  {
+   "product": "webmethods",
+   "domain": "integration",
+   "where": "One hybrid integration layer and API management across Oracle Integration Cloud, Azure Logic Apps and partner APIs for loyalty and suppliers.",
+   "connects": [
+    "oic",
+    "logic_apps",
+    "partner_api",
+    "supplier_edi"
+   ]
+  }
+ ]
+}

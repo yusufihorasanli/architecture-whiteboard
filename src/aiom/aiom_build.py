@@ -113,7 +113,7 @@ page = f"""<!DOCTYPE html>
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
-<nav aria-label="Pages"><a href="index.html">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a><a href="aiom.html" aria-current="page">AI Operating Model</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a><a href="aiom.html" aria-current="page">AI Operating Model</a><a href="ecosystem.html">IBM &amp; Ecosystem</a></nav></div></header>
 
 <section class="hero oh" id="top"><div class="grid">
 <p class="eyebrow">IBM AI Operating Model · {len(C.EST)} kinds of agent platform in the centre · {n_ibm} IBM capabilities around them · {len(C.GAPS)} enterprise gaps</p>

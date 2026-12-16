@@ -1,0 +1,221 @@
+
+/* ================================================================ IBM & Ecosystem */
+.eh .lead{max-width:70ch}
+.etiles{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:var(--sp-07)}
+.etile{min-height:132px}
+.hero .etile .cn{font-size:1.25rem;line-height:1.3}
+.etile .ci{font-size:.75rem;letter-spacing:.32px}
+.etile .cm{font-size:.75rem;line-height:1.34;letter-spacing:.32px;margin-top:auto}
+@media (max-width:1056px){.etiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:672px){.etiles{grid-template-columns:minmax(0,1fr)}}
+.esec{padding-top:var(--sp-09)}
+.esec .sthead{margin-bottom:var(--sp-05)}
+
+.ebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-03) var(--sp-05);background:#fff;border:1px solid var(--border-subtle-00);border-bottom:0;padding:var(--sp-02) var(--sp-03) var(--sp-02) var(--sp-04)}
+.crumb{display:flex;align-items:center;gap:var(--sp-03);flex-wrap:wrap;font-size:.875rem;letter-spacing:.16px}
+.crumb button{border:0;background:none;padding:6px 4px;color:var(--link-primary);cursor:pointer}
+.crumb button:hover{text-decoration:underline}
+.crumb button[aria-current]{color:var(--text-primary);font-weight:600;cursor:default;text-decoration:none}
+.crumb span{color:var(--text-helper)}.crumb .cur{color:var(--text-secondary)}
+.etools{display:flex;align-items:center;gap:var(--sp-02);flex-wrap:wrap}
+.efind input{height:40px;width:240px;border:0;border-bottom:1px solid var(--border-strong-01);background:var(--layer-01);padding:0 var(--sp-05);font:inherit;font-size:.875rem}
+.efind input:focus{outline:2px solid var(--focus);outline-offset:-2px}
+.ezoom{display:flex}.ezoom .bx{padding:0 var(--sp-04);justify-content:center;min-width:40px}
+.ezoom .zl{min-width:64px;font-variant-numeric:tabular-nums}
+.bx.ghost[aria-pressed=true]{background:var(--layer-accent-01)}
+
+.ecanvas{position:relative;border:1px solid var(--border-subtle-00);background:#fff;background-image:radial-gradient(#d9dee8 1px,transparent 1px);background-size:20px 20px;height:min(80vh,940px);min-height:460px;overflow:hidden}
+.esvg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+.esvg.grab{cursor:grabbing}
+.esvg text{font-family:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif}
+.ehint{margin:var(--sp-03) 0 0;font-size:.75rem;letter-spacing:.32px;color:var(--text-helper)}
+
+.ecanvas{background-color:#fbfcfe;background-image:radial-gradient(#e3e8f0 1px,transparent 1px)}
+/* one restrained palette: Blue 100 ink for structure, colour only where it means something
+   (IBM blue, in-house teal, other vendors grey, IBM fits as dashed blue) */
+.tierb{fill:none}.tierb.odd{fill:rgba(0,45,156,.025)}
+.tier{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;fill:#001d6c}
+.edom{cursor:pointer}
+.edom .db{fill:#fff;stroke:#d5dbe6;stroke-width:1}
+.edom .dh{fill:#f4f6fb}
+.edom .ds{fill:#002d9c}
+.edom:hover .db,.edom:focus-visible .db{stroke:#4589ff}
+.edom:hover .dh,.edom:focus-visible .dh{fill:#edf5ff}
+.edom .dt{font-size:16px;font-weight:600;fill:#001141}
+.edom .dm{font-size:12px;fill:#5a6872}
+.edom .dgo{font-size:12px;fill:#0f62fe;opacity:0;transition:opacity 120ms}
+.edom:hover .dgo,.edom:focus-visible .dgo{opacity:1}
+
+.echip{cursor:pointer;transition:opacity 140ms}
+.echip .cb{fill:#fff;stroke:#d5dbe6;stroke-width:1}
+.echip .ct{font-size:13px;fill:#21272a}
+.echip:hover .cb,.echip:focus-visible .cb{stroke:#0f62fe;stroke-width:1.5}
+.k-ibm .kb{fill:#0f62fe}.k-vendor .kb{fill:#a2a9b0}.k-inhouse .kb{fill:#007d79}
+.echip.k-ibm .cb{fill:#edf5ff;stroke:#a6c8ff}
+.echip.k-ibm .ct{fill:#002d9c;font-weight:600}
+.echip.k-inhouse .cb{fill:#f2fbfa;stroke:#b6e3df}
+.echip.inf .cb{stroke-dasharray:4 3;fill:#fafbfc;stroke:#b9c0c9}
+.echip.inf .ct{fill:#5a6872;font-style:italic;font-weight:400}
+.echip.fit .cb{fill:#fff;stroke:#4589ff;stroke-dasharray:5 3;stroke-width:1.25}
+.echip.fit .ct{fill:#0043ce;font-weight:600}
+.echip.sel .cb,.ecard.sel .cb{stroke:#0f62fe;stroke-width:2.5}
+.dim{opacity:.16}
+#eworld.focus .echip:not(.rel),#eworld.focus .ecard:not(.rel){opacity:.3}
+.efl{fill:none;stroke:#a2a9b0;stroke-width:1.2;opacity:.6;pointer-events:none}
+.efl.inf{stroke-dasharray:5 4}
+.efl.on{stroke:#0f62fe;stroke-width:2;opacity:1}
+.efl.fitl{stroke:#4589ff;stroke-dasharray:2 4;opacity:.85}
+.efll{font-size:11px;fill:#0043ce;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+
+.dzone{fill:#f4f6fb;stroke:#d5dbe6}
+.ds{fill:#002d9c}
+.dzt{font-size:22px;font-weight:400;fill:#001141}
+.dzm{font-size:12px;fill:#5a6872}
+.sideh,.fith{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;fill:#001d6c}
+.fith{fill:#0043ce}
+.sdt{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;fill:#5a6872}
+.l2f .efl{opacity:.7}
+.l2f .efll{fill:#5a6872;font-size:10.5px}
+.ecard{cursor:pointer;transition:opacity 140ms}
+.ecard .cb{fill:#fff;stroke:#d5dbe6;stroke-width:1}
+.ecard:hover .cb,.ecard:focus-visible .cb{stroke:#0f62fe;stroke-width:1.5}
+.ecard.k-ibm .cb{fill:#f5f9ff;stroke:#a6c8ff}
+.ecard.inf .cb{stroke-dasharray:5 4;stroke:#b9c0c9}
+.ecard .cn{font-size:14px;font-weight:600;fill:#001141}
+.ecard.k-ibm .cn{fill:#002d9c}
+.ecard .cv{font-size:12px;fill:#5a6872}
+.ecard .cr{font-size:12px;fill:#343a3f}
+.ecard .ck{font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;fill:#198038}
+.ecard.inf .ck{fill:#8e6a00}
+.ecard.fitc .cb{fill:#f5f9ff;stroke:#4589ff;stroke-dasharray:5 3}
+.ecard.fitc .cn{fill:#0043ce}
+
+.eleg{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-02) var(--sp-03);margin:var(--sp-03) 0 0;padding:0}
+.eleg button{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 12px;border:1px solid var(--border-subtle-01);background:#fff;border-radius:24px;cursor:pointer;font-size:.8125rem;letter-spacing:.16px;color:var(--text-primary)}
+.eleg button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.eleg i{display:inline-block;width:16px;height:12px;border:1px solid #a8b3c4;background:#fff;border-left-width:4px}
+.eleg i{border-color:#d5dbe6}.eleg .k-ibm{border-left-color:#0f62fe;background:#edf5ff;border-color:#a6c8ff}.eleg .k-vendor{border-left-color:#a2a9b0}.eleg .k-inhouse{border-left-color:#007d79;background:#f2fbfa}
+.eleg .k-inf{border:1px dashed #b9c0c9;background:#fafbfc}.eleg .k-fit{border:1.5px dashed #4589ff}
+
+#map.fs,#map:fullscreen{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--layer-01);padding:var(--sp-04) 0}
+#map:fullscreen .grid,#map.fs .grid{max-width:none}
+#map:fullscreen .sthead,#map.fs .sthead,#map:fullscreen .ehint,#map.fs .ehint{display:none}
+#map:fullscreen .ecanvas,#map.fs .ecanvas{height:calc(100vh - 120px)}
+body.dopen #map:fullscreen{padding-right:460px}
+
+.edrawer .etags{display:flex;flex-wrap:wrap;gap:var(--sp-02);margin:0 0 var(--sp-04)}
+.etag{display:inline-block;font-size:.75rem;letter-spacing:.32px;padding:2px 10px;border-radius:24px;background:var(--layer-accent-01);color:#161616}
+.etag.k-ibm{background:#d0e2ff;color:#002d9c}.etag.k-inhouse{background:#d9fbfb;color:#005d5d}
+.etag.conf{background:#defbe6;color:#0e6027}.etag.inf{background:#fcf4d6;color:#684e00;border:1px dashed #b28600}
+.etag.fit{background:#edf5ff;color:#0043ce;border:1px dashed #0f62fe}
+.edl{display:grid;grid-template-columns:auto 1fr;gap:4px var(--sp-04);margin:0;font-size:.875rem}
+.edl dt{color:var(--text-secondary)}.edl dd{margin:0}
+.elinks{display:flex;flex-wrap:wrap;gap:var(--sp-02)}
+.elink{border:0;background:none;padding:0;color:var(--link-primary);cursor:pointer;font-size:.875rem;text-align:left}
+.elinks .elink{border:1px solid var(--border-subtle-01);border-radius:24px;padding:4px 12px}
+.elink:hover{text-decoration:underline}
+.eflist{list-style:none;padding:0!important}
+.eflist li{border-top:1px solid var(--border-subtle-00);padding:var(--sp-03) 0;margin:0!important}
+.eflist .dir{display:inline-block;min-width:3em;font-size:.75rem;color:var(--text-helper)}
+.eflist .fl{display:block;color:var(--text-secondary);font-size:.8125rem}
+
+/* details drawer, as on the AI Operating Model page */
+.odrawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(460px,100vw);overflow:auto;background:#fff;box-shadow:-8px 0 32px rgba(0,17,65,.22);padding:var(--sp-07) var(--sp-06) var(--sp-08);border-left:4px solid var(--ink-3)}
+#map:fullscreen~.edrawer{z-index:60}
+.odrawer .mclose{position:absolute;top:var(--sp-04);right:var(--sp-04);width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.odrawer .mclose:hover{background:var(--layer-hover-01)}.odrawer .mclose svg{width:20px;height:20px}
+.odrawer h2{font-size:1.75rem;margin:0 0 var(--sp-03);padding-right:var(--sp-07)}
+.odrawer h2::before{display:none}
+.odrawer h4{font-size:.75rem;font-weight:600;letter-spacing:.32px;text-transform:uppercase;color:var(--text-secondary);margin:var(--sp-06) 0 var(--sp-03)}
+.odrawer p,.odrawer li{font-size:.875rem;line-height:1.5;letter-spacing:.16px}
+.odrawer ul,.odrawer ol{padding-left:1.1rem;margin:0}
+.odrawer li{margin:0 0 var(--sp-03)}
+
+/* IBM badges and footprint, both views */
+.ib{fill:#0f62fe}.ibt{font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;fill:#fff}
+.fp{fill:#0f62fe}.fpt{font:600 11px 'IBM Plex Sans',sans-serif;fill:#fff;letter-spacing:.02em}
+.fp.only{fill:#fff;stroke:#4589ff;stroke-dasharray:3 2}.fpt.only{fill:#0043ce}
+.mt{fill:#e4e9f1}.m1{fill:#0f62fe}.m2{fill:#a6c8ff}
+.echip.k-ibm .cb{fill:#d0e2ff;stroke:#78a9ff}
+.efl.fab{stroke:#4589ff;stroke-dasharray:1 5;stroke-width:1.2;opacity:.45}
+
+/* view switch */
+.elens{display:inline-flex;border:1px solid var(--border-subtle-01);background:#fff;padding:2px;gap:2px;margin-right:var(--sp-03)}
+.elens button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;background:transparent;color:var(--text-secondary);font-size:.875rem;letter-spacing:.16px;cursor:pointer}
+.elens button svg{width:14px;height:14px}
+.elens button[aria-pressed=true]{background:#001141;color:#fff}
+.elens button[aria-pressed=true] svg{color:#33b1ff}
+
+/* the IBM lens: a night-blue control-room canvas where everything IBM lights up */
+.ecanvas.lens{background-color:#001141;background-image:radial-gradient(ellipse at 50% -10%,rgba(15,98,254,.35),transparent 60%),radial-gradient(rgba(166,200,255,.13) 1px,transparent 1px);background-size:100% 100%,22px 22px;border-color:#001d6c}
+.lens .tierb.odd{fill:rgba(166,200,255,.035)}
+.lens .tier{fill:#a6c8ff}
+.lens .edom .db{fill:rgba(255,255,255,.035);stroke:rgba(166,200,255,.2)}
+.lens .edom .dh{fill:rgba(166,200,255,.06)}
+.lens .edom .ds{fill:#4589ff}
+.lens .edom:hover .db{stroke:#78a9ff}.lens .edom:hover .dh{fill:rgba(69,137,255,.14)}
+.lens .edom .dt{fill:#fff}.lens .edom .dm{fill:#8d9bb5}.lens .edom .dgo{fill:#78a9ff}
+.lens .mt{fill:rgba(166,200,255,.14)}.lens .m1{fill:#4589ff;filter:url(#eglow)}.lens .m2{fill:#33b1ff;opacity:.55}
+.lens .fp{fill:#0f62fe;filter:url(#eglow)}.lens .fp.only{fill:rgba(51,177,255,.1);stroke:#33b1ff;filter:none}.lens .fpt.only{fill:#82cfff}
+
+.lens .echip .cb{fill:#0a1c46;stroke:rgba(166,200,255,.16)}
+.lens .echip .ct{fill:#8d9bb5;font-weight:400}
+.lens .echip .kb{fill:rgba(166,200,255,.25)}
+.lens .echip.inf .cb{fill:#071739;stroke:rgba(166,200,255,.16)}
+.lens .echip.inf .ct{fill:#6f7f99}
+.lens .echip.touch .cb{stroke:rgba(51,177,255,.45)}
+.lens .echip.touch .ct{fill:#c6d4ea}
+.lens .echip.k-ibm .cb{fill:url(#eibm);stroke:#78a9ff;filter:url(#eglow)}
+.lens .echip.k-ibm .ct{fill:#fff;font-weight:600;font-style:normal}
+.lens .echip.k-ibm .kb{fill:#fff}
+.lens .echip.k-ibm.inf .cb{fill:#0b3a99;stroke:#78a9ff;stroke-dasharray:4 3;filter:none}
+.lens .ib{fill:#fff}.lens .ibt{fill:#0043ce}
+.lens .echip.fit .cb{fill:#06305e;stroke:#33b1ff;stroke-dasharray:5 3}
+.lens .echip.fit .ct{fill:#bae6ff}
+.lens .echip:hover .cb,.lens .echip:focus-visible .cb{stroke:#fff;stroke-width:1.5}
+.lens .echip.sel .cb,.lens .ecard.sel .cb{stroke:#fff;stroke-width:2.5}
+.lens .efl{stroke:#6f7f99}
+.lens .efl.on{stroke:#33b1ff}
+.lens .efl.fitl{stroke:#33b1ff}
+.lens .efl.fab{stroke:#33b1ff;opacity:.32}
+.lens .efll{fill:#82cfff;stroke:#001141}
+#eworld.focus .echip:not(.rel){opacity:.25}
+
+.lens .dzone{fill:rgba(255,255,255,.03);stroke:rgba(166,200,255,.2)}
+.lens .ds{fill:#4589ff}
+.lens .dzt{fill:#fff}.lens .dzm{fill:#8d9bb5}
+.lens .sideh{fill:#a6c8ff}.lens .sdt{fill:#8d9bb5}.lens .fith{fill:#82cfff}
+.lens .l2f .efll{fill:#a6b4d1;stroke:#001141}
+.lens .ecard .cb{fill:#0b1f4d;stroke:rgba(166,200,255,.2)}
+.lens .ecard .kb{fill:rgba(166,200,255,.3)}
+.lens .ecard .cn{fill:#e5ecf6}.lens .ecard .cv{fill:#8d9bb5}.lens .ecard .cr{fill:#b4c0d3}
+.lens .ecard .ck{fill:#6fdc8c}.lens .ecard.inf .ck{fill:#f1c21b}
+.lens .ecard.k-ibm .cb{fill:url(#eibm);stroke:#78a9ff;filter:url(#eglow)}
+.lens .ecard.k-ibm .kb{fill:#fff}
+.lens .ecard.k-ibm .cn{fill:#fff}.lens .ecard.k-ibm .cv{fill:#d0e2ff}.lens .ecard.k-ibm .cr{fill:#e5f0ff}.lens .ecard.k-ibm .ck{fill:#fff}
+.lens .ecard.fitc .cb{fill:#06305e;stroke:#33b1ff;filter:url(#eglow)}
+.lens .ecard.fitc .cn{fill:#82cfff}.lens .ecard.fitc .cr{fill:#c6d4ea}
+
+/* IBM footprint panel on the canvas */
+.ehud{position:absolute;left:var(--sp-04);bottom:var(--sp-04);max-width:min(560px,calc(100% - 32px));background:#fff;border:1px solid var(--border-subtle-01);box-shadow:0 6px 24px rgba(0,17,65,.12);font-size:.8125rem;z-index:2}
+.lens .ehud{background:rgba(0,17,65,.92);border-color:#0f62fe;color:#fff;box-shadow:0 0 0 1px rgba(69,137,255,.25),0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.ehud .hh{display:flex;align-items:center;gap:var(--sp-04);width:100%;border:0;background:none;color:inherit;padding:10px 14px;cursor:pointer;text-align:left;font-size:.8125rem}
+.ehud .hh b{font-weight:600;white-space:nowrap}
+.ehud .hh b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#0f62fe;margin-right:8px;box-shadow:0 0 8px #4589ff}
+.ehud .hh span{color:var(--text-secondary);flex:1}.lens .ehud .hh span{color:#a6c8ff}
+.ehud .hh i{font-style:normal;font-size:1rem;width:16px;text-align:center}
+.ehud .hb{padding:0 14px 12px;border-top:1px solid var(--border-subtle-00)}.lens .ehud .hb{border-top-color:rgba(166,200,255,.2)}
+.ehud .hk{margin:10px 0 6px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text-helper)}.lens .ehud .hk{color:#78a9ff}
+.ehud .hl{display:flex;flex-wrap:wrap;gap:6px}
+.ehud .hp{border:1px solid #0f62fe;background:#0f62fe;color:#fff;border-radius:14px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+.ehud .hp small{margin-left:6px;opacity:.75}
+.ehud .hp.inferred{background:transparent;color:#0f62fe;border-style:dashed}.lens .ehud .hp.inferred{color:#a6c8ff;border-color:#4589ff}
+.ehud .hp.fit{background:transparent;border:1px dashed #4589ff;color:#0043ce}.lens .ehud .hp.fit{color:#82cfff;border-color:#33b1ff}
+.ehud .hp:hover{filter:brightness(1.15)}
+.ehud .hn{color:var(--text-helper);font-size:.75rem}
+
+/* footprint bar on the profile tiles */
+.tbar{display:flex;height:4px;background:rgba(166,200,255,.18);margin-top:auto;border-radius:2px;overflow:hidden}
+.tbar i{background:#4589ff;box-shadow:0 0 8px #4589ff}.tbar i.f{background:#33b1ff;opacity:.5;box-shadow:none}
+.etile[aria-pressed=true] .tbar{background:#e0e6f0}
+.etile .cm{margin-top:var(--sp-03)}
