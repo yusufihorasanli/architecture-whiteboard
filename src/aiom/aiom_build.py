@@ -15,6 +15,8 @@ sys.path.insert(0, str(HERE.parent / "products"))
 from cust_model import PSRC  # noqa: E402
 from prod_catalog import PRODUCTS  # noqa: E402
 import aiom_content as C  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gate import gate  # noqa: E402  password prompt on every page
 
 OUT = ROOT / "aiom.html"
 esc = lambda s: html.escape(s, quote=True)
@@ -171,5 +173,5 @@ page = f"""<!DOCTYPE html>
 <script>{JS}</script>
 </body></html>
 """
-OUT.write_text(page, encoding="utf-8")
+OUT.write_text(gate(page), encoding="utf-8")
 print("wrote", OUT, len(page), "bytes,", n_ibm, "IBM capabilities,", len(C.EST), "platforms,", len(C.GAPS), "gaps,", n_walk_steps, "walk steps")

@@ -3,6 +3,8 @@ _here = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(_here))
 import wb2_model as M
 import wb2_content as C
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gate import gate  # noqa: E402  password prompt on every page
 A = M.A
 
 ARCH = sys.argv[1] if len(sys.argv) > 1 else "reference.html"
@@ -199,5 +201,5 @@ page = f"""<!DOCTYPE html>
 <script type="application/json" id="wbdata">{json.dumps(D, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script>{JS}</script>
 </body></html>"""
-OUT.write_text(page, encoding="utf-8")
+OUT.write_text(gate(page), encoding="utf-8")
 print("wrote", OUT, len(page.encode()), "bytes")

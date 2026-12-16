@@ -14,6 +14,8 @@ from cust_story import STORY, LABELS, PLABELS
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "products"))
 from prod_catalog import node_products  # each block links to its product architecture
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gate import gate  # noqa: E402  password prompt on every page
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "index.html"
@@ -316,5 +318,5 @@ page = f"""<!DOCTYPE html>
 </body></html>
 """
 for f in (OUT, OLD):
-    f.write_text(page, encoding="utf-8")
+    f.write_text(gate(page), encoding="utf-8")
     print("wrote", f, len(page), "bytes")

@@ -18,6 +18,8 @@ from cust_story import STORY, LABELS  # noqa: E402
 from prod_catalog import PRODUCTS, FAMILIES, node_products  # noqa: E402
 from prod_common import REF_LANES, LINK_KINDS  # noqa: E402
 import dz_rules as R  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from gate import gate  # noqa: E402  password prompt on every page
 
 OUT = ROOT / "designer.html"
 esc = lambda s: html.escape(s, quote=True)
@@ -255,5 +257,5 @@ page = f"""<!DOCTYPE html>
 <script>{JS}</script>
 </body></html>
 """
-OUT.write_text(page, encoding="utf-8")
+OUT.write_text(gate(page), encoding="utf-8")
 print("wrote", OUT, len(page), "bytes,", len(cat), "blocks,", n_conn, "connections,", len(avoid), "to avoid")
