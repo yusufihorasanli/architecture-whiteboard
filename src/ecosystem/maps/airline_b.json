@@ -311,7 +311,8 @@
      ],
      "ev": [
       "E7"
-     ]
+     ],
+     "product": "Jeppesen Crew Pairing and Rostering"
     },
     {
      "id": "altea_fm",
@@ -753,7 +754,8 @@
       "Movement, load and passenger list messages",
       "Cargo booking and status messages"
      ],
-     "ev": []
+     "ev": [],
+     "product": "SITA Type B messaging"
     }
    ]
   },
@@ -942,7 +944,8 @@
      ],
      "ev": [
       "E15"
-     ]
+     ],
+     "product": "GitLab, Jenkins, Artifactory"
     },
     {
      "id": "itsm",
@@ -954,7 +957,8 @@
      "detail": [
       "No public source found"
      ],
-     "ev": []
+     "ev": [],
+     "product": "ServiceNow ITSM (typical)"
     },
     {
      "id": "m365",
@@ -1014,7 +1018,8 @@
      "ev": [
       "E13",
       "E14"
-     ]
+     ],
+     "product": "Databricks and Azure access control"
     },
     {
      "id": "soc",

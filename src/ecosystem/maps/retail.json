@@ -71,7 +71,8 @@
      ],
      "ev": [
       "E22"
-     ]
+     ],
+     "product": "Google Cloud AI try-on"
     },
     {
      "id": "cdn",
@@ -332,7 +333,8 @@
      ],
      "ev": [
       "E16"
-     ]
+     ],
+     "product": "SML item-level RFID"
     },
     {
      "id": "oms",
@@ -399,7 +401,8 @@
       "Typical regional choice for hotel groups.",
       "Not confirmed by any public source."
      ],
-     "ev": []
+     "ev": [],
+     "product": "Oracle OPERA (likely)"
     }
    ]
   },
@@ -749,7 +752,8 @@
      ],
      "ev": [
       "E14"
-     ]
+     ],
+     "product": "E2open supplier network"
     },
     {
      "id": "partner_api",
@@ -966,7 +970,8 @@
      ],
      "ev": [
       "E5"
-     ]
+     ],
+     "product": "Azure Kubernetes Service"
     },
     {
      "id": "itsm",
@@ -1085,7 +1090,8 @@
      ],
      "ev": [
       "E19"
-     ]
+     ],
+     "product": "Cloudflare WAF and bot management"
     }
    ]
   }

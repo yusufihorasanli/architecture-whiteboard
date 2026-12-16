@@ -38,6 +38,22 @@ function wrap(t, n, max) {
 }
 const tspans = (lines, x, y0, lh) => lines.map((l, i) => `<tspan x="${x}" y="${y0 + i * lh}">${esc(l)}</tspan>`).join('');
 const pname = p => (D.prods[p] || {}).short || p;
+// every system shows its vendor and product: a named product leads with what it does underneath,
+// otherwise the name leads with the vendor underneath (left out only when the name already says it)
+const VAGUE = /^(not named|not known|not public|unknown|vendor \(to confirm\))$/i;
+function subLine(n) {
+  if (n.product) return {t: n.name};
+  const v = String(n.vendor).trim();
+  if (VAGUE.test(v)) return {t: 'Vendor not public', vague: true};
+  const first = v.split(/[ (/,;]/)[0].toLowerCase();
+  if (first.length > 2 && n.name.toLowerCase().includes(first) && !/[(;,]/.test(v) && v.split(' ').length < 3) return null;
+  return {t: v};
+}
+function chipSize(n, nch) {
+  const fit = !!n.key, head = fit ? '+ ' + pname(n.product) : (n.product || n.name);
+  const lines = wrap(head, !fit && n.kind === 'ibm' ? nch - 6 : nch, 2), v = fit ? null : subLine(n);
+  return {lines, vend: v ? wrap(v.t, Math.floor(nch * 1.1), 1)[0] : '', vague: v && v.vague, h: 12 + lines.length * 15 + (v ? 14 : 0) + 4};
+}
 function setMap(id) {
   M = D.maps.find(m => m.id === id) || D.maps[0];
   SYS = {}; DOM = {}; FITS = {};
@@ -51,7 +67,7 @@ function faded(k) {
   if (n.key) return S.off.has('fit');
   if (S.off.has(n.kind)) return true;
   if (n.status === 'inferred' && S.off.has('inferred')) return true;
-  if (S.q) { const q = S.q.toLowerCase(); if (!(n.name + ' ' + n.vendor + ' ' + n.role).toLowerCase().includes(q)) return true; }
+  if (S.q) { const q = S.q.toLowerCase(); if (!(n.name + ' ' + n.vendor + ' ' + (n.product || '') + ' ' + n.role).toLowerCase().includes(q)) return true; }
   return false;
 }
 const flowsOf = k => M.flows.filter(f => f.from === k || f.to === k);
@@ -70,9 +86,8 @@ function layoutTop() {
       const cw = (w - 2 * PAD - CG * (per - 1)) / per, nch = Math.floor((cw - 22) / 6.9);
       let cy = HEAD, col = 0, rowH = 0;
       const pos = items.map(k => {
-        const n = node(k), label = n.key ? '+ ' + pname(n.product) : n.name;
-        const lines = wrap(label, n.kind === 'ibm' && !n.key ? nch - 6 : nch, 2), h = lines.length > 1 ? CH2 : CH;
-        const p = {k, x: x + PAD + col * (cw + CG), y: y + cy, w: cw, h, lines};
+        const z = chipSize(node(k), nch), h = z.h;
+        const p = Object.assign({k, x: x + PAD + col * (cw + CG), y: y + cy, w: cw}, z);
         rowH = Math.max(rowH, h); col++;
         if (col === per) { col = 0; cy += rowH + CG; rowH = 0; }
         return p;
@@ -94,13 +109,14 @@ function chipSVG(p) {
   const n = node(p.k), fit = !!n.key, inf = !fit && n.status === 'inferred';
   const touch = !fit && n.kind !== 'ibm' && M.ibm_fit.some(f => f.connects.includes(p.k));
   const cls = ['echip', fit ? 'fit' : 'k-' + n.kind, inf ? 'inf' : '', touch ? 'touch' : '', faded(p.k) ? 'dim' : '', S.sel === p.k ? 'sel' : ''].join(' ');
-  const ty = p.y + (p.lines.length > 1 ? 18 : 20);
-  const tip = fit ? `Where IBM fits: ${D.prods[n.product].name}` : `${n.name} · ${n.vendor} · ${inf ? 'inferred' : 'confirmed'}`;
+  const ty = p.y + 19;
+  const tip = fit ? `Where IBM fits: ${D.prods[n.product].name}` : `${n.product ? n.product + ' · ' + n.name : n.name + ' · ' + n.vendor} · ${inf ? 'inferred' : 'confirmed'}`;
   return `<g class="${cls}" data-k="${esc(p.k)}" tabindex="0" role="button" aria-label="${esc(tip)}"><title>${esc(tip)}</title>`
     + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`
     + (fit ? '' : `<rect class="kb" x="${p.x}" y="${p.y}" width="4" height="${p.h}"/>`)
-    + `<text class="ct" x="${p.x + 12}" y="${ty}">${tspans(p.lines, p.x + 12, ty, 14)}</text>`
-    + (!fit && n.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 38}" y="${p.y + p.h / 2 - 8}" width="30" height="16" rx="8"/><text class="ibt" x="${p.x + p.w - 23}" y="${p.y + p.h / 2 + 3.5}" text-anchor="middle">IBM</text>` : '')
+    + `<text class="ct" x="${p.x + 12}" y="${ty}">${tspans(p.lines, p.x + 12, ty, 15)}</text>`
+    + (p.vend ? `<text class="cvd ${p.vague ? 'vg' : ''}" x="${p.x + 12}" y="${ty + p.lines.length * 15}">${esc(p.vend)}</text>` : '')
+    + (!fit && n.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 38}" y="${p.y + 7}" width="30" height="16" rx="8"/><text class="ibt" x="${p.x + p.w - 23}" y="${p.y + 18.5}" text-anchor="middle">IBM</text>` : '')
     + '</g>';
 }
 
@@ -218,7 +234,7 @@ function drawDomain(id) {
     for (const dd of M.domains) {
       const ks = byDom[dd.id]; if (!ks) continue;
       h += `<text class="sdt" x="${x}" y="${y + 10}">${esc(dd.name.toUpperCase())}</text>`; y += 20;
-      for (const k of ks) { const lines = wrap(SYS[k].name, 40, 2); const hh = lines.length > 1 ? CH2 : CH; pos[k] = {k, x, y, w: 300, h: hh, lines, ext: dd.id}; y += hh + 8; }
+      for (const k of ks) { const z = chipSize(SYS[k], 40); pos[k] = Object.assign({k, x, y, w: 300, ext: dd.id}, z); y += z.h + 8; }
       y += 14;
     }
     return {h, y};
@@ -242,11 +258,11 @@ function drawDomain(id) {
   // cards
   for (const s of d.systems) {
     const p = pos[s.id], inf = s.status === 'inferred';
-    const nm = wrap(s.name, s.kind === 'ibm' ? 30 : 34, 2), role = wrap(s.role, 52, nm.length > 1 ? 2 : 3);
+    const nm = wrap(s.product || s.name, s.kind === 'ibm' ? 30 : 34, 2), role = wrap(s.role, 52, nm.length > 1 ? 2 : 3);
     h += `<g class="ecard k-${s.kind} ${inf ? 'inf' : ''} ${faded(s.id) ? 'dim' : ''} ${S.sel === s.id ? 'sel' : ''}" data-k="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.name)}: details">`
       + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/><rect class="kb" x="${p.x}" y="${p.y}" width="${p.w}" height="4"/>`
       + `<text class="cn" x="${p.x + 14}" y="${p.y + 26}">${tspans(nm, p.x + 14, p.y + 26, 17)}</text>`
-      + `<text class="cv" x="${p.x + 14}" y="${p.y + 30 + nm.length * 17}">${esc(wrap(s.vendor, 46, 1)[0])}</text>`
+      + `<text class="cv" x="${p.x + 14}" y="${p.y + 30 + nm.length * 17}">${esc(wrap(s.product ? s.name + ' · ' + s.vendor : (VAGUE.test(s.vendor.trim()) ? 'Vendor not public' : s.vendor), 46, 1)[0])}</text>`
       + `<text class="cr" x="${p.x + 14}" y="${p.y + 50 + nm.length * 17}">${tspans(role, p.x + 14, p.y + 50 + nm.length * 17, 15)}</text>`
       + `<text class="ck" x="${p.x + p.w - 12}" y="${p.y + p.h - 12}" text-anchor="end">${inf ? 'INFERRED' : 'CONFIRMED'}</text>`
       + (s.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 50}" y="${p.y + 14}" width="38" height="18" rx="9"/><text class="ibt" x="${p.x + p.w - 31}" y="${p.y + 27}" text-anchor="middle">IBM</text>` : '')
@@ -286,7 +302,7 @@ function openDrawer(k) {
     const inf = n.status === 'inferred';
     h = `<p class="eyebrow">${esc(DOM[n.dom].name)}</p><h2>${esc(n.name)}</h2>`
       + `<p class="etags"><span class="etag k-${n.kind}">${KIND[n.kind]}</span><span class="etag ${inf ? 'inf' : 'conf'}">${inf ? 'Inferred, to confirm in discovery' : 'Confirmed from a public source'}</span></p>`
-      + `<dl class="edl"><dt>Vendor</dt><dd>${esc(n.vendor)}</dd></dl>`
+      + `<dl class="edl">${n.product ? `<dt>Product</dt><dd>${esc(n.product)}</dd>` : ''}<dt>Vendor</dt><dd>${esc(VAGUE.test(n.vendor.trim()) ? 'Not public' : n.vendor)}</dd></dl>`
       + `<h4>What it does here</h4><p>${esc(n.role)}</p>`
       + (n.detail && n.detail.length ? `<ul>${n.detail.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
       + (n.prod ? `<p><a href="products.html#${esc(n.prod)}">Open the ${esc(pname(n.prod))} product architecture ›</a></p>` : '')

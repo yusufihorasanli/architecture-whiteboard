@@ -219,3 +219,16 @@ body.dopen #map:fullscreen{padding-right:460px}
 .tbar i{background:#4589ff;box-shadow:0 0 8px #4589ff}.tbar i.f{background:#33b1ff;opacity:.5;box-shadow:none}
 .etile[aria-pressed=true] .tbar{background:#e0e6f0}
 .etile .cm{margin-top:var(--sp-03)}
+
+/* vendor and product line on every chip */
+.cvd{font-size:11.5px;fill:#5a6872;letter-spacing:.01em}
+.cvd.vg{font-style:italic;fill:#8d99a8}
+.echip.k-ibm .cvd{fill:#0043ce}
+.lens .cvd{fill:#8d9bb5}
+.lens .cvd.vg{fill:#6f7f99;opacity:1}
+.lens .echip.touch .cvd{fill:#a6c8ff}
+.lens .echip.k-ibm .cvd{fill:#d0e2ff;opacity:1}
+.lens .echip.inf .cvd{opacity:.7}
+.echip .ct{font-weight:500}
+.lens .echip .ct{fill:#dde6f3;font-weight:500}
+.lens .echip.inf .ct{fill:#9aa8bd}

@@ -50,6 +50,7 @@ for m in maps:
             assert s["status"] in ("confirmed", "inferred"), (k, s["id"], s["status"])
             assert s["name"] and s["vendor"] and s["role"], (k, s["id"])
             assert "prod" not in s or s["prod"] in PIDS, (k, s["id"], s.get("prod"))
+            assert "product" not in s or (s["product"] and s["product"] != s["name"]), (k, s["id"], "product must name the vendor product")
             assert s["kind"] != "ibm" or "prod" in s or s["id"] in ("ibm_cloud", "ibm_services", "ibm_pa"), (k, s["id"], "IBM system without a product link")
     for f in m["flows"]:
         assert f["from"] in ids and f["to"] in ids, (k, "flow", f)

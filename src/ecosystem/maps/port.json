@@ -80,7 +80,8 @@
       "Hosting naming suggests Sitecore content delivery",
       "Not confirmed by any source"
      ],
-     "ev": []
+     "ev": [],
+     "product": "Sitecore (likely)"
     },
     {
      "id": "mobile_apps",
@@ -147,7 +148,8 @@
      "ev": [
       "E16",
       "E29"
-     ]
+     ],
+     "product": "Microsoft Dynamics 365 F&O, CE and Power Apps"
     },
     {
      "id": "ff_erp",
@@ -190,7 +192,8 @@
       "Common across global forwarders",
       "No public source ties it to this group"
      ],
-     "ev": []
+     "ev": [],
+     "product": "CargoWise (likely)"
     },
     {
      "id": "tariff_billing",
@@ -410,7 +413,8 @@
       "Typical with Maximo Application Suite"
      ],
      "ev": [],
-     "prod": "maximo"
+     "prod": "maximo",
+     "product": "IBM Maximo Mobile (likely)"
     }
    ]
   },
@@ -659,7 +663,8 @@
      "ev": [
       "E20",
       "E22"
-     ]
+     ],
+     "product": "Azure API Management (likely)"
     },
     {
      "id": "power_automate",
@@ -780,7 +785,8 @@
      ],
      "ev": [
       "E22"
-     ]
+     ],
+     "product": "Azure OpenAI (likely)"
     }
    ]
   },
@@ -1034,7 +1040,8 @@
      ],
      "ev": [
       "E22"
-     ]
+     ],
+     "product": "Microsoft Purview DLP (likely)"
     }
    ]
   }
