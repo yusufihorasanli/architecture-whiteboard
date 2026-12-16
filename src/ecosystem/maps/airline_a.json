@@ -52,7 +52,8 @@
       "E16",
       "E17",
       "E18"
-     ]
+     ],
+     "product": "Amadeus, Sabre and Travelport GDS"
     },
     {
      "id": "tpconnects",
@@ -66,7 +67,8 @@
      ],
      "ev": [
       "E15"
-     ]
+     ],
+     "product": "TPConnects NDC"
     },
     {
      "id": "rcb",
@@ -81,7 +83,8 @@
      ],
      "ev": [
       "E1"
-     ]
+     ],
+     "product": "Travelport Rich Content and Branding"
     },
     {
      "id": "biometric",
@@ -114,7 +117,8 @@
       "E41",
       "E43",
       "E44"
-     ]
+     ],
+     "product": "cargo.one, WebCargo, CargoAi, Pelicargo"
     },
     {
      "id": "cargo_equote",
@@ -165,7 +169,8 @@
      ],
      "ev": [
       "E1"
-     ]
+     ],
+     "product": "Travelport pricing and shopping"
     },
     {
      "id": "rm",
@@ -180,7 +185,8 @@
      ],
      "ev": [
       "E39"
-     ]
+     ],
+     "product": "PROS revenue management (likely)"
     },
     {
      "id": "schedule",
@@ -195,7 +201,8 @@
      ],
      "ev": [
       "E19"
-     ]
+     ],
+     "product": "Sabre schedule planning"
     },
     {
      "id": "cargo_pricing",
@@ -211,7 +218,8 @@
      ],
      "ev": [
       "E8"
-     ]
+     ],
+     "product": "PROS Smart Price Optimisation and CPQ"
     },
     {
      "id": "cargo_mgmt",
@@ -274,7 +282,8 @@
      ],
      "ev": [
       "E9"
-     ]
+     ],
+     "product": "Jeppesen Crew Rostering"
     },
     {
      "id": "lido_flight",
@@ -291,7 +300,8 @@
      "ev": [
       "E20",
       "E22"
-     ]
+     ],
+     "product": "Lufthansa Systems Lido Flight 4D"
     },
     {
      "id": "lido_mpilot",
@@ -305,7 +315,8 @@
      ],
      "ev": [
       "E21"
-     ]
+     ],
+     "product": "Lufthansa Systems Lido mPilot"
     },
     {
      "id": "ge_flight",
@@ -320,7 +331,8 @@
      ],
      "ev": [
       "E23"
-     ]
+     ],
+     "product": "GE Aerospace flight efficiency"
     },
     {
      "id": "dcs",
@@ -447,7 +459,8 @@
      ],
      "ev": [
       "E10"
-     ]
+     ],
+     "product": "Ramco reliability management"
     }
    ]
   },
@@ -469,7 +482,8 @@
      ],
      "ev": [
       "E2"
-     ]
+     ],
+     "product": "IBS Software iLoyal"
     },
     {
      "id": "salesforce",
@@ -499,7 +513,8 @@
      ],
      "ev": [
       "E35"
-     ]
+     ],
+     "product": "Genesys contact centre"
     },
     {
      "id": "cx_assistant",
@@ -577,7 +592,8 @@
      ],
      "ev": [
       "E4"
-     ]
+     ],
+     "product": "AWS immersive XR training"
     },
     {
      "id": "m365",
@@ -654,7 +670,8 @@
      ],
      "ev": [
       "E12"
-     ]
+     ],
+     "product": "Apache Kafka"
     },
     {
      "id": "api_gw",
@@ -668,7 +685,8 @@
      ],
      "ev": [
       "E12"
-     ]
+     ],
+     "product": "Google Apigee and Kong"
     },
     {
      "id": "snaplogic",
@@ -694,7 +712,8 @@
      "detail": [
       "Typical for every airline"
      ],
-     "ev": []
+     "ev": [],
+     "product": "SITA Type B messaging"
     }
    ]
   },
@@ -886,7 +905,8 @@
      "ev": [
       "E12",
       "E13"
-     ]
+     ],
+     "product": "Dynatrace, Splunk, AppDynamics, Datadog"
     },
     {
      "id": "devsecops",
@@ -901,7 +921,8 @@
      ],
      "ev": [
       "E13"
-     ]
+     ],
+     "product": "GitLab, Argo CD, Nexus"
     }
    ]
   },
@@ -976,7 +997,8 @@
      "detail": [
       "Typical with Microsoft 365"
      ],
-     "ev": []
+     "ev": [],
+     "product": "Microsoft Entra ID"
     },
     {
      "id": "ciam",

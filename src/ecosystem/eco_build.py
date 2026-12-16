@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds ecosystem.html, the IBM & Ecosystem tab: one enterprise architecture map per anonymised
 customer profile, mixing the IBM products of the Product Architectures catalog with other vendors and
-in-house systems, on a pannable canvas with drill-down from the enterprise to a domain to a system.
+in-house systems, on a page that scrolls, with drill-down from the enterprise to a domain to a system.
 
 Usage: python3 src/ecosystem/eco_build.py
 Reads maps/*.json (one file per profile) and the product ids in prod_catalog.
@@ -50,6 +50,7 @@ for m in maps:
             assert s["status"] in ("confirmed", "inferred"), (k, s["id"], s["status"])
             assert s["name"] and s["vendor"] and s["role"], (k, s["id"])
             assert "prod" not in s or s["prod"] in PIDS, (k, s["id"], s.get("prod"))
+            assert "product" not in s or (s["product"] and s["product"] != s["name"]), (k, s["id"], "product must name the vendor product")
             assert s["kind"] != "ibm" or "prod" in s or s["id"] in ("ibm_cloud", "ibm_services", "ibm_pa"), (k, s["id"], "IBM system without a product link")
     for f in m["flows"]:
         assert f["from"] in ids and f["to"] in ids, (k, "flow", f)
@@ -103,7 +104,6 @@ def tile(i, m):
 
 
 tiles = "".join(tile(i, m) for i, m in enumerate(maps))
-ZI = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg>'
 
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -132,23 +132,17 @@ page = f"""<!DOCTYPE html>
 <div class="ebar">
 <nav class="crumb" id="crumb" aria-label="Map level"></nav>
 <div class="etools">
-<div class="elens" id="elens" role="group" aria-label="View"><button type="button" data-l="ibm" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>IBM lens</button><button type="button" data-l="all" aria-pressed="false">Whole estate</button></div>
-<label class="efind"><span class="sr">Find a system</span><input type="search" id="efind" placeholder="Find a system or vendor" autocomplete="off"></label>
-<button type="button" class="bx ghost sm" id="eflows" aria-pressed="false">Show all data flows</button>
-<div class="ezoom" role="group" aria-label="Zoom"><button type="button" class="bx ghost sm" id="zout" aria-label="Zoom out">−</button><button type="button" class="bx ghost sm zl" id="zlev" title="Fit the map (0)">100%</button><button type="button" class="bx ghost sm" id="zin" aria-label="Zoom in">+</button></div>
-<button type="button" class="bx ghost sm fsb" id="efs" aria-pressed="false">{ZI}<span>Full screen</span></button>
-</div></div>
-
-<div class="ecanvas" id="ecanvas"><svg id="esvg" class="esvg" role="application" aria-label="Enterprise architecture map. Drag to pan, wheel or pinch to zoom, select a domain to drill in."><g id="eworld"></g></svg>
-<div class="ehud" id="ehud"></div></div>
-<ul class="eleg" id="eleg" aria-label="Legend: select to show or fade">
+<ul class="eleg" id="eleg" aria-label="Show or hide">
 <li><button type="button" data-f="ibm" aria-pressed="true"><i class="k-ibm"></i>IBM in use</button></li>
-<li><button type="button" data-f="vendor" aria-pressed="true"><i class="k-vendor"></i>Other vendor</button></li>
-<li><button type="button" data-f="inhouse" aria-pressed="true"><i class="k-inhouse"></i>In-house</button></li>
-<li><button type="button" data-f="inferred" aria-pressed="true"><i class="k-inf"></i>Inferred, to confirm</button></li>
 <li><button type="button" data-f="fit" aria-pressed="true"><i class="k-fit"></i>Where IBM fits</button></li>
+<li><button type="button" data-f="vendor" aria-pressed="true"><i class="k-vendor"></i>Other vendors</button></li>
+<li><button type="button" data-f="inhouse" aria-pressed="true"><i class="k-inhouse"></i>In-house</button></li>
+<li><button type="button" data-f="inferred" aria-pressed="true"><i class="k-inf"></i>To confirm</button></li>
 </ul>
-<p class="ehint" id="ehint"></p>
+<label class="efind"><span class="sr">Find a system</span><input type="search" id="efind" placeholder="Find a system, vendor or product" autocomplete="off"></label>
+</div></div>
+<div class="emap" id="emap" aria-live="polite"></div>
+<p class="ehint">Point at a system to see the systems it exchanges data with. Select a domain to open it, and a system for its details.</p>
 </div></section>
 
 <aside class="odrawer edrawer" id="edrawer" aria-label="Details" hidden><button type="button" class="mclose" id="eclose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7 11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg></button><div id="edb"></div></aside>

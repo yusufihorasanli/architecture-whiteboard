@@ -37,7 +37,8 @@
      ],
      "ev": [
       "E1"
-     ]
+     ],
+     "product": "AirportLabs flight information app"
     },
     {
      "id": "mobile_order",
@@ -53,7 +54,8 @@
      ],
      "ev": [
       "E30"
-     ]
+     ],
+     "product": "Servy mobile ordering"
     },
     {
      "id": "wayfinding",
@@ -297,7 +299,8 @@
       "E8",
       "E9",
       "E22"
-     ]
+     ],
+     "product": "Siemens Logistics baggage handling"
     },
     {
      "id": "screening",
@@ -314,7 +317,8 @@
      "ev": [
       "E11",
       "E12"
-     ]
+     ],
+     "product": "Smiths Detection screening"
     },
     {
      "id": "smart_gates",
@@ -426,7 +430,8 @@
      ],
      "ev": [
       "E8"
-     ]
+     ],
+     "product": "Siemens Logistics BHS maintenance"
     },
     {
      "id": "iot_sensors",
@@ -472,7 +477,8 @@
      ],
      "ev": [
       "E23"
-     ]
+     ],
+     "product": "Teleperformance contact centre"
     },
     {
      "id": "d365_cs",
@@ -515,7 +521,8 @@
      "ev": [
       "E1",
       "E5"
-     ]
+     ],
+     "product": "AirportLabs community app"
     },
     {
      "id": "marketing",
@@ -579,7 +586,8 @@
       "Oracle HR and planning suggest an Oracle finance core",
       "Not named in any public source"
      ],
-     "ev": []
+     "ev": [],
+     "product": "Oracle Cloud ERP (likely)"
     },
     {
      "id": "hyperion",
@@ -721,7 +729,8 @@
      "detail": [
       "Cloud-first estate on Azure makes Azure API Management likely"
      ],
-     "ev": []
+     "ev": [],
+     "product": "Azure API Management (likely)"
     },
     {
      "id": "gov_integ",
@@ -752,7 +761,8 @@
      "ev": [
       "E18",
       "E19"
-     ]
+     ],
+     "product": "JAGGAER supplier network"
     }
    ]
   },
@@ -791,7 +801,8 @@
      ],
      "ev": [
       "E16"
-     ]
+     ],
+     "product": "Power BI (likely)"
     },
     {
      "id": "queue_ai",
@@ -832,7 +843,8 @@
      "detail": [
       "Typical with a cloud-first Azure estate"
      ],
-     "ev": []
+     "ev": [],
+     "product": "Azure data lake (likely)"
     },
     {
      "id": "gen_ai",
@@ -846,7 +858,8 @@
      ],
      "ev": [
       "E4"
-     ]
+     ],
+     "product": "Microsoft generative AI (likely)"
     }
    ]
   },
