@@ -181,8 +181,6 @@ data = {
         "sy": {k: {"t": t, "s": s, "st": st, "src": src} for k, (t, s, st, src) in c["sy"].items()},
         "roles": c["roles"], "lead": c.get("lead"), "inuse": c.get("inuse", {}),
         "ucs": [dict(u, intro=STORY[u["id"]]["intro"], steps=[{"n": n, "t": t, "x": x, "f": f, "d": d, "v": v, "s": st, "b": b, "p": u.get("fr", {}).get(i, [i - 1] if i else []), "c": [list(x) for x in u.get("ctl", {}).get(i, [])]} for i, ((n, t, x), (f, d, v), st, b) in enumerate(zip(u["steps"], LINKS[u["id"]], STORY[u["id"]]["steps"], LABELS[u["id"]]))]) for u in c["ucs"]],
-        "roadmap": [{"h": h, "items": it} for h, it in c["roadmap"]],
-        "coexist": [{"who": a, "what": b, "src": s, "fit": f} for a, b, s, f in c["coexist"]],
     } for c in CUSTOMERS],
 }
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -195,20 +193,6 @@ cust_tiles = "".join(
     f'<span class="ct">{esc(c["theme"])}</span>'
     f'<span class="cm">{len(c["pillars"])} pillars · {len(c["ucs"])} use cases</span></button>'
     for k, c in enumerate(CUSTOMERS))
-
-usage = {i: [sum(1 for u in c["ucs"] for st in u["steps"] if st[0] == i) + sum(1 for p in c["pillars"] if i in p["n"]) for c in CUSTOMERS] for i in NODES}
-all4 = [i for i in NODES if all(v > 0 for v in usage[i])]
-mx = max(max(v) for v in usage.values()) or 1
-port_rows = []
-for lid in IBM_LAYERS:
-    port_rows.append(f'<tr class="pl-h"><th colspan="{len(CUSTOMERS)+1}" scope="colgroup"><span class="lk l-{lid}"></span>{esc(LAYER_LABEL[lid])}</th></tr>')
-    for i in ROWS[lid]:
-        cells = "".join(
-            f'<td><span class="dot" style="--ac:{c["accent"]};--s:{(0.35 + 0.65 * v / mx) if v else 0:.2f}" '
-            f'title="{esc(c["name"])}: {v} references"></span><span class="sr">{v}</span></td>'
-            for c, v in zip(CUSTOMERS, usage[i]))
-        port_rows.append(f'<tr><th scope="row">{esc(NODES[i][1])}</th>{cells}</tr>')
-port_head = "".join(f'<th scope="col"><span class="sw" style="--ac:{c["accent"]}"></span>{esc(c["name"])}</th>' for c in CUSTOMERS)
 
 src_blocks = []
 for c in [c for c in CUSTOMERS if c["src"]]:
@@ -239,7 +223,7 @@ page = f"""<!DOCTYPE html>
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>
 <p class="lead">Pick a customer and run the whiteboard session. The board starts empty. First you write down their strategy, then you draw their systems and each IBM layer in turn. Next you trace every strategy note to the blocks it depends on, and finally you walk a use case end to end.</p>
 <div class="tiles" id="cust" role="group" aria-label="Customer">{cust_tiles}</div>
-<p class="disc">The four customers are generic profiles, not named companies: each strategy is written the way this kind of operator usually states it. The architectures, use cases and roadmaps are proposals for discussion, not descriptions of any company's current systems. Systems marked <em>typical</em> are usual for this kind of operator and need confirming. Sample data is illustrative.</p>
+<p class="disc">The four customers are generic profiles, not named companies: each strategy is written the way this kind of operator usually states it. The architectures and use cases are proposals for discussion, not descriptions of any company's current systems. Systems marked <em>typical</em> are usual for this kind of operator and need confirming. Sample data is illustrative.</p>
 </div></section>
 
 <section class="board-sec" id="architecture" aria-labelledby="archh"><div class="grid">
@@ -271,43 +255,14 @@ page = f"""<!DOCTYPE html>
 </div>
 </div></section>
 
-<section class="band" id="strategy"><div class="grid">
-<h2>Their strategy, and what it asks of the architecture</h2>
-<p class="intro">Each strategy theme as this kind of operator usually states it, next to what it requires of the platform: our architecture judgement.</p>
-<div class="pgrid" id="pgrid"></div>
-</div></section>
-
 <section class="band layer" id="usecases"><div class="grid">
 <h2>Use cases</h2>
-<p class="intro">Each use case starts from a real operational moment. It ends with a decision that a person approves and a record of how that decision was made. Select <b>Present</b> to tell it full screen, or <b>Play on the board</b> to trace it on the whiteboard.</p>
-<div class="ucgrid" id="ucgrid"></div>
+<p class="intro">Choose a use case to see its route, outcome and measures. Select <b>Present</b> to tell it full screen, or <b>Play on the board</b> to trace it on the whiteboard.</p>
+<div class="ucpick"><label for="ucsel">Use case</label><div class="selwrap"><select id="ucsel"></select></div></div>
+<div class="ucone" id="ucgrid" aria-live="polite"></div>
 </div></section>
 
-<section class="band" id="alignment"><div class="grid">
-<h2>Strategy to capability alignment</h2>
-<p class="intro">The IBM building blocks each strategy pillar relies on, by layer. Darker cells carry more of the pillar; bold names are the blocks the pillar depends on directly.</p>
-<div class="mxwrap"><table class="mx" id="mx"></table></div>
-</div></section>
-
-<section class="band layer" id="roadmap"><div class="grid">
-<h2>Roadmap</h2>
-<p class="intro">A proposed sequence, to be shaped with the customer. Each horizon delivers value and leaves every later step possible.</p>
-<div class="rm" id="rm"></div>
-</div></section>
-
-<section class="band" id="coexist"><div class="grid">
-<h2>Working with what they already run</h2>
-<p class="intro">Each customer works with other technology partners. IBM's role is to connect, govern and automate around them, not to replace them.</p>
-<div class="cx" id="cx"></div>
-</div></section>
-
-<section class="band inverse" id="portfolio"><div class="grid">
-<h2>One platform, four customers</h2>
-<p class="intro">How often each IBM building block appears in each customer's pillars and use case routes. {len(all4)} of {len(NODES)} building blocks serve all four customers, which is the case for building each capability once and reusing patterns across accounts.</p>
-<div class="ptwrap"><table class="pt"><thead><tr><th scope="col"><span class="sr">Building block</span></th>{port_head}</tr></thead><tbody>{"".join(port_rows)}</tbody></table></div>
-</div></section>
-
-<section class="band layer" id="sources"><div class="grid">
+<section class="band" id="sources"><div class="grid">
 <h2>Sources</h2>
 <div class="sgrid">{"".join(src_blocks)}</div>
 <p class="note">IBM product sources were checked on {CHECKED}. Product capabilities, names and packaging change often; confirm them on IBM documentation before quoting them to a client.</p>
