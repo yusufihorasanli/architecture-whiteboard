@@ -16,8 +16,8 @@ An unlock is remembered until the browser is closed (a session cookie, shared
 by every tab of the site, with sessionStorage as a fallback for file:// pages).
 """
 
-SALT = "6a9561c1737f1f3cefc861be1ecfb831"
-HASH = "d1d90ec85b6544b1f53eaecc808ac166e7e2c158cf6c64fb6035812d64dc9ca5"
+SALT = "59127c1d570b62c2e745cad7791c2511"
+HASH = "17665af1eddc366ab24bb279eced8babf830748e5c8d8c69b255701dead2f0a1"
 ITER = 200000
 
 _CSS = """html.gl body{overflow:hidden!important}
