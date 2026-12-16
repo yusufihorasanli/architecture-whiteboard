@@ -217,7 +217,7 @@ page = f"""<!DOCTYPE html>
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
-<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a><a href="aiom.html">AI Operating Model</a></nav></div></header>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a><a href="aiom.html">AI Operating Model</a><a href="ecosystem.html">IBM &amp; Ecosystem</a></nav></div></header>
 
 <section class="hero" id="top"><div class="grid">
 <h1>Draw each customer's strategy as the IBM architecture that delivers it</h1>

@@ -1,0 +1,1348 @@
+{
+ "label": "Global port and logistics group",
+ "industry": "Ports and logistics",
+ "summary": "A global operator of container terminals, logistics, marine services, economic zones and digital trade platforms. Its estate mixes in-house terminal and trade platforms with a cloud ERP suite, one global asset management system and a Microsoft-based CRM and data stack. Many acquired terminals still run third-party TOS and are moving to the in-house standard.",
+ "domains": [
+  {
+   "id": "channels",
+   "name": "Channels and digital trade platforms",
+   "systems": [
+    {
+     "id": "freight_marketplace",
+     "name": "In-house online freight booking marketplace",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Lets shippers and forwarders quote and book sea, land and air freight online.",
+     "detail": [
+      "Separate sites for sea, land and air rates",
+      "Built partly on an acquired rate platform",
+      "Feeds bookings into the forwarding operation"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "visibility",
+     "name": "In-house supply chain visibility platform",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Tracks shipments across sea, air and land in one cloud service.",
+     "detail": [
+      "Real-time shipment status and map view",
+      "Colour-coded exceptions and alerts",
+      "BI dashboard and document sharing with partners"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "trade_portal",
+     "name": "In-house trade single window and e-services portal",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Gives traders one portal for port, customs and trade services in its home market.",
+     "detail": [
+      "Hosts specialised trade services, such as food import",
+      "Links port, customs and government agencies"
+     ],
+     "ev": [
+      "E15"
+     ]
+    },
+    {
+     "id": "forwarder_network",
+     "name": "In-house forwarder network platform",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Brings small freight forwarders onto one platform with shared tools and routes.",
+     "detail": [
+      "Membership network for forwarders",
+      "Uses the booking marketplace"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "web_cms",
+     "name": "Corporate website and content platform",
+     "vendor": "Sitecore (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Publishes the group website, terminal pages and product pages.",
+     "detail": [
+      "Hosting naming suggests Sitecore content delivery",
+      "Not confirmed by any source"
+     ],
+     "ev": []
+    },
+    {
+     "id": "mobile_apps",
+     "name": "Customer mobile apps",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "inferred",
+     "role": "Mobile access to bookings, tracking and trade services.",
+     "detail": [
+      "Typical for trade platforms of this kind"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Commercial, customs and trade",
+   "systems": [
+    {
+     "id": "customs_sw",
+     "name": "In-house customs single window",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Customs authorities use it for declarations, risk checks and revenue collection.",
+     "detail": [
+      "AI risk engine flags revenue leakage",
+      "Machine learning tariff classification and smart valuation",
+      "Aligned with WCO, WTO and SAFE standards",
+      "Sold to border authorities as a product"
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "pcs",
+     "name": "In-house port community system",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Connects shipping lines, agents, hauliers and authorities around each port.",
+     "detail": [
+      "Cargo and document exchange",
+      "Feeds terminal gate and release processes"
+     ],
+     "ev": [
+      "E15"
+     ]
+    },
+    {
+     "id": "zms",
+     "name": "Economic zone management system",
+     "vendor": "Microsoft (Dynamics 365 F&O, CE, Power Apps)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs leasing, licensing and service requests for the group's economic zones.",
+     "detail": [
+      "Built on Dynamics 365 Finance and Operations and Customer Engagement",
+      "Power Apps for zone services",
+      "Also offered as a product to other zone operators"
+     ],
+     "ev": [
+      "E16",
+      "E29"
+     ]
+    },
+    {
+     "id": "ff_erp",
+     "name": "In-house freight forwarding ERP",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "An ERP for small freight forwarders: jobs, documents, billing.",
+     "detail": [
+      "Cloud product sold to forwarders",
+      "Shares data with the visibility platform"
+     ],
+     "ev": [
+      "E14"
+     ]
+    },
+    {
+     "id": "lowcarbon_suite",
+     "name": "In-house low-emission logistics suite",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Helps customers measure and cut the emissions of their supply chains.",
+     "detail": [
+      "Emissions calculation per shipment",
+      "Low-carbon routing and fuel options"
+     ],
+     "ev": [
+      "E28"
+     ]
+    },
+    {
+     "id": "cargowise",
+     "name": "Freight forwarding operating system",
+     "vendor": "CargoWise (WiseTech), likely",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Likely used by acquired forwarding businesses for bookings, customs and billing.",
+     "detail": [
+      "Common across global forwarders",
+      "No public source ties it to this group"
+     ],
+     "ev": []
+    },
+    {
+     "id": "tariff_billing",
+     "name": "Terminal tariff and billing",
+     "vendor": "In TOS and Oracle receivables",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Rates container moves, storage and services and raises invoices.",
+     "detail": [
+      "Charges calculated in the TOS",
+      "Invoices and receivables in Oracle Fusion"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Terminal and logistics operations",
+   "systems": [
+    {
+     "id": "tos_inhouse",
+     "name": "In-house terminal operating system",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Plans and runs container, general cargo, vessel, yard, gate and rail operations.",
+     "detail": [
+      "Container planning and optimisation, smart stowage",
+      "Automated gates and IoT",
+      "Standard across terminals in the home region"
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "tos_next",
+     "name": "In-house next-generation terminal operating system",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "The group's new standard TOS, replacing third-party TOS at several terminals.",
+     "detail": [
+      "Simulation before go-live",
+      "Quay crane dynamic zoning, rail yard deadlines",
+      "Has replaced Navis N4 at some terminals"
+     ],
+     "ev": [
+      "E8",
+      "E10"
+     ]
+    },
+    {
+     "id": "navis_n4",
+     "name": "Navis N4",
+     "vendor": "Kaleris",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "TOS at a number of acquired and regional terminals.",
+     "detail": [
+      "Centralised and standardised in one region",
+      "Being replaced by the in-house TOS at some sites"
+     ],
+     "ev": [
+      "E6",
+      "E7",
+      "E8"
+     ]
+    },
+    {
+     "id": "highbay",
+     "name": "High-bay container storage system",
+     "vendor": "Specialist vendor",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Racked, automated container storage at selected terminals.",
+     "detail": [
+      "Works with automated stacking cranes",
+      "Controlled from the TOS"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "crane_automation",
+     "name": "Crane and equipment control systems",
+     "vendor": "Equipment OEMs",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Control automated stacking cranes, quay cranes and terminal tractors.",
+     "detail": [
+      "OEM control software per terminal",
+      "Vendor not named in sources"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "scada",
+     "name": "SCADA",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Collects equipment signals and alarms in the terminals.",
+     "detail": [
+      "Integrated with Maximo"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "remote_ops",
+     "name": "Remote equipment operation",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Runs remote control of terminal equipment from local data centres.",
+     "detail": [
+      "Kept on site for latency",
+      "Outside the cloud SaaS estate"
+     ],
+     "ev": [
+      "E2"
+     ]
+    },
+    {
+     "id": "efreight",
+     "name": "Electric and autonomous truck operations",
+     "vendor": "Electric freight partner",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs electric trucks between terminal and logistics sites.",
+     "detail": [
+      "Partner platform for fleet and charging"
+     ],
+     "ev": [
+      "E30"
+     ]
+    },
+    {
+     "id": "wms",
+     "name": "Warehouse management system",
+     "vendor": "Not known",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Runs contract logistics warehouses.",
+     "detail": [
+      "Needed for the contract logistics business",
+      "Product not found in public sources"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "Engineering, maintenance and assets",
+   "systems": [
+    {
+     "id": "maximo",
+     "name": "IBM Maximo Application Suite",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "One global asset management system for cranes, vehicles and terminal assets.",
+     "detail": [
+      "Single instance on IBM Cloud",
+      "Standard template rolled out terminal by terminal",
+      "Integrated with Oracle Fusion, SCADA and fuel management",
+      "Upgrades and regional rollout with IBM partners"
+     ],
+     "ev": [
+      "E1",
+      "E4",
+      "E5"
+     ],
+     "prod": "maximo"
+    },
+    {
+     "id": "fuel_mgmt",
+     "name": "Fuel management system",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Records fuel drawn by each machine and vehicle.",
+     "detail": [
+      "Integrated with Maximo"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "vessel_pms",
+     "name": "Vessel planned maintenance",
+     "vendor": "Not known",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Plans maintenance for tugs and marine service vessels.",
+     "detail": [
+      "Could be Maximo or a marine maintenance system"
+     ],
+     "ev": []
+    },
+    {
+     "id": "maximo_mobile",
+     "name": "Mobile work execution",
+     "vendor": "IBM (Maximo Mobile, likely)",
+     "kind": "ibm",
+     "status": "inferred",
+     "role": "Technicians take and close work orders on devices.",
+     "detail": [
+      "Typical with Maximo Application Suite"
+     ],
+     "ev": [],
+     "prod": "maximo"
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "name": "Customer and CRM",
+   "systems": [
+    {
+     "id": "crm",
+     "name": "Microsoft Dynamics 365 Sales",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Global CRM for accounts, opportunities and pipeline across business units.",
+     "detail": [
+      "Used by many business units",
+      "Includes a custom global CRM component"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "crm_service",
+     "name": "Microsoft Dynamics 365 Customer Service",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Handles customer cases and service requests.",
+     "detail": [
+      "Same Dynamics platform as sales and zones"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "contact_centre",
+     "name": "Contact centre",
+     "vendor": "Not known",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Phone, email and chat service for customers.",
+     "detail": [
+      "Typical; product not found"
+     ],
+     "ev": []
+    },
+    {
+     "id": "onboarding",
+     "name": "Customer onboarding and checks",
+     "vendor": "In-house or Dynamics 365",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Onboards and checks new trade and zone customers.",
+     "detail": [
+      "Typical for trade and zone platforms"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "Corporate: ERP, finance, HR, procurement, sustainability",
+   "systems": [
+    {
+     "id": "erp_oracle",
+     "name": "Oracle Fusion Cloud ERP",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Group finance: ledgers, payables, receivables, close.",
+     "detail": [
+      "Replaced many on-premise finance systems",
+      "Standard processes reused for acquisitions",
+      "Mobile document scanning"
+     ],
+     "ev": [
+      "E2",
+      "E3",
+      "E23"
+     ]
+    },
+    {
+     "id": "erp_scm",
+     "name": "Oracle Fusion Cloud SCM",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Procurement and inventory on one cloud platform.",
+     "detail": [
+      "Replaced disconnected supply chain processes",
+      "Integrated with Maximo for parts"
+     ],
+     "ev": [
+      "E2",
+      "E3"
+     ]
+    },
+    {
+     "id": "hcm",
+     "name": "Oracle Fusion Cloud HCM",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "HR records, onboarding, offboarding and compensation.",
+     "detail": [
+      "Part of the same Fusion suite"
+     ],
+     "ev": [
+      "E2",
+      "E3",
+      "E23"
+     ]
+    },
+    {
+     "id": "ebs",
+     "name": "Oracle E-Business Suite (legacy)",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Earlier on-premise ERP, now replaced by Fusion.",
+     "detail": [
+      "Being retired"
+     ],
+     "ev": [
+      "E3"
+     ]
+    },
+    {
+     "id": "epm",
+     "name": "Oracle EPM (planning)",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Budgeting and planning.",
+     "detail": [
+      "Budget cycle shortened after the Fusion move",
+      "Planning tool not named"
+     ],
+     "ev": []
+    },
+    {
+     "id": "ispec",
+     "name": "iSPEC marine procurement platform",
+     "vendor": "Remy Infosource",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Buys spares and stores for the marine fleet.",
+     "detail": [
+      "Long-term commitment, renewed",
+      "Complements Oracle procurement"
+     ],
+     "ev": [
+      "E27"
+     ]
+    },
+    {
+     "id": "watershed",
+     "name": "Watershed",
+     "vendor": "Watershed",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Carbon accounting and emissions reporting.",
+     "detail": [
+      "Scales group emissions reporting",
+      "Likely replaced an earlier carbon tool"
+     ],
+     "ev": [
+      "E25",
+      "E26"
+     ]
+    },
+    {
+     "id": "emitwise",
+     "name": "Emitwise with Sedex",
+     "vendor": "Emitwise / Sedex",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Supplier emissions and ethical sourcing data.",
+     "detail": [
+      "Used at least in one country business"
+     ],
+     "ev": [
+      "E23",
+      "E24"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integration, EDI and APIs",
+   "systems": [
+    {
+     "id": "edi",
+     "name": "EDI messaging with carriers",
+     "vendor": "Various",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Exchanges stowage plans, load lists and gate events with shipping lines.",
+     "detail": [
+      "EDIFACT BAPLIE, COPRAR, CODECO, COARRI",
+      "Every container terminal runs this"
+     ],
+     "ev": []
+    },
+    {
+     "id": "oic",
+     "name": "Oracle Integration Cloud",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Connects Fusion to other systems.",
+     "detail": [
+      "Maximo to Fusion link is confirmed, the tool is not"
+     ],
+     "ev": []
+    },
+    {
+     "id": "mif",
+     "name": "Maximo Integration Framework",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "inferred",
+     "role": "Maximo side of the links to Fusion, SCADA and fuel management.",
+     "detail": [
+      "Standard Maximo integration layer"
+     ],
+     "ev": [
+      "E1"
+     ],
+     "prod": "maximo"
+    },
+    {
+     "id": "apim",
+     "name": "API management for digital platforms",
+     "vendor": "Azure API Management (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Publishes APIs of the trade and visibility platforms.",
+     "detail": [
+      "Azure skills appear in job postings"
+     ],
+     "ev": [
+      "E20",
+      "E22"
+     ]
+    },
+    {
+     "id": "power_automate",
+     "name": "Power Automate",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Automates small workflows around BI and Dynamics.",
+     "detail": [
+      "Named in BI job postings"
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "events",
+     "name": "Event streaming between operations and platforms",
+     "vendor": "Not known",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Moves container milestones from terminals to visibility and customs platforms.",
+     "detail": [
+      "Implied by real-time visibility"
+     ],
+     "ev": [
+      "E12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data_ai",
+   "name": "Data, analytics and AI",
+   "systems": [
+    {
+     "id": "databricks",
+     "name": "Azure Databricks",
+     "vendor": "Microsoft / Databricks",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Group data engineering and lakehouse processing.",
+     "detail": [
+      "Spark and Python pipelines",
+      "Named in data and BI job postings"
+     ],
+     "ev": [
+      "E20",
+      "E21"
+     ]
+    },
+    {
+     "id": "datalake",
+     "name": "Azure Data Lake and Azure SQL",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Stores raw and curated group data.",
+     "detail": [
+      "SSAS and Azure Analysis Services models"
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "adf",
+     "name": "Azure Data Factory",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Loads data from operational and ERP systems.",
+     "detail": [
+      "Named in data engineer postings"
+     ],
+     "ev": [
+      "E20"
+     ]
+    },
+    {
+     "id": "powerbi",
+     "name": "Power BI",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Group dashboards and reports.",
+     "detail": [
+      "Power BI Service, gateways, Report Builder",
+      "Named in several job postings"
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "customs_ai",
+     "name": "Customs risk and classification models",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Scores declarations for risk and suggests tariff codes.",
+     "detail": [
+      "Part of the customs single window"
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "genai",
+     "name": "Generative AI services",
+     "vendor": "Azure OpenAI (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Assistants and document processing.",
+     "detail": [
+      "Azure estate; AI security named in job postings"
+     ],
+     "ev": [
+      "E22"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "name": "Cloud, infrastructure, network and IT service",
+   "systems": [
+    {
+     "id": "azure",
+     "name": "Microsoft Azure",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Main public cloud for in-house platforms and data.",
+     "detail": [
+      "Named in security and data job postings"
+     ],
+     "ev": [
+      "E20",
+      "E21",
+      "E22"
+     ]
+    },
+    {
+     "id": "ibm_cloud",
+     "name": "IBM Cloud",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Hosts the global Maximo instance.",
+     "detail": [
+      "Managed Maximo hosting"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "oracle_cloud",
+     "name": "Oracle Cloud (SaaS)",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts the Fusion ERP, SCM and HCM suite.",
+     "detail": [
+      "Uses a regional Oracle cloud region"
+     ],
+     "ev": [
+      "E2",
+      "E3"
+     ]
+    },
+    {
+     "id": "local_dc",
+     "name": "Terminal data centres",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Small on-site data centres for latency-sensitive terminal workloads.",
+     "detail": [
+      "Remote equipment operation",
+      "Local TOS and OT systems"
+     ],
+     "ev": [
+      "E2"
+     ]
+    },
+    {
+     "id": "cisco_net",
+     "name": "Cisco Catalyst Center, industrial Ethernet and Meraki",
+     "vendor": "Cisco",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Terminal wired and wireless networks.",
+     "detail": [
+      "Catalyst Center automation",
+      "Industrial Ethernet switches for harsh sites"
+     ],
+     "ev": [
+      "E17"
+     ]
+    },
+    {
+     "id": "cisco_curwb",
+     "name": "Cisco Ultra-Reliable Wireless Backhaul",
+     "vendor": "Cisco",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Low-latency wireless for moving equipment in the yard.",
+     "detail": [
+      "Seamless handoffs for cranes and vehicles"
+     ],
+     "ev": [
+      "E17"
+     ]
+    },
+    {
+     "id": "servicenow",
+     "name": "ServiceNow ITSM",
+     "vendor": "ServiceNow",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Incident, change and service request management.",
+     "detail": [
+      "Confirmed for one regional business",
+      "Orchestration and analytics modules"
+     ],
+     "ev": [
+      "E18"
+     ]
+    },
+    {
+     "id": "azure_devops",
+     "name": "Azure DevOps",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Code, pipelines and releases for in-house platforms.",
+     "detail": [
+      "Named in job postings"
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "m365",
+     "name": "Microsoft 365",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Email, collaboration and documents.",
+     "detail": [
+      "Consistent with a Microsoft-heavy estate"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security and resilience",
+   "systems": [
+    {
+     "id": "cisco_sda",
+     "name": "Cisco Software-Defined Access",
+     "vendor": "Cisco",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Zero-trust segmentation of IoT, OT and user access in terminals.",
+     "detail": [
+      "Micro-segmentation for critical infrastructure rules",
+      "Managed through Catalyst Center"
+     ],
+     "ev": [
+      "E17"
+     ]
+    },
+    {
+     "id": "dfir",
+     "name": "Incident response retainer",
+     "vendor": "Specialist cyber firm",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Forensics and crisis communications after a cyber incident.",
+     "detail": [
+      "Used to restore terminal operations after an intrusion"
+     ],
+     "ev": [
+      "E19"
+     ]
+    },
+    {
+     "id": "vdp",
+     "name": "Vulnerability disclosure programme",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Lets researchers report security issues.",
+     "detail": [
+      "Public policy page"
+     ],
+     "ev": [
+      "E31"
+     ]
+    },
+    {
+     "id": "xdr",
+     "name": "XDR and EDR",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Endpoint detection and response.",
+     "detail": [
+      "Named as skills in security job postings"
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "entra",
+     "name": "Identity and MFA (Microsoft Entra ID)",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Workforce identity and sign-in.",
+     "detail": [
+      "IAM and MFA named in postings",
+      "Microsoft estate"
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "pam",
+     "name": "Privileged access management",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Controls admin access to servers and OT.",
+     "detail": [
+      "Named in postings"
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "siem",
+     "name": "SIEM and SOC",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Collects and triages security events.",
+     "detail": [
+      "Expected for critical infrastructure operators"
+     ],
+     "ev": []
+    },
+    {
+     "id": "dlp",
+     "name": "Data loss prevention",
+     "vendor": "Microsoft Purview (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Protects sensitive trade and employee data.",
+     "detail": [
+      "DLP named in postings"
+     ],
+     "ev": [
+      "E22"
+     ]
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "from": "tos_inhouse",
+   "to": "tariff_billing",
+   "label": "container moves for charging",
+   "status": "inferred"
+  },
+  {
+   "from": "tariff_billing",
+   "to": "erp_oracle",
+   "label": "terminal invoices and revenue postings",
+   "status": "inferred"
+  },
+  {
+   "from": "maximo",
+   "to": "erp_oracle",
+   "label": "maintenance costs and work order postings",
+   "status": "confirmed"
+  },
+  {
+   "from": "erp_scm",
+   "to": "maximo",
+   "label": "purchase orders and spare part receipts",
+   "status": "inferred"
+  },
+  {
+   "from": "scada",
+   "to": "maximo",
+   "label": "equipment meter readings and alarms",
+   "status": "confirmed"
+  },
+  {
+   "from": "fuel_mgmt",
+   "to": "maximo",
+   "label": "fuel drawn per machine",
+   "status": "confirmed"
+  },
+  {
+   "from": "tos_inhouse",
+   "to": "crane_automation",
+   "label": "job orders for automated cranes",
+   "status": "inferred"
+  },
+  {
+   "from": "tos_inhouse",
+   "to": "highbay",
+   "label": "storage and retrieval orders",
+   "status": "inferred"
+  },
+  {
+   "from": "edi",
+   "to": "tos_inhouse",
+   "label": "stowage plans and load lists",
+   "status": "inferred"
+  },
+  {
+   "from": "tos_inhouse",
+   "to": "edi",
+   "label": "gate and loading events to carriers",
+   "status": "inferred"
+  },
+  {
+   "from": "pcs",
+   "to": "tos_inhouse",
+   "label": "release orders and truck appointments",
+   "status": "inferred"
+  },
+  {
+   "from": "customs_sw",
+   "to": "pcs",
+   "label": "customs clearance and holds",
+   "status": "inferred"
+  },
+  {
+   "from": "customs_ai",
+   "to": "customs_sw",
+   "label": "risk scores and suggested tariff codes",
+   "status": "confirmed"
+  },
+  {
+   "from": "tos_inhouse",
+   "to": "events",
+   "label": "container milestones",
+   "status": "inferred"
+  },
+  {
+   "from": "events",
+   "to": "visibility",
+   "label": "shipment status updates",
+   "status": "inferred"
+  },
+  {
+   "from": "freight_marketplace",
+   "to": "ff_erp",
+   "label": "online freight bookings",
+   "status": "inferred"
+  },
+  {
+   "from": "ff_erp",
+   "to": "visibility",
+   "label": "forwarding jobs and milestones",
+   "status": "inferred"
+  },
+  {
+   "from": "crm",
+   "to": "erp_oracle",
+   "label": "new customer accounts and contracts",
+   "status": "inferred"
+  },
+  {
+   "from": "zms",
+   "to": "erp_oracle",
+   "label": "zone lease and licence billing",
+   "status": "inferred"
+  },
+  {
+   "from": "hcm",
+   "to": "entra",
+   "label": "joiner, mover and leaver events",
+   "status": "inferred"
+  },
+  {
+   "from": "adf",
+   "to": "datalake",
+   "label": "operational and finance extracts",
+   "status": "inferred"
+  },
+  {
+   "from": "erp_oracle",
+   "to": "adf",
+   "label": "ledger and spend data",
+   "status": "inferred"
+  },
+  {
+   "from": "tos_inhouse",
+   "to": "adf",
+   "label": "terminal moves and productivity",
+   "status": "inferred"
+  },
+  {
+   "from": "datalake",
+   "to": "databricks",
+   "label": "raw data for curation",
+   "status": "inferred"
+  },
+  {
+   "from": "databricks",
+   "to": "powerbi",
+   "label": "curated KPI datasets",
+   "status": "inferred"
+  },
+  {
+   "from": "erp_oracle",
+   "to": "watershed",
+   "label": "spend and energy data for emissions",
+   "status": "inferred"
+  },
+  {
+   "from": "fuel_mgmt",
+   "to": "watershed",
+   "label": "fuel volumes for direct emissions",
+   "status": "inferred"
+  },
+  {
+   "from": "ispec",
+   "to": "erp_scm",
+   "label": "marine spares orders and invoices",
+   "status": "inferred"
+  },
+  {
+   "from": "xdr",
+   "to": "siem",
+   "label": "endpoint security alerts",
+   "status": "inferred"
+  }
+ ],
+ "ibm_fit": [
+  {
+   "product": "orchestrate",
+   "domain": "customer",
+   "where": "Agents that answer customer and zone requests by calling Dynamics 365, Oracle Fusion and the visibility platform, with approvals in the flow.",
+   "connects": [
+    "crm",
+    "crm_service",
+    "zms",
+    "visibility"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "data_ai",
+   "where": "Inventory, risk checks and monitoring for the customs risk models and new generative AI use, with evidence for border authority customers.",
+   "connects": [
+    "customs_ai",
+    "genai",
+    "customs_sw"
+   ]
+  },
+  {
+   "product": "confluent",
+   "domain": "integration",
+   "where": "A shared event backbone for container milestones from every TOS to the visibility, customs and port community platforms.",
+   "connects": [
+    "tos_inhouse",
+    "tos_next",
+    "navis_n4",
+    "visibility",
+    "pcs"
+   ]
+  },
+  {
+   "product": "cp4i",
+   "domain": "integration",
+   "where": "API management and B2B gateway for carrier EDI and partner APIs across terminals running different TOS.",
+   "connects": [
+    "edi",
+    "tos_inhouse",
+    "navis_n4",
+    "apim"
+   ]
+  },
+  {
+   "product": "decisionopt",
+   "domain": "operations",
+   "where": "Optimisation models for berth, yard and equipment plans fed from the TOS, beside the built-in planning algorithms.",
+   "connects": [
+    "tos_next",
+    "tos_inhouse",
+    "crane_automation"
+   ]
+  },
+  {
+   "product": "envizi",
+   "domain": "corporate",
+   "where": "Asset-level energy and fuel data from Maximo and fuel management, shared with the carbon accounting tool.",
+   "connects": [
+    "maximo",
+    "fuel_mgmt",
+    "watershed"
+   ]
+  },
+  {
+   "product": "wxdint",
+   "domain": "data_ai",
+   "where": "Pipelines and data quality checks from terminal, Maximo and ERP sources into the Azure lakehouse.",
+   "connects": [
+    "databricks",
+    "datalake",
+    "maximo",
+    "erp_oracle"
+   ]
+  },
+  {
+   "product": "openshift",
+   "domain": "platform",
+   "where": "One container platform for in-house TOS and edge workloads in terminal data centres and on Azure.",
+   "connects": [
+    "local_dc",
+    "tos_next",
+    "remote_ops",
+    "azure"
+   ]
+  },
+  {
+   "product": "instana",
+   "domain": "platform",
+   "where": "Full-stack observability of the in-house trade and terminal platforms, with incidents raised in ServiceNow.",
+   "connects": [
+    "tos_next",
+    "customs_sw",
+    "visibility",
+    "servicenow"
+   ]
+  },
+  {
+   "product": "apptio",
+   "domain": "platform",
+   "where": "Technology cost transparency across Azure, IBM Cloud, Oracle SaaS and terminal data centres.",
+   "connects": [
+    "azure",
+    "ibm_cloud",
+    "oracle_cloud",
+    "local_dc"
+   ]
+  },
+  {
+   "product": "vault",
+   "domain": "security",
+   "where": "Secrets and certificates for in-house platforms, pipelines and machine identities.",
+   "connects": [
+    "azure_devops",
+    "tos_next",
+    "customs_sw"
+   ]
+  },
+  {
+   "product": "guardium",
+   "domain": "security",
+   "where": "Activity monitoring and protection of sensitive customs and trade data.",
+   "connects": [
+    "customs_sw",
+    "pcs",
+    "datalake"
+   ]
+  }
+ ]
+}

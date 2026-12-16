@@ -1,0 +1,122 @@
+
+/* ================================================================ IBM & Ecosystem */
+.eh .lead{max-width:70ch}
+.etiles{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:var(--sp-07)}
+.etile{min-height:132px}
+.hero .etile .cn{font-size:1.25rem;line-height:1.3}
+.etile .ci{font-size:.75rem;letter-spacing:.32px}
+.etile .cm{font-size:.75rem;line-height:1.34;letter-spacing:.32px;margin-top:auto}
+@media (max-width:1056px){.etiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:672px){.etiles{grid-template-columns:minmax(0,1fr)}}
+.esec{padding-top:var(--sp-09)}
+.esec .sthead{margin-bottom:var(--sp-05)}
+
+.ebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-03) var(--sp-05);background:#fff;border:1px solid var(--border-subtle-00);border-bottom:0;padding:var(--sp-02) var(--sp-03) var(--sp-02) var(--sp-04)}
+.crumb{display:flex;align-items:center;gap:var(--sp-03);flex-wrap:wrap;font-size:.875rem;letter-spacing:.16px}
+.crumb button{border:0;background:none;padding:6px 4px;color:var(--link-primary);cursor:pointer}
+.crumb button:hover{text-decoration:underline}
+.crumb button[aria-current]{color:var(--text-primary);font-weight:600;cursor:default;text-decoration:none}
+.crumb span{color:var(--text-helper)}.crumb .cur{color:var(--text-secondary)}
+.etools{display:flex;align-items:center;gap:var(--sp-02);flex-wrap:wrap}
+.efind input{height:40px;width:240px;border:0;border-bottom:1px solid var(--border-strong-01);background:var(--layer-01);padding:0 var(--sp-05);font:inherit;font-size:.875rem}
+.efind input:focus{outline:2px solid var(--focus);outline-offset:-2px}
+.ezoom{display:flex}.ezoom .bx{padding:0 var(--sp-04);justify-content:center;min-width:40px}
+.ezoom .zl{min-width:64px;font-variant-numeric:tabular-nums}
+.bx.ghost[aria-pressed=true]{background:var(--layer-accent-01)}
+
+.ecanvas{position:relative;border:1px solid var(--border-subtle-00);background:#fff;background-image:radial-gradient(#d9dee8 1px,transparent 1px);background-size:20px 20px;height:min(80vh,940px);min-height:460px;overflow:hidden}
+.esvg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+.esvg.grab{cursor:grabbing}
+.esvg text{font-family:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif}
+.ehint{margin:var(--sp-03) 0 0;font-size:.75rem;letter-spacing:.32px;color:var(--text-helper)}
+
+.tier{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;fill:#525252}
+.tierl{stroke:#c1cad8;stroke-width:1}
+.edom{cursor:pointer}
+.edom .db{fill:#fafbfd;stroke:#c1cad8;stroke-width:1}
+.edom:hover .db,.edom:focus-visible .db{fill:#f2f5fa;stroke:var(--dc)}
+.edom .ds{fill:var(--dc)}
+.edom .dt{font-size:16px;font-weight:600;fill:#161616}
+.edom .dm{font-size:12px;fill:#525252}
+.edom .dgo{font-size:12px;fill:#0f62fe;opacity:.0;transition:opacity 120ms}
+.edom:hover .dgo,.edom:focus-visible .dgo{opacity:1}
+
+.echip{cursor:pointer;transition:opacity 140ms}
+.echip .cb{fill:#fff;stroke:#a8b3c4;stroke-width:1}
+.echip .ct{font-size:13px;fill:#161616}
+.echip:hover .cb,.echip:focus-visible .cb{stroke:#0f62fe;stroke-width:1.5}
+.k-ibm .kb{fill:#0f62fe}.k-vendor .kb{fill:#6f6f6f}.k-inhouse .kb{fill:#009d9a}
+.echip.k-ibm .cb{fill:#edf5ff}
+.echip.inf .cb{stroke-dasharray:4 3;fill:#fcfcfc}
+.echip.inf .ct{fill:#525252;font-style:italic}
+.echip.fit .cb{fill:#fff;stroke:#0f62fe;stroke-dasharray:5 3;stroke-width:1.25}
+.echip.fit .ct{fill:#0043ce;font-weight:600}
+.echip.sel .cb,.ecard.sel .cb{stroke:#0f62fe;stroke-width:3}
+.dim{opacity:.16}
+#eworld.focus .echip:not(.rel),#eworld.focus .ecard:not(.rel){opacity:.3}
+.efl{fill:none;stroke:#8d8d8d;stroke-width:1.2;opacity:.55;pointer-events:none}
+.efl.inf{stroke-dasharray:5 4}
+.efl.on{stroke:#0f62fe;stroke-width:2;opacity:1}
+.efl.fitl{stroke:#0f62fe;stroke-dasharray:2 4;opacity:.8}
+.efll{font-size:11px;fill:#0043ce;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+
+.dzone{fill:color-mix(in srgb,var(--dc) 5%,#fff);stroke:color-mix(in srgb,var(--dc) 40%,#fff)}
+.dzt{font-size:22px;font-weight:400;fill:#161616}
+.dzm{font-size:12px;fill:#525252}
+.sideh,.fith{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;fill:#525252}
+.fith{fill:#0043ce}
+.sdt{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.l2f .efl{opacity:.7}
+.l2f .efll{fill:#525252;font-size:10.5px}
+.ecard{cursor:pointer;transition:opacity 140ms}
+.ecard .cb{fill:#fff;stroke:#a8b3c4;stroke-width:1}
+.ecard:hover .cb,.ecard:focus-visible .cb{stroke:#0f62fe;stroke-width:1.5}
+.ecard.inf .cb{stroke-dasharray:5 4}
+.ecard .cn{font-size:14px;font-weight:600;fill:#161616}
+.ecard .cv{font-size:12px;fill:#525252}
+.ecard .cr{font-size:12px;fill:#393939}
+.ecard .ck{font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;fill:#198038}
+.ecard.inf .ck{fill:#8e6a00}
+.ecard.fitc .cb{fill:#edf5ff;stroke:#0f62fe;stroke-dasharray:5 3}
+.ecard.fitc .cn{fill:#0043ce}
+
+.eleg{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-02) var(--sp-03);margin:var(--sp-03) 0 0;padding:0}
+.eleg button{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 12px;border:1px solid var(--border-subtle-01);background:#fff;border-radius:24px;cursor:pointer;font-size:.8125rem;letter-spacing:.16px;color:var(--text-primary)}
+.eleg button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.eleg i{display:inline-block;width:16px;height:12px;border:1px solid #a8b3c4;background:#fff;border-left-width:4px}
+.eleg .k-ibm{border-left-color:#0f62fe;background:#edf5ff}.eleg .k-vendor{border-left-color:#6f6f6f}.eleg .k-inhouse{border-left-color:#009d9a}
+.eleg .k-inf{border:1px dashed #6f6f6f}.eleg .k-fit{border:1.5px dashed #0f62fe}
+
+#map.fs,#map:fullscreen{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--layer-01);padding:var(--sp-04) 0}
+#map:fullscreen .grid,#map.fs .grid{max-width:none}
+#map:fullscreen .sthead,#map.fs .sthead,#map:fullscreen .ehint,#map.fs .ehint{display:none}
+#map:fullscreen .ecanvas,#map.fs .ecanvas{height:calc(100vh - 120px)}
+body.dopen #map:fullscreen{padding-right:460px}
+
+.edrawer .etags{display:flex;flex-wrap:wrap;gap:var(--sp-02);margin:0 0 var(--sp-04)}
+.etag{display:inline-block;font-size:.75rem;letter-spacing:.32px;padding:2px 10px;border-radius:24px;background:var(--layer-accent-01);color:#161616}
+.etag.k-ibm{background:#d0e2ff;color:#002d9c}.etag.k-inhouse{background:#9ef0f0;color:#004144}
+.etag.conf{background:#defbe6;color:#0e6027}.etag.inf{background:#fcf4d6;color:#684e00;border:1px dashed #b28600}
+.etag.fit{background:#edf5ff;color:#0043ce;border:1px dashed #0f62fe}
+.edl{display:grid;grid-template-columns:auto 1fr;gap:4px var(--sp-04);margin:0;font-size:.875rem}
+.edl dt{color:var(--text-secondary)}.edl dd{margin:0}
+.elinks{display:flex;flex-wrap:wrap;gap:var(--sp-02)}
+.elink{border:0;background:none;padding:0;color:var(--link-primary);cursor:pointer;font-size:.875rem;text-align:left}
+.elinks .elink{border:1px solid var(--border-subtle-01);border-radius:24px;padding:4px 12px}
+.elink:hover{text-decoration:underline}
+.eflist{list-style:none;padding:0!important}
+.eflist li{border-top:1px solid var(--border-subtle-00);padding:var(--sp-03) 0;margin:0!important}
+.eflist .dir{display:inline-block;min-width:3em;font-size:.75rem;color:var(--text-helper)}
+.eflist .fl{display:block;color:var(--text-secondary);font-size:.8125rem}
+
+/* details drawer, as on the AI Operating Model page */
+.odrawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(460px,100vw);overflow:auto;background:#fff;box-shadow:-8px 0 32px rgba(0,17,65,.22);padding:var(--sp-07) var(--sp-06) var(--sp-08);border-left:4px solid var(--ink-3)}
+#map:fullscreen~.edrawer{z-index:60}
+.odrawer .mclose{position:absolute;top:var(--sp-04);right:var(--sp-04);width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.odrawer .mclose:hover{background:var(--layer-hover-01)}.odrawer .mclose svg{width:20px;height:20px}
+.odrawer h2{font-size:1.75rem;margin:0 0 var(--sp-03);padding-right:var(--sp-07)}
+.odrawer h2::before{display:none}
+.odrawer h4{font-size:.75rem;font-weight:600;letter-spacing:.32px;text-transform:uppercase;color:var(--text-secondary);margin:var(--sp-06) 0 var(--sp-03)}
+.odrawer p,.odrawer li{font-size:.875rem;line-height:1.5;letter-spacing:.16px}
+.odrawer ul,.odrawer ol{padding-left:1.1rem;margin:0}
+.odrawer li{margin:0 0 var(--sp-03)}

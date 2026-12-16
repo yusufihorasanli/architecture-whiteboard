@@ -1,0 +1,1381 @@
+{
+ "label": "Gulf airline B",
+ "industry": "Aviation",
+ "summary": "A full-service network airline with a large connecting hub, a cargo business, an engineering and MRO arm and a loyalty programme. Its estate combines Amadeus for passenger services, IBS and Jeppesen for operations and crew, Sabre for planning and pricing, AMOS for maintenance and SAP for the back office, with a Microsoft Azure and Databricks data platform and a small IBM Cloud footprint for custom travel services.",
+ "domains": [
+  {
+   "id": "channels",
+   "name": "Channels and digital",
+   "systems": [
+    {
+     "id": "dx_web",
+     "name": "Amadeus Digital Experience suite",
+     "vendor": "Amadeus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the airline's website and mobile app booking and servicing flows.",
+     "detail": [
+      "Selected together with the passenger service system",
+      "Booking, manage booking, check-in and redemption run on it",
+      "Draws offers and inventory from the PSS"
+     ],
+     "ev": [
+      "E1",
+      "E2"
+     ]
+    },
+    {
+     "id": "adobe_xc",
+     "name": "Adobe Experience Cloud",
+     "vendor": "Adobe",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Content and personalisation layer for digital channels.",
+     "detail": [
+      "Public announcement of an Adobe investment for digital channels",
+      "Exact Adobe modules not confirmed",
+      "Typically feeds audiences from the data platform"
+     ],
+     "ev": [
+      "E20"
+     ]
+    },
+    {
+     "id": "web_checkin",
+     "name": "Web check-in application",
+     "vendor": "In-house (built with IBM)",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Custom check-in, seat selection and boarding pass application.",
+     "detail": [
+      "Replaced an end-of-life packaged check-in app",
+      "Sends boarding passes by email and messaging app",
+      "Hosted on IBM Cloud; state after the PSS change not confirmed"
+     ],
+     "ev": [
+      "E15"
+     ]
+    },
+    {
+     "id": "chat_booking",
+     "name": "AI booking inside a consumer chat super-app",
+     "vendor": "Third-party app partner",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Lets customers search and book flights by conversation inside a messaging app.",
+     "detail": [
+      "Conversational booking front end",
+      "Calls airline booking services through APIs"
+     ],
+     "ev": [
+      "E26"
+     ]
+    },
+    {
+     "id": "spitch_va",
+     "name": "Spitch virtual assistant",
+     "vendor": "Spitch",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Voice and chat virtual assistant for customer questions.",
+     "detail": [
+      "First used for travel requirement questions",
+      "Front door to the contact centre"
+     ],
+     "ev": [
+      "E25"
+     ]
+    },
+    {
+     "id": "gds_ndc",
+     "name": "Sabre GDS with NDC content",
+     "vendor": "Sabre",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Distributes fares and NDC offers to travel agencies.",
+     "detail": [
+      "NDC content live in the Sabre marketplace",
+      "Runs beside Amadeus channels"
+     ],
+     "ev": [
+      "E4"
+     ]
+    },
+    {
+     "id": "cargo_market",
+     "name": "cargo.one booking marketplace",
+     "vendor": "cargo.one",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Digital spot booking channel for freight forwarders.",
+     "detail": [
+      "Instant quotes and bookings",
+      "Connected to the cargo management system"
+     ],
+     "ev": [
+      "E27"
+     ]
+    },
+    {
+     "id": "cargo_portal",
+     "name": "Cargo online booking portal",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Direct cargo booking and tracking site for forwarders.",
+     "detail": [
+      "Launched with the cargo platform migration",
+      "Forwarder booking messages and API channel"
+     ],
+     "ev": [
+      "E9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Revenue, distribution and PSS",
+   "systems": [
+    {
+     "id": "altea_pss",
+     "name": "Amadeus Altéa PSS",
+     "vendor": "Amadeus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Passenger service system for reservations, inventory and ticketing.",
+     "detail": [
+      "Replaced an earlier Sabre PSS in an overnight switchover",
+      "Single source of bookings for every channel",
+      "Feeds departure control and revenue systems"
+     ],
+     "ev": [
+      "E1",
+      "E2",
+      "E35"
+     ]
+    },
+    {
+     "id": "altea_rm",
+     "name": "Amadeus revenue management and merchandising",
+     "vendor": "Amadeus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Part of the selected Altéa suite for revenue management and ancillary offers.",
+     "detail": [
+      "Selected with the PSS",
+      "Which RM engine is live is not confirmed"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "altea_ndc",
+     "name": "Amadeus Altéa NDC",
+     "vendor": "Amadeus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Builds and distributes personalised NDC offers to agents.",
+     "detail": [
+      "Offer and order APIs for agencies",
+      "Reads inventory from the PSS"
+     ],
+     "ev": [
+      "E1"
+     ]
+    },
+    {
+     "id": "sabre_fares",
+     "name": "Sabre Fares Optimizer",
+     "vendor": "Sabre",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Recommends dynamic fare prices.",
+     "detail": [
+      "Renewed under a long-term agreement",
+      "Feeds fare filings and RM"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "sabre_npo",
+     "name": "Sabre Network Planning and Optimization",
+     "vendor": "Sabre",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Plans the schedule and network, including Schedule Manager.",
+     "detail": [
+      "Publishes the schedule to the PSS and operations",
+      "Renewed under a long-term agreement"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "icargo",
+     "name": "IBS iCargo",
+     "vendor": "IBS Software",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Cargo management: sales, booking, acceptance, operations and billing.",
+     "detail": [
+      "Front-end cargo systems migrated onto it",
+      "Handles forwarder messaging",
+      "Connects to booking channels and CRM"
+     ],
+     "ev": [
+      "E8",
+      "E9"
+     ]
+    },
+    {
+     "id": "sabre_cargo",
+     "name": "Sabre cargo technology",
+     "vendor": "Sabre",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Cargo commercial module from Sabre; scope not stated.",
+     "detail": [
+      "Named as in use in a renewal announcement",
+      "Likely cargo revenue management"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "rev_acct",
+     "name": "Passenger and cargo revenue accounting",
+     "vendor": "Unknown",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Accounts for ticket, ancillary and air waybill revenue.",
+     "detail": [
+      "Required for every network airline",
+      "Takes sales data from the PSS and cargo system",
+      "Posts to the ERP"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Flight, hub and crew operations",
+   "systems": [
+    {
+     "id": "iflight_ops",
+     "name": "IBS iFlight NEO Ops",
+     "vendor": "IBS Software",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Operations control: aircraft assignment, flight tracking, alerts and disruption options.",
+     "detail": [
+      "Replaced the earlier network control system",
+      "Dashboards and suggested resolutions for controllers",
+      "Takes schedule from network planning"
+     ],
+     "ev": [
+      "E6"
+     ]
+    },
+    {
+     "id": "iflight_hub",
+     "name": "IBS iFlight NEO HUB",
+     "vendor": "IBS Software",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hub control for passenger and baggage connections.",
+     "detail": [
+      "Monitors connecting passengers and bags",
+      "Works with operations control and departure control"
+     ],
+     "ev": [
+      "E6"
+     ]
+    },
+    {
+     "id": "jepp_crew",
+     "name": "Jeppesen crew pairing, rostering and fatigue risk",
+     "vendor": "Boeing / Jeppesen",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Builds crew pairings and rosters and checks fatigue risk.",
+     "detail": [
+      "Pairing, rostering and fatigue modules",
+      "Fatigue checks use a biomathematical alertness model"
+     ],
+     "ev": [
+      "E7"
+     ]
+    },
+    {
+     "id": "altea_fm",
+     "name": "Amadeus Altéa DCS Flight Management",
+     "vendor": "Amadeus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Central load control, weight and balance and fuel figures.",
+     "detail": [
+      "Load control works with dispatchers on mobile devices",
+      "Takes passenger and cargo loads"
+     ],
+     "ev": [
+      "E3"
+     ]
+    },
+    {
+     "id": "altea_cm",
+     "name": "Amadeus Altéa DCS Customer Management",
+     "vendor": "Amadeus",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Check-in, boarding and passenger alerts.",
+     "detail": [
+      "Part of the PSS suite",
+      "Feeds loads to flight management"
+     ],
+     "ev": [
+      "E1",
+      "E2"
+     ]
+    },
+    {
+     "id": "ge_flight",
+     "name": "GE Aerospace flight analytics",
+     "vendor": "GE Aerospace",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Flight data analytics for safety and fuel efficiency.",
+     "detail": [
+      "Analyses recorded flight data",
+      "Used by pilots and flight operations"
+     ],
+     "ev": [
+      "E33"
+     ]
+    },
+    {
+     "id": "safety_ai",
+     "name": "AI safety management platform",
+     "vendor": "In-house (with a university partner)",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Analyses safety reports, maintenance data and training activity with AI.",
+     "detail": [
+      "Built with a local AI university",
+      "Reads reports from operations and maintenance"
+     ],
+     "ev": [
+      "E34"
+     ]
+    },
+    {
+     "id": "sabre_inflight",
+     "name": "Sabre inflight solutions",
+     "vendor": "Sabre",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Inflight and catering planning.",
+     "detail": [
+      "Renewed under the long-term agreement",
+      "Catering cost data also analysed on the data platform"
+     ],
+     "ev": [
+      "E5"
+     ]
+    },
+    {
+     "id": "flight_plan",
+     "name": "Flight planning system",
+     "vendor": "Unknown",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Computes flight plans and fuel for dispatch.",
+     "detail": [
+      "Vendor not found in public sources",
+      "Feeds fuel figures to load control"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "assets",
+   "name": "Engineering and maintenance",
+   "systems": [
+    {
+     "id": "amos",
+     "name": "AMOS",
+     "vendor": "Swiss-AS",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Single maintenance and engineering system for the whole fleet.",
+     "detail": [
+      "Maintenance programme, work orders, defects, parts",
+      "Used for line and base maintenance"
+     ],
+     "ev": [
+      "E10",
+      "E11"
+     ]
+    },
+    {
+     "id": "amos_mobile",
+     "name": "AMOSmobile/EXEC",
+     "vendor": "Swiss-AS",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Tablet app for technicians to open and close work and report defects.",
+     "detail": [
+      "Paperless maintenance at the home base",
+      "E-signature planned next"
+     ],
+     "ev": [
+      "E11"
+     ]
+    },
+    {
+     "id": "ramco_mro",
+     "name": "Ramco Aviation Suite",
+     "vendor": "Ramco Systems",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the third-party MRO business: quotes, planning, hangar and component shops, billing.",
+     "detail": [
+      "Contract and quote, hangar and component maintenance, supply chain, quality",
+      "Digital task cards, ePublications and customer portals",
+      "Separate from the airline's own maintenance system"
+     ],
+     "ev": [
+      "E12"
+     ]
+    },
+    {
+     "id": "sap_eam",
+     "name": "SAP S/4HANA Enterprise Asset Management",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Maintains non-aircraft assets, facilities and capital projects.",
+     "detail": [
+      "Plant Maintenance, Service Management and Project System",
+      "Integrated with finance and materials",
+      "Named in a current job posting"
+     ],
+     "ev": [
+      "E18"
+     ]
+    },
+    {
+     "id": "engine_health",
+     "name": "Engine health monitoring",
+     "vendor": "Engine OEMs",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "OEM monitoring of engine condition data.",
+     "detail": [
+      "Standard OEM service for the fleet",
+      "Alerts feed maintenance planning"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "name": "Loyalty, CRM and service",
+   "systems": [
+    {
+     "id": "comarch_loy",
+     "name": "Comarch loyalty platform",
+     "vendor": "Comarch",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the frequent flyer programme and its partner earn and burn.",
+     "detail": [
+      "Long-standing vendor",
+      "Built personalised perks and top-tier benefit suites",
+      "Exchanges member data with the PSS"
+     ],
+     "ev": [
+      "E21"
+     ]
+    },
+    {
+     "id": "d365_cs",
+     "name": "Microsoft Dynamics 365 Customer Service",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Omnichannel case handling for the passenger contact centre.",
+     "detail": [
+      "Cases from phone, chat, email and social",
+      "Agents look up bookings and member data"
+     ],
+     "ev": [
+      "E22"
+     ]
+    },
+    {
+     "id": "pva_bots",
+     "name": "Power Virtual Agents bots",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Self-service chatbots for customer service.",
+     "detail": [
+      "Built on the Power Platform",
+      "Hands over to Dynamics 365 agents"
+     ],
+     "ev": [
+      "E23"
+     ]
+    },
+    {
+     "id": "d365_cargo",
+     "name": "Dynamics 365 cargo contact centre",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Customer service system for the cargo business.",
+     "detail": [
+      "Case handling for forwarders",
+      "Works beside the cargo management system"
+     ],
+     "ev": [
+      "E24"
+     ]
+    },
+    {
+     "id": "sf_cargo",
+     "name": "Salesforce CRM for cargo",
+     "vendor": "Salesforce",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Account and sales CRM for the cargo business.",
+     "detail": [
+      "Implemented with the cargo platform migration",
+      "May have been replaced by Dynamics 365; unconfirmed"
+     ],
+     "ev": [
+      "E9"
+     ]
+    },
+    {
+     "id": "cc_telephony",
+     "name": "Cloud contact centre telephony",
+     "vendor": "Unknown",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Routes calls and chats to agents worldwide.",
+     "detail": [
+      "Older public sources describe a virtual contact centre",
+      "Current vendor not confirmed"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "Finance, HR and procurement",
+   "systems": [
+    {
+     "id": "s4_rise",
+     "name": "SAP S/4HANA (RISE with SAP)",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Core ERP for finance and procurement, run as SAP ERP private edition.",
+     "detail": [
+      "Moved from on-premise to RISE",
+      "SAP manages infrastructure and support",
+      "Some ECC skills still asked for"
+     ],
+     "ev": [
+      "E16",
+      "E19"
+     ]
+    },
+    {
+     "id": "successfactors",
+     "name": "SAP SuccessFactors",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "HR, talent and performance management.",
+     "detail": [
+      "Cloud HR suite",
+      "Feeds employee data to identity and ERP"
+     ],
+     "ev": [
+      "E30"
+     ]
+    },
+    {
+     "id": "ariba",
+     "name": "SAP Ariba",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Source-to-pay procurement.",
+     "detail": [
+      "Supplier sourcing and purchasing",
+      "Integrated with S/4HANA"
+     ],
+     "ev": [
+      "E31"
+     ]
+    },
+    {
+     "id": "fin_ai",
+     "name": "Microsoft AI for finance operations",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Automates bank reconciliation and finance tasks with AI.",
+     "detail": [
+      "Built on Azure AI services",
+      "Works on ERP and bank statement data"
+     ],
+     "ev": [
+      "E32"
+     ]
+    },
+    {
+     "id": "signavio",
+     "name": "SAP Signavio",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Process modelling for maintenance, service and project processes.",
+     "detail": [
+      "Named in a job posting as the BPM tool"
+     ],
+     "ev": [
+      "E18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integration and messaging",
+   "systems": [
+    {
+     "id": "sap_is",
+     "name": "SAP Integration Suite",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Integrates S/4HANA with other systems through APIs and IDocs.",
+     "detail": [
+      "Cloud Integration and API Management",
+      "Process Orchestration still in use",
+      "Cloud Integration Gateway for supplier connections"
+     ],
+     "ev": [
+      "E17"
+     ]
+    },
+    {
+     "id": "api_connect",
+     "name": "IBM API Connect",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Manages APIs used by the custom check-in and travel services.",
+     "detail": [
+      "Deployed on IBM Cloud with the check-in project",
+      "Current use after the PSS change not confirmed"
+     ],
+     "ev": [
+      "E15"
+     ],
+     "prod": "cp4i"
+    },
+    {
+     "id": "cts",
+     "name": "Common travel services layer",
+     "vendor": "In-house (built with IBM)",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Reusable back-end travel services for web, mobile and kiosk channels.",
+     "detail": [
+      "Containerised on IBM Cloud Kubernetes Service",
+      "Connects to many back-end systems"
+     ],
+     "ev": [
+      "E15"
+     ]
+    },
+    {
+     "id": "event_hubs",
+     "name": "Azure Event Hubs",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Streams operational events into the data platform.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "adf",
+     "name": "Azure Data Factory",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Batch data pipelines from source systems into the lakehouse.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "typeb",
+     "name": "IATA Type B messaging",
+     "vendor": "SITA (typical)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Exchanges standard airline and cargo messages with partners and airports.",
+     "detail": [
+      "Movement, load and passenger list messages",
+      "Cargo booking and status messages"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "data_ai",
+   "name": "Data, analytics and AI",
+   "systems": [
+    {
+     "id": "databricks",
+     "name": "Azure Databricks lakehouse",
+     "vendor": "Databricks / Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Enterprise data platform built as reusable data products.",
+     "detail": [
+      "Most company data brought into one place",
+      "Data-as-a-product operating model",
+      "Runs in in-country Azure regions"
+     ],
+     "ev": [
+      "E13",
+      "E14"
+     ]
+    },
+    {
+     "id": "unity_catalog",
+     "name": "Databricks Unity Catalog",
+     "vendor": "Databricks",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Governs data access with attribute and role-based control and lineage.",
+     "detail": [
+      "Access control and lineage for data products",
+      "Gateway tracks agent cost and access"
+     ],
+     "ev": [
+      "E14"
+     ]
+    },
+    {
+     "id": "genie",
+     "name": "Databricks Genie agents and AI/BI",
+     "vendor": "Databricks",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Natural-language analytics agents and dashboards for business users.",
+     "detail": [
+      "Catering cost analysis agent",
+      "Retrieval app over fleet contracts",
+      "Metadata exploration agent"
+     ],
+     "ev": [
+      "E14"
+     ]
+    },
+    {
+     "id": "synapse",
+     "name": "Azure Synapse Analytics",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Warehouse and analytics service in the data platform.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "purview",
+     "name": "Microsoft Purview",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Data catalogue and governance across the estate.",
+     "detail": [
+      "Part of the data governance framework"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "cosmos",
+     "name": "Azure Cosmos DB",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Low-latency store for serving data products to applications.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "power_bi",
+     "name": "Power BI",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Business reporting.",
+     "detail": [
+      "Typical with a Microsoft estate",
+      "Legacy BI tools are being replaced by AI/BI"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "name": "Cloud, hosting and IT operations",
+   "systems": [
+    {
+     "id": "azure",
+     "name": "Microsoft Azure",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Main public cloud, using in-country regions.",
+     "detail": [
+      "Hosts the data platform",
+      "Strategic partnership with the vendor"
+     ],
+     "ev": [
+      "E13"
+     ]
+    },
+    {
+     "id": "ibm_cloud",
+     "name": "IBM Cloud",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Hosts the custom check-in and travel services.",
+     "detail": [
+      "Kubernetes Service, cloud databases, logging",
+      "Three environments in two regions, active and hot standby",
+      "Earlier long-term IBM infrastructure agreement"
+     ],
+     "ev": [
+      "E15",
+      "E36"
+     ]
+    },
+    {
+     "id": "kyndryl",
+     "name": "Kyndryl managed hybrid cloud",
+     "vendor": "Kyndryl",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Managed infrastructure and cloud migration services.",
+     "detail": [
+      "Selected to run and migrate cloud platforms"
+     ],
+     "ev": [
+      "E28"
+     ]
+    },
+    {
+     "id": "sap_ecs",
+     "name": "SAP Enterprise Cloud Services",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "SAP-managed hosting for the ERP under RISE.",
+     "detail": [
+      "Infrastructure and application management by SAP"
+     ],
+     "ev": [
+      "E16"
+     ]
+    },
+    {
+     "id": "devops",
+     "name": "DevOps toolchain (GitLab, Jenkins, Artifactory)",
+     "vendor": "Various",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Build and release pipeline for custom applications.",
+     "detail": [
+      "Named for the IBM Cloud project"
+     ],
+     "ev": [
+      "E15"
+     ]
+    },
+    {
+     "id": "itsm",
+     "name": "IT service management",
+     "vendor": "ServiceNow (typical)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Incidents, changes and service requests.",
+     "detail": [
+      "No public source found"
+     ],
+     "ev": []
+    },
+    {
+     "id": "m365",
+     "name": "Microsoft 365",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Email, collaboration and office tools.",
+     "detail": [
+      "Implied by the broad Microsoft partnership"
+     ],
+     "ev": []
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Identity and security",
+   "systems": [
+    {
+     "id": "okta",
+     "name": "Okta workforce identity",
+     "vendor": "Okta",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Cloud single sign-on and identity management for staff.",
+     "detail": [
+      "Selected for cloud identity",
+      "Current use not confirmed"
+     ],
+     "ev": [
+      "E29"
+     ]
+    },
+    {
+     "id": "entra",
+     "name": "Microsoft Entra ID",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Directory and sign-in for Microsoft services.",
+     "detail": [
+      "Typical with Microsoft 365 and Azure"
+     ],
+     "ev": []
+    },
+    {
+     "id": "data_access",
+     "name": "Lakehouse data access control",
+     "vendor": "Databricks / Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Controls who sees which data products.",
+     "detail": [
+      "Unity Catalog policies and Purview classification"
+     ],
+     "ev": [
+      "E13",
+      "E14"
+     ]
+    },
+    {
+     "id": "soc",
+     "name": "Security operations (SIEM and SOC)",
+     "vendor": "Unknown",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Monitors and responds to security events.",
+     "detail": [
+      "Security operations roles advertised",
+      "Vendor not found"
+     ],
+     "ev": []
+    },
+    {
+     "id": "pam",
+     "name": "Privileged access and secrets management",
+     "vendor": "Unknown",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Protects admin accounts, keys and secrets.",
+     "detail": [
+      "Typical for an airline of this size"
+     ],
+     "ev": []
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "from": "sabre_npo",
+   "to": "altea_pss",
+   "label": "Published schedule and flight inventory",
+   "status": "confirmed"
+  },
+  {
+   "from": "sabre_npo",
+   "to": "iflight_ops",
+   "label": "Seasonal schedule for operations control",
+   "status": "inferred"
+  },
+  {
+   "from": "sabre_fares",
+   "to": "altea_pss",
+   "label": "Fare price recommendations",
+   "status": "inferred"
+  },
+  {
+   "from": "dx_web",
+   "to": "altea_pss",
+   "label": "Shopping, booking and servicing requests",
+   "status": "confirmed"
+  },
+  {
+   "from": "altea_ndc",
+   "to": "altea_pss",
+   "label": "Agency NDC offers and orders",
+   "status": "confirmed"
+  },
+  {
+   "from": "gds_ndc",
+   "to": "altea_pss",
+   "label": "Agency bookings and NDC orders",
+   "status": "confirmed"
+  },
+  {
+   "from": "altea_pss",
+   "to": "altea_cm",
+   "label": "Bookings and passenger lists",
+   "status": "confirmed"
+  },
+  {
+   "from": "altea_cm",
+   "to": "altea_fm",
+   "label": "Passenger loads for load control",
+   "status": "confirmed"
+  },
+  {
+   "from": "icargo",
+   "to": "altea_fm",
+   "label": "Cargo loads for weight and balance",
+   "status": "inferred"
+  },
+  {
+   "from": "iflight_ops",
+   "to": "jepp_crew",
+   "label": "Schedule changes for crew recovery",
+   "status": "inferred"
+  },
+  {
+   "from": "iflight_ops",
+   "to": "iflight_hub",
+   "label": "Flight times and aircraft changes",
+   "status": "confirmed"
+  },
+  {
+   "from": "altea_cm",
+   "to": "iflight_hub",
+   "label": "Connecting passengers and bags",
+   "status": "inferred"
+  },
+  {
+   "from": "iflight_ops",
+   "to": "amos",
+   "label": "Flight hours, cycles and tail assignments",
+   "status": "inferred"
+  },
+  {
+   "from": "amos",
+   "to": "iflight_ops",
+   "label": "Aircraft availability and deferred defects",
+   "status": "inferred"
+  },
+  {
+   "from": "amos_mobile",
+   "to": "amos",
+   "label": "Work order and defect updates",
+   "status": "confirmed"
+  },
+  {
+   "from": "cargo_market",
+   "to": "icargo",
+   "label": "Forwarder spot bookings",
+   "status": "confirmed"
+  },
+  {
+   "from": "cargo_portal",
+   "to": "icargo",
+   "label": "Direct bookings and booking messages",
+   "status": "confirmed"
+  },
+  {
+   "from": "altea_pss",
+   "to": "comarch_loy",
+   "label": "Flown segments for mileage accrual",
+   "status": "inferred"
+  },
+  {
+   "from": "comarch_loy",
+   "to": "d365_cs",
+   "label": "Member profile and tier",
+   "status": "inferred"
+  },
+  {
+   "from": "altea_pss",
+   "to": "rev_acct",
+   "label": "Ticket and ancillary sales",
+   "status": "inferred"
+  },
+  {
+   "from": "rev_acct",
+   "to": "s4_rise",
+   "label": "Revenue postings",
+   "status": "inferred"
+  },
+  {
+   "from": "ramco_mro",
+   "to": "s4_rise",
+   "label": "MRO customer billing",
+   "status": "inferred"
+  },
+  {
+   "from": "successfactors",
+   "to": "okta",
+   "label": "Joiner, mover and leaver events",
+   "status": "inferred"
+  },
+  {
+   "from": "sap_is",
+   "to": "s4_rise",
+   "label": "IDocs and APIs to and from ERP",
+   "status": "inferred"
+  },
+  {
+   "from": "adf",
+   "to": "databricks",
+   "label": "Batch loads from source systems",
+   "status": "confirmed"
+  },
+  {
+   "from": "event_hubs",
+   "to": "databricks",
+   "label": "Operational event streams",
+   "status": "confirmed"
+  },
+  {
+   "from": "databricks",
+   "to": "genie",
+   "label": "Governed data products for analysis",
+   "status": "confirmed"
+  },
+  {
+   "from": "databricks",
+   "to": "adobe_xc",
+   "label": "Customer audiences for personalisation",
+   "status": "inferred"
+  },
+  {
+   "from": "ge_flight",
+   "to": "safety_ai",
+   "label": "Flight data events for safety review",
+   "status": "inferred"
+  },
+  {
+   "from": "amos",
+   "to": "safety_ai",
+   "label": "Maintenance data for safety analysis",
+   "status": "confirmed"
+  }
+ ],
+ "ibm_fit": [
+  {
+   "product": "orchestrate",
+   "domain": "customer",
+   "where": "Orchestrates agents across Dynamics 365 service, the PSS and the loyalty platform for disruption rebooking and claims. Works beside the existing chatbots and the lakehouse agents rather than replacing them.",
+   "connects": [
+    "d365_cs",
+    "altea_pss",
+    "comarch_loy",
+    "pva_bots",
+    "genie"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "data_ai",
+   "where": "Adds one inventory, risk assessment and monitoring for AI across the lakehouse agents, the safety AI platform, chatbots and finance AI. Covers agents built on several vendor platforms.",
+   "connects": [
+    "genie",
+    "safety_ai",
+    "pva_bots",
+    "fin_ai"
+   ]
+  },
+  {
+   "product": "confluent",
+   "domain": "integration",
+   "where": "Shares flight, passenger and cargo events in real time between operations control, departure control, hub control and cargo. Event Hubs can stay as the feed into the lakehouse.",
+   "connects": [
+    "iflight_ops",
+    "altea_cm",
+    "iflight_hub",
+    "icargo",
+    "event_hubs",
+    "databricks"
+   ]
+  },
+  {
+   "product": "odm",
+   "domain": "operations",
+   "where": "Holds hub and disruption rules (connection protection, rebooking priority, compensation) as managed decisions called by hub control and service agents.",
+   "connects": [
+    "iflight_hub",
+    "iflight_ops",
+    "d365_cs"
+   ]
+  },
+  {
+   "product": "decisionopt",
+   "domain": "operations",
+   "where": "Optimises tail swaps and recovery options across the aircraft and crew plans when operations control proposes changes.",
+   "connects": [
+    "iflight_ops",
+    "jepp_crew",
+    "amos"
+   ]
+  },
+  {
+   "product": "maximo",
+   "domain": "assets",
+   "where": "Runs condition monitoring and work for ground equipment and facilities next to SAP EAM, while aircraft stay in AMOS.",
+   "connects": [
+    "sap_eam",
+    "amos",
+    "s4_rise"
+   ]
+  },
+  {
+   "product": "cp4i",
+   "domain": "integration",
+   "where": "Extends the API Connect footprint into one gateway and integration layer for partner, agency and cargo APIs alongside SAP Integration Suite.",
+   "connects": [
+    "api_connect",
+    "sap_is",
+    "cts",
+    "icargo"
+   ]
+  },
+  {
+   "product": "mq",
+   "domain": "integration",
+   "where": "Gives assured delivery for airline and cargo messages between the PSS, cargo system and partner messaging.",
+   "connects": [
+    "typeb",
+    "icargo",
+    "altea_pss"
+   ]
+  },
+  {
+   "product": "instana",
+   "domain": "platform",
+   "where": "Traces customer journeys end to end across the web channels, the custom check-in services and the PSS interfaces.",
+   "connects": [
+    "dx_web",
+    "web_checkin",
+    "cts",
+    "altea_pss"
+   ]
+  },
+  {
+   "product": "apptio",
+   "domain": "platform",
+   "where": "Shows IT cost by business capability across Azure, IBM Cloud, the managed services contract and the RISE subscription.",
+   "connects": [
+    "azure",
+    "ibm_cloud",
+    "kyndryl",
+    "s4_rise"
+   ]
+  },
+  {
+   "product": "cloudability",
+   "domain": "platform",
+   "where": "Allocates and optimises Azure spend for the lakehouse and digital channels.",
+   "connects": [
+    "azure",
+    "databricks"
+   ]
+  },
+  {
+   "product": "envizi",
+   "domain": "corporate",
+   "where": "Turns fuel and flight data plus ERP purchase data into emissions and ESG reporting.",
+   "connects": [
+    "ge_flight",
+    "s4_rise",
+    "databricks"
+   ]
+  },
+  {
+   "product": "vault",
+   "domain": "security",
+   "where": "Centralises secrets, keys and dynamic credentials for applications on Azure and IBM Cloud and for AI agents.",
+   "connects": [
+    "azure",
+    "ibm_cloud",
+    "pam",
+    "okta"
+   ]
+  },
+  {
+   "product": "guardium",
+   "domain": "security",
+   "where": "Monitors and protects sensitive passenger and loyalty data in the lakehouse, ERP and loyalty databases.",
+   "connects": [
+    "databricks",
+    "s4_rise",
+    "comarch_loy",
+    "data_access"
+   ]
+  }
+ ]
+}
