@@ -18,7 +18,6 @@ const ROWS = [
   {t: 'Know', ids: ['data_ai'], w: [1]},
   {t: 'Run and protect', ids: ['platform', 'security'], w: [3, 2]},
 ];
-const DCOL = {channels: '#6f6f6f', customer: '#d02670', commercial: '#8a3ffc', operations: '#eb6200', assets: '#24a148', corporate: '#009d9a', integration: '#1192e8', data_ai: '#0f62fe', platform: '#da1e28', security: '#6929c4'};
 const KIND = {ibm: 'IBM in use', vendor: 'Other vendor', inhouse: 'In-house'};
 const X0 = 150, W = 1640, GAP = 20, PAD = 14, HEAD = 54, CH = 30, CH2 = 44, CG = 8;
 
@@ -106,11 +105,15 @@ let L1;
 function drawTop() {
   const L = L1 = layoutTop();
   let h = '';
-  for (const r of L.rows) h += `<text class="tier" x="0" y="${r.y + 22}">${esc(r.t.toUpperCase())}</text><line class="tierl" x1="0" x2="${X0 - 20}" y1="${r.y + 32}" y2="${r.y + 32}"/>`;
+  const TC = ['#8a3ffc', '#0f62fe', '#1192e8', '#009d9a', '#6f6f6f'];
+  L.rows.forEach((r, i) => {
+    h += `<rect class="tierb ${i % 2 ? 'odd' : ''}" x="-12" y="${r.y - 10}" width="${L.w + 24}" height="${r.h + 20}"/>`
+      + `<rect x="0" y="${r.y + 6}" width="3" height="18" fill="${TC[i]}"/><text class="tier" x="12" y="${r.y + 20}">${esc(r.t.toUpperCase())}</text>`;
+  });
   for (const id of Object.keys(L.P)) {
     const b = L.P[id], d = DOM[id], n = d.systems.length, c = d.systems.filter(s => s.status === 'confirmed').length;
-    h += `<g class="edom" data-d="${id}" tabindex="0" role="button" aria-label="${esc(d.name)}: open the domain" style="--dc:${DCOL[id]}">`
-      + `<rect class="db" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/><rect class="ds" x="${b.x}" y="${b.y}" width="${b.w}" height="4"/>`
+    h += `<g class="edom" data-d="${id}" tabindex="0" role="button" aria-label="${esc(d.name)}: open the domain">`
+      + `<rect class="db" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/><rect class="dh" x="${b.x}" y="${b.y}" width="${b.w}" height="${HEAD - 6}"/><rect class="ds" x="${b.x}" y="${b.y}" width="${b.w}" height="3"/>`
       + `<text class="dt" x="${b.x + PAD}" y="${b.y + 26}">${esc(wrap(d.name, Math.floor((b.w - 70) / 7.4), 1)[0])}</text>`
       + `<text class="dm" x="${b.x + PAD}" y="${b.y + 43}">${n} systems · ${c} confirmed</text>`
       + `<text class="dgo" x="${b.x + b.w - PAD}" y="${b.y + 26}" text-anchor="end">Open ›</text></g>`;
@@ -119,7 +122,7 @@ function drawTop() {
   for (const k of Object.keys(L.chips)) h += chipSVG(L.chips[k]);
   world.innerHTML = h;
   drawFlows();
-  return {x: -10, y: -10, w: L.w + 20, h: L.h + 20};
+  return {x: -20, y: -20, w: L.w + 40, h: L.h + 40};
 }
 
 function curve(a, b) {
@@ -193,7 +196,7 @@ function drawDomain(id) {
     let y = 70, h = '';
     for (const dd of M.domains) {
       const ks = byDom[dd.id]; if (!ks) continue;
-      h += `<text class="sdt" x="${x}" y="${y + 10}" style="fill:${DCOL[dd.id]}">${esc(dd.name.toUpperCase())}</text>`; y += 20;
+      h += `<text class="sdt" x="${x}" y="${y + 10}">${esc(dd.name.toUpperCase())}</text>`; y += 20;
       for (const k of ks) { const lines = wrap(SYS[k].name, 40, 2); const hh = lines.length > 1 ? CH2 : CH; pos[k] = {k, x, y, w: 300, h: hh, lines, ext: dd.id}; y += hh + 8; }
       y += 14;
     }
@@ -208,7 +211,7 @@ function drawDomain(id) {
   L2 = {pos};
 
   let h = defs();
-  h += `<rect class="dzone" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="${coreH}" style="--dc:${DCOL[id]}"/>`;
+  h += `<rect class="dzone" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="${coreH}"/><rect class="ds" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="3"/>`;
   h += `<text class="dzt" x="${CX}" y="34">${esc(d.name)}</text><text class="dzm" x="${CX}" y="54">${d.systems.length} systems · ${d.systems.filter(s => s.status === 'confirmed').length} confirmed · select one for details</text>`;
   if (left.length) h += `<text class="sideh" x="60" y="34">DATA COMES FROM</text>`;
   if (right.length) h += `<text class="sideh" x="${CX + cols * (CW + 24) + 86}" y="34">DATA GOES TO</text>`;
