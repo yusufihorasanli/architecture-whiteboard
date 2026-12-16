@@ -308,6 +308,95 @@ body.dopen #map:fullscreen{padding-right:460px}
 .odrawer p,.odrawer li{font-size:.875rem;line-height:1.5;letter-spacing:.16px}
 .odrawer ul,.odrawer ol{padding-left:1.1rem;margin:0}
 .odrawer li{margin:0 0 var(--sp-03)}
+
+/* IBM badges and footprint, both views */
+.ib{fill:#0f62fe}.ibt{font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;fill:#fff}
+.fp{fill:#0f62fe}.fpt{font:600 11px 'IBM Plex Sans',sans-serif;fill:#fff;letter-spacing:.02em}
+.fp.only{fill:#fff;stroke:#4589ff;stroke-dasharray:3 2}.fpt.only{fill:#0043ce}
+.mt{fill:#e4e9f1}.m1{fill:#0f62fe}.m2{fill:#a6c8ff}
+.echip.k-ibm .cb{fill:#d0e2ff;stroke:#78a9ff}
+.efl.fab{stroke:#4589ff;stroke-dasharray:1 5;stroke-width:1.2;opacity:.45}
+
+/* view switch */
+.elens{display:inline-flex;border:1px solid var(--border-subtle-01);background:#fff;padding:2px;gap:2px;margin-right:var(--sp-03)}
+.elens button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;background:transparent;color:var(--text-secondary);font-size:.875rem;letter-spacing:.16px;cursor:pointer}
+.elens button svg{width:14px;height:14px}
+.elens button[aria-pressed=true]{background:#001141;color:#fff}
+.elens button[aria-pressed=true] svg{color:#33b1ff}
+
+/* the IBM lens: a night-blue control-room canvas where everything IBM lights up */
+.ecanvas.lens{background-color:#001141;background-image:radial-gradient(ellipse at 50% -10%,rgba(15,98,254,.35),transparent 60%),radial-gradient(rgba(166,200,255,.13) 1px,transparent 1px);background-size:100% 100%,22px 22px;border-color:#001d6c}
+.lens .tierb.odd{fill:rgba(166,200,255,.035)}
+.lens .tier{fill:#a6c8ff}
+.lens .edom .db{fill:rgba(255,255,255,.035);stroke:rgba(166,200,255,.2)}
+.lens .edom .dh{fill:rgba(166,200,255,.06)}
+.lens .edom .ds{fill:#4589ff}
+.lens .edom:hover .db{stroke:#78a9ff}.lens .edom:hover .dh{fill:rgba(69,137,255,.14)}
+.lens .edom .dt{fill:#fff}.lens .edom .dm{fill:#8d9bb5}.lens .edom .dgo{fill:#78a9ff}
+.lens .mt{fill:rgba(166,200,255,.14)}.lens .m1{fill:#4589ff;filter:url(#eglow)}.lens .m2{fill:#33b1ff;opacity:.55}
+.lens .fp{fill:#0f62fe;filter:url(#eglow)}.lens .fp.only{fill:rgba(51,177,255,.1);stroke:#33b1ff;filter:none}.lens .fpt.only{fill:#82cfff}
+
+.lens .echip .cb{fill:#0a1c46;stroke:rgba(166,200,255,.16)}
+.lens .echip .ct{fill:#8d9bb5;font-weight:400}
+.lens .echip .kb{fill:rgba(166,200,255,.25)}
+.lens .echip.inf .cb{fill:#071739;stroke:rgba(166,200,255,.16)}
+.lens .echip.inf .ct{fill:#6f7f99}
+.lens .echip.touch .cb{stroke:rgba(51,177,255,.45)}
+.lens .echip.touch .ct{fill:#c6d4ea}
+.lens .echip.k-ibm .cb{fill:url(#eibm);stroke:#78a9ff;filter:url(#eglow)}
+.lens .echip.k-ibm .ct{fill:#fff;font-weight:600;font-style:normal}
+.lens .echip.k-ibm .kb{fill:#fff}
+.lens .echip.k-ibm.inf .cb{fill:#0b3a99;stroke:#78a9ff;stroke-dasharray:4 3;filter:none}
+.lens .ib{fill:#fff}.lens .ibt{fill:#0043ce}
+.lens .echip.fit .cb{fill:#06305e;stroke:#33b1ff;stroke-dasharray:5 3}
+.lens .echip.fit .ct{fill:#bae6ff}
+.lens .echip:hover .cb,.lens .echip:focus-visible .cb{stroke:#fff;stroke-width:1.5}
+.lens .echip.sel .cb,.lens .ecard.sel .cb{stroke:#fff;stroke-width:2.5}
+.lens .efl{stroke:#6f7f99}
+.lens .efl.on{stroke:#33b1ff}
+.lens .efl.fitl{stroke:#33b1ff}
+.lens .efl.fab{stroke:#33b1ff;opacity:.32}
+.lens .efll{fill:#82cfff;stroke:#001141}
+#eworld.focus .echip:not(.rel){opacity:.25}
+
+.lens .dzone{fill:rgba(255,255,255,.03);stroke:rgba(166,200,255,.2)}
+.lens .ds{fill:#4589ff}
+.lens .dzt{fill:#fff}.lens .dzm{fill:#8d9bb5}
+.lens .sideh{fill:#a6c8ff}.lens .sdt{fill:#8d9bb5}.lens .fith{fill:#82cfff}
+.lens .l2f .efll{fill:#a6b4d1;stroke:#001141}
+.lens .ecard .cb{fill:#0b1f4d;stroke:rgba(166,200,255,.2)}
+.lens .ecard .kb{fill:rgba(166,200,255,.3)}
+.lens .ecard .cn{fill:#e5ecf6}.lens .ecard .cv{fill:#8d9bb5}.lens .ecard .cr{fill:#b4c0d3}
+.lens .ecard .ck{fill:#6fdc8c}.lens .ecard.inf .ck{fill:#f1c21b}
+.lens .ecard.k-ibm .cb{fill:url(#eibm);stroke:#78a9ff;filter:url(#eglow)}
+.lens .ecard.k-ibm .kb{fill:#fff}
+.lens .ecard.k-ibm .cn{fill:#fff}.lens .ecard.k-ibm .cv{fill:#d0e2ff}.lens .ecard.k-ibm .cr{fill:#e5f0ff}.lens .ecard.k-ibm .ck{fill:#fff}
+.lens .ecard.fitc .cb{fill:#06305e;stroke:#33b1ff;filter:url(#eglow)}
+.lens .ecard.fitc .cn{fill:#82cfff}.lens .ecard.fitc .cr{fill:#c6d4ea}
+
+/* IBM footprint panel on the canvas */
+.ehud{position:absolute;left:var(--sp-04);bottom:var(--sp-04);max-width:min(560px,calc(100% - 32px));background:#fff;border:1px solid var(--border-subtle-01);box-shadow:0 6px 24px rgba(0,17,65,.12);font-size:.8125rem;z-index:2}
+.lens .ehud{background:rgba(0,17,65,.92);border-color:#0f62fe;color:#fff;box-shadow:0 0 0 1px rgba(69,137,255,.25),0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.ehud .hh{display:flex;align-items:center;gap:var(--sp-04);width:100%;border:0;background:none;color:inherit;padding:10px 14px;cursor:pointer;text-align:left;font-size:.8125rem}
+.ehud .hh b{font-weight:600;white-space:nowrap}
+.ehud .hh b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#0f62fe;margin-right:8px;box-shadow:0 0 8px #4589ff}
+.ehud .hh span{color:var(--text-secondary);flex:1}.lens .ehud .hh span{color:#a6c8ff}
+.ehud .hh i{font-style:normal;font-size:1rem;width:16px;text-align:center}
+.ehud .hb{padding:0 14px 12px;border-top:1px solid var(--border-subtle-00)}.lens .ehud .hb{border-top-color:rgba(166,200,255,.2)}
+.ehud .hk{margin:10px 0 6px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text-helper)}.lens .ehud .hk{color:#78a9ff}
+.ehud .hl{display:flex;flex-wrap:wrap;gap:6px}
+.ehud .hp{border:1px solid #0f62fe;background:#0f62fe;color:#fff;border-radius:14px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+.ehud .hp small{margin-left:6px;opacity:.75}
+.ehud .hp.inferred{background:transparent;color:#0f62fe;border-style:dashed}.lens .ehud .hp.inferred{color:#a6c8ff;border-color:#4589ff}
+.ehud .hp.fit{background:transparent;border:1px dashed #4589ff;color:#0043ce}.lens .ehud .hp.fit{color:#82cfff;border-color:#33b1ff}
+.ehud .hp:hover{filter:brightness(1.15)}
+.ehud .hn{color:var(--text-helper);font-size:.75rem}
+
+/* footprint bar on the profile tiles */
+.tbar{display:flex;height:4px;background:rgba(166,200,255,.18);margin-top:auto;border-radius:2px;overflow:hidden}
+.tbar i{background:#4589ff;box-shadow:0 0 8px #4589ff}.tbar i.f{background:#33b1ff;opacity:.5;box-shadow:none}
+.etile[aria-pressed=true] .tbar{background:#e0e6f0}
+.etile .cm{margin-top:var(--sp-03)}
 </style>
 <style>html.gl body{overflow:hidden!important}
 html.gl body>*:not(#gate){visibility:hidden!important}
@@ -362,7 +451,7 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
 <p class="eyebrow">IBM &amp; Ecosystem · 5 enterprise maps · 332 systems, 216 confirmed from public sources</p>
 <h1>What they run today, and where IBM fits in.</h1>
 <p class="lead">Each map shows one organisation's whole enterprise: its IBM products, other vendors and in-house systems, by domain. Select a domain to drill into it, and a system for its details.</p>
-<div class="tiles etiles" role="group" aria-label="Choose a profile"><button type="button" class="stile etile" data-m="airline_a" aria-pressed="true" style="--cc:#8a3ffc"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Aviation</span><span class="cn">Gulf airline A</span><span class="cm">64 systems · 33 confirmed · 6 IBM (3 confirmed) · 13 IBM fits</span></button><button type="button" class="stile etile" data-m="airline_b" aria-pressed="false" style="--cc:#6929c4"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Aviation</span><span class="cn">Gulf airline B</span><span class="cm">66 systems · 52 confirmed · 2 IBM (2 confirmed) · 14 IBM fits</span></button><button type="button" class="stile etile" data-m="airport" aria-pressed="false" style="--cc:#1192e8"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Airports</span><span class="cn">Gulf hub airport operator</span><span class="cm">66 systems · 51 confirmed · 1 IBM (1 confirmed) · 14 IBM fits</span></button><button type="button" class="stile etile" data-m="port" aria-pressed="false" style="--cc:#24a148"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Ports and logistics</span><span class="cn">Global port and logistics group</span><span class="cm">67 systems · 38 confirmed · 4 IBM (2 confirmed) · 12 IBM fits</span></button><button type="button" class="stile etile" data-m="retail" aria-pressed="false" style="--cc:#eb6200"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Retail</span><span class="cn">Gulf retail group</span><span class="cm">69 systems · 42 confirmed · 1 IBM (1 confirmed) · 14 IBM fits</span></button></div>
+<div class="tiles etiles" role="group" aria-label="Choose a profile"><button type="button" class="stile etile" data-m="airline_a" aria-pressed="true" style="--cc:#8a3ffc"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Aviation</span><span class="cn">Gulf airline A</span><span class="tbar" aria-hidden="true"><i style="width:7.8%"></i><i class="f" style="width:16.9%"></i></span><span class="cm">64 systems · 33 confirmed · 6 IBM (3 confirmed) · 13 IBM fits</span></button><button type="button" class="stile etile" data-m="airline_b" aria-pressed="false" style="--cc:#6929c4"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Aviation</span><span class="cn">Gulf airline B</span><span class="tbar" aria-hidden="true"><i style="width:2.5%"></i><i class="f" style="width:17.5%"></i></span><span class="cm">66 systems · 52 confirmed · 2 IBM (2 confirmed) · 14 IBM fits</span></button><button type="button" class="stile etile" data-m="airport" aria-pressed="false" style="--cc:#1192e8"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Airports</span><span class="cn">Gulf hub airport operator</span><span class="tbar" aria-hidden="true"><i style="width:1.2%"></i><i class="f" style="width:17.5%"></i></span><span class="cm">66 systems · 51 confirmed · 1 IBM (1 confirmed) · 14 IBM fits</span></button><button type="button" class="stile etile" data-m="port" aria-pressed="false" style="--cc:#24a148"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Ports and logistics</span><span class="cn">Global port and logistics group</span><span class="tbar" aria-hidden="true"><i style="width:5.1%"></i><i class="f" style="width:15.2%"></i></span><span class="cm">67 systems · 38 confirmed · 4 IBM (2 confirmed) · 12 IBM fits</span></button><button type="button" class="stile etile" data-m="retail" aria-pressed="false" style="--cc:#eb6200"><svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg><span class="ci">Retail</span><span class="cn">Gulf retail group</span><span class="tbar" aria-hidden="true"><i style="width:1.2%"></i><i class="f" style="width:16.9%"></i></span><span class="cm">69 systems · 42 confirmed · 1 IBM (1 confirmed) · 14 IBM fits</span></button></div>
 <p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
 </div></section>
 
@@ -373,13 +462,15 @@ if(document.body)show();else document.addEventListener("DOMContentLoaded",show)}
 <div class="ebar">
 <nav class="crumb" id="crumb" aria-label="Map level"></nav>
 <div class="etools">
+<div class="elens" id="elens" role="group" aria-label="View"><button type="button" data-l="ibm" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>IBM lens</button><button type="button" data-l="all" aria-pressed="false">Whole estate</button></div>
 <label class="efind"><span class="sr">Find a system</span><input type="search" id="efind" placeholder="Find a system or vendor" autocomplete="off"></label>
 <button type="button" class="bx ghost sm" id="eflows" aria-pressed="false">Show all data flows</button>
 <div class="ezoom" role="group" aria-label="Zoom"><button type="button" class="bx ghost sm" id="zout" aria-label="Zoom out">−</button><button type="button" class="bx ghost sm zl" id="zlev" title="Fit the map (0)">100%</button><button type="button" class="bx ghost sm" id="zin" aria-label="Zoom in">+</button></div>
 <button type="button" class="bx ghost sm fsb" id="efs" aria-pressed="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg><span>Full screen</span></button>
 </div></div>
 
-<div class="ecanvas" id="ecanvas"><svg id="esvg" class="esvg" role="application" aria-label="Enterprise architecture map. Drag to pan, wheel or pinch to zoom, select a domain to drill in."><g id="eworld"></g></svg></div>
+<div class="ecanvas" id="ecanvas"><svg id="esvg" class="esvg" role="application" aria-label="Enterprise architecture map. Drag to pan, wheel or pinch to zoom, select a domain to drill in."><g id="eworld"></g></svg>
+<div class="ehud" id="ehud"></div></div>
 <ul class="eleg" id="eleg" aria-label="Legend: select to show or fade">
 <li><button type="button" data-f="ibm" aria-pressed="true"><i class="k-ibm"></i>IBM in use</button></li>
 <li><button type="button" data-f="vendor" aria-pressed="true"><i class="k-vendor"></i>Other vendor</button></li>
@@ -414,9 +505,9 @@ const ROWS = [
   {t: 'Run and protect', ids: ['platform', 'security'], w: [3, 2]},
 ];
 const KIND = {ibm: 'IBM in use', vendor: 'Other vendor', inhouse: 'In-house'};
-const X0 = 150, W = 1640, GAP = 20, PAD = 14, HEAD = 54, CH = 30, CH2 = 44, CG = 8;
+const X0 = 150, W = 1640, GAP = 20, PAD = 14, HEAD = 70, CH = 30, CH2 = 44, CG = 8;
 
-const S = {map: null, dom: null, sel: null, flowsAll: false, off: new Set(), q: '', vb: null, fit: null, hover: null};
+const S = {hud: false, lens: true, map: null, dom: null, sel: null, flowsAll: false, off: new Set(), q: '', vb: null, fit: null, hover: null};
 let M, SYS, DOM, FITS;
 
 // ------------------------------------------------------------------ helpers
@@ -466,7 +557,7 @@ function layoutTop() {
       let cy = HEAD, col = 0, rowH = 0;
       const pos = items.map(k => {
         const n = node(k), label = n.key ? '+ ' + pname(n.product) : n.name;
-        const lines = wrap(label, nch, 2), h = lines.length > 1 ? CH2 : CH;
+        const lines = wrap(label, n.kind === 'ibm' && !n.key ? nch - 6 : nch, 2), h = lines.length > 1 ? CH2 : CH;
         const p = {k, x: x + PAD + col * (cw + CG), y: y + cy, w: cw, h, lines};
         rowH = Math.max(rowH, h); col++;
         if (col === per) { col = 0; cy += rowH + CG; rowH = 0; }
@@ -487,19 +578,39 @@ function layoutTop() {
 
 function chipSVG(p) {
   const n = node(p.k), fit = !!n.key, inf = !fit && n.status === 'inferred';
-  const cls = ['echip', fit ? 'fit' : 'k-' + n.kind, inf ? 'inf' : '', faded(p.k) ? 'dim' : '', S.sel === p.k ? 'sel' : ''].join(' ');
+  const touch = !fit && n.kind !== 'ibm' && M.ibm_fit.some(f => f.connects.includes(p.k));
+  const cls = ['echip', fit ? 'fit' : 'k-' + n.kind, inf ? 'inf' : '', touch ? 'touch' : '', faded(p.k) ? 'dim' : '', S.sel === p.k ? 'sel' : ''].join(' ');
   const ty = p.y + (p.lines.length > 1 ? 18 : 20);
   const tip = fit ? `Where IBM fits: ${D.prods[n.product].name}` : `${n.name} · ${n.vendor} · ${inf ? 'inferred' : 'confirmed'}`;
   return `<g class="${cls}" data-k="${esc(p.k)}" tabindex="0" role="button" aria-label="${esc(tip)}"><title>${esc(tip)}</title>`
     + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`
     + (fit ? '' : `<rect class="kb" x="${p.x}" y="${p.y}" width="4" height="${p.h}"/>`)
-    + `<text class="ct" x="${p.x + 12}" y="${ty}">${tspans(p.lines, p.x + 12, ty, 14)}</text></g>`;
+    + `<text class="ct" x="${p.x + 12}" y="${ty}">${tspans(p.lines, p.x + 12, ty, 14)}</text>`
+    + (!fit && n.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 38}" y="${p.y + p.h / 2 - 8}" width="30" height="16" rx="8"/><text class="ibt" x="${p.x + p.w - 23}" y="${p.y + p.h / 2 + 3.5}" text-anchor="middle">IBM</text>` : '')
+    + '</g>';
 }
 
+// IBM's footprint in a domain: a pill with the counts and a meter (IBM in use, IBM fits, everything else)
+function pillText(d) {
+  const ibm = d.systems.filter(s => s.kind === 'ibm').length, fit = M.ibm_fit.filter(f => f.domain === d.id).length;
+  return {ibm, fit, t: ibm ? `IBM ${ibm}${fit ? ' · +' + fit : ''}` : (fit ? `+${fit} IBM` : '')};
+}
+const pillW = d => { const t = pillText(d).t; return t ? t.length * 6.6 + 18 : 0; };
+function footprint(b, d) {
+  const {ibm, fit, t} = pillText(d);
+  const all = d.systems.length + fit, mw = b.w - 2 * PAD, y = b.y + 52;
+  const pw = pillW(d);
+  const w1 = mw * ibm / all, w2 = mw * fit / all;
+  return (t ? `<rect class="fp ${ibm ? '' : 'only'}" x="${b.x + b.w - PAD - pw}" y="${b.y + 12}" width="${pw}" height="20" rx="10"/><text class="fpt ${ibm ? '' : 'only'}" x="${b.x + b.w - PAD - pw / 2}" y="${b.y + 26}" text-anchor="middle">${t}</text>` : '')
+    + `<rect class="mt" x="${b.x + PAD}" y="${y}" width="${mw}" height="5" rx="2.5"/>`
+    + (w1 ? `<rect class="m1" x="${b.x + PAD}" y="${y}" width="${w1}" height="5" rx="2.5"/>` : '')
+    + (w2 ? `<rect class="m2" x="${b.x + PAD + w1}" y="${y}" width="${w2}" height="5" rx="2.5"/>` : '');
+}
+const GLOW = '<defs><filter id="eglow" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#4589ff" flood-opacity=".75"/></filter><linearGradient id="eibm" x1="0" x2="1"><stop offset="0" stop-color="#0043ce"/><stop offset="1" stop-color="#0f62fe"/></linearGradient></defs>';
 let L1;
 function drawTop() {
   const L = L1 = layoutTop();
-  let h = '';
+  let h = GLOW;
   const TC = ['#8a3ffc', '#0f62fe', '#1192e8', '#009d9a', '#6f6f6f'];
   L.rows.forEach((r, i) => {
     h += `<rect class="tierb ${i % 2 ? 'odd' : ''}" x="-12" y="${r.y - 10}" width="${L.w + 24}" height="${r.h + 20}"/>`
@@ -509,9 +620,10 @@ function drawTop() {
     const b = L.P[id], d = DOM[id], n = d.systems.length, c = d.systems.filter(s => s.status === 'confirmed').length;
     h += `<g class="edom" data-d="${id}" tabindex="0" role="button" aria-label="${esc(d.name)}: open the domain">`
       + `<rect class="db" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/><rect class="dh" x="${b.x}" y="${b.y}" width="${b.w}" height="${HEAD - 6}"/><rect class="ds" x="${b.x}" y="${b.y}" width="${b.w}" height="3"/>`
-      + `<text class="dt" x="${b.x + PAD}" y="${b.y + 26}">${esc(wrap(d.name, Math.floor((b.w - 70) / 7.4), 1)[0])}</text>`
+      + `<text class="dt" x="${b.x + PAD}" y="${b.y + 26}">${esc(wrap(d.name, Math.floor((b.w - 2 * PAD - pillW(d) - 8) / 8.2), 1)[0])}</text>`
       + `<text class="dm" x="${b.x + PAD}" y="${b.y + 43}">${n} systems · ${c} confirmed</text>`
-      + `<text class="dgo" x="${b.x + b.w - PAD}" y="${b.y + 26}" text-anchor="end">Open ›</text></g>`;
+      + `<text class="dgo" x="${b.x + b.w - PAD}" y="${b.y + 43}" text-anchor="end">Open ›</text>`
+      + footprint(b, d) + '</g>';
   }
   h += '<g id="eflow"></g>';
   for (const k of Object.keys(L.chips)) h += chipSVG(L.chips[k]);
@@ -535,7 +647,7 @@ function curve(a, b) {
   return {d: `M${sx},${ay} C${m},${ay} ${m},${by} ${ex},${by}`, mx: m, my: (ay + by) / 2};
 }
 function flowSVG(a, b, f, on, label) {
-  const c = curve(a, b), cls = `efl ${f.status === 'inferred' ? 'inf' : ''} ${on ? 'on' : ''} ${f.fit ? 'fitl' : ''}`;
+  const c = curve(a, b), cls = `efl ${f.status === 'inferred' ? 'inf' : ''} ${on ? 'on' : ''} ${f.fit ? 'fitl' : ''} ${f.fab ? 'fab' : ''}`;
   let h = `<path class="${cls}" d="${c.d}" marker-end="url(#ea${on ? 'on' : ''})"/>`;
   if (label) h += `<text class="efll" x="${c.mx}" y="${c.my - 5}" text-anchor="middle">${esc(label)}</text>`;
   return h;
@@ -553,10 +665,10 @@ function drawFlows() {
     h += flowSVG(a, b, f, on, on && S.dom ? f.label : '');
   }
   for (const fit of M.ibm_fit) {
-    if (!pos[fit.key] || (!S.dom && fit.key !== focus)) continue;
+    if (!pos[fit.key] || (!S.dom && fit.key !== focus && !(S.lens && !focus && !S.off.has('fit')))) continue;
     for (const c of fit.connects) {
       const on = !!focus && (fit.key === focus || c === focus);
-      if (pos[c] && (on || (S.dom && !focus))) h += flowSVG(pos[fit.key], pos[c], {fit: 1}, on, '');
+      if (pos[c] && (on || !focus)) h += flowSVG(pos[fit.key], pos[c], {fit: 1, fab: !S.dom && !on}, on, '');
     }
   }
   g.innerHTML = h;
@@ -600,12 +712,12 @@ function drawDomain(id) {
   const lh = side(left, 60), rh = side(right, CX + cols * (CW + 24) + 86);
   let y = Math.max(coreH, lh.y, rh.y) + 10;
   const fy = y + 34;
-  fits.forEach((f, i) => { pos[f.key] = {k: f.key, x: CX + (i % cols) * (CW + 24), y: fy + Math.floor(i / cols) * 128, w: CW, h: 110}; });
-  const totalH = fits.length ? fy + Math.ceil(fits.length / cols) * 128 : y;
+  fits.forEach((f, i) => { pos[f.key] = {k: f.key, x: CX + (i % cols) * (CW + 24), y: fy + Math.floor(i / cols) * 142, w: CW, h: 124}; });
+  const totalH = fits.length ? fy + Math.ceil(fits.length / cols) * 142 : y;
   const totalW = CX + cols * (CW + 24) + 86 + 300 + 60;
   L2 = {pos};
 
-  let h = defs();
+  let h = GLOW + defs();
   h += `<rect class="dzone" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="${coreH}"/><rect class="ds" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="3"/>`;
   h += `<text class="dzt" x="${CX}" y="34">${esc(d.name)}</text><text class="dzm" x="${CX}" y="54">${d.systems.length} systems · ${d.systems.filter(s => s.status === 'confirmed').length} confirmed · select one for details</text>`;
   if (left.length) h += `<text class="sideh" x="60" y="34">DATA COMES FROM</text>`;
@@ -616,17 +728,19 @@ function drawDomain(id) {
   // cards
   for (const s of d.systems) {
     const p = pos[s.id], inf = s.status === 'inferred';
-    const nm = wrap(s.name, 34, 2), role = wrap(s.role, 52, nm.length > 1 ? 2 : 3);
+    const nm = wrap(s.name, s.kind === 'ibm' ? 30 : 34, 2), role = wrap(s.role, 52, nm.length > 1 ? 2 : 3);
     h += `<g class="ecard k-${s.kind} ${inf ? 'inf' : ''} ${faded(s.id) ? 'dim' : ''} ${S.sel === s.id ? 'sel' : ''}" data-k="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.name)}: details">`
       + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/><rect class="kb" x="${p.x}" y="${p.y}" width="${p.w}" height="4"/>`
       + `<text class="cn" x="${p.x + 14}" y="${p.y + 26}">${tspans(nm, p.x + 14, p.y + 26, 17)}</text>`
       + `<text class="cv" x="${p.x + 14}" y="${p.y + 30 + nm.length * 17}">${esc(wrap(s.vendor, 46, 1)[0])}</text>`
       + `<text class="cr" x="${p.x + 14}" y="${p.y + 50 + nm.length * 17}">${tspans(role, p.x + 14, p.y + 50 + nm.length * 17, 15)}</text>`
-      + `<text class="ck" x="${p.x + p.w - 12}" y="${p.y + p.h - 12}" text-anchor="end">${inf ? 'INFERRED' : 'CONFIRMED'}</text></g>`;
+      + `<text class="ck" x="${p.x + p.w - 12}" y="${p.y + p.h - 12}" text-anchor="end">${inf ? 'INFERRED' : 'CONFIRMED'}</text>`
+      + (s.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 50}" y="${p.y + 14}" width="38" height="18" rx="9"/><text class="ibt" x="${p.x + p.w - 31}" y="${p.y + 27}" text-anchor="middle">IBM</text>` : '')
+      + '</g>';
   }
   for (const k of [...left, ...right]) h += chipSVG(pos[k]);
   for (const f of fits) {
-    const p = pos[f.key], pr = D.prods[f.product], wl = wrap(f.where, 54, 3);
+    const p = pos[f.key], pr = D.prods[f.product], wl = wrap(f.where, 54, 4);
     h += `<g class="ecard fitc ${faded(f.key) ? 'dim' : ''} ${S.sel === f.key ? 'sel' : ''}" data-k="${esc(f.key)}" tabindex="0" role="button" aria-label="Where IBM fits: ${esc(pr.name)}">`
       + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`
       + `<text class="cn" x="${p.x + 14}" y="${p.y + 24}">+ ${esc(wrap(pr.name, 40, 1)[0])}</text>`
@@ -711,6 +825,11 @@ function toWorld(ex, ey) {
 }
 
 // ------------------------------------------------------------------ render and navigation
+function lens(on) {
+  S.lens = on; $('ecanvas').classList.toggle('lens', on);
+  document.querySelectorAll('#elens button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.l === 'ibm') === on)));
+  render(true);
+}
 function render(keepCam) {
   const box = S.dom ? drawDomain(S.dom) : drawTop();
   S.fit = fitBox(box);
@@ -725,7 +844,16 @@ function crumbs() {
     + (S.sel && node(S.sel) ? `<span>›</span><span class="cur">${esc(node(S.sel).key ? '+ ' + pname(node(S.sel).product) : node(S.sel).name)}</span>` : '');
   $('ehint').textContent = S.dom ? 'Drag to pan · wheel or pinch to zoom · select a system for details · Esc goes back to the whole enterprise' : 'Drag to pan · wheel or pinch to zoom · select a domain to drill in, a system for details · Esc goes back';
 }
+function hud() {
+  const all = M.domains.flatMap(d => d.systems), ibm = all.filter(s => s.kind === 'ibm');
+  const touched = new Set(M.ibm_fit.flatMap(f => f.connects).concat(ibm.map(s => s.id)));
+  const fits = [...new Map(M.ibm_fit.map(f => [f.product, f])).values()];
+  $('ehud').innerHTML = `<button type="button" class="hh" aria-expanded="${S.hud ? 'true' : 'false'}"><b>IBM footprint</b><span>${ibm.length} in use · ${M.ibm_fit.length} fits · touches ${touched.size} of ${all.length} systems</span><i aria-hidden="true">${S.hud ? '–' : '+'}</i></button>`
+    + (S.hud ? `<div class="hb"><p class="hk">In use today</p><div class="hl">${ibm.map(s => `<button type="button" class="hp in ${s.status}" data-go="${esc(s.id)}">${esc(s.name)}${s.status === 'inferred' ? '<small>to confirm</small>' : ''}</button>`).join('') || '<span class="hn">No IBM product confirmed yet</span>'}</div>`
+      + `<p class="hk">Where IBM fits</p><div class="hl">${fits.map(f => `<button type="button" class="hp fit" data-go="${esc(f.key)}">+ ${esc(pname(f.product))}</button>`).join('')}</div></div>` : '');
+}
 function stats() {
+  hud();
   const all = M.domains.flatMap(d => d.systems);
   const c = all.filter(s => s.status === 'confirmed').length;
   $('mind').textContent = `${M.industry} · anonymised profile`;
@@ -829,6 +957,12 @@ $('eleg').addEventListener('click', e => {
   const f = b.dataset.f; S.off.has(f) ? S.off.delete(f) : S.off.add(f);
   b.setAttribute('aria-pressed', String(!S.off.has(f))); render(true);
 });
+$('ehud').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  if (e.target.closest('.hh')) { S.hud = !S.hud; hud(); }
+});
+$('elens').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) lens(b.dataset.l === 'ibm'); });
+$('ecanvas').classList.toggle('lens', S.lens);
 $('efind').addEventListener('input', e => { S.q = e.target.value.trim(); render(true); });
 $('zin').addEventListener('click', () => zoomAt(1.3, S.vb.x + S.vb.w / 2, S.vb.y + S.vb.h / 2));
 $('zout').addEventListener('click', () => zoomAt(1 / 1.3, S.vb.x + S.vb.w / 2, S.vb.y + S.vb.h / 2));

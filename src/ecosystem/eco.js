@@ -19,9 +19,9 @@ const ROWS = [
   {t: 'Run and protect', ids: ['platform', 'security'], w: [3, 2]},
 ];
 const KIND = {ibm: 'IBM in use', vendor: 'Other vendor', inhouse: 'In-house'};
-const X0 = 150, W = 1640, GAP = 20, PAD = 14, HEAD = 54, CH = 30, CH2 = 44, CG = 8;
+const X0 = 150, W = 1640, GAP = 20, PAD = 14, HEAD = 70, CH = 30, CH2 = 44, CG = 8;
 
-const S = {map: null, dom: null, sel: null, flowsAll: false, off: new Set(), q: '', vb: null, fit: null, hover: null};
+const S = {hud: false, lens: true, map: null, dom: null, sel: null, flowsAll: false, off: new Set(), q: '', vb: null, fit: null, hover: null};
 let M, SYS, DOM, FITS;
 
 // ------------------------------------------------------------------ helpers
@@ -71,7 +71,7 @@ function layoutTop() {
       let cy = HEAD, col = 0, rowH = 0;
       const pos = items.map(k => {
         const n = node(k), label = n.key ? '+ ' + pname(n.product) : n.name;
-        const lines = wrap(label, nch, 2), h = lines.length > 1 ? CH2 : CH;
+        const lines = wrap(label, n.kind === 'ibm' && !n.key ? nch - 6 : nch, 2), h = lines.length > 1 ? CH2 : CH;
         const p = {k, x: x + PAD + col * (cw + CG), y: y + cy, w: cw, h, lines};
         rowH = Math.max(rowH, h); col++;
         if (col === per) { col = 0; cy += rowH + CG; rowH = 0; }
@@ -92,19 +92,39 @@ function layoutTop() {
 
 function chipSVG(p) {
   const n = node(p.k), fit = !!n.key, inf = !fit && n.status === 'inferred';
-  const cls = ['echip', fit ? 'fit' : 'k-' + n.kind, inf ? 'inf' : '', faded(p.k) ? 'dim' : '', S.sel === p.k ? 'sel' : ''].join(' ');
+  const touch = !fit && n.kind !== 'ibm' && M.ibm_fit.some(f => f.connects.includes(p.k));
+  const cls = ['echip', fit ? 'fit' : 'k-' + n.kind, inf ? 'inf' : '', touch ? 'touch' : '', faded(p.k) ? 'dim' : '', S.sel === p.k ? 'sel' : ''].join(' ');
   const ty = p.y + (p.lines.length > 1 ? 18 : 20);
   const tip = fit ? `Where IBM fits: ${D.prods[n.product].name}` : `${n.name} · ${n.vendor} · ${inf ? 'inferred' : 'confirmed'}`;
   return `<g class="${cls}" data-k="${esc(p.k)}" tabindex="0" role="button" aria-label="${esc(tip)}"><title>${esc(tip)}</title>`
     + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`
     + (fit ? '' : `<rect class="kb" x="${p.x}" y="${p.y}" width="4" height="${p.h}"/>`)
-    + `<text class="ct" x="${p.x + 12}" y="${ty}">${tspans(p.lines, p.x + 12, ty, 14)}</text></g>`;
+    + `<text class="ct" x="${p.x + 12}" y="${ty}">${tspans(p.lines, p.x + 12, ty, 14)}</text>`
+    + (!fit && n.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 38}" y="${p.y + p.h / 2 - 8}" width="30" height="16" rx="8"/><text class="ibt" x="${p.x + p.w - 23}" y="${p.y + p.h / 2 + 3.5}" text-anchor="middle">IBM</text>` : '')
+    + '</g>';
 }
 
+// IBM's footprint in a domain: a pill with the counts and a meter (IBM in use, IBM fits, everything else)
+function pillText(d) {
+  const ibm = d.systems.filter(s => s.kind === 'ibm').length, fit = M.ibm_fit.filter(f => f.domain === d.id).length;
+  return {ibm, fit, t: ibm ? `IBM ${ibm}${fit ? ' · +' + fit : ''}` : (fit ? `+${fit} IBM` : '')};
+}
+const pillW = d => { const t = pillText(d).t; return t ? t.length * 6.6 + 18 : 0; };
+function footprint(b, d) {
+  const {ibm, fit, t} = pillText(d);
+  const all = d.systems.length + fit, mw = b.w - 2 * PAD, y = b.y + 52;
+  const pw = pillW(d);
+  const w1 = mw * ibm / all, w2 = mw * fit / all;
+  return (t ? `<rect class="fp ${ibm ? '' : 'only'}" x="${b.x + b.w - PAD - pw}" y="${b.y + 12}" width="${pw}" height="20" rx="10"/><text class="fpt ${ibm ? '' : 'only'}" x="${b.x + b.w - PAD - pw / 2}" y="${b.y + 26}" text-anchor="middle">${t}</text>` : '')
+    + `<rect class="mt" x="${b.x + PAD}" y="${y}" width="${mw}" height="5" rx="2.5"/>`
+    + (w1 ? `<rect class="m1" x="${b.x + PAD}" y="${y}" width="${w1}" height="5" rx="2.5"/>` : '')
+    + (w2 ? `<rect class="m2" x="${b.x + PAD + w1}" y="${y}" width="${w2}" height="5" rx="2.5"/>` : '');
+}
+const GLOW = '<defs><filter id="eglow" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#4589ff" flood-opacity=".75"/></filter><linearGradient id="eibm" x1="0" x2="1"><stop offset="0" stop-color="#0043ce"/><stop offset="1" stop-color="#0f62fe"/></linearGradient></defs>';
 let L1;
 function drawTop() {
   const L = L1 = layoutTop();
-  let h = '';
+  let h = GLOW;
   const TC = ['#8a3ffc', '#0f62fe', '#1192e8', '#009d9a', '#6f6f6f'];
   L.rows.forEach((r, i) => {
     h += `<rect class="tierb ${i % 2 ? 'odd' : ''}" x="-12" y="${r.y - 10}" width="${L.w + 24}" height="${r.h + 20}"/>`
@@ -114,9 +134,10 @@ function drawTop() {
     const b = L.P[id], d = DOM[id], n = d.systems.length, c = d.systems.filter(s => s.status === 'confirmed').length;
     h += `<g class="edom" data-d="${id}" tabindex="0" role="button" aria-label="${esc(d.name)}: open the domain">`
       + `<rect class="db" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/><rect class="dh" x="${b.x}" y="${b.y}" width="${b.w}" height="${HEAD - 6}"/><rect class="ds" x="${b.x}" y="${b.y}" width="${b.w}" height="3"/>`
-      + `<text class="dt" x="${b.x + PAD}" y="${b.y + 26}">${esc(wrap(d.name, Math.floor((b.w - 70) / 7.4), 1)[0])}</text>`
+      + `<text class="dt" x="${b.x + PAD}" y="${b.y + 26}">${esc(wrap(d.name, Math.floor((b.w - 2 * PAD - pillW(d) - 8) / 8.2), 1)[0])}</text>`
       + `<text class="dm" x="${b.x + PAD}" y="${b.y + 43}">${n} systems · ${c} confirmed</text>`
-      + `<text class="dgo" x="${b.x + b.w - PAD}" y="${b.y + 26}" text-anchor="end">Open ›</text></g>`;
+      + `<text class="dgo" x="${b.x + b.w - PAD}" y="${b.y + 43}" text-anchor="end">Open ›</text>`
+      + footprint(b, d) + '</g>';
   }
   h += '<g id="eflow"></g>';
   for (const k of Object.keys(L.chips)) h += chipSVG(L.chips[k]);
@@ -140,7 +161,7 @@ function curve(a, b) {
   return {d: `M${sx},${ay} C${m},${ay} ${m},${by} ${ex},${by}`, mx: m, my: (ay + by) / 2};
 }
 function flowSVG(a, b, f, on, label) {
-  const c = curve(a, b), cls = `efl ${f.status === 'inferred' ? 'inf' : ''} ${on ? 'on' : ''} ${f.fit ? 'fitl' : ''}`;
+  const c = curve(a, b), cls = `efl ${f.status === 'inferred' ? 'inf' : ''} ${on ? 'on' : ''} ${f.fit ? 'fitl' : ''} ${f.fab ? 'fab' : ''}`;
   let h = `<path class="${cls}" d="${c.d}" marker-end="url(#ea${on ? 'on' : ''})"/>`;
   if (label) h += `<text class="efll" x="${c.mx}" y="${c.my - 5}" text-anchor="middle">${esc(label)}</text>`;
   return h;
@@ -158,10 +179,10 @@ function drawFlows() {
     h += flowSVG(a, b, f, on, on && S.dom ? f.label : '');
   }
   for (const fit of M.ibm_fit) {
-    if (!pos[fit.key] || (!S.dom && fit.key !== focus)) continue;
+    if (!pos[fit.key] || (!S.dom && fit.key !== focus && !(S.lens && !focus && !S.off.has('fit')))) continue;
     for (const c of fit.connects) {
       const on = !!focus && (fit.key === focus || c === focus);
-      if (pos[c] && (on || (S.dom && !focus))) h += flowSVG(pos[fit.key], pos[c], {fit: 1}, on, '');
+      if (pos[c] && (on || !focus)) h += flowSVG(pos[fit.key], pos[c], {fit: 1, fab: !S.dom && !on}, on, '');
     }
   }
   g.innerHTML = h;
@@ -205,12 +226,12 @@ function drawDomain(id) {
   const lh = side(left, 60), rh = side(right, CX + cols * (CW + 24) + 86);
   let y = Math.max(coreH, lh.y, rh.y) + 10;
   const fy = y + 34;
-  fits.forEach((f, i) => { pos[f.key] = {k: f.key, x: CX + (i % cols) * (CW + 24), y: fy + Math.floor(i / cols) * 128, w: CW, h: 110}; });
-  const totalH = fits.length ? fy + Math.ceil(fits.length / cols) * 128 : y;
+  fits.forEach((f, i) => { pos[f.key] = {k: f.key, x: CX + (i % cols) * (CW + 24), y: fy + Math.floor(i / cols) * 142, w: CW, h: 124}; });
+  const totalH = fits.length ? fy + Math.ceil(fits.length / cols) * 142 : y;
   const totalW = CX + cols * (CW + 24) + 86 + 300 + 60;
   L2 = {pos};
 
-  let h = defs();
+  let h = GLOW + defs();
   h += `<rect class="dzone" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="${coreH}"/><rect class="ds" x="${CX - 24}" y="0" width="${cols * (CW + 24) + 24}" height="3"/>`;
   h += `<text class="dzt" x="${CX}" y="34">${esc(d.name)}</text><text class="dzm" x="${CX}" y="54">${d.systems.length} systems · ${d.systems.filter(s => s.status === 'confirmed').length} confirmed · select one for details</text>`;
   if (left.length) h += `<text class="sideh" x="60" y="34">DATA COMES FROM</text>`;
@@ -221,17 +242,19 @@ function drawDomain(id) {
   // cards
   for (const s of d.systems) {
     const p = pos[s.id], inf = s.status === 'inferred';
-    const nm = wrap(s.name, 34, 2), role = wrap(s.role, 52, nm.length > 1 ? 2 : 3);
+    const nm = wrap(s.name, s.kind === 'ibm' ? 30 : 34, 2), role = wrap(s.role, 52, nm.length > 1 ? 2 : 3);
     h += `<g class="ecard k-${s.kind} ${inf ? 'inf' : ''} ${faded(s.id) ? 'dim' : ''} ${S.sel === s.id ? 'sel' : ''}" data-k="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.name)}: details">`
       + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/><rect class="kb" x="${p.x}" y="${p.y}" width="${p.w}" height="4"/>`
       + `<text class="cn" x="${p.x + 14}" y="${p.y + 26}">${tspans(nm, p.x + 14, p.y + 26, 17)}</text>`
       + `<text class="cv" x="${p.x + 14}" y="${p.y + 30 + nm.length * 17}">${esc(wrap(s.vendor, 46, 1)[0])}</text>`
       + `<text class="cr" x="${p.x + 14}" y="${p.y + 50 + nm.length * 17}">${tspans(role, p.x + 14, p.y + 50 + nm.length * 17, 15)}</text>`
-      + `<text class="ck" x="${p.x + p.w - 12}" y="${p.y + p.h - 12}" text-anchor="end">${inf ? 'INFERRED' : 'CONFIRMED'}</text></g>`;
+      + `<text class="ck" x="${p.x + p.w - 12}" y="${p.y + p.h - 12}" text-anchor="end">${inf ? 'INFERRED' : 'CONFIRMED'}</text>`
+      + (s.kind === 'ibm' ? `<rect class="ib" x="${p.x + p.w - 50}" y="${p.y + 14}" width="38" height="18" rx="9"/><text class="ibt" x="${p.x + p.w - 31}" y="${p.y + 27}" text-anchor="middle">IBM</text>` : '')
+      + '</g>';
   }
   for (const k of [...left, ...right]) h += chipSVG(pos[k]);
   for (const f of fits) {
-    const p = pos[f.key], pr = D.prods[f.product], wl = wrap(f.where, 54, 3);
+    const p = pos[f.key], pr = D.prods[f.product], wl = wrap(f.where, 54, 4);
     h += `<g class="ecard fitc ${faded(f.key) ? 'dim' : ''} ${S.sel === f.key ? 'sel' : ''}" data-k="${esc(f.key)}" tabindex="0" role="button" aria-label="Where IBM fits: ${esc(pr.name)}">`
       + `<rect class="cb" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`
       + `<text class="cn" x="${p.x + 14}" y="${p.y + 24}">+ ${esc(wrap(pr.name, 40, 1)[0])}</text>`
@@ -316,6 +339,11 @@ function toWorld(ex, ey) {
 }
 
 // ------------------------------------------------------------------ render and navigation
+function lens(on) {
+  S.lens = on; $('ecanvas').classList.toggle('lens', on);
+  document.querySelectorAll('#elens button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.l === 'ibm') === on)));
+  render(true);
+}
 function render(keepCam) {
   const box = S.dom ? drawDomain(S.dom) : drawTop();
   S.fit = fitBox(box);
@@ -330,7 +358,16 @@ function crumbs() {
     + (S.sel && node(S.sel) ? `<span>›</span><span class="cur">${esc(node(S.sel).key ? '+ ' + pname(node(S.sel).product) : node(S.sel).name)}</span>` : '');
   $('ehint').textContent = S.dom ? 'Drag to pan · wheel or pinch to zoom · select a system for details · Esc goes back to the whole enterprise' : 'Drag to pan · wheel or pinch to zoom · select a domain to drill in, a system for details · Esc goes back';
 }
+function hud() {
+  const all = M.domains.flatMap(d => d.systems), ibm = all.filter(s => s.kind === 'ibm');
+  const touched = new Set(M.ibm_fit.flatMap(f => f.connects).concat(ibm.map(s => s.id)));
+  const fits = [...new Map(M.ibm_fit.map(f => [f.product, f])).values()];
+  $('ehud').innerHTML = `<button type="button" class="hh" aria-expanded="${S.hud ? 'true' : 'false'}"><b>IBM footprint</b><span>${ibm.length} in use · ${M.ibm_fit.length} fits · touches ${touched.size} of ${all.length} systems</span><i aria-hidden="true">${S.hud ? '–' : '+'}</i></button>`
+    + (S.hud ? `<div class="hb"><p class="hk">In use today</p><div class="hl">${ibm.map(s => `<button type="button" class="hp in ${s.status}" data-go="${esc(s.id)}">${esc(s.name)}${s.status === 'inferred' ? '<small>to confirm</small>' : ''}</button>`).join('') || '<span class="hn">No IBM product confirmed yet</span>'}</div>`
+      + `<p class="hk">Where IBM fits</p><div class="hl">${fits.map(f => `<button type="button" class="hp fit" data-go="${esc(f.key)}">+ ${esc(pname(f.product))}</button>`).join('')}</div></div>` : '');
+}
 function stats() {
+  hud();
   const all = M.domains.flatMap(d => d.systems);
   const c = all.filter(s => s.status === 'confirmed').length;
   $('mind').textContent = `${M.industry} · anonymised profile`;
@@ -434,6 +471,12 @@ $('eleg').addEventListener('click', e => {
   const f = b.dataset.f; S.off.has(f) ? S.off.delete(f) : S.off.add(f);
   b.setAttribute('aria-pressed', String(!S.off.has(f))); render(true);
 });
+$('ehud').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  if (e.target.closest('.hh')) { S.hud = !S.hud; hud(); }
+});
+$('elens').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) lens(b.dataset.l === 'ibm'); });
+$('ecanvas').classList.toggle('lens', S.lens);
 $('efind').addEventListener('input', e => { S.q = e.target.value.trim(); render(true); });
 $('zin').addEventListener('click', () => zoomAt(1.3, S.vb.x + S.vb.w / 2, S.vb.y + S.vb.h / 2));
 $('zout').addEventListener('click', () => zoomAt(1 / 1.3, S.vb.x + S.vb.w / 2, S.vb.y + S.vb.h / 2));

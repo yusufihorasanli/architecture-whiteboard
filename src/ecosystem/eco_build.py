@@ -98,6 +98,7 @@ def tile(i, m):
     return (f'<button type="button" class="stile etile" data-m="{m["id"]}" aria-pressed="{"true" if i == 0 else "false"}" style="--cc:{m["col"]}">'
             f'<svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg>'
             f'<span class="ci">{esc(m["industry"])}</span><span class="cn">{esc(m["label"])}</span>'
+            f'<span class="tbar" aria-hidden="true"><i style="width:{100 * ibm / (len(sy) + len(m["ibm_fit"])):.1f}%"></i><i class="f" style="width:{100 * len(m["ibm_fit"]) / (len(sy) + len(m["ibm_fit"])):.1f}%"></i></span>'
             f'<span class="cm">{len(sy)} systems · {conf} confirmed · {ibm} IBM ({ibmc} confirmed) · {len(m["ibm_fit"])} IBM fits</span></button>')
 
 
@@ -131,13 +132,15 @@ page = f"""<!DOCTYPE html>
 <div class="ebar">
 <nav class="crumb" id="crumb" aria-label="Map level"></nav>
 <div class="etools">
+<div class="elens" id="elens" role="group" aria-label="View"><button type="button" data-l="ibm" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>IBM lens</button><button type="button" data-l="all" aria-pressed="false">Whole estate</button></div>
 <label class="efind"><span class="sr">Find a system</span><input type="search" id="efind" placeholder="Find a system or vendor" autocomplete="off"></label>
 <button type="button" class="bx ghost sm" id="eflows" aria-pressed="false">Show all data flows</button>
 <div class="ezoom" role="group" aria-label="Zoom"><button type="button" class="bx ghost sm" id="zout" aria-label="Zoom out">−</button><button type="button" class="bx ghost sm zl" id="zlev" title="Fit the map (0)">100%</button><button type="button" class="bx ghost sm" id="zin" aria-label="Zoom in">+</button></div>
 <button type="button" class="bx ghost sm fsb" id="efs" aria-pressed="false">{ZI}<span>Full screen</span></button>
 </div></div>
 
-<div class="ecanvas" id="ecanvas"><svg id="esvg" class="esvg" role="application" aria-label="Enterprise architecture map. Drag to pan, wheel or pinch to zoom, select a domain to drill in."><g id="eworld"></g></svg></div>
+<div class="ecanvas" id="ecanvas"><svg id="esvg" class="esvg" role="application" aria-label="Enterprise architecture map. Drag to pan, wheel or pinch to zoom, select a domain to drill in."><g id="eworld"></g></svg>
+<div class="ehud" id="ehud"></div></div>
 <ul class="eleg" id="eleg" aria-label="Legend: select to show or fade">
 <li><button type="button" data-f="ibm" aria-pressed="true"><i class="k-ibm"></i>IBM in use</button></li>
 <li><button type="button" data-f="vendor" aria-pressed="true"><i class="k-vendor"></i>Other vendor</button></li>
