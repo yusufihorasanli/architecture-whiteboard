@@ -291,3 +291,9 @@
 .biz .srow.fit .nm{font-size:.8125rem;padding-right:0}
 .biz .srow.fit .sub,.biz .srow.fit .tgs{display:none}
 .biz .dom .dn{font-size:1rem}
+
+.acg{background:#defbe6;color:#0e6027;border:1px solid #6fdc8c}
+.srow.k-ibm .acg,.scard.k-ibm .acg{background:#262626;color:#6fdc8c;border-color:#42be65}
+.etag.acct{background:#defbe6;color:#0e6027}
+.srow.fit.eng{border-style:solid;border-width:2px}
+.srow.fit.eng .fitg{background:#8a3800}

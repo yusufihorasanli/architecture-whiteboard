@@ -61,7 +61,8 @@ const related = k => {
 function row(k) {
   const n = node(k), dim = hidden(k) ? ' dim' : '';
   if (n.key) {
-    return `<li><button type="button" class="srow fit${dim}" data-k="${esc(k)}"><span class="nm">${esc(D.prods[n.product].name)}</span><span class="sub">Where IBM fits</span><span class="tgs"><span class="tg fitg">Suggested</span></span></button></li>`;
+    const eng = n.stage === 'engagement';
+    return `<li><button type="button" class="srow fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}"><span class="nm">${esc(D.prods[n.product].name)}</span><span class="sub">${eng ? 'IBM engagement under way' : 'Where IBM fits'}</span><span class="tgs"><span class="tg fitg">${eng ? 'Active engagement' : 'Suggested'}</span></span></button></li>`;
   }
   const [a, b] = lines(n), inf = n.status === 'inferred';
   if (BIZ.includes(n.dom)) {
@@ -71,7 +72,7 @@ function row(k) {
   return `<li><button type="button" class="srow tech k-${n.kind}${inf ? ' inf' : ''}${dim}" data-k="${esc(k)}">`
     + `<span class="nm">${esc(a)}</span>${b ? `<span class="sub">${esc(b)}</span>` : ''}`
     + (n.used ? `<span class="use"><b>Used for</b> ${esc(n.used)}</span>` : '')
-    + `<span class="tgs">${n.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : n.kind === 'inhouse' ? '<span class="tg ihg">In-house</span>' : ''}${n.jobs ? '<span class="tg jbg">Job postings</span>' : ''}${inf ? '<span class="tg infg">To confirm</span>' : ''}</span></button></li>`;
+    + `<span class="tgs">${n.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : n.kind === 'inhouse' ? '<span class="tg ihg">In-house</span>' : ''}${n.acct ? '<span class="tg acg">Account team</span>' : ''}${n.jobs ? '<span class="tg jbg">Job postings</span>' : ''}${inf ? '<span class="tg infg">To confirm</span>' : ''}</span></button></li>`;
 }
 function domCard(id) {
   const d = DOM[id], fits = M.ibm_fit.filter(f => f.domain === id);
@@ -90,7 +91,7 @@ function drawTop() {
 function card(s) {
   const [a, b] = lines(s), inf = s.status === 'inferred', fl = M.flows.filter(f => f.from === s.id || f.to === s.id).length;
   return `<li><button type="button" class="scard k-${s.kind}${inf ? ' inf' : ''}${hidden(s.id) ? ' dim' : ''}" data-k="${esc(s.id)}">`
-    + `<span class="tgs">${s.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : `<span class="tg ${s.kind === 'inhouse' ? 'ihg' : ''}">${KIND[s.kind]}</span>`}<span class="tg ${inf ? 'infg' : 'cfg'}">${inf ? 'Inferred, to confirm' : 'Confirmed'}</span>${s.jobs ? '<span class="tg jbg">Job postings</span>' : ''}</span>`
+    + `<span class="tgs">${s.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : `<span class="tg ${s.kind === 'inhouse' ? 'ihg' : ''}">${KIND[s.kind]}</span>`}<span class="tg ${inf ? 'infg' : 'cfg'}">${inf ? 'Inferred, to confirm' : 'Confirmed'}</span>${s.acct ? '<span class="tg acg">Account team</span>' : ''}${s.jobs ? '<span class="tg jbg">Job postings</span>' : ''}</span>`
     + `<span class="nm">${esc(a)}</span>${b ? `<span class="sub">${esc(b)}</span>` : ''}<span class="role">${esc(s.role)}</span>`
     + (s.used ? `<span class="use"><b>Used for</b> ${esc(s.used)}</span>` : '')
     + `<span class="more">${fl ? fl + ' data flow' + (fl > 1 ? 's' : '') + ' · ' : ''}Details ›</span></button></li>`;
@@ -110,7 +111,7 @@ function drawDomain(id) {
   return `<div class="dview"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
     + `<p>${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}, ${d.systems.filter(s => s.status === 'confirmed').length} confirmed from a public source, ${d.systems.filter(s => s.jobs).length} seen in job postings. Select one for its details.</p></div>`
     + `<ul class="cards">${d.systems.map(card).join('')}</ul>`
-    + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">Suggested</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.connects.length ? `<span class="with">Works with ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')
+    + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">${f.stage === 'engagement' ? 'Active engagement' : 'Suggested'}</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.connects.length ? `<span class="with">Works with ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')
     + `<div class="flows"><div><h4 class="vh">Data comes from</h4>${flowList(fin, 'in')}</div><div><h4 class="vh">Data goes to</h4>${flowList(fout, 'out')}</div></div>`
     + (inside.length ? `<h4 class="vh">Inside this domain</h4><ul class="flist one">${inside.map(f => `<li><span class="fo">${esc(lines(SYS[f.from])[0])} → ${esc(lines(SYS[f.to])[0])}</span><span class="fl">${esc(f.label)}${f.status === 'inferred' ? ' <span class="tg infg">Inferred</span>' : ''}</span></li>`).join('')}</ul>` : '')
     + '</div>';
@@ -128,14 +129,14 @@ function openDrawer(k) {
   if (n.key) {
     const pr = D.prods[n.product];
     h = `<p class="eyebrow">Where IBM fits · ${esc(DOM[n.domain].name)}</p><h2>${esc(pr.name)}</h2>`
-      + `<p class="etags"><span class="etag fit">Suggested, for discussion</span><span class="etag">${esc(pr.family)}</span></p>`
+      + `<p class="etags"><span class="etag fit">${n.stage === 'engagement' ? 'Active engagement, under way' : 'Suggested, for discussion'}</span><span class="etag">${esc(pr.family)}</span></p>`
       + `<h4>What it would add here</h4><p>${esc(n.where)}</p>`
       + (n.connects.length ? `<h4>Works with</h4><div class="elinks">${n.connects.map(linkSys).join('')}</div>` : '')
       + `<h4>The product</h4><p>${esc(pr.summary)}</p><p><a href="products.html#${esc(n.product)}">Open the ${esc(pr.short)} product architecture ›</a></p>`;
   } else {
     const fl = M.flows.filter(f => f.from === k || f.to === k), fits = M.ibm_fit.filter(f => f.connects.includes(k)), inf = n.status === 'inferred';
     h = `<p class="eyebrow">${esc(DOM[n.dom].name)}</p><h2>${esc(lines(n)[0])}</h2>`
-      + `<p class="etags"><span class="etag k-${n.kind}">${n.kind === 'ibm' ? 'IBM product' : KIND[n.kind]}</span><span class="etag ${inf ? 'inf' : 'conf'}">${inf ? 'Inferred, to confirm in discovery' : 'Confirmed from a public source'}</span>${n.jobs ? '<span class="etag jobs">Seen in its job postings</span>' : ''}</p>`
+      + `<p class="etags"><span class="etag k-${n.kind}">${n.kind === 'ibm' ? 'IBM product' : KIND[n.kind]}</span>${n.acct ? '<span class="etag acct">Confirmed by the account team</span>' : `<span class="etag ${inf ? 'inf' : 'conf'}">${inf ? 'Inferred, to confirm in discovery' : 'Confirmed from a public source'}</span>`}${n.jobs ? '<span class="etag jobs">Seen in its job postings</span>' : ''}</p>`
       + `<dl class="edl"><dt>What it is</dt><dd>${esc(n.name)}</dd>${n.product ? `<dt>Product</dt><dd>${esc(n.product)}</dd>` : ''}<dt>Vendor</dt><dd>${esc(vend(n))}</dd></dl>`
       + `<h4>What it does here</h4><p>${esc(n.role)}</p>`
       + (n.used ? `<h4>Where it is used</h4><p>${esc(n.used)}</p>` : '')
