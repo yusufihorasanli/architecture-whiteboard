@@ -36,6 +36,13 @@ BUSINESS = ["channels", "commercial", "operations", "assets", "customer", "corpo
 TECH = ["integration", "events", "data", "analytics", "cloud", "devops", "itops", "security"]
 DOMAINS = BUSINESS + TECH
 PIDS = {p["id"]: p for p in PRODUCTS}
+# IBM products positioned on the maps that have no product architecture page (yet)
+EXTRA = {
+    "quantumsafe": {"id": "quantumsafe", "name": "IBM Quantum Safe", "short": "Quantum Safe", "family": "Security and sovereignty",
+                    "summary": "Finds the cryptography in code and IT operations, rates its quantum risk and plans the move to post-quantum algorithms: Quantum Safe Explorer (code and CBOM), Quantum Safe Cryptography Manager (inventory, risk, policy and remediation) and Quantum Safe Proxy (legacy and post-quantum clients side by side).",
+                    "noarch": True},
+}
+PIDS.update(EXTRA)
 PLAYS = ("complement", "replace", "extend", "new")
 # the only links allowed in the maps: the vendor sources behind an IBM fit
 SRC_OK = r"https://(www\.ibm\.com|newsroom\.ibm\.com|community\.ibm\.com|developer\.ibm\.com|developer\.watson-orchestrate\.ibm\.com|docs\.verify\.ibm\.com|docs\.redhat\.com|www\.redhat\.com|developer\.hashicorp\.com|www\.hashicorp\.com|www\.confluent\.io)/"
@@ -99,7 +106,7 @@ for m in maps:
         for s in dm["systems"]:
             s.pop("ev", None)  # evidence ids point into the private source list; not needed on the page
 used = {f["product"] for m in maps for f in m["ibm_fit"]} | {s["prod"] for m in maps for dm in m["domains"] for s in dm["systems"] if "prod" in s}
-prods = {p: {"name": PIDS[p]["name"], "short": PIDS[p].get("short", PIDS[p]["name"]), "family": PIDS[p].get("family", ""), "summary": PIDS[p].get("summary", "")} for p in sorted(used)}
+prods = {p: {"name": PIDS[p]["name"], "short": PIDS[p].get("short", PIDS[p]["name"]), "family": PIDS[p].get("family", ""), "summary": PIDS[p].get("summary", ""), "noarch": PIDS[p].get("noarch", False)} for p in sorted(used)}
 DATA_JSON = json.dumps({"maps": maps, "prods": prods}, ensure_ascii=False).replace("</", "<\\/")
 
 BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0] + (ROOT / "src" / "wayfinding.css").read_text(encoding="utf-8")

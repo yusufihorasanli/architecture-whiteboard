@@ -135,7 +135,7 @@ function openDrawer(k) {
       + (n.why ? `<h4>Why</h4><p>${esc(n.why)}</p>` : '')
       + (n.connects.length ? `<h4>${esc(PLAYWITH[n.play] || 'Works with')}</h4><div class="elinks">${n.connects.map(linkSys).join('')}</div>` : '')
       + (n.src && n.src.length ? `<h4>IBM sources</h4><ul class="esrc">${n.src.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/[?#].*$/, '').slice(0, 90))}</a></li>`).join('')}</ul>` : '')
-      + `<h4>The product</h4><p>${esc(pr.summary)}</p><p><a href="products.html#${esc(n.product)}">Open the ${esc(pr.short)} product architecture ›</a></p>`;
+      + `<h4>The product</h4><p>${esc(pr.summary)}</p>` + (pr.noarch ? '' : `<p><a href="products.html#${esc(n.product)}">Open the ${esc(pr.short)} product architecture ›</a></p>`);
   } else {
     const fl = M.flows.filter(f => f.from === k || f.to === k), fits = M.ibm_fit.filter(f => f.connects.includes(k)), inf = n.status === 'inferred';
     h = `<p class="eyebrow">${esc(DOM[n.dom].name)}</p><h2>${esc(lines(n)[0])}</h2>`

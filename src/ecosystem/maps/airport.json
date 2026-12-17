@@ -1735,6 +1735,25 @@
    "src": [
     "https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/2.11/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_migrating-from-vmware_mtv"
    ]
+  },
+  {
+   "product": "quantumsafe",
+   "domain": "security",
+   "play": "new",
+   "where": "Crypto inventory and post-quantum plan for the partner feeds, government data exchange, the API platform and the OT and building networks.",
+   "why": "Airport systems and controllers stay in service for decades, so traffic captured today can be decrypted later; Cryptography Manager finds weak and quantum-vulnerable cryptography, and Quantum Safe Proxy lets legacy devices sit behind post-quantum connections.",
+   "connects": [
+    "gov_integ",
+    "api_mgmt",
+    "partner_feeds",
+    "ot_sec",
+    "okta"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/what-s-new-ibm-quantum-safe-enables-confident-post-quantum-cryptography-migration",
+    "https://www.ibm.com/products/guardium-quantum-safe",
+    "https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses"
+   ]
   }
  ]
 }

@@ -1727,6 +1727,25 @@
     "https://www.ibm.com/products/watsonx-data-intelligence",
     "https://www.ibm.com/docs/en/manta-data-lineage?topic=databricks-scanner-guide"
    ]
+  },
+  {
+   "product": "quantumsafe",
+   "domain": "security",
+   "play": "new",
+   "where": "Crypto inventory and post-quantum readiness across S/4HANA, the travel services layer, the APIs and identity, with Okta and the SOC.",
+   "why": "Most cryptography sits in SAP, Amadeus and cloud services the airline does not code itself, so an inventory of what is used where is the first step; Cryptography Manager provides it and tracks policy over time.",
+   "connects": [
+    "okta",
+    "api_connect",
+    "cts",
+    "soc",
+    "pam"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/what-s-new-ibm-quantum-safe-enables-confident-post-quantum-cryptography-migration",
+    "https://www.ibm.com/products/guardium-quantum-safe",
+    "https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses"
+   ]
   }
  ]
 }
