@@ -1751,135 +1751,261 @@
  ],
  "ibm_fit": [
   {
+   "product": "maximo",
+   "domain": "assets",
+   "play": "extend",
+   "where": "Complete the move from Manage to Monitor, Predict, Mobile and the AI services on the Maximo SaaS already in place, with equipment data from SCADA.",
+   "why": "The account is already adopting these; condition and failure prediction for cranes and yard equipment is the next step.",
+   "connects": [
+    "maximo",
+    "maximo_mobile",
+    "scada",
+    "databricks"
+   ],
+   "src": [
+    "https://www.ibm.com/products/maximo/asset-performance-management",
+    "https://www.ibm.com/docs/en/mhmpmh-and-p-u/cd?topic=overview-maximo-predict"
+   ]
+  },
+  {
    "product": "orchestrate",
    "domain": "customer",
-   "where": "Agents that answer customer and zone requests by calling Dynamics 365, Oracle Fusion and the visibility platform, with approvals in the flow.",
+   "play": "new",
+   "where": "Agents that answer customer and zone requests by calling Dynamics 365, Oracle Fusion and the visibility platform.",
+   "why": "Works through the APIs of the systems already in place.",
    "connects": [
     "crm",
     "crm_service",
     "zms",
     "visibility"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-orchestrate/integrations"
    ]
   },
   {
    "product": "governance",
    "domain": "analytics",
-   "where": "Inventory, risk checks and monitoring for the customs risk models and new generative AI use, with evidence for border authority customers.",
+   "play": "complement",
+   "where": "Inventory, risk checks and monitoring for the customs risk models, data science models and generative AI.",
+   "why": "Governs third-party and in-house models with evidence for regulators.",
    "connects": [
     "customs_ai",
     "genai",
-    "customs_sw"
+    "ds_tools"
+   ],
+   "src": [
+    "https://www.ibm.com/think/insights/how-to-effectively-govern-third-party-ai-agents-across-the-enterprise",
+    "https://www.ibm.com/products/watsonx-governance/model-governance"
    ]
   },
   {
    "product": "confluent",
    "domain": "events",
-   "where": "A shared event backbone for container milestones from every TOS to the visibility, customs and port community platforms.",
+   "play": "new",
+   "where": "A shared event backbone for container milestones from every TOS and the IoT services to visibility, customs and port community systems.",
+   "why": "Kafka is already used for IoT; IBM Confluent adds governance and managed operation across terminals.",
    "connects": [
+    "events",
     "tos_inhouse",
     "tos_next",
     "navis_n4",
     "visibility",
     "pcs"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents"
    ]
   },
   {
-   "product": "cp4i",
+   "product": "webmethods",
    "domain": "integration",
-   "where": "API management and B2B gateway for carrier EDI and partner APIs across terminals running different TOS.",
+   "play": "complement",
+   "where": "webMethods B2B and integration for carrier and partner EDI, next to Lobster in European logistics and Oracle Integration Cloud for Fusion.",
+   "why": "One B2B gateway with AS2 and EDIFACT across terminals that run different TOS.",
    "connects": [
     "edi",
-    "tos_inhouse",
-    "navis_n4",
+    "oic",
     "apim"
+   ],
+   "src": [
+    "https://www.ibm.com/products/webmethods-b2b",
+    "https://www.ibm.com/products/webmethods-integration"
    ]
   },
   {
    "product": "decisionopt",
    "domain": "operations",
-   "where": "Optimisation models for berth, yard and equipment plans fed from the TOS, beside the built-in planning algorithms.",
+   "play": "new",
+   "where": "Optimisation models for berth, yard and equipment plans fed from the TOS.",
+   "why": "Complements the built-in planning algorithms with what-if optimisation.",
    "connects": [
     "tos_next",
     "tos_inhouse",
     "crane_automation"
+   ],
+   "src": [
+    "https://www.ibm.com/products/decision-optimization"
    ]
   },
   {
    "product": "envizi",
    "domain": "corporate",
+   "play": "new",
    "where": "Asset-level energy and fuel data from Maximo and fuel management, shared with the carbon accounting tool.",
+   "why": "Envizi takes Maximo meter and fuel data into emissions reporting.",
    "connects": [
     "maximo",
     "fuel_mgmt",
     "watershed"
+   ],
+   "src": [
+    "https://www.ibm.com/products/envizi",
+    "https://community.ibm.com/community/user/blogs/mohamed-chihaoui/2026/10/03/ibm-envizi-three-use-cases-guided-tour-for-maximo-people"
    ]
   },
   {
    "product": "wxdint",
    "domain": "data",
-   "where": "Pipelines and data quality checks from terminal, Maximo and ERP sources into the Azure lakehouse.",
+   "play": "complement",
+   "where": "Pipelines and data quality checks from terminal, Maximo and ERP sources into the Databricks lakehouse, next to Fivetran.",
+   "why": "Adds streaming and replication patterns that SaaS connectors do not cover.",
    "connects": [
+    "fivetran",
     "databricks",
-    "datalake",
     "maximo",
     "erp_oracle"
-   ]
-  },
-  {
-   "product": "instana",
-   "domain": "itops",
-   "where": "Full-stack observability of the in-house trade and terminal platforms, with incidents raised in ServiceNow.",
-   "connects": [
-    "tos_next",
-    "customs_sw",
-    "visibility",
-    "servicenow"
-   ]
-  },
-  {
-   "product": "apptio",
-   "domain": "itops",
-   "where": "Technology cost transparency across Azure, AWS (including Maximo SaaS), Oracle SaaS and terminal data centres.",
-   "connects": [
-    "azure",
-    "ibm_cloud",
-    "oracle_cloud",
-    "local_dc",
-    "aws"
-   ]
-  },
-  {
-   "product": "vault",
-   "domain": "security",
-   "where": "Secrets and certificates for in-house platforms, pipelines and machine identities.",
-   "connects": [
-    "azure_devops",
-    "tos_next",
-    "customs_sw"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-integration"
    ]
   },
   {
    "product": "wxdintel",
    "domain": "data",
-   "stage": "engagement",
-   "where": "Data quality, catalogue and lineage across the Databricks lakehouse, Semarchy master data and Oracle sources: the group is looking for a data quality tool, and an IBM engagement on watsonx.data intelligence is under way.",
+   "play": "new",
+   "where": "Data quality, catalogue and lineage across the Databricks lakehouse, Semarchy master data and Oracle sources.",
+   "why": "The group is looking for a data quality tool; lineage scanners cover Databricks.",
    "connects": [
     "databricks",
     "semarchy",
     "fivetran",
     "dq",
     "oracle_db"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-intelligence",
+    "https://www.ibm.com/docs/en/manta-data-lineage?topic=databricks-scanner-guide"
+   ],
+   "stage": "engagement"
+  },
+  {
+   "product": "instana",
+   "domain": "itops",
+   "play": "replace",
+   "where": "Consolidate New Relic, Datadog and Grafana into full-stack observability for the in-house platforms, with incidents in ServiceNow.",
+   "why": "Three monitoring tools overlap; Instana traces every request automatically.",
+   "connects": [
+    "observability",
+    "tos_next",
+    "visibility",
+    "servicenow"
+   ],
+   "src": [
+    "https://www.ibm.com/products/instana",
+    "https://www.ibm.com/new/product-blog/buying-apm-was-a-good-decision-so-is-getting-rid-of-it"
+   ]
+  },
+  {
+   "product": "apptio",
+   "domain": "itops",
+   "play": "new",
+   "where": "Technology cost transparency across Azure, AWS (including Maximo SaaS), Oracle SaaS and terminal data centres.",
+   "why": "Apptio supports Oracle Cloud alongside AWS and Azure.",
+   "connects": [
+    "azure",
+    "aws",
+    "oracle_cloud",
+    "local_dc"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2023-09-18-apptio-completes-integration-with-oracle-cloud-infrastructure-to-extend-multi-cloud-capabilities-to-finops-practitioners",
+    "https://newsroom.ibm.com/2023-10-26-Apptio-Extends-TBM-Platform-Interoperability-and-Data-Integration-with-New-Capabilities-Spanning-ServiceNow,-Oracle-Cloud,-and-Managed-Service-Providers"
+   ]
+  },
+  {
+   "product": "openshift",
+   "domain": "cloud",
+   "play": "extend",
+   "where": "OpenShift Virtualization on the OpenShift already in use, to move VMware workloads with the migration toolkit.",
+   "why": "VMs and containers on one platform reduce the VMware footprint without rewriting applications.",
+   "connects": [
+    "local_dc",
+    "openshift"
+   ],
+   "src": [
+    "https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/2.11/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_migrating-from-vmware_mtv"
+   ]
+  },
+  {
+   "product": "fusion",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Backup and restore for OpenShift containers and virtual machines in the terminal data centres.",
+   "why": "Application-consistent protection once VMs move to OpenShift.",
+   "connects": [
+    "openshift",
+    "local_dc"
+   ],
+   "src": [
+    "https://community.ibm.com/community/user/blogs/jim-smith/2024/07/10/openshift-virtualization-backup-and-restore-use-ca"
+   ]
+  },
+  {
+   "product": "kubecost",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Cost per team and workload on AKS and OpenShift.",
+   "why": "Allocates container cost by namespace; integrates with Azure billing.",
+   "connects": [
+    "azure",
+    "openshift"
+   ],
+   "src": [
+    "https://www.ibm.com/products/kubecost",
+    "https://www.ibm.com/docs/en/kubecost/self-hosted/1.x?topic=integrations-azure-cloud-billing-integration"
+   ]
+  },
+  {
+   "product": "vault",
+   "domain": "security",
+   "play": "new",
+   "where": "Secrets and certificates for in-house platforms, pipelines and machine identities, synced to Azure Key Vault.",
+   "why": "One source of truth for secrets while the cloud-native store keeps working.",
+   "connects": [
+    "azure_devops",
+    "iac",
+    "tos_next"
+   ],
+   "src": [
+    "https://developer.hashicorp.com/vault/docs/sync"
    ]
   },
   {
    "product": "guardium",
    "domain": "security",
-   "where": "Extend Guardium Data Protection, already in use, to the lakehouse and the cloud data stores with data security posture management.",
+   "play": "extend",
+   "where": "Extend Guardium Data Protection, already in use, to the cloud data stores with data security posture management.",
+   "why": "Guardium DSPM discovers and classifies sensitive data in cloud stores.",
    "connects": [
     "guardium",
     "databricks",
     "datalake",
     "oracle_db"
+   ],
+   "src": [
+    "https://www.ibm.com/products/guardium/integrations",
+    "https://community.ibm.com/community/user/blogs/nimrod-iny/2025/07/22/dspm-now-supports-snowflake"
    ]
   }
  ]

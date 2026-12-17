@@ -1506,155 +1506,258 @@
  ],
  "ibm_fit": [
   {
+   "product": "cp4i",
+   "domain": "integration",
+   "play": "extend",
+   "where": "Extend the IBM API gateway already in use with API Connect federated management over the Kong gateways: one catalogue and policy.",
+   "why": "API Connect 12.1.1 manages Kong runtimes in federation, so both gateways are governed together.",
+   "connects": [
+    "api_gw",
+    "kong"
+   ],
+   "src": [
+    "https://www.ibm.com/docs/en/api-connect/software/12.1.1?topic=ckg-co-relation-between-kong-gateway-federated-api-management-terminologies",
+    "https://www.ibm.com/products/api-connect"
+   ]
+  },
+  {
+   "product": "webmethods",
+   "domain": "integration",
+   "play": "complement",
+   "where": "One hybrid integration layer across Oracle Integration Cloud, Azure Logic Apps and supplier and partner exchanges.",
+   "why": "Covers application, B2B and partner integration across clouds in one product.",
+   "connects": [
+    "oic",
+    "logic_apps",
+    "partner_api",
+    "supplier_edi"
+   ],
+   "src": [
+    "https://www.ibm.com/products/webmethods-integration",
+    "https://www.ibm.com/products/webmethods-b2b"
+   ]
+  },
+  {
    "product": "confluent",
    "domain": "events",
-   "where": "Shares sales, stock, order and loyalty events across the new POS, order management, commerce platform and RFID platform in real time, where nightly batch from the merchandising suite is too slow for endless aisle and online stock promises.",
+   "play": "replace",
+   "where": "Run the Kafka used by the commerce microservices as managed, governed streaming shared with POS, order management and RFID.",
+   "why": "Self-run Kafka needs platform staff; IBM Confluent adds schema governance and connectors.",
    "connects": [
+    "events",
     "jm_pos",
     "oms",
-    "broadleaf",
     "rfid",
-    "ora_rms",
-    "events"
+    "ora_rms"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents"
    ]
   },
   {
    "product": "maximo",
    "domain": "assets",
-   "where": "Gives one maintenance system for stores, offices and the automated distribution centre: cooling, lighting and conveyor assets, planned and condition-based work, and contractor work orders, with spend posted to the ERP.",
+   "play": "new",
+   "where": "One maintenance system for stores, offices and the automated distribution centre.",
+   "why": "Condition monitoring for cooling, lighting and conveyors.",
    "connects": [
     "cafm",
     "bms",
     "dc_equip_maint",
     "ora_erp_cloud"
+   ],
+   "src": [
+    "https://www.ibm.com/products/maximo/asset-performance-management"
    ]
   },
   {
    "product": "envizi",
    "domain": "assets",
-   "where": "Collects energy, cooling and fuel data per site into one emissions record for the group sustainability report, replacing manual collection.",
+   "play": "new",
+   "where": "Energy, cooling and fuel data per site in one emissions record for the sustainability report.",
+   "why": "Envizi automates emissions inventories from utility and site data.",
    "connects": [
     "esg_report",
     "bms",
     "ora_erp_cloud"
+   ],
+   "src": [
+    "https://www.ibm.com/products/envizi"
    ]
   },
   {
    "product": "orchestrate",
    "domain": "customer",
-   "where": "Agents for store staff and customer service that act across order management, the loyalty platform, POS and HR, such as order status, returns and points queries, within the existing contact centre.",
+   "play": "new",
+   "where": "Agents for store staff and customer service across order management, loyalty, POS and HR.",
+   "why": "Works through the APIs of the systems already in place.",
    "connects": [
     "oms",
     "loyalty",
     "contact_centre",
     "ora_hcm"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-orchestrate/integrations"
    ]
   },
   {
    "product": "governance",
    "domain": "analytics",
-   "where": "Inventories and monitors the AI already in use, such as virtual try-on and price optimisation, with risk, bias and drift checks and records for privacy rules.",
+   "play": "complement",
+   "where": "Inventory and monitoring for the AI in use, such as virtual try-on and price optimisation.",
+   "why": "Governs third-party models with risk, bias and drift checks.",
    "connects": [
     "virtual_tryon",
     "price_opt",
     "gcp_ai"
+   ],
+   "src": [
+    "https://www.ibm.com/think/insights/how-to-effectively-govern-third-party-ai-agents-across-the-enterprise",
+    "https://www.ibm.com/products/watsonx-governance/model-governance"
    ]
   },
   {
    "product": "mdm",
    "domain": "data",
-   "where": "One master record for products and customers across brands, feeding the merchandising suite, commerce platform, loyalty platform and engagement platform; fills the gap the architecture hiring points to.",
+   "play": "new",
+   "where": "One master record for products and customers across brands, feeding merchandising, commerce and loyalty.",
+   "why": "No master data tool is public; matching and 360 views join records across brands.",
    "connects": [
     "data_gov",
     "ora_rms",
     "broadleaf",
     "loyalty",
     "cdp"
+   ],
+   "src": [
+    "https://www.ibm.com/products/master-data-management"
    ]
   },
   {
    "product": "wxdintel",
    "domain": "data",
-   "where": "Catalogue, lineage and data quality over the Azure lake and Oracle sources, with PCI and privacy classification of customer and card-related data.",
+   "play": "new",
+   "where": "Catalogue, lineage and data quality over the Azure lake and Oracle sources, with PCI and privacy classification.",
+   "why": "Lineage scanners cover Databricks; quality rules make data products trusted.",
    "connects": [
     "adls",
     "databricks",
     "synapse",
     "data_gov"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-intelligence",
+    "https://www.ibm.com/docs/en/manta-data-lineage?topic=databricks-scanner-guide"
    ]
   },
   {
    "product": "wxdata",
    "domain": "data",
-   "where": "Open lakehouse query across the Azure lake, Oracle cloud data and Google Cloud without copying, giving AI agents governed access to trading and customer data.",
+   "play": "new",
+   "where": "Open lakehouse query across the Azure lake, Oracle data and Google Cloud without copying.",
+   "why": "Open table formats keep data usable by any engine.",
    "connects": [
     "adls",
     "databricks",
-    "ora_rms"
+    "oracle_db"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data"
    ]
   },
   {
    "product": "instana",
    "domain": "itops",
-   "where": "Full-stack tracing of the commerce microservices, POS services and integrations, so a slow checkout is traced to the failing service.",
+   "play": "complement",
+   "where": "Full-stack tracing of the commerce microservices, POS services and integrations, next to Datadog and Prometheus.",
+   "why": "Traces a slow checkout from the browser to the database automatically.",
    "connects": [
-    "broadleaf",
+    "observability",
     "aks",
     "jm_pos",
     "oic"
+   ],
+   "src": [
+    "https://www.ibm.com/products/instana"
    ]
   },
   {
    "product": "cloudability",
    "domain": "itops",
-   "where": "One view of spend across Oracle cloud, Azure and Google Cloud, by brand and team, with commitments and rightsizing.",
+   "play": "new",
+   "where": "One view of spend across Oracle Cloud, Azure and Google Cloud, by brand and team.",
+   "why": "Business mapping assigns shared cloud cost to brands.",
    "connects": [
     "oci",
     "azure",
     "gcp"
+   ],
+   "src": [
+    "https://www.ibm.com/products/cloudability/business-mapping",
+    "https://newsroom.ibm.com/2023-09-18-apptio-completes-integration-with-oracle-cloud-infrastructure-to-extend-multi-cloud-capabilities-to-finops-practitioners"
+   ]
+  },
+  {
+   "product": "kubecost",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Cost per service on the AKS and OpenShift clusters of the commerce platform.",
+   "why": "Integrates with Azure billing to allocate container cost.",
+   "connects": [
+    "aks"
+   ],
+   "src": [
+    "https://www.ibm.com/products/kubecost",
+    "https://www.ibm.com/docs/en/kubecost/self-hosted/1.x?topic=integrations-azure-cloud-billing-integration"
    ]
   },
   {
    "product": "apptio",
    "domain": "corporate",
+   "play": "new",
    "where": "IT cost and value by brand and service, joined to the financial plan in the existing planning tool.",
+   "why": "Apptio links IT and AI spend to business value.",
    "connects": [
     "ibm_pa",
     "oci",
     "azure"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-11-09-apptio-expands-portfolio-to-help-enterprises-connect-ai-spending-to-business-value"
    ]
   },
   {
    "product": "vault",
    "domain": "security",
-   "where": "Secrets, keys and dynamic credentials for the commerce microservices and integrations, helping keep payment-adjacent services within PCI scope rules.",
+   "play": "new",
+   "where": "Secrets, keys and dynamic credentials for the commerce microservices and payment integrations.",
+   "why": "Keeps credentials out of code and helps PCI scope.",
    "connects": [
     "aks",
     "broadleaf",
     "payment_gw",
     "pci"
+   ],
+   "src": [
+    "https://developer.hashicorp.com/vault/docs/sync"
    ]
   },
   {
    "product": "guardium",
    "domain": "security",
-   "where": "Monitors and classifies access to customer and payment-related data in the Oracle and Azure databases and feeds alerts to the security operations team.",
+   "play": "new",
+   "where": "Monitor and classify access to customer and payment-related data in the Oracle and Azure databases.",
+   "why": "Data activity monitoring and posture for the stores that hold card and customer data.",
    "connects": [
-    "ora_rms",
+    "oracle_db",
+    "app_db",
     "adls",
     "pci",
     "soc"
-   ]
-  },
-  {
-   "product": "webmethods",
-   "domain": "integration",
-   "where": "One hybrid integration layer and API management across Oracle Integration Cloud, Azure Logic Apps and partner APIs for loyalty and suppliers.",
-   "connects": [
-    "oic",
-    "logic_apps",
-    "partner_api",
-    "supplier_edi"
+   ],
+   "src": [
+    "https://www.ibm.com/products/guardium/integrations"
    ]
   }
  ]

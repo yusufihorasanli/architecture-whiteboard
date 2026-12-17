@@ -1458,148 +1458,236 @@
   {
    "product": "maximo",
    "domain": "assets",
-   "where": "Move the existing Maximo to Maximo Application Suite with Monitor, Health and Predict, taking baggage system, building and airfield equipment data into one asset health view next to the outsourced baggage maintenance.",
+   "play": "extend",
+   "where": "Move the existing Maximo to Maximo Application Suite with Monitor, Health and Predict for baggage system, building and IoT assets.",
+   "why": "Condition and predictive maintenance on the assets that already report data.",
    "connects": [
     "maximo",
     "bhs_maint",
     "bms",
     "iot_sensors"
+   ],
+   "src": [
+    "https://www.ibm.com/products/maximo/asset-performance-management",
+    "https://www.ibm.com/docs/en/mhmpmh-and-p-u/cd?topic=overview-maximo-predict"
    ]
   },
   {
    "product": "orchestrate",
    "domain": "operations",
-   "where": "Agents that read the AODB, resource plan and turnaround predictions to propose stand and gate changes, and draft guest messages, with people approving.",
+   "play": "new",
+   "where": "Agents that read the AODB, resource plan and turnaround predictions to propose stand and gate changes and draft guest replies.",
+   "why": "Works across the systems already in place through their APIs.",
    "connects": [
     "aodb",
     "rms",
     "turnaround_ai",
     "contact_centre"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-orchestrate/integrations"
    ]
   },
   {
    "product": "governance",
    "domain": "analytics",
-   "where": "Inventory, risk and monitoring for the AI already in use (turnaround vision, bag forecasting, screening detection) and new agents.",
+   "play": "complement",
+   "where": "Inventory, risk and monitoring for the AI already in use: turnaround vision, flow forecasts and screening detection.",
+   "why": "Governs third-party models and agents with evidence for audits.",
    "connects": [
     "turnaround_ai",
-    "splunk",
     "pred_ops",
-    "screening"
+    "screening",
+    "gen_ai"
+   ],
+   "src": [
+    "https://www.ibm.com/think/insights/how-to-effectively-govern-third-party-ai-agents-across-the-enterprise",
+    "https://www.ibm.com/products/watsonx-governance/model-governance"
    ]
   },
   {
    "product": "confluent",
    "domain": "events",
-   "where": "An event backbone for flight, bag, queue and turnaround events shared by the AODB, operations platform, analytics and partners.",
+   "play": "new",
+   "where": "An event backbone for flight, bag, queue and turnaround events shared by the AODB, operations platform and analytics.",
+   "why": "Replaces point-to-point feeds with governed, replayable streams.",
    "connects": [
     "aodb",
     "ops_platform",
     "partner_feeds",
     "int_hub",
     "splunk"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents"
    ]
   },
   {
    "product": "cp4i",
    "domain": "integration",
-   "where": "Govern partner and government APIs (flight status, billing, data exchange) with API Connect and DataPower in front of the AODB and billing.",
+   "play": "complement",
+   "where": "API Connect and DataPower for partner and government APIs (flight status, billing, data exchange) next to Azure API Management.",
+   "why": "Adds a hardened gateway and B2B for exchanges with government and partners.",
    "connects": [
     "api_mgmt",
     "gov_integ",
     "aero_billing",
     "aodb"
+   ],
+   "src": [
+    "https://www.ibm.com/products/api-connect"
+   ]
+  },
+  {
+   "product": "wxdint",
+   "domain": "data",
+   "play": "replace",
+   "where": "One data integration tool in place of the mix of DataStage, SSIS, Informatica and Oracle Data Integrator.",
+   "why": "DataStage is part of watsonx.data integration, so existing DataStage jobs carry over.",
+   "connects": [
+    "etl",
+    "data_lake"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-integration"
    ]
   },
   {
    "product": "wxdata",
    "domain": "data",
-   "where": "An open lakehouse on Iceberg holding operational history from Splunk, the AODB and the baggage system for planning models and the digital twin.",
+   "play": "new",
+   "where": "An open lakehouse on Iceberg holding operational history from Splunk, the AODB and the baggage system for planning and AI.",
+   "why": "Open formats keep the data usable by any engine.",
    "connects": [
     "splunk",
     "aodb",
     "data_lake",
     "digital_twin"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data"
    ]
   },
   {
    "product": "odm",
    "domain": "operations",
-   "where": "Business rules for stand and gate allocation constraints and aeronautical charge calculation, kept outside application code.",
+   "play": "new",
+   "where": "Business rules for stand and gate constraints and aeronautical charge calculation.",
+   "why": "Managed decisions with testing and audit.",
    "connects": [
     "rms",
     "aero_billing"
+   ],
+   "src": [
+    "https://www.ibm.com/solutions/decision-management"
    ]
   },
   {
    "product": "decisionopt",
    "domain": "operations",
+   "play": "new",
    "where": "Optimisation of stand, gate and carousel plans and staff rosters against forecast flows.",
+   "why": "Complements the resource management system with what-if optimisation.",
    "connects": [
     "rms",
     "wfm",
     "pred_ops"
+   ],
+   "src": [
+    "https://www.ibm.com/products/decision-optimization"
    ]
   },
   {
    "product": "instana",
    "domain": "itops",
-   "where": "Full-stack observability of the AODB, operations platform and guest apps across Azure and the private cloud, complementing APM.",
+   "play": "complement",
+   "where": "Full-stack observability of the AODB, operations platform and guest apps across Azure and the private cloud.",
+   "why": "Application Insights covers Azure services; Instana adds the on-premises estate and end-to-end traces.",
    "connects": [
     "apm",
     "azure",
     "vcf",
-    "ops_platform"
+    "ops_platform",
+    "hpe_ops"
+   ],
+   "src": [
+    "https://www.ibm.com/products/instana"
    ]
   },
   {
    "product": "concert",
    "domain": "itops",
-   "where": "Application risk and certificate view across the cloud and private cloud estate, raising work in ServiceNow.",
+   "play": "new",
+   "where": "Application risk and certificate view across the cloud and private cloud, raising work in ServiceNow.",
+   "why": "Concert connects to ServiceNow and ranks what to fix by application.",
    "connects": [
     "servicenow",
     "azure",
     "vcf"
+   ],
+   "src": [
+    "https://www.ibm.com/docs/en/concert/3.0.x?topic=systems-supported-integrations-connections"
    ]
   },
   {
    "product": "apptio",
    "domain": "corporate",
+   "play": "new",
    "where": "Cost transparency for IT spend across public cloud, private cloud and SaaS, tied to finance budgets.",
+   "why": "Apptio joins cloud, data centre and SaaS costs into one IT cost model.",
    "connects": [
     "azure",
     "vcf",
     "hyperion"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2023-10-26-Apptio-Extends-TBM-Platform-Interoperability-and-Data-Integration-with-New-Capabilities-Spanning-ServiceNow,-Oracle-Cloud,-and-Managed-Service-Providers"
    ]
   },
   {
    "product": "verify",
    "domain": "security",
-   "where": "Customer identity for guest apps and digital services, alongside the workforce identity platform.",
+   "play": "complement",
+   "where": "Customer identity for guest apps and digital services, next to Okta for the workforce.",
+   "why": "Verify can broker third-party identity providers such as Okta.",
    "connects": [
     "pax_app",
     "mobile_order",
     "okta"
+   ],
+   "src": [
+    "https://docs.verify.ibm.com/verify/docs/flow-designer-iag-with-thirdparty-identity-providers"
    ]
   },
   {
    "product": "guardium",
    "domain": "security",
+   "play": "new",
    "where": "Data activity monitoring and data security posture for billing, HR and operational databases, feeding the SOC.",
+   "why": "Covers the databases behind the systems that hold personal and financial data.",
    "connects": [
     "aero_billing",
     "oracle_hcm",
+    "op_db",
     "soc"
+   ],
+   "src": [
+    "https://www.ibm.com/products/guardium/integrations"
    ]
   },
   {
    "product": "openshift",
    "domain": "cloud",
-   "where": "A common container platform on the private cloud for in-house operational apps and models that must stay on site.",
+   "play": "complement",
+   "where": "A container platform on the private cloud for in-house operational apps and models that must stay on site.",
+   "why": "Gives in-house apps one platform on premises and in Azure; OpenShift Virtualization is an option for VMs later.",
    "connects": [
     "vcf",
     "ops_platform",
     "pred_ops"
+   ],
+   "src": [
+    "https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/2.11/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_migrating-from-vmware_mtv"
    ]
   }
  ]
