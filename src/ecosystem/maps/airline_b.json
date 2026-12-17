@@ -665,23 +665,25 @@
   },
   {
    "id": "integration",
-   "name": "Integration and messaging",
+   "name": "Integration, APIs and B2B",
    "systems": [
     {
      "id": "sap_is",
      "name": "SAP Integration Suite",
      "vendor": "SAP",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Integrates S/4HANA with other systems through APIs and IDocs.",
      "detail": [
-      "Cloud Integration and API Management",
-      "Process Orchestration still in use",
-      "Cloud Integration Gateway for supplier connections"
+      "Named in an SAP BTP integration engineer posting"
      ],
      "ev": [
-      "E17"
-     ]
+      "E17",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "SAP Integration Suite (Cloud Integration, API Management) and SAP PO",
+     "used": "Integrates S/4HANA and other SAP systems with non-SAP systems through APIs, IDocs and OData; PO for on-premises flows."
     },
     {
      "id": "api_connect",
@@ -697,7 +699,8 @@
      "ev": [
       "E15"
      ],
-     "prod": "cp4i"
+     "prod": "cp4i",
+     "used": "APIs behind the custom check-in and travel services."
     },
     {
      "id": "cts",
@@ -712,35 +715,8 @@
      ],
      "ev": [
       "E15"
-     ]
-    },
-    {
-     "id": "event_hubs",
-     "name": "Azure Event Hubs",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Streams operational events into the data platform.",
-     "detail": [
-      "Part of the enterprise data platform"
      ],
-     "ev": [
-      "E13"
-     ]
-    },
-    {
-     "id": "adf",
-     "name": "Azure Data Factory",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Batch data pipelines from source systems into the lakehouse.",
-     "detail": [
-      "Part of the enterprise data platform"
-     ],
-     "ev": [
-      "E13"
-     ]
+     "used": "Reusable travel services for web, mobile and kiosk channels."
     },
     {
      "id": "typeb",
@@ -754,14 +730,67 @@
       "Cargo booking and status messages"
      ],
      "ev": [],
-     "product": "SITA Type B messaging"
+     "product": "SITA Type B messaging",
+     "used": "Standard airline and cargo messages with partners and airports."
     }
    ]
   },
   {
-   "id": "data_ai",
-   "name": "Data, analytics and AI",
+   "id": "events",
+   "name": "Messaging and event streaming",
    "systems": [
+    {
+     "id": "event_hubs",
+     "name": "Azure Event Hubs",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Streams operational events into the data platform.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13"
+     ],
+     "used": "Ingests operational events into the data platform."
+    },
+    {
+     "id": "confluent_cloud",
+     "name": "Real-time operations streaming",
+     "vendor": "Confluent",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Kafka and Flink as a managed service.",
+     "used": "Correlates flight status, crew changes, maintenance updates and passenger itineraries in real time to alert service recovery teams.",
+     "detail": [
+      "Named in a public streaming case study about real-time airline operations"
+     ],
+     "ev": [],
+     "product": "Confluent Cloud (Apache Kafka and Flink)"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data platforms and databases",
+   "systems": [
+    {
+     "id": "adf",
+     "name": "Azure Data Factory",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Batch data pipelines from source systems into the lakehouse.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Batch pipelines from source systems into the lakehouse."
+    },
     {
      "id": "databricks",
      "name": "Azure Databricks lakehouse",
@@ -772,12 +801,16 @@
      "detail": [
       "Most company data brought into one place",
       "Data-as-a-product operating model",
-      "Runs in in-country Azure regions"
+      "Runs in in-country Azure regions",
+      "Named in data engineer and data platform postings"
      ],
      "ev": [
       "E13",
-      "E14"
-     ]
+      "E14",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Enterprise data products for every business unit; Spark and Delta Lake pipelines."
     },
     {
      "id": "unity_catalog",
@@ -792,8 +825,79 @@
      ],
      "ev": [
       "E14"
-     ]
+     ],
+     "used": "Access control and lineage on data products."
     },
+    {
+     "id": "synapse",
+     "name": "Azure Synapse Analytics",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Warehouse and analytics service in the data platform.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Warehouse that serves curated data."
+    },
+    {
+     "id": "purview",
+     "name": "Microsoft Purview",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Data catalogue and governance across the estate.",
+     "detail": [
+      "Part of the data governance framework"
+     ],
+     "ev": [
+      "E13"
+     ],
+     "used": "Catalogue and governance across the estate."
+    },
+    {
+     "id": "cosmos",
+     "name": "Azure Cosmos DB",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Low-latency store for serving data products to applications.",
+     "detail": [
+      "Part of the enterprise data platform"
+     ],
+     "ev": [
+      "E13"
+     ],
+     "used": "Serves data products to applications with low latency."
+    },
+    {
+     "id": "op_db",
+     "name": "Application databases",
+     "vendor": "Oracle, PostgreSQL, MongoDB, Elastic",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Stores behind web and mobile applications.",
+     "used": "Back ends of the digital web apps; Elasticsearch for search.",
+     "detail": [
+      "Named in full stack engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Oracle, PostgreSQL, MongoDB and Elasticsearch",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "analytics",
+   "name": "Analytics, BI and AI",
+   "systems": [
     {
      "id": "genie",
      "name": "Databricks Genie agents and AI/BI",
@@ -808,49 +912,8 @@
      ],
      "ev": [
       "E14"
-     ]
-    },
-    {
-     "id": "synapse",
-     "name": "Azure Synapse Analytics",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Warehouse and analytics service in the data platform.",
-     "detail": [
-      "Part of the enterprise data platform"
      ],
-     "ev": [
-      "E13"
-     ]
-    },
-    {
-     "id": "purview",
-     "name": "Microsoft Purview",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Data catalogue and governance across the estate.",
-     "detail": [
-      "Part of the data governance framework"
-     ],
-     "ev": [
-      "E13"
-     ]
-    },
-    {
-     "id": "cosmos",
-     "name": "Azure Cosmos DB",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Low-latency store for serving data products to applications.",
-     "detail": [
-      "Part of the enterprise data platform"
-     ],
-     "ev": [
-      "E13"
-     ]
+     "used": "Natural-language analytics for business users."
     },
     {
      "id": "power_bi",
@@ -863,13 +926,14 @@
       "Typical with a Microsoft estate",
       "Legacy BI tools are being replaced by AI/BI"
      ],
-     "ev": []
+     "ev": [],
+     "used": "Business reporting."
     }
    ]
   },
   {
-   "id": "platform",
-   "name": "Cloud, hosting and IT operations",
+   "id": "cloud",
+   "name": "Cloud, data centres and networks",
    "systems": [
     {
      "id": "azure",
@@ -883,8 +947,11 @@
       "Strategic partnership with the vendor"
      ],
      "ev": [
-      "E13"
-     ]
+      "E13",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Main public cloud in in-country regions; data platform and web apps."
     },
     {
      "id": "ibm_cloud",
@@ -901,7 +968,8 @@
      "ev": [
       "E15",
       "E36"
-     ]
+     ],
+     "used": "Hosts the custom check-in and travel services."
     },
     {
      "id": "kyndryl",
@@ -915,7 +983,8 @@
      ],
      "ev": [
       "E28"
-     ]
+     ],
+     "used": "Managed infrastructure and migration to cloud."
     },
     {
      "id": "sap_ecs",
@@ -929,35 +998,8 @@
      ],
      "ev": [
       "E16"
-     ]
-    },
-    {
-     "id": "devops",
-     "name": "DevOps toolchain (GitLab, Jenkins, Artifactory)",
-     "vendor": "Various",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Build and release pipeline for custom applications.",
-     "detail": [
-      "Named for the IBM Cloud project"
      ],
-     "ev": [
-      "E15"
-     ],
-     "product": "GitLab, Jenkins, Artifactory"
-    },
-    {
-     "id": "itsm",
-     "name": "IT service management",
-     "vendor": "ServiceNow (typical)",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Incidents, changes and service requests.",
-     "detail": [
-      "No public source found"
-     ],
-     "ev": [],
-     "product": "ServiceNow ITSM (typical)"
+     "used": "SAP-managed hosting of the ERP under RISE."
     },
     {
      "id": "m365",
@@ -969,13 +1011,94 @@
      "detail": [
       "Implied by the broad Microsoft partnership"
      ],
-     "ev": []
+     "ev": [],
+     "used": "Email, collaboration and office tools."
+    },
+    {
+     "id": "openshift",
+     "name": "Container platform",
+     "vendor": "Red Hat (IBM)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Kubernetes and OpenShift for web applications.",
+     "used": "Runs the Java and Node web application back ends.",
+     "detail": [
+      "Named in full stack engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Red Hat OpenShift and Kubernetes",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "name": "Engineering and DevOps",
+   "systems": [
+    {
+     "id": "devops",
+     "name": "DevOps toolchain (GitLab, Jenkins, Artifactory)",
+     "vendor": "Various",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Build and release pipeline for custom applications.",
+     "detail": [
+      "Named for the IBM Cloud project",
+      "Jenkins and Git named in engineering postings"
+     ],
+     "ev": [
+      "E15",
+      "jobs"
+     ],
+     "product": "GitLab, Jenkins, Artifactory",
+     "jobs": true,
+     "used": "Build and release for custom applications."
+    },
+    {
+     "id": "appstack",
+     "name": "Application stack",
+     "vendor": "Open source, Google, Apple",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "How in-house web and mobile software is built.",
+     "used": "Java Spring Boot and WebFlux back ends, Angular and React web apps, Ionic hybrid and native mobile apps.",
+     "detail": [
+      "Named in full stack and mobile architecture postings",
+      "GitHub Copilot named for AI-assisted development"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Java Spring Boot, Angular, React, Ionic, Swift and Kotlin",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "itops",
+   "name": "IT operations, service and cost",
+   "systems": [
+    {
+     "id": "itsm",
+     "name": "IT service management",
+     "vendor": "ServiceNow (typical)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Incidents, changes and service requests.",
+     "detail": [
+      "No public source found"
+     ],
+     "ev": [],
+     "product": "ServiceNow ITSM (typical)",
+     "used": "Incidents, changes and service requests."
     }
    ]
   },
   {
    "id": "security",
-   "name": "Identity and security",
+   "name": "Security and identity",
    "systems": [
     {
      "id": "okta",
@@ -990,7 +1113,8 @@
      ],
      "ev": [
       "E29"
-     ]
+     ],
+     "used": "Staff single sign-on and identity management."
     },
     {
      "id": "entra",
@@ -1002,7 +1126,8 @@
      "detail": [
       "Typical with Microsoft 365 and Azure"
      ],
-     "ev": []
+     "ev": [],
+     "used": "Directory and sign-in for Microsoft services."
     },
     {
      "id": "data_access",
@@ -1018,7 +1143,8 @@
       "E13",
       "E14"
      ],
-     "product": "Databricks and Azure access control"
+     "product": "Databricks and Azure access control",
+     "used": "Who sees which data product."
     },
     {
      "id": "soc",
@@ -1029,9 +1155,14 @@
      "role": "Monitors and responds to security events.",
      "detail": [
       "Security operations roles advertised",
-      "Vendor not found"
+      "Vendor not found",
+      "Postings mention a managed security provider and secure service edge"
      ],
-     "ev": []
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Monitoring and response; database activity monitored by a managed security provider."
     },
     {
      "id": "pam",
@@ -1043,7 +1174,41 @@
      "detail": [
       "Typical for an airline of this size"
      ],
-     "ev": []
+     "ev": [],
+     "used": "Admin accounts, keys and secrets."
+    },
+    {
+     "id": "edr",
+     "name": "Endpoint detection and response",
+     "vendor": "CrowdStrike",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Endpoint protection.",
+     "used": "Detects and responds to threats on staff devices and servers.",
+     "detail": [
+      "Preferred experience in an identity and access management operations posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "CrowdStrike Falcon",
+     "jobs": true
+    },
+    {
+     "id": "sse",
+     "name": "Secure service edge",
+     "vendor": "Vendor not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Secure web and private access.",
+     "used": "Protects staff access to internet and private apps.",
+     "detail": [
+      "Secure service edge experience required in a data protection posting; product not named"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
     }
    ]
   }
@@ -1228,6 +1393,18 @@
    "to": "safety_ai",
    "label": "Maintenance data for safety analysis",
    "status": "confirmed"
+  },
+  {
+   "from": "confluent_cloud",
+   "to": "databricks",
+   "label": "Operational events for analytics",
+   "status": "inferred"
+  },
+  {
+   "from": "event_hubs",
+   "to": "databricks",
+   "label": "Event ingestion",
+   "status": "confirmed"
   }
  ],
  "ibm_fit": [
@@ -1245,7 +1422,7 @@
   },
   {
    "product": "governance",
-   "domain": "data_ai",
+   "domain": "analytics",
    "where": "Adds one inventory, risk assessment and monitoring for AI across the lakehouse agents, the safety AI platform, chatbots and finance AI. Covers agents built on several vendor platforms.",
    "connects": [
     "genie",
@@ -1256,7 +1433,7 @@
   },
   {
    "product": "confluent",
-   "domain": "integration",
+   "domain": "events",
    "where": "Shares flight, passenger and cargo events in real time between operations control, departure control, hub control and cargo. Event Hubs can stay as the feed into the lakehouse.",
    "connects": [
     "iflight_ops",
@@ -1310,7 +1487,7 @@
   },
   {
    "product": "mq",
-   "domain": "integration",
+   "domain": "events",
    "where": "Gives assured delivery for airline and cargo messages between the PSS, cargo system and partner messaging.",
    "connects": [
     "typeb",
@@ -1320,7 +1497,7 @@
   },
   {
    "product": "instana",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Traces customer journeys end to end across the web channels, the custom check-in services and the PSS interfaces.",
    "connects": [
     "dx_web",
@@ -1331,7 +1508,7 @@
   },
   {
    "product": "apptio",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Shows IT cost by business capability across Azure, IBM Cloud, the managed services contract and the RISE subscription.",
    "connects": [
     "azure",
@@ -1342,7 +1519,7 @@
   },
   {
    "product": "cloudability",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Allocates and optimises Azure spend for the lakehouse and digital channels.",
    "connects": [
     "azure",

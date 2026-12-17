@@ -613,94 +613,60 @@
   },
   {
    "id": "integration",
-   "name": "Integration and events",
+   "name": "Integration, APIs and B2B",
    "systems": [
     {
      "id": "tibco",
      "name": "TIBCO integration",
      "vendor": "TIBCO",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Main enterprise service bus between core airline systems.",
      "detail": [
-      "Named in middleware support job postings"
+      "Named in integration engineering, middleware support and software engineering postings"
      ],
      "ev": [
-      "E12"
-     ]
-    },
-    {
-     "id": "mq",
-     "name": "IBM MQ",
-     "vendor": "IBM",
-     "kind": "ibm",
-     "status": "inferred",
-     "role": "Reliable messaging between mainframe and distributed systems.",
-     "detail": [
-      "Named as WebSphere MQ in job postings"
+      "E12",
+      "jobs"
      ],
-     "ev": [
-      "E12"
-     ],
-     "prod": "mq"
-    },
-    {
-     "id": "solace",
-     "name": "Solace event brokers",
-     "vendor": "Solace",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Publishes operational events to many consumers.",
-     "detail": [
-      "Named in job postings"
-     ],
-     "ev": [
-      "E12"
-     ]
-    },
-    {
-     "id": "kafka",
-     "name": "Kafka event streaming",
-     "vendor": "Apache Kafka (distribution unknown)",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Streams events for analytics and digital services.",
-     "detail": [
-      "Named in job postings"
-     ],
-     "ev": [
-      "E12"
-     ],
-     "product": "Apache Kafka"
+     "jobs": true,
+     "product": "TIBCO BusinessWorks and EMS",
+     "used": "Service bus between the core airline applications; EMS carries messages and level 1 and 2 incident alerts."
     },
     {
      "id": "api_gw",
      "name": "API gateways",
      "vendor": "Google Apigee, Kong",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Expose and secure APIs for apps, partners and NDC.",
      "detail": [
-      "Both named in job postings"
+      "Apigee and Kong named in middleware support postings"
      ],
      "ev": [
-      "E12"
+      "E12",
+      "jobs"
      ],
-     "product": "Google Apigee and Kong"
+     "product": "Google Apigee and Kong",
+     "jobs": true,
+     "used": "Publishes and secures APIs for apps, partners and NDC; supported by the middleware team."
     },
     {
      "id": "snaplogic",
      "name": "SnapLogic iPaaS",
      "vendor": "SnapLogic",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Connects SaaS applications such as CRM and HR.",
      "detail": [
-      "Named in job postings"
+      "Named in integration and data engineering postings"
      ],
      "ev": [
-      "E12"
-     ]
+      "E12",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Cloud integration of SaaS applications and data pipelines."
     },
     {
      "id": "typeb",
@@ -713,13 +679,234 @@
       "Typical for every airline"
      ],
      "ev": [],
-     "product": "SITA Type B messaging"
+     "product": "SITA Type B messaging",
+     "used": "Movement, load and booking messages with airports, handlers and other airlines."
+    },
+    {
+     "id": "informatica",
+     "name": "Data integration",
+     "vendor": "Informatica",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Enterprise data integration.",
+     "used": "Batch integration and data movement next to SnapLogic and TIBCO.",
+     "detail": [
+      "Named in integration engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Informatica",
+     "jobs": true
+    },
+    {
+     "id": "rpa",
+     "name": "Robotic process automation",
+     "vendor": "Automation Anywhere",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Software robots for repetitive back-office tasks.",
+     "used": "Automates screen-based tasks the analytics and support teams repeat.",
+     "detail": [
+      "Named in a data engineering posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Automation Anywhere",
+     "jobs": true
     }
    ]
   },
   {
-   "id": "data_ai",
-   "name": "Data and AI",
+   "id": "events",
+   "name": "Messaging and event streaming",
+   "systems": [
+    {
+     "id": "mq",
+     "name": "IBM MQ",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Reliable messaging between mainframe and distributed systems.",
+     "detail": [
+      "Named in integration engineering and middleware support postings"
+     ],
+     "ev": [
+      "E12",
+      "jobs"
+     ],
+     "prod": "mq",
+     "jobs": true,
+     "product": "IBM MQ (WebSphere MQ)",
+     "used": "Assured delivery between mainframe and distributed systems, next to Solace and TIBCO EMS."
+    },
+    {
+     "id": "solace",
+     "name": "Solace event brokers",
+     "vendor": "Solace",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Publishes operational events to many consumers.",
+     "detail": [
+      "Named in integration, middleware support and Java engineering postings"
+     ],
+     "ev": [
+      "E12",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Solace PubSub+ event brokers",
+     "used": "Event-driven messaging between in-house Java microservices and core systems; named for data streaming in middleware support."
+    },
+    {
+     "id": "kafka",
+     "name": "Kafka event streaming",
+     "vendor": "Apache Kafka (distribution unknown)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Streams events for analytics and digital services.",
+     "detail": [
+      "Named in integration, data engineering and software engineering postings"
+     ],
+     "ev": [
+      "E12",
+      "jobs"
+     ],
+     "product": "Apache Kafka",
+     "jobs": true,
+     "used": "Data streaming into the analytics platform and between microservices."
+    },
+    {
+     "id": "activemq",
+     "name": "Message broker",
+     "vendor": "Apache (open source)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "JMS and AMQP message broker.",
+     "used": "Queues between Java applications, next to Solace and MQ.",
+     "detail": [
+      "Named in integration engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Apache ActiveMQ",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data platforms and databases",
+   "systems": [
+    {
+     "id": "edp",
+     "name": "Cloud lakehouse",
+     "vendor": "Microsoft / Databricks",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Cloud data platform for the analytics centre of excellence.",
+     "detail": [
+      "Named in a senior data engineer posting of the analytics centre of excellence"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Azure Databricks, ADLS Gen2 and Data Factory",
+     "used": "Pipelines and analytics on operational, commercial and customer data."
+    },
+    {
+     "id": "oracle_db",
+     "name": "Primary database platform",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Main relational database for core applications.",
+     "used": "Core airline and ERP databases; RAC for availability.",
+     "detail": [
+      "Named as the primary platform in database and SRE postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Oracle Database and RAC",
+     "jobs": true
+    },
+    {
+     "id": "db_other",
+     "name": "Other databases",
+     "vendor": "Couchbase, MongoDB, PostgreSQL, Yugabyte, MariaDB, Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Distributed SQL and NoSQL stores next to Oracle.",
+     "used": "Low-latency stores for digital and microservice applications.",
+     "detail": [
+      "Named in database operations and database platform postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Couchbase, MongoDB, PostgreSQL, YugabyteDB, MariaDB, SQL Server",
+     "jobs": true
+    },
+    {
+     "id": "hadoop",
+     "name": "Big data platform",
+     "vendor": "Cloudera",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "On-premises big data store and processing.",
+     "used": "Large-scale history for analytics: HDFS, Hive, HBase, Spark, NiFi.",
+     "detail": [
+      "Named in a senior data engineer posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Cloudera (Hadoop, Hive, HBase, Spark, NiFi)",
+     "jobs": true
+    },
+    {
+     "id": "snowflake",
+     "name": "Cloud data warehouse",
+     "vendor": "Snowflake",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Warehouse modelled with Data Vault 2.0.",
+     "used": "Curated warehouse for reporting and analytics.",
+     "detail": [
+      "Named in a senior data engineer posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Snowflake",
+     "jobs": true
+    },
+    {
+     "id": "airflow",
+     "name": "Pipeline orchestration and search",
+     "vendor": "Apache, Elastic",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Schedules pipelines and indexes data for search.",
+     "used": "Runs data pipelines; Elasticsearch for search and logs.",
+     "detail": [
+      "Named in a senior data engineer posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Apache Airflow and Elasticsearch",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "analytics",
+   "name": "Analytics, BI and AI",
    "systems": [
     {
      "id": "chatgpt",
@@ -735,20 +922,8 @@
      ],
      "ev": [
       "E3"
-     ]
-    },
-    {
-     "id": "edp",
-     "name": "Enterprise data and analytics platform",
-     "vendor": "Cloud (vendor to confirm)",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Central store for operational, commercial and customer data.",
-     "detail": [
-      "Data engineering team advertises roles",
-      "Platform vendor not found"
      ],
-     "ev": []
+     "used": "Staff assistant for drafting, search and analysis."
     },
     {
      "id": "bi",
@@ -761,8 +936,12 @@
       "Vendor customer story names the airline"
      ],
      "ev": [
-      "E36"
-     ]
+      "E36",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "MicroStrategy (Strategy) and Power BI",
+     "used": "Dashboards and reports for business users."
     },
     {
      "id": "ml",
@@ -777,13 +956,14 @@
      ],
      "ev": [
       "E3"
-     ]
+     ],
+     "used": "Forecasts and predictions for operations, maintenance and commerce."
     }
    ]
   },
   {
-   "id": "platform",
-   "name": "Cloud, hosting and IT operations",
+   "id": "cloud",
+   "name": "Cloud, data centres and networks",
    "systems": [
     {
      "id": "z",
@@ -799,7 +979,8 @@
      "ev": [
       "E32"
      ],
-     "prod": "z"
+     "prod": "z",
+     "used": "Long-standing core airline workloads."
     },
     {
      "id": "ibm_services",
@@ -816,7 +997,8 @@
      "ev": [
       "E31",
       "E33"
-     ]
+     ],
+     "used": "Data centre infrastructure and private cloud run by IBM."
     },
     {
      "id": "dc",
@@ -830,7 +1012,8 @@
      ],
      "ev": [
       "E34"
-     ]
+     ],
+     "used": "On-premises servers and the private cloud."
     },
     {
      "id": "aws",
@@ -841,94 +1024,249 @@
      "role": "Public cloud for new digital and training workloads.",
      "detail": [
       "Used for the XR training platform",
-      "EKS named in job postings"
+      "EKS named in job postings",
+      "Amazon EKS and ECR named in DevOps postings"
      ],
      "ev": [
       "E4",
-      "E13"
-     ]
+      "E13",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Digital and training workloads; EKS for containers."
     },
     {
      "id": "azure",
      "name": "Microsoft Azure",
      "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Second public cloud.",
      "detail": [
-      "AKS and Azure named in job postings"
+      "AKS and Azure named in job postings",
+      "Azure and AKS named in DevOps and data postings"
      ],
      "ev": [
       "E12",
-      "E13"
-     ]
+      "E13",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Data platform and AKS containers."
     },
     {
      "id": "openshift",
      "name": "Red Hat OpenShift",
      "vendor": "Red Hat",
      "kind": "ibm",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Container platform for in-house applications on premises.",
      "detail": [
-      "Named with Kubernetes, EKS and AKS in a platform job posting"
+      "Named with Kubernetes, EKS and AKS in a platform job posting",
+      "Named in DevOps, SRE, database platform and Java engineering postings"
      ],
      "ev": [
-      "E13"
+      "E13",
+      "jobs"
      ],
-     "prod": "openshift"
+     "prod": "openshift",
+     "jobs": true,
+     "used": "Runs in-house Java microservices on premises."
     },
+    {
+     "id": "oci",
+     "name": "Oracle Cloud Infrastructure",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Main public cloud for the platform engineering team.",
+     "used": "Compute, storage and OKE Kubernetes, linked to the data centre by FastConnect.",
+     "detail": [
+      "Named as the main public cloud in a public cloud engineering posting",
+      "OCI also named for Oracle E-Business Suite operations"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
+    },
+    {
+     "id": "vmware",
+     "name": "Virtualisation and containers on premises",
+     "vendor": "Broadcom VMware",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Virtual machines and Tanzu containers in the data centre.",
+     "used": "Hosts on-premises servers and some container workloads.",
+     "detail": [
+      "Named in DevOps and database platform postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "VMware vSphere and Tanzu",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "name": "Engineering and DevOps",
+   "systems": [
+    {
+     "id": "devsecops",
+     "name": "Source control and CI/CD",
+     "vendor": "GitLab, Atlassian, CloudBees, Argo, Sonatype, JFrog",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Builds, tests and deploys in-house software.",
+     "detail": [
+      "Named in DevOps, SRE and data engineering postings"
+     ],
+     "ev": [
+      "E13",
+      "jobs"
+     ],
+     "product": "GitLab, Bitbucket, Jenkins, Argo CD, Nexus and Artifactory",
+     "jobs": true,
+     "used": "Builds, tests and deploys in-house software; Argo CD for GitOps."
+    },
+    {
+     "id": "sonar",
+     "name": "SonarQube",
+     "vendor": "Sonar, ShiftLeft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Scans in-house code for flaws.",
+     "detail": [
+      "Named in a DevSecOps job posting"
+     ],
+     "ev": [
+      "E13",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "SonarQube and ShiftLeft",
+     "used": "Code quality and security scans in the Java pipelines."
+    },
+    {
+     "id": "iac",
+     "name": "Infrastructure as code and configuration",
+     "vendor": "HashiCorp (IBM), Red Hat (IBM), Puppet, Helm",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Provisions clouds and configures servers from code.",
+     "used": "Landing zones, platform build and server configuration.",
+     "detail": [
+      "Named in DevOps, SRE, public cloud and security engineering postings",
+      "Terraform and Ansible are IBM products"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Terraform, Ansible, Puppet and Helm",
+     "jobs": true
+    },
+    {
+     "id": "appstack",
+     "name": "Application stack",
+     "vendor": "Open source",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "How in-house software is built.",
+     "used": "Java Spring Boot microservices with React and Next.js front ends.",
+     "detail": [
+      "Named in software engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Java, Spring Boot, React and Next.js",
+     "jobs": true
+    },
+    {
+     "id": "testing",
+     "name": "Test automation",
+     "vendor": "Selenium, Apache, OpenText",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Functional and load testing.",
+     "used": "Regression and performance tests before releases.",
+     "detail": [
+      "Named in engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Selenium, JMeter and LoadRunner",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "itops",
+   "name": "IT operations, service and cost",
+   "systems": [
     {
      "id": "servicenow",
      "name": "ServiceNow",
      "vendor": "ServiceNow",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "IT service management: incidents, changes and requests.",
      "detail": [
       "Named in operations job postings"
      ],
      "ev": [
-      "E12"
-     ]
+      "E12",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "ServiceNow ITSM (with Zendesk)",
+     "used": "Incidents, problems, changes and assets for the integration and database teams."
     },
     {
      "id": "observability",
-     "name": "Observability tools",
-     "vendor": "Dynatrace, Splunk, AppDynamics, Datadog",
+     "name": "Application monitoring and observability",
+     "vendor": "Dynatrace, Cisco, Datadog, Zabbix, open source",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Monitor application performance and logs.",
      "detail": [
-      "Several tools named; Dynatrace appears most often"
+      "Named in middleware support, DevOps and SRE postings"
      ],
      "ev": [
       "E12",
-      "E13"
+      "E13",
+      "jobs"
      ],
-     "product": "Dynatrace, Splunk, AppDynamics, Datadog"
+     "product": "Dynatrace, AppDynamics, Datadog, Zabbix, Prometheus and Grafana",
+     "jobs": true,
+     "used": "Watches middleware, platforms and applications for anomalies."
     },
     {
-     "id": "devsecops",
-     "name": "DevSecOps toolchain",
-     "vendor": "GitLab, Argo CD, Nexus",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Builds, tests and deploys in-house software.",
+     "id": "apptio",
+     "name": "IT cost and portfolio management",
+     "vendor": "IBM, Planview",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Tracks IT spend and the project portfolio.",
+     "used": "Cost transparency for platforms and the portfolio of IT work.",
      "detail": [
-      "GitLab CI/CD and Argo CD named",
-      "Liquibase for database changes"
+      "Apptio and Planview named in an SRE posting"
      ],
      "ev": [
-      "E13"
+      "jobs"
      ],
-     "product": "GitLab, Argo CD, Nexus"
+     "product": "Apptio and Planview",
+     "prod": "apptio",
+     "jobs": true
     }
    ]
   },
   {
    "id": "security",
-   "name": "Identity and security",
+   "name": "Security and identity",
    "systems": [
     {
      "id": "vault",
@@ -943,7 +1281,8 @@
      "ev": [
       "E13"
      ],
-     "prod": "vault"
+     "prod": "vault",
+     "used": "Secrets for applications and pipelines."
     },
     {
      "id": "wiz",
@@ -957,7 +1296,8 @@
      ],
      "ev": [
       "E13"
-     ]
+     ],
+     "used": "Cloud security posture across the public clouds."
     },
     {
      "id": "siem",
@@ -970,22 +1310,11 @@
       "Splunk named in job postings; SIEM use assumed"
      ],
      "ev": [
-      "E12"
-     ]
-    },
-    {
-     "id": "sonar",
-     "name": "SonarQube",
-     "vendor": "Sonar",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Scans in-house code for flaws.",
-     "detail": [
-      "Named in a DevSecOps job posting"
+      "E12",
+      "jobs"
      ],
-     "ev": [
-      "E13"
-     ]
+     "jobs": true,
+     "used": "Security monitoring of logs from platforms and applications."
     },
     {
      "id": "entra",
@@ -998,7 +1327,8 @@
       "Typical with Microsoft 365"
      ],
      "ev": [],
-     "product": "Microsoft Entra ID"
+     "product": "Microsoft Entra ID",
+     "used": "Staff sign-on to Microsoft 365 and business applications."
     },
     {
      "id": "ciam",
@@ -1010,19 +1340,58 @@
      "detail": [
       "Typical"
      ],
-     "ev": []
+     "ev": [],
+     "used": "Sign-in for web, app and loyalty members."
     },
     {
      "id": "pam",
      "name": "Privileged access management",
      "vendor": "Vendor (to confirm)",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Controls administrator access to core systems.",
      "detail": [
-      "Typical"
+      "A privileged access management engineering role was advertised; product not named"
      ],
-     "ev": []
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Administrator access to core systems."
+    },
+    {
+     "id": "zscaler",
+     "name": "Secure service edge",
+     "vendor": "Zscaler",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Secure web and private access.",
+     "used": "Protects staff internet and private application access.",
+     "detail": [
+      "A Zscaler engineering role was advertised"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Zscaler",
+     "jobs": true
+    },
+    {
+     "id": "illumio",
+     "name": "Microsegmentation",
+     "vendor": "Illumio",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Workload segmentation.",
+     "used": "Limits east-west traffic between data centre workloads.",
+     "detail": [
+      "An Illumio microsegmentation engineering role was advertised"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Illumio",
+     "jobs": true
     }
    ]
   }
@@ -1195,6 +1564,42 @@
    "to": "entra",
    "label": "Joiners, movers and leavers",
    "status": "inferred"
+  },
+  {
+   "from": "solace",
+   "to": "tibco",
+   "label": "Events bridged into the service bus",
+   "status": "inferred"
+  },
+  {
+   "from": "kafka",
+   "to": "edp",
+   "label": "Event streams into the lakehouse",
+   "status": "confirmed"
+  },
+  {
+   "from": "snaplogic",
+   "to": "edp",
+   "label": "SaaS and application data",
+   "status": "inferred"
+  },
+  {
+   "from": "hadoop",
+   "to": "snowflake",
+   "label": "Curated history",
+   "status": "inferred"
+  },
+  {
+   "from": "oracle_db",
+   "to": "edp",
+   "label": "Operational data extracts",
+   "status": "inferred"
+  },
+  {
+   "from": "observability",
+   "to": "servicenow",
+   "label": "Alerts raised as incidents",
+   "status": "inferred"
   }
  ],
  "ibm_fit": [
@@ -1212,7 +1617,7 @@
   },
   {
    "product": "governance",
-   "domain": "data_ai",
+   "domain": "analytics",
    "where": "One inventory, risk and evaluation record for generative AI use cases and machine learning models, including the staff assistant and maintenance predictions.",
    "connects": [
     "chatgpt",
@@ -1242,7 +1647,7 @@
   },
   {
    "product": "confluent",
-   "domain": "integration",
+   "domain": "events",
    "where": "A governed event backbone for flight, passenger, bag and cargo events beside TIBCO and Solace, replacing self-run Kafka clusters.",
    "connects": [
     "kafka",
@@ -1254,7 +1659,7 @@
   },
   {
    "product": "wxdata",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "An open lakehouse on Iceberg for operational, commercial and engineering data, queried in place by BI and data science.",
    "connects": [
     "edp",
@@ -1264,7 +1669,7 @@
   },
   {
    "product": "wxdintel",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "Data catalogue, lineage and quality for passenger and loyalty data used by analytics and AI.",
    "connects": [
     "edp",
@@ -1274,7 +1679,7 @@
   },
   {
    "product": "concert",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Application risk and resilience insight across the mainframe, OpenShift and public cloud, linked to ServiceNow and the observability tools.",
    "connects": [
     "servicenow",
@@ -1285,7 +1690,7 @@
   },
   {
    "product": "apptio",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Technology cost transparency across IBM services, colocation and public cloud for the group IT organisation.",
    "connects": [
     "ibm_services",
@@ -1296,7 +1701,7 @@
   },
   {
    "product": "kubecost",
-   "domain": "platform",
+   "domain": "cloud",
    "where": "Cost per workload on OpenShift, EKS and AKS clusters.",
    "connects": [
     "openshift",
@@ -1306,7 +1711,7 @@
   },
   {
    "product": "terraform",
-   "domain": "platform",
+   "domain": "devops",
    "where": "One provisioning workflow for AWS, Azure and OpenShift, using the Vault already in use for secrets.",
    "connects": [
     "aws",

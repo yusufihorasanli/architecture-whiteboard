@@ -608,20 +608,26 @@
   },
   {
    "id": "integration",
-   "name": "Integration, EDI and APIs",
+   "name": "Integration, APIs and B2B",
    "systems": [
     {
      "id": "edi",
      "name": "EDI messaging with carriers",
-     "vendor": "Various",
+     "vendor": "Lobster and others",
      "kind": "vendor",
      "status": "inferred",
      "role": "Exchanges stowage plans, load lists and gate events with shipping lines.",
      "detail": [
       "EDIFACT BAPLIE, COPRAR, CODECO, COARRI",
-      "Every container terminal runs this"
+      "Every container terminal runs this",
+      "Lobster named in a technology integration expert posting"
      ],
-     "ev": []
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Lobster Data Platform (in European logistics)",
+     "used": "EDIFACT, X12 and IDoc messages over AS2, OFTP and SFTP with carriers and more than 300 logistics partners."
     },
     {
      "id": "oic",
@@ -633,7 +639,8 @@
      "detail": [
       "Maximo to Fusion link is confirmed, the tool is not"
      ],
-     "ev": []
+     "ev": [],
+     "used": "Connects Fusion ERP, SCM and HCM to other systems."
     },
     {
      "id": "mif",
@@ -648,7 +655,8 @@
      "ev": [
       "E1"
      ],
-     "prod": "maximo"
+     "prod": "maximo",
+     "used": "Maximo side of the links to Fusion, SCADA and fuel management."
     },
     {
      "id": "apim",
@@ -664,7 +672,8 @@
       "E20",
       "E22"
      ],
-     "product": "Azure API Management (likely)"
+     "product": "Azure API Management (likely)",
+     "used": "APIs of the trade and visibility platforms."
     },
     {
      "id": "power_automate",
@@ -678,72 +687,134 @@
      ],
      "ev": [
       "E21"
-     ]
-    },
-    {
-     "id": "events",
-     "name": "Event streaming between operations and platforms",
-     "vendor": "Not known",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Moves container milestones from terminals to visibility and customs platforms.",
-     "detail": [
-      "Implied by real-time visibility"
      ],
-     "ev": [
-      "E12"
-     ]
+     "used": "Small workflows around BI and Dynamics."
     }
    ]
   },
   {
-   "id": "data_ai",
-   "name": "Data, analytics and AI",
+   "id": "events",
+   "name": "Messaging and event streaming",
+   "systems": [
+    {
+     "id": "events",
+     "name": "Event streaming",
+     "vendor": "Apache, Amazon",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Moves container milestones from terminals to visibility and customs platforms.",
+     "detail": [
+      "Kafka named in an IoT engineering posting",
+      "Kinesis and SNS named in a terminal platform rollout posting"
+     ],
+     "ev": [
+      "E12",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Apache Kafka (IoT), Amazon Kinesis and SNS (terminal platform)",
+     "used": "Equipment and container events for the real-time IoT web UI; Kinesis and SNS in the in-house terminal platform."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data platforms and databases",
    "systems": [
     {
      "id": "databricks",
      "name": "Azure Databricks",
      "vendor": "Microsoft / Databricks",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Group data engineering and lakehouse processing.",
      "detail": [
       "Spark and Python pipelines",
-      "Named in data and BI job postings"
+      "Named in data and BI job postings",
+      "Named as a must-have in data engineering and data quality postings"
      ],
      "ev": [
       "E20",
-      "E21"
-     ]
+      "E21",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Group lakehouse: pipelines, data quality checks and Databricks Apps."
     },
     {
      "id": "datalake",
      "name": "Azure Data Lake and Azure SQL",
      "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Stores raw and curated group data.",
      "detail": [
       "SSAS and Azure Analysis Services models"
      ],
      "ev": [
-      "E21"
-     ]
+      "E21",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Raw and curated group data (ADLS Gen2, Delta Lake)."
     },
     {
      "id": "adf",
      "name": "Azure Data Factory",
      "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Loads data from operational and ERP systems.",
      "detail": [
       "Named in data engineer postings"
      ],
      "ev": [
-      "E20"
-     ]
+      "E20",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Loads data from operational and ERP systems."
     },
+    {
+     "id": "op_db",
+     "name": "Application databases",
+     "vendor": "PostgreSQL, MongoDB, Redis, Timescale, OpenSearch, Amazon",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Stores behind the in-house platforms.",
+     "used": "PostgreSQL, MongoDB and Redis for platform services; TimescaleDB and OpenSearch for equipment time series; RDS and DynamoDB in the terminal platform.",
+     "detail": [
+      "Named in software engineering and IoT postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "PostgreSQL, MongoDB, Redis, TimescaleDB, OpenSearch, Amazon RDS and DynamoDB",
+     "jobs": true
+    },
+    {
+     "id": "dq",
+     "name": "Data quality",
+     "vendor": "Open source",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Validation rules on lakehouse data.",
+     "used": "Quality checks inside the Databricks pipelines, with Streamlit apps for results.",
+     "detail": [
+      "Named in a data quality engineering posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Great Expectations, Deequ and Soda",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "analytics",
+   "name": "Analytics, BI and AI",
+   "systems": [
     {
      "id": "powerbi",
      "name": "Power BI",
@@ -756,8 +827,11 @@
       "Named in several job postings"
      ],
      "ev": [
-      "E21"
-     ]
+      "E21",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Group dashboards and reports."
     },
     {
      "id": "customs_ai",
@@ -771,7 +845,8 @@
      ],
      "ev": [
       "E11"
-     ]
+     ],
+     "used": "Declaration risk scores and tariff code suggestions."
     },
     {
      "id": "genai",
@@ -786,29 +861,51 @@
      "ev": [
       "E22"
      ],
-     "product": "Azure OpenAI (likely)"
+     "product": "Azure OpenAI (likely)",
+     "used": "Assistants and document processing."
+    },
+    {
+     "id": "oss_bi",
+     "name": "Product analytics",
+     "vendor": "Apache, Metabase",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Self-service charts inside the platforms.",
+     "used": "Embedded reporting for platform teams.",
+     "detail": [
+      "Named as preferred in a platform engineering posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Apache Superset and Metabase",
+     "jobs": true
     }
    ]
   },
   {
-   "id": "platform",
-   "name": "Cloud, infrastructure, network and IT service",
+   "id": "cloud",
+   "name": "Cloud, data centres and networks",
    "systems": [
     {
      "id": "azure",
      "name": "Microsoft Azure",
      "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Main public cloud for in-house platforms and data.",
      "detail": [
-      "Named in security and data job postings"
+      "Named in security and data job postings",
+      "Named in infrastructure and DevOps postings"
      ],
      "ev": [
       "E20",
       "E21",
-      "E22"
-     ]
+      "E22",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Hosts the Ports and Terminals products and the group data platform; AKS, App Service and VMs."
     },
     {
      "id": "ibm_cloud",
@@ -822,7 +919,8 @@
      ],
      "ev": [
       "E1"
-     ]
+     ],
+     "used": "Global Maximo instance."
     },
     {
      "id": "oracle_cloud",
@@ -837,22 +935,28 @@
      "ev": [
       "E2",
       "E3"
-     ]
+     ],
+     "used": "Fusion ERP, SCM and HCM."
     },
     {
      "id": "local_dc",
      "name": "Terminal data centres",
-     "vendor": "In-house",
+     "vendor": "Broadcom VMware",
      "kind": "inhouse",
      "status": "confirmed",
      "role": "Small on-site data centres for latency-sensitive terminal workloads.",
      "detail": [
       "Remote equipment operation",
-      "Local TOS and OT systems"
+      "Local TOS and OT systems",
+      "VMware ESXi and vCenter named in an infrastructure posting"
      ],
      "ev": [
-      "E2"
-     ]
+      "E2",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "VMware vSphere in terminal data centres",
+     "used": "Latency-sensitive terminal workloads on site."
     },
     {
      "id": "cisco_net",
@@ -867,7 +971,8 @@
      ],
      "ev": [
       "E17"
-     ]
+     ],
+     "used": "Terminal wired and wireless networks."
     },
     {
      "id": "cisco_curwb",
@@ -881,8 +986,103 @@
      ],
      "ev": [
       "E17"
-     ]
+     ],
+     "used": "Low-latency wireless for moving yard equipment."
     },
+    {
+     "id": "m365",
+     "name": "Microsoft 365",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Email, collaboration and documents.",
+     "detail": [
+      "Consistent with a Microsoft-heavy estate"
+     ],
+     "ev": [],
+     "used": "Email, collaboration and documents."
+    },
+    {
+     "id": "aws",
+     "name": "AWS",
+     "vendor": "Amazon",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Public cloud for parts of the in-house terminal platform.",
+     "used": "Lambda, RDS, DynamoDB, Kinesis and SNS for the terminal platform rollout.",
+     "detail": [
+      "Named in a terminal platform engineering posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "name": "Engineering and DevOps",
+   "systems": [
+    {
+     "id": "azure_devops",
+     "name": "CI/CD pipelines",
+     "vendor": "Microsoft, CloudBees, GitHub, JetBrains, Harness",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Code, pipelines and releases for in-house platforms.",
+     "detail": [
+      "Named in DevOps and cyber automation postings"
+     ],
+     "ev": [
+      "E21",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Azure DevOps, Jenkins, GitHub Actions, TeamCity and Harness",
+     "used": "Code, pipelines and releases for in-house platforms."
+    },
+    {
+     "id": "appstack",
+     "name": "Application stack",
+     "vendor": "Open source",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "How in-house platforms are built.",
+     "used": "Java Spring Boot, Go and Node back ends, GraphQL and REST APIs, React front ends.",
+     "detail": [
+      "Named in software engineering postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Java, Go, Node.js, GraphQL and React",
+     "jobs": true
+    },
+    {
+     "id": "iac",
+     "name": "Infrastructure as code",
+     "vendor": "HashiCorp (IBM), Red Hat (IBM)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Provisions cloud and configures servers from code.",
+     "used": "Azure landing zones, security guardrails and server configuration.",
+     "detail": [
+      "Named in infrastructure, DevOps and cyber automation postings",
+      "Both are IBM products"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Terraform and Ansible",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "itops",
+   "name": "IT operations, service and cost",
+   "systems": [
     {
      "id": "servicenow",
      "name": "ServiceNow ITSM",
@@ -895,40 +1095,34 @@
       "Orchestration and analytics modules"
      ],
      "ev": [
-      "E18"
-     ]
+      "E18",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Incidents, changes and requests; security tickets from automation."
     },
     {
-     "id": "azure_devops",
-     "name": "Azure DevOps",
-     "vendor": "Microsoft",
+     "id": "observability",
+     "name": "Observability",
+     "vendor": "New Relic, Datadog, Grafana Labs",
      "kind": "vendor",
-     "status": "inferred",
-     "role": "Code, pipelines and releases for in-house platforms.",
+     "status": "confirmed",
+     "role": "Metrics, logs and traces for platforms.",
+     "used": "Monitors the in-house platforms and the IoT services.",
      "detail": [
-      "Named in job postings"
+      "Named in platform and IoT engineering postings"
      ],
      "ev": [
-      "E21"
-     ]
-    },
-    {
-     "id": "m365",
-     "name": "Microsoft 365",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Email, collaboration and documents.",
-     "detail": [
-      "Consistent with a Microsoft-heavy estate"
+      "jobs"
      ],
-     "ev": []
+     "product": "New Relic, Datadog, Grafana and Loki",
+     "jobs": true
     }
    ]
   },
   {
    "id": "security",
-   "name": "Security and resilience",
+   "name": "Security and identity",
    "systems": [
     {
      "id": "cisco_sda",
@@ -943,7 +1137,8 @@
      ],
      "ev": [
       "E17"
-     ]
+     ],
+     "used": "Zero-trust segmentation of IoT, OT and users in terminals."
     },
     {
      "id": "dfir",
@@ -957,7 +1152,8 @@
      ],
      "ev": [
       "E19"
-     ]
+     ],
+     "used": "Forensics and crisis response after an incident."
     },
     {
      "id": "vdp",
@@ -971,36 +1167,44 @@
      ],
      "ev": [
       "E31"
-     ]
+     ],
+     "used": "Researchers report security issues."
     },
     {
      "id": "xdr",
      "name": "XDR and EDR",
-     "vendor": "Not named",
+     "vendor": "Microsoft, Check Point",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Endpoint detection and response.",
      "detail": [
-      "Named as skills in security job postings"
+      "Named in threat detection and cyber automation postings"
      ],
      "ev": [
-      "E22"
-     ]
+      "E22",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Microsoft Defender XDR and Check Point endpoint",
+     "used": "Endpoint detection, response and data loss prevention."
     },
     {
      "id": "entra",
      "name": "Identity and MFA (Microsoft Entra ID)",
      "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Workforce identity and sign-in.",
      "detail": [
       "IAM and MFA named in postings",
       "Microsoft estate"
      ],
      "ev": [
-      "E22"
-     ]
+      "E22",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Workforce identity, conditional access and managed identities."
     },
     {
      "id": "pam",
@@ -1014,19 +1218,26 @@
      ],
      "ev": [
       "E22"
-     ]
+     ],
+     "used": "Admin access to servers and OT."
     },
     {
      "id": "siem",
      "name": "SIEM and SOC",
-     "vendor": "Not named",
+     "vendor": "Microsoft, Palo Alto Networks, Fortinet, Splunk",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Collects and triages security events.",
      "detail": [
-      "Expected for critical infrastructure operators"
+      "Named in cyber engineering automation and threat detection postings",
+      "Threat intelligence from Recorded Future and MISP"
      ],
-     "ev": []
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Microsoft Sentinel with Cortex XSOAR, FortiSOAR and Splunk SOAR",
+     "used": "Collects security events, detection rules in KQL, automated response playbooks."
     },
     {
      "id": "dlp",
@@ -1041,7 +1252,76 @@
      "ev": [
       "E22"
      ],
-     "product": "Microsoft Purview DLP (likely)"
+     "product": "Microsoft Purview DLP (likely)",
+     "used": "Sensitive trade and employee data."
+    },
+    {
+     "id": "wiz",
+     "name": "Cloud security posture",
+     "vendor": "Wiz",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Posture and risk across clouds.",
+     "used": "Finds and fixes misconfigurations in Azure, AWS and Google Cloud.",
+     "detail": [
+      "Named in a cyber engineering automation posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Wiz",
+     "jobs": true
+    },
+    {
+     "id": "zscaler",
+     "name": "Secure service edge",
+     "vendor": "Zscaler",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Secure web and private access.",
+     "used": "Staff access to internet and private applications.",
+     "detail": [
+      "Named in a cyber engineering automation posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Zscaler",
+     "jobs": true
+    },
+    {
+     "id": "iga",
+     "name": "Identity governance",
+     "vendor": "SailPoint",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Joiners, movers, leavers and access reviews.",
+     "used": "Grants and reviews access across applications.",
+     "detail": [
+      "Named in a cyber engineering automation posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "SailPoint",
+     "jobs": true
+    },
+    {
+     "id": "netsec",
+     "name": "Network security",
+     "vendor": "Fortinet, Check Point, Cisco",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Firewalls and VPNs.",
+     "used": "Perimeter and site firewalls, VPNs and switches.",
+     "detail": [
+      "Named in an infrastructure engineering posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Fortinet, Check Point and Cisco firewalls",
+     "jobs": true
     }
    ]
   }
@@ -1220,6 +1500,36 @@
    "to": "siem",
    "label": "endpoint security alerts",
    "status": "inferred"
+  },
+  {
+   "from": "events",
+   "to": "databricks",
+   "label": "Equipment and milestone events",
+   "status": "inferred"
+  },
+  {
+   "from": "adf",
+   "to": "datalake",
+   "label": "Batch loads",
+   "status": "confirmed"
+  },
+  {
+   "from": "dq",
+   "to": "databricks",
+   "label": "Quality checks",
+   "status": "confirmed"
+  },
+  {
+   "from": "siem",
+   "to": "servicenow",
+   "label": "Security tickets",
+   "status": "confirmed"
+  },
+  {
+   "from": "xdr",
+   "to": "siem",
+   "label": "Endpoint alerts",
+   "status": "confirmed"
   }
  ],
  "ibm_fit": [
@@ -1236,7 +1546,7 @@
   },
   {
    "product": "governance",
-   "domain": "data_ai",
+   "domain": "analytics",
    "where": "Inventory, risk checks and monitoring for the customs risk models and new generative AI use, with evidence for border authority customers.",
    "connects": [
     "customs_ai",
@@ -1246,7 +1556,7 @@
   },
   {
    "product": "confluent",
-   "domain": "integration",
+   "domain": "events",
    "where": "A shared event backbone for container milestones from every TOS to the visibility, customs and port community platforms.",
    "connects": [
     "tos_inhouse",
@@ -1289,7 +1599,7 @@
   },
   {
    "product": "wxdint",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "Pipelines and data quality checks from terminal, Maximo and ERP sources into the Azure lakehouse.",
    "connects": [
     "databricks",
@@ -1300,7 +1610,7 @@
   },
   {
    "product": "openshift",
-   "domain": "platform",
+   "domain": "cloud",
    "where": "One container platform for in-house TOS and edge workloads in terminal data centres and on Azure.",
    "connects": [
     "local_dc",
@@ -1311,7 +1621,7 @@
   },
   {
    "product": "instana",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Full-stack observability of the in-house trade and terminal platforms, with incidents raised in ServiceNow.",
    "connects": [
     "tos_next",
@@ -1322,7 +1632,7 @@
   },
   {
    "product": "apptio",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Technology cost transparency across Azure, IBM Cloud, Oracle SaaS and terminal data centres.",
    "connects": [
     "azure",

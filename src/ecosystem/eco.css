@@ -262,3 +262,32 @@
 .echip .ct{font-weight:500}
 .lens .echip .ct{fill:#dde6f3;font-weight:500}
 .lens .echip.inf .ct{fill:#9aa8bd}
+
+/* technology first: business applications in short, technology components with what they are used for */
+.six .tdoms{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-03)}
+@media (max-width:1280px){.six .tdoms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.six .tdoms{grid-template-columns:minmax(0,1fr)}}
+.biz .dom{padding:0 var(--sp-03) var(--sp-03);border-top-color:#8d8d8d}
+.biz .dom header{padding:var(--sp-03) 0 var(--sp-02)}
+.biz .sys{gap:3px}
+.srow.biz{padding:4px 8px;border-color:#e8e8e8}
+.srow.biz .nm{font-size:.8125rem;font-weight:400;padding-right:0}
+.srow.biz.k-ibm .nm{padding-right:34px}
+.srow.biz .tgs{top:4px;right:4px}
+.two .dom .sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.two .tdoms{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.two .tdoms{grid-template-columns:minmax(0,1fr)}}
+.srow.tech .nm,.srow.tech.k-ibm .nm,.srow.tech.k-ibm.inf .nm{padding-right:0}
+.srow.tech .tgs{position:static;margin-top:6px;flex-wrap:wrap}
+.srow.tech.inf .tgs .infg,.srow.tech.k-inhouse .tgs .ihg{display:inline-block}
+.srow .use,.scard .use{display:block;font-size:.8125rem;line-height:1.35;color:#393939;margin-top:4px}
+.srow .use b,.scard .use b{font-weight:600;color:#161616;margin-right:2px}
+.srow.k-ibm .use,.scard.k-ibm .use{color:#e0e0e0}
+.srow.k-ibm .use b,.scard.k-ibm .use b{color:#fff}
+.jbg{background:#e5f6ff;color:#00539a;border:1px solid #82cfff}
+.srow.k-ibm .jbg,.scard.k-ibm .jbg{background:#262626;color:#a6c8ff;border-color:#4589ff}
+.etag.jobs{background:#e5f6ff;color:#00539a}
+.biz .srow.fit{padding:4px 8px;border-width:1px}
+.biz .srow.fit .nm{font-size:.8125rem;padding-right:0}
+.biz .srow.fit .sub,.biz .srow.fit .tgs{display:none}
+.biz .dom .dn{font-size:1rem}
