@@ -6,6 +6,10 @@ in-house systems, on a page that scrolls, with drill-down from the enterprise to
 Usage: python3 src/ecosystem/eco_build.py
 Reads maps/*.json (one file per profile) and the product ids in prod_catalog.
 
+The six business domains are kept short (the main applications); the eight technology domains carry the
+detail: which vendor product sits in which area and what it is used for ("used"). "jobs" marks a component
+named in the organisation's own job postings, a strong sign that it runs there.
+
 Each system carries a status: "confirmed" (a public source names the organisation using it) or
 "inferred" (typical for an organisation of this kind, to confirm in discovery). The sources themselves
 name the organisations, so they are kept with the account team and never committed: the repository is
@@ -27,7 +31,9 @@ esc = lambda s: html.escape(s, quote=True)
 
 # profiles in page order: file name and the industry colour of its tile
 ORDER = [("airline_a", "#8a3ffc"), ("airline_b", "#6929c4"), ("airport", "#1192e8"), ("port", "#24a148"), ("retail", "#eb6200")]
-DOMAINS = ["channels", "commercial", "operations", "assets", "customer", "corporate", "integration", "data_ai", "platform", "security"]
+BUSINESS = ["channels", "commercial", "operations", "assets", "customer", "corporate"]
+TECH = ["integration", "events", "data", "analytics", "cloud", "devops", "itops", "security"]
+DOMAINS = BUSINESS + TECH
 PIDS = {p["id"]: p for p in PRODUCTS}
 
 maps = []
@@ -39,7 +45,7 @@ for slug, col in ORDER:
 # ------------------------------------------------------------------ checks
 for m in maps:
     k = m["id"]
-    assert [x["id"] for x in m["domains"]] == DOMAINS, (k, "domains must be the ten standard ids in order")
+    assert [x["id"] for x in m["domains"]] == DOMAINS, (k, "domains must be the fourteen standard ids in order")
     ids = set()
     for dm in m["domains"]:
         assert dm["name"] and dm["systems"], (k, dm["id"])
@@ -51,6 +57,8 @@ for m in maps:
             assert s["name"] and s["vendor"] and s["role"], (k, s["id"])
             assert "prod" not in s or s["prod"] in PIDS, (k, s["id"], s.get("prod"))
             assert "product" not in s or (s["product"] and s["product"] != s["name"]), (k, s["id"], "product must name the vendor product")
+            assert dm["id"] in BUSINESS or s.get("used"), (k, s["id"], "a technology component says where it is used")
+            assert s.get("jobs", False) in (True, False), (k, s["id"], "jobs is true or absent")
             assert s["kind"] != "ibm" or "prod" in s or s["id"] in ("ibm_cloud", "ibm_services", "ibm_pa"), (k, s["id"], "IBM system without a product link")
     for f in m["flows"]:
         assert f["from"] in ids and f["to"] in ids, (k, "flow", f)
@@ -89,6 +97,8 @@ JS = (HERE / "eco.js").read_text(encoding="utf-8")
 
 n_sys = sum(len(dm["systems"]) for m in maps for dm in m["domains"])
 n_conf = sum(1 for m in maps for dm in m["domains"] for s in dm["systems"] if s["status"] == "confirmed")
+n_tech = sum(1 for m in maps for dm in m["domains"] if dm["id"] in TECH for s in dm["systems"])
+n_jobs = sum(1 for m in maps for dm in m["domains"] for s in dm["systems"] if s.get("jobs"))
 
 
 def tile(i, m):
@@ -96,11 +106,13 @@ def tile(i, m):
     conf = sum(1 for s in sy if s["status"] == "confirmed")
     ibm = sum(1 for s in sy if s["kind"] == "ibm")
     ibmc = sum(1 for s in sy if s["kind"] == "ibm" and s["status"] == "confirmed")
+    jobs = sum(1 for s in sy if s.get("jobs"))
+    tech = sum(1 for dm in m["domains"] if dm["id"] in TECH for s in dm["systems"])
     return (f'<button type="button" class="stile etile" data-m="{m["id"]}" aria-pressed="{"true" if i == 0 else "false"}" style="--cc:{m["col"]}">'
             f'<svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg>'
             f'<span class="ci">{esc(m["industry"])}</span><span class="cn">{esc(m["label"])}</span>'
             f'<span class="tbar" aria-hidden="true"><i style="width:{100 * ibm / (len(sy) + len(m["ibm_fit"])):.1f}%"></i><i class="f" style="width:{100 * len(m["ibm_fit"]) / (len(sy) + len(m["ibm_fit"])):.1f}%"></i></span>'
-            f'<span class="cm">{len(sy)} systems · {conf} confirmed · {ibm} IBM ({ibmc} confirmed) · {len(m["ibm_fit"])} IBM fits</span></button>')
+            f'<span class="cm">{tech} technology components · {jobs} seen in job postings · {ibm} IBM ({ibmc} confirmed) · {len(m["ibm_fit"])} IBM fits</span></button>')
 
 
 tiles = "".join(tile(i, m) for i, m in enumerate(maps))
@@ -109,7 +121,7 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IBM &amp; Ecosystem</title>
-<meta name="description" content="Enterprise architecture maps for five anonymised profiles (two network airlines, a hub airport operator, a port and logistics group and a retail group): IBM products next to other vendors and in-house systems, each marked confirmed from a public source or inferred, with drill-down from the enterprise to a domain to a system.">
+<meta name="description" content="Technology stack maps for five anonymised profiles (two network airlines, a hub airport operator, a port and logistics group and a retail group): IBM products next to other vendors and in-house systems, each marked confirmed from a public source or inferred, with drill-down from the enterprise to a domain to a system.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
@@ -118,11 +130,11 @@ page = f"""<!DOCTYPE html>
 <nav aria-label="Pages"><a href="index.html">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a><a href="aiom.html">AI Operating Model</a><a href="ecosystem.html" aria-current="page">IBM &amp; Ecosystem</a></nav></div></header>
 
 <section class="hero eh" id="top"><div class="grid">
-<p class="eyebrow">IBM &amp; Ecosystem · {len(maps)} enterprise maps · {n_sys} systems, {n_conf} confirmed from public sources</p>
-<h1>What they run today, and where IBM fits in.</h1>
-<p class="lead">Each map shows one organisation's whole enterprise: its IBM products, other vendors and in-house systems, by domain. Select a domain to drill into it, and a system for its details.</p>
+<p class="eyebrow">IBM &amp; Ecosystem · {len(maps)} enterprise maps · {n_tech} technology components, {n_jobs} seen in their own job postings</p>
+<h1>Which technology they run, where, and where IBM fits in.</h1>
+<p class="lead">Each map shows one organisation's technology stack by area: integration and APIs, messaging and events, data platforms and databases, analytics and AI, cloud and networks, engineering, IT operations and security. Every component names the vendor product and what it is used for. The business applications are kept short, at the top, for context.</p>
 <div class="tiles etiles" role="group" aria-label="Choose a profile">{tiles}</div>
-<p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
+<p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Seen in job postings means the organisation advertised roles that work with the product, a strong sign it runs there; older or skill-list-only postings are marked to confirm. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
 </div></section>
 
 <section class="band layer esec" id="map" aria-labelledby="maph"><div class="grid">

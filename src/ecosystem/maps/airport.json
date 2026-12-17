@@ -685,24 +685,8 @@
   },
   {
    "id": "integration",
-   "name": "Integration and events",
+   "name": "Integration, APIs and B2B",
    "systems": [
-    {
-     "id": "int_hub",
-     "name": "Operational integration hub",
-     "vendor": "Not named",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Moves flight, resource and event messages between the AODB and more than fifty systems.",
-     "detail": [
-      "Implied by the real-time platform's many feeds",
-      "An infrastructure integration team exists"
-     ],
-     "ev": [
-      "E3",
-      "E32"
-     ]
-    },
     {
      "id": "partner_feeds",
      "name": "Partner data feeds (airline, handler, air traffic control)",
@@ -717,20 +701,24 @@
      "ev": [
       "E3",
       "E5"
-     ]
+     ],
+     "used": "Schedules, movement messages and turnaround data from airlines, handlers and air traffic control."
     },
     {
      "id": "api_mgmt",
      "name": "API management",
-     "vendor": "Not named (Azure likely)",
+     "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Publishes flight and service APIs to apps and partners.",
      "detail": [
-      "Cloud-first estate on Azure makes Azure API Management likely"
+      "Named in a partner case study about a secure API gateway for the airport"
      ],
-     "ev": [],
-     "product": "Azure API Management (likely)"
+     "ev": [
+      "case"
+     ],
+     "product": "Azure API Management with developer portal",
+     "used": "Publishes airport APIs to subscribers; Logic Apps and Functions behind it, linked to the data centre by a hybrid connection."
     },
     {
      "id": "gov_integ",
@@ -746,7 +734,8 @@
      "ev": [
       "E6",
       "E23"
-     ]
+     ],
+     "used": "Immigration, customs and digital authority exchanges."
     },
     {
      "id": "edi_b2b",
@@ -762,13 +751,308 @@
       "E18",
       "E19"
      ],
-     "product": "JAGGAER supplier network"
+     "product": "JAGGAER supplier network",
+     "used": "Tenders and orders with suppliers."
     }
    ]
   },
   {
-   "id": "data_ai",
-   "name": "Data, analytics and AI",
+   "id": "events",
+   "name": "Messaging and event streaming",
+   "systems": [
+    {
+     "id": "int_hub",
+     "name": "Operational message bus",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Moves flight, resource and event messages between the AODB and more than fifty systems.",
+     "detail": [
+      "Implied by the real-time platform's many feeds",
+      "An infrastructure integration team exists"
+     ],
+     "ev": [
+      "E3",
+      "E32"
+     ],
+     "used": "Flight, resource and event messages between the AODB, resource management, FIDS and more than fifty systems."
+    },
+    {
+     "id": "tetra",
+     "name": "Operational radio",
+     "vendor": "Vendor not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Digital radio for operations staff.",
+     "used": "Voice and status messages for airside and terminal teams.",
+     "detail": [
+      "TETRA radio support named in an older service management posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "TETRA radio network",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data platforms and databases",
+   "systems": [
+    {
+     "id": "data_lake",
+     "name": "Cloud data lake",
+     "vendor": "Microsoft (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Stores operational history for analytics and model training.",
+     "detail": [
+      "Typical with a cloud-first Azure estate"
+     ],
+     "ev": [],
+     "product": "Azure data lake (likely)",
+     "used": "Operational history for analytics and model training."
+    },
+    {
+     "id": "etl",
+     "name": "ETL tools",
+     "vendor": "IBM, Microsoft, Informatica, Oracle",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Batch data integration.",
+     "used": "Loads data from airport systems into reporting stores.",
+     "detail": [
+      "Named together in an older technical expert posting; which one is current is to confirm",
+      "DataStage is now part of watsonx.data integration"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "IBM DataStage, SSIS, Informatica and Oracle Data Integrator",
+     "jobs": true
+    },
+    {
+     "id": "op_db",
+     "name": "Application databases",
+     "vendor": "Oracle, Microsoft",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Relational stores behind in-house applications.",
+     "used": "Oracle (SQL and PL/SQL) and SQL Server behind in-house and Oracle PaaS applications.",
+     "detail": [
+      "Named in an older technical expert posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Oracle Database and Microsoft SQL Server",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "analytics",
+   "name": "Analytics, BI and AI",
+   "systems": [
+    {
+     "id": "bi",
+     "name": "Analytics and BI platform",
+     "vendor": "Not named (Power BI likely)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gives management dashboards and reports.",
+     "detail": [
+      "New BI tool went live recently",
+      "Microsoft estate makes Power BI likely"
+     ],
+     "ev": [
+      "E16"
+     ],
+     "product": "Power BI (likely)",
+     "used": "Management dashboards and reports."
+    },
+    {
+     "id": "queue_ai",
+     "name": "Queue measurement with 3D cameras",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Counts people in queues to measure wait times.",
+     "detail": [
+      "Feeds queue screens and Splunk"
+     ],
+     "ev": [
+      "E9"
+     ],
+     "used": "Queue counts and wait times."
+    },
+    {
+     "id": "pred_ops",
+     "name": "Predictive operations models",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Predicts passenger and baggage flows to plan resources and incident response.",
+     "detail": [
+      "Linked to the digital twin aim",
+      "Uses AI-driven insights across airside and landside"
+     ],
+     "ev": [
+      "E31"
+     ],
+     "used": "Passenger and baggage flow predictions for planning and incident response."
+    },
+    {
+     "id": "gen_ai",
+     "name": "Generative AI assistants",
+     "vendor": "Microsoft (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Helps staff with search, service desk and guest answers.",
+     "detail": [
+      "Leadership stated plans to automate service-desk requests with AI"
+     ],
+     "ev": [
+      "E4"
+     ],
+     "product": "Microsoft generative AI (likely)",
+     "used": "Staff search, service desk and guest answers."
+    },
+    {
+     "id": "tableau",
+     "name": "Visual analytics",
+     "vendor": "Salesforce",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Interactive dashboards.",
+     "used": "Analysis next to Splunk and Power BI.",
+     "detail": [
+      "Named in an older technical expert posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Tableau",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud, data centres and networks",
+   "systems": [
+    {
+     "id": "azure",
+     "name": "Microsoft Azure",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Hosts mission-critical operational and guest systems in the public cloud.",
+     "detail": [
+      "Moved early to the cloud for real-time operations",
+      "Hosts e-services, Wi-Fi and the intranet"
+     ],
+     "ev": [
+      "E20",
+      "E1"
+     ],
+     "used": "Mission-critical operational and guest systems in the public cloud."
+    },
+    {
+     "id": "vcf",
+     "name": "VMware Cloud Foundation private cloud",
+     "vendor": "Broadcom VMware",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the on-premises private cloud for workloads kept on site.",
+     "detail": [
+      "Virtualisation since the late 2000s",
+      "Covers compute, storage and network functions"
+     ],
+     "ev": [
+      "E26",
+      "E33"
+     ],
+     "used": "On-premises private cloud for workloads kept on site."
+    },
+    {
+     "id": "cdn",
+     "name": "Content delivery and cloud storage",
+     "vendor": "Not named",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Serves web content and stores data in the cloud.",
+     "detail": [
+      "Several hosting, storage and CDN services listed"
+     ],
+     "ev": [
+      "E16"
+     ],
+     "used": "Web content and cloud storage."
+    },
+    {
+     "id": "network",
+     "name": "Campus network and Wi-Fi",
+     "vendor": "Cisco, Juniper",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Connects terminals, airfield, partners and devices.",
+     "detail": [
+      "Typical for a multi-terminal campus",
+      "Access points monitored by Splunk",
+      "Cisco and Juniper certifications required in an infrastructure integration posting"
+     ],
+     "ev": [
+      "E9",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Cisco and Juniper networks",
+     "used": "Terminals, airfield, partners and devices."
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "name": "Engineering and DevOps",
+   "systems": [
+    {
+     "id": "appstack",
+     "name": "Application stack",
+     "vendor": "Microsoft, Oracle",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "How in-house software is built.",
+     "used": "In-house airport applications in .NET and C#, Angular, Oracle ADF and Oracle PaaS, and SharePoint.",
+     "detail": [
+      "Named in an older technical expert posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": ".NET, C#, Angular, Oracle ADF and SharePoint",
+     "jobs": true
+    },
+    {
+     "id": "serverless",
+     "name": "Serverless integration services",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Event and workflow code without servers.",
+     "used": "Airport services moved from servers to Logic Apps and Function Apps behind the API gateway.",
+     "detail": [
+      "Named in a partner case study"
+     ],
+     "ev": [],
+     "product": "Azure Logic Apps and Azure Functions"
+    }
+   ]
+  },
+  {
+   "id": "itops",
+   "name": "IT operations, service and cost",
    "systems": [
     {
      "id": "splunk",
@@ -785,119 +1069,11 @@
      "ev": [
       "E9",
       "E10",
-      "E4"
-     ]
-    },
-    {
-     "id": "bi",
-     "name": "Analytics and BI platform",
-     "vendor": "Not named (Power BI likely)",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Gives management dashboards and reports.",
-     "detail": [
-      "New BI tool went live recently",
-      "Microsoft estate makes Power BI likely"
+      "E4",
+      "jobs"
      ],
-     "ev": [
-      "E16"
-     ],
-     "product": "Power BI (likely)"
-    },
-    {
-     "id": "queue_ai",
-     "name": "Queue measurement with 3D cameras",
-     "vendor": "Not named",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Counts people in queues to measure wait times.",
-     "detail": [
-      "Feeds queue screens and Splunk"
-     ],
-     "ev": [
-      "E9"
-     ]
-    },
-    {
-     "id": "pred_ops",
-     "name": "Predictive operations models",
-     "vendor": "In-house",
-     "kind": "inhouse",
-     "status": "confirmed",
-     "role": "Predicts passenger and baggage flows to plan resources and incident response.",
-     "detail": [
-      "Linked to the digital twin aim",
-      "Uses AI-driven insights across airside and landside"
-     ],
-     "ev": [
-      "E31"
-     ]
-    },
-    {
-     "id": "data_lake",
-     "name": "Cloud data lake",
-     "vendor": "Microsoft (likely)",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Stores operational history for analytics and model training.",
-     "detail": [
-      "Typical with a cloud-first Azure estate"
-     ],
-     "ev": [],
-     "product": "Azure data lake (likely)"
-    },
-    {
-     "id": "gen_ai",
-     "name": "Generative AI assistants",
-     "vendor": "Microsoft (likely)",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Helps staff with search, service desk and guest answers.",
-     "detail": [
-      "Leadership stated plans to automate service-desk requests with AI"
-     ],
-     "ev": [
-      "E4"
-     ],
-     "product": "Microsoft generative AI (likely)"
-    }
-   ]
-  },
-  {
-   "id": "platform",
-   "name": "Cloud, infrastructure and IT service",
-   "systems": [
-    {
-     "id": "azure",
-     "name": "Microsoft Azure",
-     "vendor": "Microsoft",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Hosts mission-critical operational and guest systems in the public cloud.",
-     "detail": [
-      "Moved early to the cloud for real-time operations",
-      "Hosts e-services, Wi-Fi and the intranet"
-     ],
-     "ev": [
-      "E20",
-      "E1"
-     ]
-    },
-    {
-     "id": "vcf",
-     "name": "VMware Cloud Foundation private cloud",
-     "vendor": "Broadcom VMware",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Runs the on-premises private cloud for workloads kept on site.",
-     "detail": [
-      "Virtualisation since the late 2000s",
-      "Covers compute, storage and network functions"
-     ],
-     "ev": [
-      "E26",
-      "E33"
-     ]
+     "jobs": true,
+     "used": "Operations centre analytics on queues, lanes, baggage and sensors, and log analysis for IT."
     },
     {
      "id": "servicenow",
@@ -914,57 +1090,51 @@
      "ev": [
       "E4",
       "E5",
-      "E24"
-     ]
+      "E24",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "IT service management and the service desk."
     },
     {
      "id": "apm",
      "name": "Application performance monitoring",
-     "vendor": "Not named",
+     "vendor": "Microsoft",
      "kind": "vendor",
      "status": "confirmed",
      "role": "Monitors the performance of critical applications.",
      "detail": [
-      "Category listed in a vendor customer database"
+      "Category listed in a vendor customer database",
+      "Named in the API gateway case study"
      ],
      "ev": [
       "E16"
-     ]
-    },
-    {
-     "id": "cdn",
-     "name": "Content delivery and cloud storage",
-     "vendor": "Not named",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Serves web content and stores data in the cloud.",
-     "detail": [
-      "Several hosting, storage and CDN services listed"
      ],
-     "ev": [
-      "E16"
-     ]
+     "product": "Azure Application Insights and Log Analytics",
+     "used": "Monitors the API platform and backends; alerts on failures."
     },
     {
-     "id": "network",
-     "name": "Campus network and Wi-Fi",
-     "vendor": "Not named",
+     "id": "hpe_ops",
+     "name": "Infrastructure monitoring and endpoint management",
+     "vendor": "OpenText (HPE), Microsoft, Nexthink",
      "kind": "vendor",
      "status": "inferred",
-     "role": "Connects terminals, airfield, partners and devices.",
+     "role": "Watches the network and servers and manages desktops.",
+     "used": "Network and server monitoring, desktop software and digital experience.",
      "detail": [
-      "Typical for a multi-terminal campus",
-      "Access points monitored by Splunk"
+      "Named in an older enterprise service management posting"
      ],
      "ev": [
-      "E9"
-     ]
+      "jobs"
+     ],
+     "product": "OpenText (HPE) Operations Manager and NNM, Microsoft SCCM and Nexthink",
+     "jobs": true
     }
    ]
   },
   {
    "id": "security",
-   "name": "Identity and security",
+   "name": "Security and identity",
    "systems": [
     {
      "id": "okta",
@@ -981,7 +1151,8 @@
      ],
      "ev": [
       "E5"
-     ]
+     ],
+     "used": "One sign-on with MFA for staff and partners."
     },
     {
      "id": "ad",
@@ -994,8 +1165,11 @@
       "Synchronised with the cloud identity platform"
      ],
      "ev": [
-      "E5"
-     ]
+      "E5",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Legacy on-premises directory."
     },
     {
      "id": "vdefend",
@@ -1010,7 +1184,8 @@
      ],
      "ev": [
       "E26"
-     ]
+     ],
+     "used": "Segments the private cloud; IDS and IPS on east-west traffic."
     },
     {
      "id": "ngfw",
@@ -1024,7 +1199,8 @@
      ],
      "ev": [
       "E16"
-     ]
+     ],
+     "used": "Network perimeter."
     },
     {
      "id": "soc",
@@ -1040,7 +1216,8 @@
      "ev": [
       "E5",
       "E27"
-     ]
+     ],
+     "used": "Threat monitoring shared with the state cyber centre."
     },
     {
      "id": "pacs",
@@ -1054,7 +1231,8 @@
      ],
      "ev": [
       "E16"
-     ]
+     ],
+     "used": "Staff and partner access to restricted zones."
     },
     {
      "id": "vms",
@@ -1070,7 +1248,8 @@
      "ev": [
       "E5",
       "E9"
-     ]
+     ],
+     "used": "Camera video for security and operations."
     }
    ]
   }
@@ -1249,6 +1428,30 @@
    "to": "erp_fin",
    "label": "Budgets and forecasts",
    "status": "inferred"
+  },
+  {
+   "from": "api_mgmt",
+   "to": "serverless",
+   "label": "API calls to airport services",
+   "status": "confirmed"
+  },
+  {
+   "from": "serverless",
+   "to": "vcf",
+   "label": "Hybrid connection to on-premises systems",
+   "status": "confirmed"
+  },
+  {
+   "from": "apm",
+   "to": "servicenow",
+   "label": "Faults raised as incidents",
+   "status": "inferred"
+  },
+  {
+   "from": "etl",
+   "to": "data_lake",
+   "label": "Batch loads",
+   "status": "inferred"
   }
  ],
  "ibm_fit": [
@@ -1276,7 +1479,7 @@
   },
   {
    "product": "governance",
-   "domain": "data_ai",
+   "domain": "analytics",
    "where": "Inventory, risk and monitoring for the AI already in use (turnaround vision, bag forecasting, screening detection) and new agents.",
    "connects": [
     "turnaround_ai",
@@ -1287,7 +1490,7 @@
   },
   {
    "product": "confluent",
-   "domain": "integration",
+   "domain": "events",
    "where": "An event backbone for flight, bag, queue and turnaround events shared by the AODB, operations platform, analytics and partners.",
    "connects": [
     "aodb",
@@ -1310,7 +1513,7 @@
   },
   {
    "product": "wxdata",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "An open lakehouse on Iceberg holding operational history from Splunk, the AODB and the baggage system for planning models and the digital twin.",
    "connects": [
     "splunk",
@@ -1340,7 +1543,7 @@
   },
   {
    "product": "instana",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Full-stack observability of the AODB, operations platform and guest apps across Azure and the private cloud, complementing APM.",
    "connects": [
     "apm",
@@ -1351,7 +1554,7 @@
   },
   {
    "product": "concert",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Application risk and certificate view across the cloud and private cloud estate, raising work in ServiceNow.",
    "connects": [
     "servicenow",
@@ -1391,7 +1594,7 @@
   },
   {
    "product": "openshift",
-   "domain": "platform",
+   "domain": "cloud",
    "where": "A common container platform on the private cloud for in-house operational apps and models that must stay on site.",
    "connects": [
     "vcf",

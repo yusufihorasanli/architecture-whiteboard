@@ -678,7 +678,7 @@
   },
   {
    "id": "integration",
-   "name": "Integration and events",
+   "name": "Integration, APIs and B2B",
    "systems": [
     {
      "id": "oic",
@@ -689,11 +689,15 @@
      "role": "Integrates the Oracle cloud applications with each other and with other systems.",
      "detail": [
       "REST and SOAP integrations.",
-      "HR and ERP data flows."
+      "HR and ERP data flows.",
+      "Named in Oracle Integration Cloud, HCM and Oracle PaaS postings"
      ],
      "ev": [
-      "E10"
-     ]
+      "E10",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Connects Oracle HCM, ERP and other cloud applications to each other and to on-premises systems; SOA Suite and ODI alongside."
     },
     {
      "id": "logic_apps",
@@ -707,38 +711,11 @@
       "Exposes data as APIs."
      ],
      "ev": [
-      "E11"
-     ]
-    },
-    {
-     "id": "automic",
-     "name": "Workload automation (UC4, now Broadcom Automic)",
-     "vendor": "Broadcom",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Schedules batch jobs between the merchandising suite, ERP and older systems.",
-     "detail": [
-      "Named in an older source.",
-      "Current use not confirmed."
+      "E11",
+      "jobs"
      ],
-     "ev": [
-      "E4"
-     ]
-    },
-    {
-     "id": "events",
-     "name": "Event streaming",
-     "vendor": "Not public",
-     "kind": "vendor",
-     "status": "inferred",
-     "role": "Moves sales, stock and customer events between systems in near real time.",
-     "detail": [
-      "Architecture hiring asks for Kafka or Event Hubs skills.",
-      "Product in use not named."
-     ],
-     "ev": [
-      "E12"
-     ]
+     "jobs": true,
+     "used": "Integrations and data APIs on the Azure data platform."
     },
     {
      "id": "supplier_edi",
@@ -753,7 +730,8 @@
      "ev": [
       "E14"
      ],
-     "product": "E2open supplier network"
+     "product": "E2open supplier network",
+     "used": "Orders, shipments and customs documents with suppliers and carriers."
     },
     {
      "id": "partner_api",
@@ -767,13 +745,91 @@
      ],
      "ev": [
       "E23"
-     ]
+     ],
+     "used": "Points exchange with outside partners."
+    },
+    {
+     "id": "api_gw",
+     "name": "API gateway",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Publishes and secures APIs.",
+     "used": "API management in front of the commerce and enterprise services, run by the middleware team.",
+     "detail": [
+      "Named with Kong and NGINX in a middleware administration posting",
+      "IBM's API gateway is part of IBM Cloud Pak for Integration (API Connect and DataPower)"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "IBM API Gateway",
+     "prod": "cp4i",
+     "jobs": true
+    },
+    {
+     "id": "kong",
+     "name": "API gateways and proxies",
+     "vendor": "Kong, F5 NGINX",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Gateways and reverse proxies.",
+     "used": "API traffic and routing next to the IBM API gateway.",
+     "detail": [
+      "Named in a middleware administration posting"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Kong and NGINX",
+     "jobs": true
+    },
+    {
+     "id": "rib",
+     "name": "Retail integration bus",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Moves merchandising messages between Oracle Retail modules.",
+     "used": "Items, prices, orders and stock between RMS, RPM, ReSA, WMS and POS.",
+     "detail": [
+      "Named in merchandising and warehouse development postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Oracle Retail Integration Bus (RIB)",
+     "jobs": true
     }
    ]
   },
   {
-   "id": "data_ai",
-   "name": "Data, analytics and AI",
+   "id": "events",
+   "name": "Messaging and event streaming",
+   "systems": [
+    {
+     "id": "events",
+     "name": "Messaging and event streaming",
+     "vendor": "Apache and others",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Moves sales, stock and customer events between systems in near real time.",
+     "detail": [
+      "Named in Java engineering and staff engineer postings"
+     ],
+     "ev": [
+      "E12",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Apache Kafka and JMS",
+     "used": "Asynchronous messaging between the Java microservices of the commerce platform."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data platforms and databases",
    "systems": [
     {
      "id": "databricks",
@@ -787,8 +843,11 @@
       "Works on Azure Data Lake Storage."
      ],
      "ev": [
-      "E11"
-     ]
+      "E11",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Data engineering on more than 50 TB."
     },
     {
      "id": "synapse",
@@ -801,8 +860,11 @@
       "Fed by Data Factory and Databricks."
      ],
      "ev": [
-      "E11"
-     ]
+      "E11",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Warehouse for reporting."
     },
     {
      "id": "adf",
@@ -815,8 +877,11 @@
       "Batch pipelines from merchandising, ERP and commerce."
      ],
      "ev": [
-      "E11"
-     ]
+      "E11",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "ETL from operational systems into the lake."
     },
     {
      "id": "adls",
@@ -829,51 +894,11 @@
       "Raw and curated zones."
      ],
      "ev": [
-      "E11"
-     ]
-    },
-    {
-     "id": "bi",
-     "name": "Power BI and Qlik",
-     "vendor": "Microsoft / Qlik",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Dashboards for trading, stores and management.",
-     "detail": [
-      "Two BI tools in use.",
-      "Reads the warehouse and lake."
+      "E11",
+      "jobs"
      ],
-     "ev": [
-      "E11"
-     ]
-    },
-    {
-     "id": "ora_bi",
-     "name": "Oracle OTBI and BI Publisher",
-     "vendor": "Oracle",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Operational reports inside the Oracle cloud applications.",
-     "detail": [
-      "HR and finance reporting."
-     ],
-     "ev": [
-      "E10"
-     ]
-    },
-    {
-     "id": "gcp_ai",
-     "name": "Google Cloud AI services",
-     "vendor": "Google",
-     "kind": "vendor",
-     "status": "confirmed",
-     "role": "Generative AI behind the virtual try-on.",
-     "detail": [
-      "Shows a second cloud used for AI."
-     ],
-     "ev": [
-      "E22"
-     ]
+     "jobs": true,
+     "used": "Lake storage and serving databases."
     },
     {
      "id": "data_gov",
@@ -888,13 +913,102 @@
      ],
      "ev": [
       "E12"
-     ]
+     ],
+     "used": "Product and customer master data, lineage and quality."
+    },
+    {
+     "id": "oracle_db",
+     "name": "Oracle databases",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Main relational database.",
+     "used": "Merchandising, ERP and application databases on OCI with RAC, Data Guard and GoldenGate; ATP and ADW for Oracle PaaS apps.",
+     "detail": [
+      "Named in cloud engineer and Oracle PaaS postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Oracle Database 19c, Autonomous Transaction Processing and Autonomous Data Warehouse",
+     "jobs": true
+    },
+    {
+     "id": "app_db",
+     "name": "Application databases",
+     "vendor": "MongoDB, Apache, Oracle (MySQL)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Stores behind the commerce microservices.",
+     "used": "MongoDB, Cassandra and MySQL behind the headless commerce services.",
+     "detail": [
+      "Named in Java engineering and staff engineer postings"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "MongoDB, Cassandra and MySQL",
+     "jobs": true
     }
    ]
   },
   {
-   "id": "platform",
-   "name": "Cloud, hosting and IT operations",
+   "id": "analytics",
+   "name": "Analytics, BI and AI",
+   "systems": [
+    {
+     "id": "bi",
+     "name": "Power BI and Qlik",
+     "vendor": "Microsoft / Qlik",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Dashboards for trading, stores and management.",
+     "detail": [
+      "Two BI tools in use.",
+      "Reads the warehouse and lake."
+     ],
+     "ev": [
+      "E11",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Dashboards for trading, stores and management."
+    },
+    {
+     "id": "ora_bi",
+     "name": "Oracle OTBI and BI Publisher",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Operational reports inside the Oracle cloud applications.",
+     "detail": [
+      "HR and finance reporting."
+     ],
+     "ev": [
+      "E10"
+     ],
+     "used": "Operational reports in the Oracle cloud applications."
+    },
+    {
+     "id": "gcp_ai",
+     "name": "Google Cloud AI services",
+     "vendor": "Google",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Generative AI behind the virtual try-on.",
+     "detail": [
+      "Shows a second cloud used for AI."
+     ],
+     "ev": [
+      "E22"
+     ],
+     "used": "Generative AI for the virtual try-on."
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud, data centres and networks",
    "systems": [
     {
      "id": "oci",
@@ -906,11 +1020,15 @@
      "detail": [
       "Most core applications moved from own data centres.",
       "Two regions used.",
-      "Interconnected with Azure."
+      "Interconnected with Azure.",
+      "Named in a cloud engineer posting"
      ],
      "ev": [
-      "E2"
-     ]
+      "E2",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Core business applications, the merchandising suite and ERP; Oracle databases with RAC, Data Guard and GoldenGate."
     },
     {
      "id": "azure",
@@ -926,8 +1044,11 @@
      "ev": [
       "E2",
       "E5",
-      "E11"
-     ]
+      "E11",
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Commerce platform, cloud-native microservices and the data platform."
     },
     {
      "id": "gcp",
@@ -941,12 +1062,52 @@
      ],
      "ev": [
       "E22"
-     ]
+     ],
+     "used": "AI customer experiences."
     },
+    {
+     "id": "aks",
+     "name": "Container platform",
+     "vendor": "Microsoft, Red Hat (IBM)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Runs the commerce microservices.",
+     "detail": [
+      "Kubernetes and OpenShift named in Java and DevOps postings"
+     ],
+     "ev": [
+      "E5",
+      "jobs"
+     ],
+     "product": "Kubernetes and Red Hat OpenShift",
+     "jobs": true,
+     "used": "Runs the Java microservices of the commerce platform."
+    },
+    {
+     "id": "store_net",
+     "name": "Store network and Wi-Fi",
+     "vendor": "Not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Connects stores, tills and handhelds to the clouds.",
+     "detail": [
+      "Store Wi-Fi plans reported for one brand."
+     ],
+     "ev": [
+      "E32"
+     ],
+     "used": "Stores, tills and handhelds to the clouds."
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "name": "Engineering and DevOps",
+   "systems": [
     {
      "id": "devops",
      "name": "Azure DevOps and Jira",
-     "vendor": "Microsoft / Atlassian",
+     "vendor": "Microsoft, CloudBees, Atlassian",
      "kind": "vendor",
      "status": "confirmed",
      "role": "Code, pipelines and work tracking for IT teams.",
@@ -955,23 +1116,69 @@
      ],
      "ev": [
       "E9",
-      "E11"
-     ]
+      "E11",
+      "jobs"
+     ],
+     "jobs": true,
+     "product": "Azure DevOps, Jenkins and Jira",
+     "used": "Code, pipelines and work tracking for IT teams."
     },
     {
-     "id": "aks",
-     "name": "Kubernetes for commerce microservices",
-     "vendor": "Microsoft",
+     "id": "appstack",
+     "name": "Application stack",
+     "vendor": "Open source, Oracle",
      "kind": "vendor",
-     "status": "inferred",
-     "role": "Runs the commerce microservices.",
+     "status": "confirmed",
+     "role": "How in-house software is built.",
+     "used": "Java Spring Boot and Spring Cloud microservices, React web and React Native apps, MERN services, Oracle APEX and Visual Builder for low-code apps.",
      "detail": [
-      "Implied by a self-managed microservice platform on Azure."
+      "Named in Java, MERN, DevOps and Oracle PaaS postings"
      ],
      "ev": [
-      "E5"
+      "jobs"
      ],
-     "product": "Azure Kubernetes Service"
+     "product": "Java Spring Boot, React, React Native, Node.js and Oracle APEX",
+     "jobs": true
+    },
+    {
+     "id": "config",
+     "name": "Configuration management",
+     "vendor": "Red Hat (IBM), Puppet, Progress Chef",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Configures servers from code.",
+     "used": "Server and middleware configuration.",
+     "detail": [
+      "Named in DevOps and middleware postings",
+      "Ansible is an IBM product"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "product": "Ansible, Puppet and Chef",
+     "jobs": true
+    }
+   ]
+  },
+  {
+   "id": "itops",
+   "name": "IT operations, service and cost",
+   "systems": [
+    {
+     "id": "automic",
+     "name": "Workload automation (UC4, now Broadcom Automic)",
+     "vendor": "Broadcom",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Schedules batch jobs between the merchandising suite, ERP and older systems.",
+     "detail": [
+      "Named in an older source.",
+      "Current use not confirmed."
+     ],
+     "ev": [
+      "E4"
+     ],
+     "used": "Batch schedules between the merchandising suite, ERP and older systems."
     },
     {
      "id": "itsm",
@@ -986,21 +1193,25 @@
      ],
      "ev": [
       "E9"
-     ]
+     ],
+     "used": "Incidents, changes and requests for stores and offices."
     },
     {
-     "id": "store_net",
-     "name": "Store network and Wi-Fi",
-     "vendor": "Not public",
+     "id": "observability",
+     "name": "Observability",
+     "vendor": "Datadog, Grafana Labs, open source",
      "kind": "vendor",
-     "status": "inferred",
-     "role": "Connects stores, tills and handhelds to the clouds.",
+     "status": "confirmed",
+     "role": "Metrics and dashboards.",
+     "used": "Monitors the commerce services and their performance.",
      "detail": [
-      "Store Wi-Fi plans reported for one brand."
+      "Named in a full stack engineering posting"
      ],
      "ev": [
-      "E32"
-     ]
+      "jobs"
+     ],
+     "product": "Datadog, Prometheus and Grafana",
+     "jobs": true
     }
    ]
   },
@@ -1021,7 +1232,8 @@
      ],
      "ev": [
       "E21"
-     ]
+     ],
+     "used": "Phishing, account takeover and supplier invoice fraud by email."
     },
     {
      "id": "pci",
@@ -1037,7 +1249,8 @@
      "ev": [
       "E9",
       "E12"
-     ]
+     ],
+     "used": "Card data in POS and online payments."
     },
     {
      "id": "entra",
@@ -1049,7 +1262,11 @@
      "detail": [
       "Implied by the Azure estate."
      ],
-     "ev": []
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true,
+     "used": "Workforce identity and single sign-on; Active Directory behind the API gateways."
     },
     {
      "id": "soc",
@@ -1064,7 +1281,8 @@
      ],
      "ev": [
       "E21"
-     ]
+     ],
+     "used": "Alerts across clouds, stores and endpoints."
     },
     {
      "id": "endpoint",
@@ -1076,7 +1294,8 @@
      "detail": [
       "Standard for an estate of this size."
      ],
-     "ev": []
+     "ev": [],
+     "used": "Laptops, POS and handhelds."
     },
     {
      "id": "waf",
@@ -1091,7 +1310,8 @@
      "ev": [
       "E19"
      ],
-     "product": "Cloudflare WAF and bot management"
+     "product": "Cloudflare WAF and bot management",
+     "used": "Brand websites and APIs."
     }
    ]
   }
@@ -1258,12 +1478,36 @@
    "to": "capex_projects",
    "label": "supplier onboarding and capex approvals",
    "status": "confirmed"
+  },
+  {
+   "from": "api_gw",
+   "to": "entra",
+   "label": "Directory sign-in for API consumers",
+   "status": "inferred"
+  },
+  {
+   "from": "rib",
+   "to": "oic",
+   "label": "Merchandising data to the ERP side",
+   "status": "inferred"
+  },
+  {
+   "from": "events",
+   "to": "databricks",
+   "label": "Commerce events for analytics",
+   "status": "inferred"
+  },
+  {
+   "from": "oracle_db",
+   "to": "adf",
+   "label": "Merchandising and ERP extracts",
+   "status": "inferred"
   }
  ],
  "ibm_fit": [
   {
    "product": "confluent",
-   "domain": "integration",
+   "domain": "events",
    "where": "Shares sales, stock, order and loyalty events across the new POS, order management, commerce platform and RFID platform in real time, where nightly batch from the merchandising suite is too slow for endless aisle and online stock promises.",
    "connects": [
     "jm_pos",
@@ -1308,7 +1552,7 @@
   },
   {
    "product": "governance",
-   "domain": "data_ai",
+   "domain": "analytics",
    "where": "Inventories and monitors the AI already in use, such as virtual try-on and price optimisation, with risk, bias and drift checks and records for privacy rules.",
    "connects": [
     "virtual_tryon",
@@ -1318,7 +1562,7 @@
   },
   {
    "product": "mdm",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "One master record for products and customers across brands, feeding the merchandising suite, commerce platform, loyalty platform and engagement platform; fills the gap the architecture hiring points to.",
    "connects": [
     "data_gov",
@@ -1330,7 +1574,7 @@
   },
   {
    "product": "wxdintel",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "Catalogue, lineage and data quality over the Azure lake and Oracle sources, with PCI and privacy classification of customer and card-related data.",
    "connects": [
     "adls",
@@ -1341,7 +1585,7 @@
   },
   {
    "product": "wxdata",
-   "domain": "data_ai",
+   "domain": "data",
    "where": "Open lakehouse query across the Azure lake, Oracle cloud data and Google Cloud without copying, giving AI agents governed access to trading and customer data.",
    "connects": [
     "adls",
@@ -1351,7 +1595,7 @@
   },
   {
    "product": "instana",
-   "domain": "platform",
+   "domain": "itops",
    "where": "Full-stack tracing of the commerce microservices, POS services and integrations, so a slow checkout is traced to the failing service.",
    "connects": [
     "broadleaf",
@@ -1362,7 +1606,7 @@
   },
   {
    "product": "cloudability",
-   "domain": "platform",
+   "domain": "itops",
    "where": "One view of spend across Oracle cloud, Azure and Google Cloud, by brand and team, with commitments and rightsizing.",
    "connects": [
     "oci",
