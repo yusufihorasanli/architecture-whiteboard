@@ -2055,6 +2055,25 @@
     "https://www.ibm.com/products/guardium/integrations",
     "https://community.ibm.com/community/user/blogs/nimrod-iny/2025/07/22/dspm-now-supports-snowflake"
    ]
+  },
+  {
+   "product": "quantumsafe",
+   "domain": "security",
+   "play": "new",
+   "where": "Crypto inventory and post-quantum plan for EDI with carriers, the API platform, identity and the terminal OT networks, next to Guardium and Claroty.",
+   "why": "The group already runs Guardium Data Protection; Cryptography Manager adds a view of the cryptography in use across EDI, APIs and OT so the long-lived trade and customs data is moved to post-quantum algorithms first.",
+   "connects": [
+    "guardium",
+    "edi",
+    "apim",
+    "claroty",
+    "entra"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/what-s-new-ibm-quantum-safe-enables-confident-post-quantum-cryptography-migration",
+    "https://www.ibm.com/products/guardium-quantum-safe",
+    "https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses"
+   ]
   }
  ]
 }

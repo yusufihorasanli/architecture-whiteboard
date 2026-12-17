@@ -1795,6 +1795,25 @@
    "src": [
     "https://www.ibm.com/products/guardium/integrations"
    ]
+  },
+  {
+   "product": "quantumsafe",
+   "domain": "security",
+   "play": "new",
+   "where": "Crypto inventory and post-quantum plan for cardholder data, the payment gateway, the API gateways and loyalty partner APIs.",
+   "why": "Payment and loyalty data must stay protected for years and PCI DSS asks for an inventory of cryptographic algorithms in use; Cryptography Manager builds it and tracks policy, Explorer scans the Java services.",
+   "connects": [
+    "pci",
+    "payment_gw",
+    "api_gw",
+    "kong",
+    "partner_api"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/what-s-new-ibm-quantum-safe-enables-confident-post-quantum-cryptography-migration",
+    "https://www.ibm.com/products/guardium-quantum-safe",
+    "https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses"
+   ]
   }
  ]
 }

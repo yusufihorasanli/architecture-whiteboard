@@ -2059,6 +2059,25 @@
    "src": [
     "https://www.ibm.com/products/master-data-management"
    ]
+  },
+  {
+   "product": "quantumsafe",
+   "domain": "security",
+   "play": "new",
+   "where": "Crypto inventory and post-quantum migration plan across the Z mainframe, the Java services, the API gateways and the secrets in Vault, starting with the long-lived booking, loyalty and payment data.",
+   "why": "Explorer scans the in-house Java code for cryptography and builds a bill of materials; Cryptography Manager rates the risk across certificates, keys and protocols and plans the migration with Vault and the gateways.",
+   "connects": [
+    "vault",
+    "z",
+    "api_gw",
+    "pam",
+    "ciam"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/what-s-new-ibm-quantum-safe-enables-confident-post-quantum-cryptography-migration",
+    "https://www.ibm.com/products/guardium-quantum-safe",
+    "https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses"
+   ]
   }
  ]
 }
