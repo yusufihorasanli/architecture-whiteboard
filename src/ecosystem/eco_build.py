@@ -36,6 +36,9 @@ BUSINESS = ["channels", "commercial", "operations", "assets", "customer", "corpo
 TECH = ["integration", "events", "data", "analytics", "cloud", "devops", "itops", "security"]
 DOMAINS = BUSINESS + TECH
 PIDS = {p["id"]: p for p in PRODUCTS}
+PLAYS = ("complement", "replace", "extend", "new")
+# the only links allowed in the maps: the vendor sources behind an IBM fit
+SRC_OK = r"https://(www\.ibm\.com|newsroom\.ibm\.com|community\.ibm\.com|developer\.ibm\.com|docs\.verify\.ibm\.com|docs\.redhat\.com|www\.redhat\.com|developer\.hashicorp\.com|www\.hashicorp\.com|www\.confluent\.io)/"
 
 maps = []
 for slug, col in ORDER:
@@ -69,11 +72,16 @@ for m in maps:
         assert f["product"] in PIDS, (k, "unknown product", f["product"])
         assert f["domain"] in DOMAINS and f["where"], (k, f["product"])
         assert f.get("stage", "suggested") in ("suggested", "engagement"), (k, f["product"], f.get("stage"))
+        assert f.get("play") in PLAYS and f.get("why"), (k, f["product"], "a fit says how it plays and why")
+        assert f.get("src") and all(re.match(SRC_OK, u) for u in f["src"]), (k, f["product"], "a fit cites IBM, Red Hat, HashiCorp or Confluent sources")
         for c in f["connects"]: assert c in ids, (k, f["product"], c)
+    keys = [(f["product"], f["domain"]) for f in m["ibm_fit"]]
+    assert len(keys) == len(set(keys)), (k, "one fit per product and domain")
 
 # nothing on the public page may identify an organisation: no links, and no name from the private list
 blob = json.dumps(maps, ensure_ascii=False)
-assert not re.search(r"https?://|www\.", blob), "maps must not carry links: sources stay private"
+nosrc = json.dumps([{**m, "ibm_fit": [{k2: v for k2, v in f.items() if k2 != "src"} for f in m["ibm_fit"]]} for m in maps], ensure_ascii=False)
+assert not re.search(r"https?://|www\.", nosrc), "maps must not carry links outside IBM fit sources: customer sources stay private"
 deny = os.environ.get("ECO_DENYLIST") or "/mnt/project-files/ecosystem/denylist.txt"
 if pathlib.Path(deny).is_file():
     low = blob.lower()

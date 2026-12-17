@@ -340,3 +340,21 @@ body.pon{overflow:hidden}
 .pleg .m{width:auto;height:auto;border:0;padding:1px 4px;font-size:11px}
 .pc.dim{opacity:.25}
 .eposter.focus .pc:not(.rel){opacity:.3}.eposter.focus .pc.rel{box-shadow:0 0 0 2px #b45309}
+
+/* IBM fits: how each one plays, and its sources */
+.tg.pl-complement,.etag.pl-complement{background:#e5f6ff;color:#00539a}
+.tg.pl-replace,.etag.pl-replace{background:#fff1f1;color:#a2191f}
+.tg.pl-extend,.etag.pl-extend{background:#161616;color:#fff}
+.tg.pl-new,.etag.pl-new{background:#defbe6;color:#0e6027}
+.scard.fitc .tg[class*="pl-"]{align-self:flex-start;margin:2px 0 6px}
+.esrc{margin:0;padding-left:18px;font-size:.8125rem;line-height:1.4}
+.esrc a{color:#0f62fe;word-break:break-all}
+/* full screen: legend filters and details */
+.pleg button{display:inline-flex;align-items:center;gap:6px;border:1px solid #4d5358;background:transparent;color:#f4f4f4;font:inherit;font-size:12px;padding:3px 8px;border-radius:14px;cursor:pointer}
+.pleg button:hover{background:#262626}
+.pleg button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.pleg .pk{color:#c6c6c6}
+.pc{cursor:pointer}
+.pc:hover{outline:2px solid #0f62fe;outline-offset:-1px}
+.pc.sel{outline:3px solid #b45309;outline-offset:0}
+.eposter .edrawer{z-index:210}

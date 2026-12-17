@@ -757,16 +757,18 @@
     {
      "id": "confluent_cloud",
      "name": "Real-time operations streaming",
-     "vendor": "Confluent",
-     "kind": "vendor",
+     "vendor": "IBM (Confluent)",
+     "kind": "ibm",
      "status": "confirmed",
      "role": "Kafka and Flink as a managed service.",
      "used": "Correlates flight status, crew changes, maintenance updates and passenger itineraries in real time to alert service recovery teams.",
      "detail": [
-      "Named in a public streaming case study about real-time airline operations"
+      "Named in a public streaming case study about real-time airline operations",
+      "Confluent became an IBM company in March 2026"
      ],
      "ev": [],
-     "product": "Confluent Cloud (Apache Kafka and Flink)"
+     "product": "Confluent Cloud (Apache Kafka and Flink)",
+     "prod": "confluent"
     }
    ]
   },
@@ -1018,7 +1020,7 @@
      "id": "openshift",
      "name": "Container platform",
      "vendor": "Red Hat (IBM)",
-     "kind": "vendor",
+     "kind": "ibm",
      "status": "confirmed",
      "role": "Kubernetes and OpenShift for web applications.",
      "used": "Runs the Java and Node web application back ends.",
@@ -1029,7 +1031,8 @@
       "jobs"
      ],
      "product": "Red Hat OpenShift and Kubernetes",
-     "jobs": true
+     "jobs": true,
+     "prod": "openshift"
     }
    ]
   },
@@ -1411,151 +1414,251 @@
   {
    "product": "orchestrate",
    "domain": "customer",
-   "where": "Orchestrates agents across Dynamics 365 service, the PSS and the loyalty platform for disruption rebooking and claims. Works beside the existing chatbots and the lakehouse agents rather than replacing them.",
+   "play": "new",
+   "where": "Agents across Dynamics 365 service, the PSS and the loyalty platform for disruption rebooking and claims, next to the Copilot bots.",
+   "why": "Orchestrate works with the agents and bots already in use rather than replacing them.",
    "connects": [
     "d365_cs",
     "altea_pss",
     "comarch_loy",
     "pva_bots",
     "genie"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-orchestrate/integrations",
+    "https://www.ibm.com/products/watsonx-orchestrate/agent-catalog"
    ]
   },
   {
    "product": "governance",
    "domain": "analytics",
-   "where": "Adds one inventory, risk assessment and monitoring for AI across the lakehouse agents, the safety AI platform, chatbots and finance AI. Covers agents built on several vendor platforms.",
+   "play": "complement",
+   "where": "One inventory, risk assessment and monitoring for the lakehouse agents, the safety AI platform, the bots and finance AI.",
+   "why": "watsonx.governance governs third-party agents and models, with evidence for audits and regulators.",
    "connects": [
     "genie",
     "safety_ai",
     "pva_bots",
     "fin_ai"
+   ],
+   "src": [
+    "https://www.ibm.com/think/insights/how-to-effectively-govern-third-party-ai-agents-across-the-enterprise",
+    "https://www.ibm.com/products/watsonx-governance/model-governance"
    ]
   },
   {
    "product": "confluent",
    "domain": "events",
-   "where": "Shares flight, passenger and cargo events in real time between operations control, departure control, hub control and cargo. Event Hubs can stay as the feed into the lakehouse.",
+   "play": "extend",
+   "where": "Extend the Confluent streaming already running for operations to departure control, hub control and cargo, bridged to Event Hubs.",
+   "why": "Confluent is now an IBM company; one governed event platform serves operations, analytics and AI agents.",
    "connects": [
+    "confluent_cloud",
     "iflight_ops",
     "altea_cm",
-    "iflight_hub",
     "icargo",
-    "event_hubs",
-    "databricks"
+    "event_hubs"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents",
+    "https://www.ibm.com/new/announcements/ibm-and-confluent-announce-ability-to-connect-process-and-govern-real-time-data-for-applications-and-ai-agents"
    ]
   },
   {
    "product": "odm",
    "domain": "operations",
-   "where": "Holds hub and disruption rules (connection protection, rebooking priority, compensation) as managed decisions called by hub control and service agents.",
+   "play": "new",
+   "where": "Hub and disruption rules (connection protection, rebooking priority, compensation) as managed decisions.",
+   "why": "Rules change often; business owners change them with testing and audit.",
    "connects": [
     "iflight_hub",
     "iflight_ops",
     "d365_cs"
+   ],
+   "src": [
+    "https://www.ibm.com/solutions/decision-management"
    ]
   },
   {
    "product": "decisionopt",
    "domain": "operations",
-   "where": "Optimises tail swaps and recovery options across the aircraft and crew plans when operations control proposes changes.",
+   "play": "new",
+   "where": "Optimises tail swaps and recovery options across the aircraft and crew plans.",
+   "why": "Solves the recovery problem the operations control system proposes, with crew legality.",
    "connects": [
     "iflight_ops",
     "jepp_crew",
     "amos"
+   ],
+   "src": [
+    "https://www.ibm.com/products/decision-optimization"
    ]
   },
   {
    "product": "maximo",
    "domain": "assets",
-   "where": "Runs condition monitoring and work for ground equipment and facilities next to SAP EAM, while aircraft stay in AMOS.",
+   "play": "new",
+   "where": "Condition monitoring and work for ground equipment and facilities next to SAP EAM, while aircraft stay in the MRO system.",
+   "why": "Maximo Monitor, Health and Predict add condition-based maintenance for non-aircraft assets.",
    "connects": [
     "sap_eam",
     "amos",
     "s4_rise"
+   ],
+   "src": [
+    "https://www.ibm.com/products/maximo/asset-performance-management"
    ]
   },
   {
    "product": "cp4i",
    "domain": "integration",
-   "where": "Extends the API Connect footprint into one gateway and integration layer for partner, agency and cargo APIs alongside SAP Integration Suite.",
+   "play": "extend",
+   "where": "Extend API Connect, already in use, into one gateway and integration layer for partner, agency and cargo APIs alongside SAP Integration Suite.",
+   "why": "Builds on the API Connect skills and licences already in place.",
    "connects": [
     "api_connect",
     "sap_is",
     "cts",
     "icargo"
+   ],
+   "src": [
+    "https://www.ibm.com/products/api-connect"
    ]
   },
   {
    "product": "mq",
    "domain": "events",
-   "where": "Gives assured delivery for airline and cargo messages between the PSS, cargo system and partner messaging.",
+   "play": "new",
+   "where": "Assured delivery for airline and cargo messages between the PSS, cargo system and partner messaging.",
+   "why": "Exactly-once delivery suits messages that must never be lost.",
    "connects": [
     "typeb",
     "icargo",
     "altea_pss"
+   ],
+   "src": [
+    "https://www.ibm.com/products/mq"
    ]
   },
   {
    "product": "instana",
    "domain": "itops",
-   "where": "Traces customer journeys end to end across the web channels, the custom check-in services and the PSS interfaces.",
+   "play": "new",
+   "where": "Trace customer journeys across the web channels, the check-in services and the PSS interfaces.",
+   "why": "No observability tool is named; Instana traces every request automatically.",
    "connects": [
     "dx_web",
     "web_checkin",
     "cts",
     "altea_pss"
+   ],
+   "src": [
+    "https://www.ibm.com/products/instana"
    ]
   },
   {
    "product": "apptio",
    "domain": "itops",
-   "where": "Shows IT cost by business capability across Azure, IBM Cloud, the managed services contract and the RISE subscription.",
+   "play": "new",
+   "where": "IT cost by business capability across Azure, IBM Cloud, the managed services contract and the RISE subscription.",
+   "why": "Apptio joins cloud, SaaS and managed service costs, including AI spend.",
    "connects": [
     "azure",
     "ibm_cloud",
     "kyndryl",
     "s4_rise"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2023-10-26-Apptio-Extends-TBM-Platform-Interoperability-and-Data-Integration-with-New-Capabilities-Spanning-ServiceNow,-Oracle-Cloud,-and-Managed-Service-Providers",
+    "https://newsroom.ibm.com/2026-11-09-apptio-expands-portfolio-to-help-enterprises-connect-ai-spending-to-business-value"
    ]
   },
   {
    "product": "cloudability",
    "domain": "itops",
-   "where": "Allocates and optimises Azure spend for the lakehouse and digital channels.",
+   "play": "new",
+   "where": "Allocate and optimise Azure spend for the lakehouse and digital channels.",
+   "why": "Business mapping assigns shared cloud cost to products and teams.",
    "connects": [
     "azure",
     "databricks"
+   ],
+   "src": [
+    "https://www.ibm.com/products/cloudability/business-mapping"
+   ]
+  },
+  {
+   "product": "kubecost",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Cost per workload on the OpenShift and Kubernetes clusters behind the web apps.",
+   "why": "Allocates container cost by namespace and team.",
+   "connects": [
+    "openshift"
+   ],
+   "src": [
+    "https://www.ibm.com/products/kubecost"
+   ]
+  },
+  {
+   "product": "fusion",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Backup and restore for the OpenShift applications.",
+   "why": "Application-consistent protection for containers.",
+   "connects": [
+    "openshift"
+   ],
+   "src": [
+    "https://community.ibm.com/community/user/blogs/jim-smith/2024/07/10/openshift-virtualization-backup-and-restore-use-ca"
    ]
   },
   {
    "product": "envizi",
    "domain": "corporate",
-   "where": "Turns fuel and flight data plus ERP purchase data into emissions and ESG reporting.",
+   "play": "new",
+   "where": "Fuel and flight data plus ERP purchase data turned into emissions and ESG reporting.",
+   "why": "Envizi covers operational and supply chain emissions.",
    "connects": [
     "ge_flight",
     "s4_rise",
     "databricks"
+   ],
+   "src": [
+    "https://www.ibm.com/products/envizi",
+    "https://www.ibm.com/products/envizi/supply-chain"
    ]
   },
   {
    "product": "vault",
    "domain": "security",
-   "where": "Centralises secrets, keys and dynamic credentials for applications on Azure and IBM Cloud and for AI agents.",
+   "play": "new",
+   "where": "Secrets, keys and dynamic credentials for applications on Azure and IBM Cloud and for AI agents.",
+   "why": "Privileged access and secrets management is not public; Vault syncs into Azure Key Vault.",
    "connects": [
     "azure",
     "ibm_cloud",
     "pam",
     "okta"
+   ],
+   "src": [
+    "https://developer.hashicorp.com/vault/docs/sync"
    ]
   },
   {
    "product": "guardium",
    "domain": "security",
-   "where": "Monitors and protects sensitive passenger and loyalty data in the lakehouse, ERP and loyalty databases.",
+   "play": "new",
+   "where": "Monitor and protect sensitive passenger and loyalty data in the ERP and loyalty databases.",
+   "why": "Database activity monitoring is handled by a managed provider; Guardium gives the airline its own view.",
    "connects": [
-    "databricks",
     "s4_rise",
     "comarch_loy",
+    "op_db",
     "data_access"
+   ],
+   "src": [
+    "https://www.ibm.com/products/guardium/integrations"
    ]
   }
  ]

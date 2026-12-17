@@ -1604,141 +1604,349 @@
  ],
  "ibm_fit": [
   {
+   "product": "webmethods",
+   "domain": "integration",
+   "play": "replace",
+   "where": "One hybrid integration platform for application flows that today run on TIBCO, SnapLogic and Informatica.",
+   "why": "Three integration tools mean three skill sets and three run books; webMethods covers ESB, iPaaS, B2B and API work on premises and as SaaS, so flows can move tool by tool.",
+   "connects": [
+    "tibco",
+    "snaplogic",
+    "informatica"
+   ],
+   "src": [
+    "https://www.ibm.com/products/webmethods-integration"
+   ]
+  },
+  {
+   "product": "cp4i",
+   "domain": "integration",
+   "play": "complement",
+   "where": "API Connect as the federated control plane over the Apigee and Kong gateways already in place: one catalogue, one developer portal and common policy.",
+   "why": "API Connect 12.1.1 connects Apigee and Kong runtimes for federated API management, so APIs are governed together without replacing working gateways.",
+   "connects": [
+    "api_gw"
+   ],
+   "src": [
+    "https://www.ibm.com/docs/en/api-connect/software/12.1.1?topic=runtimes-connecting-apigee-api-management",
+    "https://www.ibm.com/docs/en/api-connect/software/12.1.1?topic=ckg-co-relation-between-kong-gateway-federated-api-management-terminologies"
+   ]
+  },
+  {
+   "product": "confluent",
+   "domain": "events",
+   "play": "replace",
+   "where": "Run the Kafka estate as governed, managed streaming beside Solace and MQ, with schema governance and stream processing.",
+   "why": "Self-run Kafka needs platform staff; IBM Confluent adds managed clusters, schema registry, Flink and connectors to the lakehouse.",
+   "connects": [
+    "kafka",
+    "solace",
+    "edp"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents",
+    "https://www.ibm.com/new/announcements/ibm-and-confluent-announce-ability-to-connect-process-and-govern-real-time-data-for-applications-and-ai-agents"
+   ]
+  },
+  {
+   "product": "mq",
+   "domain": "events",
+   "play": "extend",
+   "where": "Make IBM MQ, already in use, the assured-delivery tier and fold the ActiveMQ queues into it.",
+   "why": "MQ already links the mainframe and distributed systems; one queueing product reduces the brokers to run and patch.",
+   "connects": [
+    "mq",
+    "activemq",
+    "z"
+   ],
+   "src": [
+    "https://www.ibm.com/products/mq"
+   ]
+  },
+  {
+   "product": "wxdata",
+   "domain": "data",
+   "play": "complement",
+   "where": "An open lakehouse on Iceberg that queries the Cloudera, Snowflake and Databricks data in place, as a path to offload Hadoop.",
+   "why": "watsonx.data reads open table formats and integrates catalogues such as Snowflake Open Catalog, so data need not be copied again.",
+   "connects": [
+    "hadoop",
+    "snowflake",
+    "edp"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data",
+    "https://www.ibm.com/docs/en/watsonxdata/saas?topic=integrations-integrating-snowflake-open-catalog"
+   ]
+  },
+  {
+   "product": "wxdint",
+   "domain": "data",
+   "play": "complement",
+   "where": "Batch, streaming and replication pipelines into the lakehouse in one tool, next to Airflow orchestration.",
+   "why": "One integration product for ETL, ELT, streaming and replication covers patterns now split across tools.",
+   "connects": [
+    "informatica",
+    "airflow",
+    "edp",
+    "oracle_db"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-integration"
+   ]
+  },
+  {
+   "product": "wxdintel",
+   "domain": "data",
+   "play": "new",
+   "where": "Catalogue, lineage and data quality across Databricks, Snowflake and Oracle for passenger, loyalty and operations data.",
+   "why": "Lineage scanners cover Databricks; one catalogue and quality rules make data products trusted for analytics and AI.",
+   "connects": [
+    "edp",
+    "snowflake",
+    "oracle_db",
+    "loyalty"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-intelligence",
+    "https://www.ibm.com/docs/en/manta-data-lineage?topic=databricks-scanner-guide"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "analytics",
+   "play": "complement",
+   "where": "Inventory, risk and monitoring for ChatGPT Enterprise use cases and the in-house machine learning models.",
+   "why": "watsonx.governance governs third-party models and agents, not only IBM ones, with evidence for audits.",
+   "connects": [
+    "chatgpt",
+    "ml",
+    "skywise"
+   ],
+   "src": [
+    "https://www.ibm.com/think/insights/how-to-effectively-govern-third-party-ai-agents-across-the-enterprise",
+    "https://www.ibm.com/products/watsonx-governance/model-governance"
+   ]
+  },
+  {
    "product": "orchestrate",
    "domain": "customer",
-   "where": "Agents that act across the contact centre, CRM, reservations and loyalty, governed in one place next to the staff assistant, for rebooking and refunds during disruption.",
+   "play": "new",
+   "where": "Agents that act across the contact centre, Salesforce, reservations and loyalty for rebooking and refunds, governed in one place.",
+   "why": "Orchestrate ships connectors and prebuilt agents for common enterprise systems and can call the in-house APIs.",
    "connects": [
     "contact_centre",
     "salesforce",
     "pss",
     "loyalty",
     "chatgpt"
-   ]
-  },
-  {
-   "product": "governance",
-   "domain": "analytics",
-   "where": "One inventory, risk and evaluation record for generative AI use cases and machine learning models, including the staff assistant and maintenance predictions.",
-   "connects": [
-    "chatgpt",
-    "ml",
-    "skywise"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-orchestrate/integrations",
+    "https://www.ibm.com/products/watsonx-orchestrate/agent-catalog"
    ]
   },
   {
    "product": "decisionopt",
    "domain": "operations",
-   "where": "Optimisation for schedule recovery that weighs aircraft, crew legality and passenger connections, fed by operations control, crew rostering and Maximo availability.",
+   "play": "new",
+   "where": "Optimisation for schedule recovery that weighs aircraft, crew legality and passenger connections.",
+   "why": "Optimisation models complement crew rostering by solving the day-of-operations recovery problem.",
    "connects": [
     "ops_control",
     "crew_roster",
     "maximo"
+   ],
+   "src": [
+    "https://www.ibm.com/products/decision-optimization"
    ]
   },
   {
    "product": "odm",
    "domain": "operations",
-   "where": "Business rules for re-accommodation, compensation and crew legality kept outside application code, called by operations control and the contact centre.",
+   "play": "new",
+   "where": "Business rules for re-accommodation, compensation and crew legality kept outside application code.",
+   "why": "Rules change often; managed decisions let business owners change them with testing and audit.",
    "connects": [
     "ops_control",
     "contact_centre",
     "crew_roster"
+   ],
+   "src": [
+    "https://www.ibm.com/solutions/decision-management"
    ]
   },
   {
-   "product": "confluent",
-   "domain": "events",
-   "where": "A governed event backbone for flight, passenger, bag and cargo events beside TIBCO and Solace, replacing self-run Kafka clusters.",
+   "product": "instana",
+   "domain": "itops",
+   "play": "replace",
+   "where": "Consolidate Dynatrace, AppDynamics and Datadog into one full-stack observability tool for OpenShift, Java services and middleware.",
+   "why": "Four monitoring tools overlap; Instana can take in AppDynamics data during the move and traces every request automatically.",
    "connects": [
-    "kafka",
+    "observability",
+    "openshift",
     "tibco",
-    "solace",
-    "ops_control",
-    "cargo_mgmt"
-   ]
-  },
-  {
-   "product": "wxdata",
-   "domain": "data",
-   "where": "An open lakehouse on Iceberg for operational, commercial and engineering data, queried in place by BI and data science.",
-   "connects": [
-    "edp",
-    "bi",
-    "ml"
-   ]
-  },
-  {
-   "product": "wxdintel",
-   "domain": "data",
-   "where": "Data catalogue, lineage and quality for passenger and loyalty data used by analytics and AI.",
-   "connects": [
-    "edp",
-    "loyalty",
-    "salesforce"
+    "solace"
+   ],
+   "src": [
+    "https://www.ibm.com/products/instana",
+    "https://www.ibm.com/docs/en/instana-observability/current?topic=technologies-monitoring-appdynamics-public-preview",
+    "https://www.ibm.com/new/product-blog/buying-apm-was-a-good-decision-so-is-getting-rid-of-it"
    ]
   },
   {
    "product": "concert",
    "domain": "itops",
-   "where": "Application risk and resilience insight across the mainframe, OpenShift and public cloud, linked to ServiceNow and the observability tools.",
+   "play": "complement",
+   "where": "Application risk, vulnerability and certificate view across the mainframe, OpenShift and public cloud, raising work in ServiceNow.",
+   "why": "Concert connects to ServiceNow and the tools already in use, and ranks what to fix by application.",
    "connects": [
     "servicenow",
     "observability",
     "openshift",
     "z"
+   ],
+   "src": [
+    "https://www.ibm.com/docs/en/concert/3.0.x?topic=systems-supported-integrations-connections"
    ]
   },
   {
-   "product": "apptio",
+   "product": "cloudability",
    "domain": "itops",
-   "where": "Technology cost transparency across IBM services, colocation and public cloud for the group IT organisation.",
+   "play": "new",
+   "where": "FinOps across Oracle Cloud, AWS and Azure, feeding the Apptio cost model already in use.",
+   "why": "Apptio supports Oracle Cloud Infrastructure next to AWS and Azure, so cloud spend joins the IT cost model.",
    "connects": [
-    "ibm_services",
+    "oci",
     "aws",
     "azure",
-    "dc"
+    "apptio"
+   ],
+   "src": [
+    "https://www.ibm.com/products/cloudability/business-mapping",
+    "https://newsroom.ibm.com/2023-09-18-apptio-completes-integration-with-oracle-cloud-infrastructure-to-extend-multi-cloud-capabilities-to-finops-practitioners"
    ]
   },
   {
    "product": "kubecost",
    "domain": "cloud",
-   "where": "Cost per workload on OpenShift, EKS and AKS clusters.",
+   "play": "new",
+   "where": "Cost per team and workload on OpenShift, EKS, AKS and OKE clusters.",
+   "why": "Container cost is invisible in cloud bills; Kubecost allocates it by namespace and label.",
    "connects": [
     "openshift",
     "aws",
-    "azure"
+    "azure",
+    "oci"
+   ],
+   "src": [
+    "https://www.ibm.com/products/kubecost"
+   ]
+  },
+  {
+   "product": "openshift",
+   "domain": "cloud",
+   "play": "extend",
+   "where": "OpenShift Virtualization on the OpenShift already in use, to move VMware workloads with the migration toolkit.",
+   "why": "Running VMs and containers on one platform reduces the VMware footprint without rewriting applications.",
+   "connects": [
+    "vmware",
+    "openshift"
+   ],
+   "src": [
+    "https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/2.11/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_migrating-from-vmware_mtv"
+   ]
+  },
+  {
+   "product": "fusion",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Backup and restore for OpenShift containers and virtual machines.",
+   "why": "Once VMs move to OpenShift they need application-consistent backup; Fusion protects both.",
+   "connects": [
+    "openshift"
+   ],
+   "src": [
+    "https://community.ibm.com/community/user/blogs/jim-smith/2024/07/10/openshift-virtualization-backup-and-restore-use-ca"
    ]
   },
   {
    "product": "terraform",
    "domain": "devops",
-   "where": "One provisioning workflow for AWS, Azure and OpenShift, using the Vault already in use for secrets.",
+   "play": "extend",
+   "where": "HCP Terraform or Terraform Enterprise to govern the Terraform already used, with policy, private modules and runs for OCI, AWS and Azure.",
+   "why": "Teams already write Terraform; the enterprise edition adds policy as code, audit and shared state.",
    "connects": [
+    "iac",
+    "oci",
+    "aws",
+    "azure"
+   ],
+   "src": [
+    "https://www.hashicorp.com/en/resources/enabling-multi-cloud-with-hashicorp-terraform",
+    "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform"
+   ]
+  },
+  {
+   "product": "vault",
+   "domain": "security",
+   "play": "extend",
+   "where": "Vault secrets sync into AWS Secrets Manager and Azure Key Vault, with dynamic credentials for pipelines.",
+   "why": "One source of truth for secrets while cloud-native stores keep working.",
+   "connects": [
+    "vault",
     "aws",
     "azure",
-    "openshift",
-    "vault"
+    "devsecops"
+   ],
+   "src": [
+    "https://developer.hashicorp.com/vault/docs/sync"
    ]
   },
   {
    "product": "guardium",
    "domain": "security",
-   "where": "Data activity monitoring and data security posture for passenger and payment data in reservations, loyalty and the data platform.",
+   "play": "new",
+   "where": "Database activity monitoring and data security posture for Oracle, the open-source databases and Snowflake.",
+   "why": "Guardium supports a wide range of data sources and its DSPM discovers and classifies data in Snowflake.",
    "connects": [
-    "pss",
-    "loyalty",
-    "edp",
+    "oracle_db",
+    "db_other",
+    "snowflake",
     "siem"
+   ],
+   "src": [
+    "https://www.ibm.com/products/guardium/integrations",
+    "https://community.ibm.com/community/user/blogs/nimrod-iny/2025/07/22/dspm-now-supports-snowflake"
+   ]
+  },
+  {
+   "product": "verify",
+   "domain": "security",
+   "play": "complement",
+   "where": "Customer identity for web, app and loyalty members, working with Microsoft Entra ID for staff.",
+   "why": "IBM Verify can broker third-party identity providers, so customer and workforce identity can be joined without a big-bang move.",
+   "connects": [
+    "ciam",
+    "entra"
+   ],
+   "src": [
+    "https://docs.verify.ibm.com/verify/docs/flow-designer-iag-with-thirdparty-identity-providers"
    ]
   },
   {
    "product": "envizi",
    "domain": "corporate",
+   "play": "new",
    "where": "Fuel and emissions data from flight planning and finance in one sustainability ledger for reporting.",
+   "why": "Envizi turns operational data into emissions inventories and disclosures.",
    "connects": [
     "lido_flight",
     "ge_flight",
     "oracle_ebs"
+   ],
+   "src": [
+    "https://www.ibm.com/products/envizi"
    ]
   }
  ]

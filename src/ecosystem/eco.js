@@ -17,6 +17,8 @@ const ROWS = [
   {t: 'Build and host', d: 'Clouds, data centres, networks and engineering', ids: ['cloud', 'devops'], cls: 'two'},
   {t: 'Operate and protect', d: 'Monitoring, service, cost and security', ids: ['itops', 'security'], cls: 'two'},
 ];
+const PLAY = {complement: 'Works alongside', replace: 'Could replace', extend: 'Extends what they run', new: 'New capability'};
+const PLAYWITH = {complement: 'Works alongside', replace: 'Would replace or consolidate', extend: 'Builds on', new: 'Connects to'};
 const KIND = {ibm: 'IBM', vendor: 'Other vendor', inhouse: 'In-house'};
 const VAGUE = /^(not named|not known|not public|unknown|vendor \(to confirm\))$/i;
 const S = {map: null, dom: null, sel: null, off: new Set(), q: ''};
@@ -62,7 +64,7 @@ function row(k) {
   const n = node(k), dim = hidden(k) ? ' dim' : '';
   if (n.key) {
     const eng = n.stage === 'engagement';
-    return `<li><button type="button" class="srow fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}"><span class="nm">${esc(D.prods[n.product].name)}</span><span class="sub">${eng ? 'IBM engagement under way' : 'Where IBM fits'}</span><span class="tgs"><span class="tg fitg">${eng ? 'Active engagement' : 'Suggested'}</span></span></button></li>`;
+    return `<li><button type="button" class="srow fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}"><span class="nm">${esc(D.prods[n.product].name)}</span><span class="sub">${eng ? 'IBM engagement under way' : PLAY[n.play] || 'Where IBM fits'}</span><span class="tgs"><span class="tg fitg">${eng ? 'Active engagement' : 'Suggested'}</span></span></button></li>`;
   }
   const [a, b] = lines(n), inf = n.status === 'inferred';
   if (BIZ.includes(n.dom)) {
@@ -111,7 +113,7 @@ function drawDomain(id) {
   return `<div class="dview"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
     + `<p>${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}, ${d.systems.filter(s => s.status === 'confirmed').length} confirmed from a public source, ${d.systems.filter(s => s.jobs).length} seen in job postings. Select one for its details.</p></div>`
     + `<ul class="cards">${d.systems.map(card).join('')}</ul>`
-    + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">${f.stage === 'engagement' ? 'Active engagement' : 'Suggested'}</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.connects.length ? `<span class="with">Works with ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')
+    + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">${f.stage === 'engagement' ? 'Active engagement' : 'Suggested'}</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="tg pl-${f.play}">${esc(PLAY[f.play] || '')}</span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.why ? `<span class="use"><b>Why</b> ${esc(f.why)}</span>` : ''}${f.connects.length ? `<span class="with">${esc(PLAYWITH[f.play] || 'Works with')}: ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')
     + `<div class="flows"><div><h4 class="vh">Data comes from</h4>${flowList(fin, 'in')}</div><div><h4 class="vh">Data goes to</h4>${flowList(fout, 'out')}</div></div>`
     + (inside.length ? `<h4 class="vh">Inside this domain</h4><ul class="flist one">${inside.map(f => `<li><span class="fo">${esc(lines(SYS[f.from])[0])} → ${esc(lines(SYS[f.to])[0])}</span><span class="fl">${esc(f.label)}${f.status === 'inferred' ? ' <span class="tg infg">Inferred</span>' : ''}</span></li>`).join('')}</ul>` : '')
     + '</div>';
@@ -129,9 +131,11 @@ function openDrawer(k) {
   if (n.key) {
     const pr = D.prods[n.product];
     h = `<p class="eyebrow">Where IBM fits · ${esc(DOM[n.domain].name)}</p><h2>${esc(pr.name)}</h2>`
-      + `<p class="etags"><span class="etag fit">${n.stage === 'engagement' ? 'Active engagement, under way' : 'Suggested, for discussion'}</span><span class="etag">${esc(pr.family)}</span></p>`
+      + `<p class="etags"><span class="etag fit">${n.stage === 'engagement' ? 'Active engagement, under way' : 'Suggested, for discussion'}</span><span class="etag pl-${n.play}">${esc(PLAY[n.play] || '')}</span><span class="etag">${esc(pr.family)}</span></p>`
       + `<h4>What it would add here</h4><p>${esc(n.where)}</p>`
-      + (n.connects.length ? `<h4>Works with</h4><div class="elinks">${n.connects.map(linkSys).join('')}</div>` : '')
+      + (n.why ? `<h4>Why</h4><p>${esc(n.why)}</p>` : '')
+      + (n.connects.length ? `<h4>${esc(PLAYWITH[n.play] || 'Works with')}</h4><div class="elinks">${n.connects.map(linkSys).join('')}</div>` : '')
+      + (n.src && n.src.length ? `<h4>IBM sources</h4><ul class="esrc">${n.src.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/[?#].*$/, '').slice(0, 90))}</a></li>`).join('')}</ul>` : '')
       + `<h4>The product</h4><p>${esc(pr.summary)}</p><p><a href="products.html#${esc(n.product)}">Open the ${esc(pr.short)} product architecture ›</a></p>`;
   } else {
     const fl = M.flows.filter(f => f.from === k || f.to === k), fits = M.ibm_fit.filter(f => f.connects.includes(k)), inf = n.status === 'inferred';
@@ -146,7 +150,7 @@ function openDrawer(k) {
           const out = f.from === k, o = out ? f.to : f.from;
           return `<li><span class="dir">${out ? 'To' : 'From'}</span> ${linkSys(o)}<span class="fl">${esc(f.label)}${f.status === 'inferred' ? ' · inferred' : ''}</span></li>`;
         }).join('')}</ul>` : '')
-      + (fits.length ? `<h4>Where IBM fits next to it</h4><ul class="eflist">${fits.map(f => `<li>${linkSys(f.key)}<span class="fl">${esc(f.where)}</span></li>`).join('')}</ul>` : '');
+      + (fits.length ? `<h4>Where IBM fits next to it</h4><ul class="eflist">${fits.map(f => `<li>${linkSys(f.key)}<span class="fl">${esc(PLAY[f.play] || '')}: ${esc(f.where)}</span></li>`).join('')}</ul>` : '');
   }
   $('edb').innerHTML = h;
   $('edrawer').hidden = false; document.body.classList.add('dopen');
@@ -157,7 +161,7 @@ function closeDrawer() {
   S.sel = null; mark(); crumbs(); hash();
 }
 function mark() {
-  document.querySelectorAll('#emap [data-k]').forEach(el => el.classList.toggle('sel', el.dataset.k === S.sel));
+  document.querySelectorAll('#emap [data-k], #eposter [data-k]').forEach(el => el.classList.toggle('sel', el.dataset.k === S.sel));
 }
 
 // ------------------------------------------------------------------ page
@@ -218,7 +222,7 @@ function chip(k) {
   const n = node(k), dim = hidden(k) ? ' dim' : '';
   if (n.key) {
     const eng = n.stage === 'engagement';
-    return `<li class="pc fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}" title="${esc(n.where)}"><b>${esc(D.prods[n.product].name)}</b><span class="l2">${eng ? 'Active engagement' : 'Where IBM fits'}</span></li>`;
+    return `<li class="pc fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}" title="${esc(n.where)}"><b>${esc(D.prods[n.product].name)}</b><span class="l2">${eng ? 'Active engagement' : PLAY[n.play] || 'Where IBM fits'}</span></li>`;
   }
   const [a, b] = lines(n), inf = n.status === 'inferred';
   const marks = (n.acct ? '<i class="m ac" title="Account team">A</i>' : '') + (n.jobs ? '<i class="m jb" title="Job postings">J</i>' : '');
@@ -232,7 +236,7 @@ function pcol(id) {
 function drawPoster() {
   const all = M.domains.flatMap(d => d.systems);
   $('eposter').innerHTML = `<div class="ph"><div><b>${esc(M.label)}</b><span>${esc(M.industry)} · ${all.length} systems · ${all.filter(s => s.kind === 'ibm').length} IBM in use · ${M.ibm_fit.length} IBM fits</span></div>`
-    + `<ul class="pleg"><li><i class="k-ibm"></i>IBM in use</li><li><i class="k-fit"></i>Where IBM fits</li><li><i></i>Other vendor</li><li><i class="k-inhouse"></i>In-house</li><li><i class="k-inf"></i>To confirm</li><li><i class="m ac">A</i>Account team</li><li><i class="m jb">J</i>Job postings</li></ul>`
+    + `<ul class="pleg">${[['ibm', 'k-ibm', 'IBM in use'], ['fit', 'k-fit', 'Where IBM fits'], ['vendor', '', 'Other vendors'], ['inhouse', 'k-inhouse', 'In-house'], ['inferred', 'k-inf', 'To confirm']].map(([f, c, t]) => `<li><button type="button" data-pf="${f}" aria-pressed="${!S.off.has(f)}"><i class="${c}"></i>${t}</button></li>`).join('')}<li class="pk"><i class="m ac">A</i>Account team</li><li class="pk"><i class="m jb">J</i>Job postings</li></ul>`
     + `<button type="button" class="pclose" id="pclose">Exit full screen (Esc)</button></div>`
     + `<div class="pbody"><div class="pband biz"><p class="pt">Business applications</p><div class="pgrid g6">${BIZ.map(pcol).join('')}</div></div>`
     + `<div class="pband"><p class="pt">Technology stack</p><div class="pgrid g8">${TECHROW.map(pcol).join('')}</div></div></div>`;
@@ -255,11 +259,22 @@ function openPoster() {
 }
 function closePoster() {
   const P = $('eposter'); if (P.hidden) return;
+  document.body.appendChild($('edrawer')); closeDrawer();
   P.hidden = true; document.body.classList.remove('pon');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 $('efs').addEventListener('click', openPoster);
-$('eposter').addEventListener('click', e => { if (e.target.closest('#pclose')) closePoster(); });
+$('eposter').addEventListener('click', e => {
+  if (e.target.closest('#pclose')) { closePoster(); return; }
+  const b = e.target.closest('[data-pf]');
+  if (b) {
+    const f = b.dataset.pf; S.off.has(f) ? S.off.delete(f) : S.off.add(f);
+    document.querySelectorAll(`#eleg [data-f="${f}"]`).forEach(x => x.setAttribute('aria-pressed', String(!S.off.has(f))));
+    render(); drawPoster(); return;
+  }
+  const c = e.target.closest('.pc');
+  if (c) { if (S.dom) { S.dom = null; render(); } $('eposter').appendChild($('edrawer')); openDrawer(c.dataset.k); }
+});
 $('eposter').addEventListener('mouseover', e => {
   const c = e.target.closest('.pc'), key = c ? c.dataset.k : '', P = $('eposter');
   if (key === (P.dataset.hk || '')) return;
@@ -303,7 +318,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
   if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey) { $('eposter').hidden ? openPoster() : closePoster(); return; }
   if (e.key !== 'Escape') return;
-  if (!$('eposter').hidden) closePoster(); else if (!$('edrawer').hidden) closeDrawer(); else if (S.dom) goTop();
+  if (!$('edrawer').hidden) closeDrawer(); else if (!$('eposter').hidden) closePoster(); else if (S.dom) goTop();
 });
 window.addEventListener('hashchange', fromHash);
 fromHash();
