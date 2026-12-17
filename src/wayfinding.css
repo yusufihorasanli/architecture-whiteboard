@@ -1,0 +1,101 @@
+
+/* ================================================================ wayfinding: the site-wide look
+   Every page reads like airport and port signage, the design first drawn for IBM & Ecosystem.
+   An ink shell with sign-style condensed type, chart-paper sections, and one signage colour per
+   area or layer. IBM magenta is kept for one job: marking IBM where it matters on a page.
+   Loaded after the shared Carbon base and before each page's own styles. */
+:root{
+--paper:#eef2f1;--rule:#cfd8d9;--muted:#4a5a6c;
+--ink:#17263a;--ink-2:#24384f;--ink-3:#33465a;
+--ibm:#b8106e;--ibm-d:#8c0a53;--ibm-t:#fbe7f2;
+--sign:#f2b705;
+--f-sign:'Barlow Condensed','IBM Plex Sans Condensed','Arial Narrow',sans-serif;
+--w-teal:#0b7a75;--w-blue:#2a66b0;--w-indigo:#4b47a3;--w-violet:#6a3d9a;--w-orange:#c45a12;--w-green:#2f7d3a;--w-ochre:#8a6a12;--w-slate:#3f5466;--w-red:#a32424;--w-grey:#6b7785;
+/* the whiteboard layers in signage colours */
+--c-st:#f2b705;--c-ch:#6b7785;--c-ai:#6a3d9a;--c-au:#8a6a12;--c-mx:#2f7d3a;--c-in:#0b7a75;--c-da:#2a66b0;--c-op:#c45a12;--c-pl:#a32424;--c-sy:#8794a0;
+--spectrum:linear-gradient(90deg,#6a3d9a 0 14.28%,#8a6a12 0 28.57%,#2f7d3a 0 42.85%,#0b7a75 0 57.14%,#2a66b0 0 71.42%,#c45a12 0 85.71%,#a32424 0 100%);
+--route:#17263a;--ac:#4b47a3;
+/* Carbon tokens moved onto ink */
+--background:#ffffff;--layer-01:#eef2f1;--layer-02:#ffffff;--layer-accent-01:#e3e9e9;--layer-hover-01:#e3e9e9;
+--border-subtle-01:#cfd8d9;--border-subtle-00:#dfe5e6;--border-strong-01:#8794a0;--border-interactive:#17263a;
+--text-primary:#17263a;--text-secondary:#4a5a6c;--text-helper:#5d6b79;--text-placeholder:#8794a0;
+--link-primary:#1d4f80;--link-primary-hover:#17263a;--focus:#1d4f80;
+--interactive:#17263a;--button-primary:#17263a;--button-primary-hover:#24384f;--button-primary-active:#0d1724;
+--button-secondary:#3f5466;--button-secondary-hover:#33465a;--button-tertiary:#17263a;--button-tertiary-hover:#17263a;
+--support-success:#2f7d3a;--support-warning:#f2b705;
+--sky:#f2b705;--sky-soft:#cfd8d9}
+body{color:var(--ink)}
+
+/* masthead: an ink sign band, tabs set in the sign face */
+.masthead{background:var(--ink);height:52px}
+.masthead::after{height:4px;bottom:-4px}
+.brand{font-size:.875rem;border-right-color:rgba(255,255,255,.14)}
+.brand b{display:inline-grid;place-items:center;height:22px;padding:0 6px;margin-right:8px;background:var(--ibm);color:#fff;border-radius:3px;font:600 .8125rem/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em}
+.brand:hover{background:var(--ink-2)}
+.masthead nav a{font:500 1.125rem/1 var(--f-sign);letter-spacing:.01em;color:#c9d1d8;padding:0 18px}
+.masthead nav a:hover{background:var(--ink-2);color:#fff}
+.masthead nav a[aria-current=page]{color:#fff;background:var(--ink-2)}
+.masthead nav a[aria-current=page]::after{height:4px;background:var(--sign)}
+
+/* hero: a departure-board sign on ink, with the chart grid */
+.hero{color:#fff;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,var(--ink)}
+.hero::after{height:6px}
+.hero h1{font-family:var(--f-sign);font-weight:600;font-size:clamp(2.75rem,5.4vw,4.5rem);line-height:1;letter-spacing:0;max-width:24ch;color:#fff}
+.hero .eyebrow{color:var(--sign);font-weight:600;letter-spacing:.04em}
+.hero .lead{color:#dfe5ea}
+.hero .disc{color:#a9b4bf}.hero .disc em{color:#dfe5ea}
+.hero .stile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;backdrop-filter:none}
+.hero .stile::after{height:6px}
+.hero .stile:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.hero .stile .ci{color:#c9d1d8}.hero .stile .ct{color:#dfe5ea}.hero .stile .cm{color:#a9b4bf}
+.hero .stile .cn{font:600 1.75rem/1.05 var(--f-sign);letter-spacing:.005em;margin-top:2px}
+.hero .stile[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 0 0 3px var(--sign),0 12px 32px rgba(0,0,0,.35)}
+.hero .stile[aria-pressed=true] .ci,.hero .stile[aria-pressed=true] .ct{color:var(--muted)}
+.hero .stile .chk{fill:var(--ink)}
+
+/* sections on chart paper; headings in the sign face */
+.layer,.board-sec{background-color:var(--paper);background-image:linear-gradient(rgba(23,38,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(23,38,58,.045) 1px,transparent 1px);background-size:32px 32px}
+h2{font-family:var(--f-sign);font-weight:600;font-size:clamp(2.25rem,3.2vw,3rem);line-height:1.02;letter-spacing:0;color:var(--ink)}
+.band>.grid>h2::before,.sthead h2::before,.phead h2::before{width:56px;height:6px;border-radius:1px}
+.stats div{border-top:4px solid var(--w-teal);border-radius:0 0 8px 8px}
+.stats div:nth-child(2){border-top-color:var(--w-blue)}.stats div:nth-child(3){border-top-color:var(--w-orange)}.stats div:nth-child(4){border-top-color:var(--w-green)}
+.stats dt{font-family:var(--f-sign);font-weight:600;font-size:2.25rem;line-height:1.05;color:var(--ink)}
+
+/* controls */
+.bx{border-radius:6px}
+.bx.secondary{background:var(--w-slate)}.bx.secondary:hover{background:var(--ink-3)}
+.bx.tertiary{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bx.ghost{color:var(--ink);font-weight:500}.bx.ghost:hover{background:rgba(23,38,58,.07)}
+.btns{gap:6px}
+.tab{font:500 1.125rem/1 var(--f-sign);letter-spacing:.01em;color:var(--muted)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom:4px solid var(--ink)}
+.tabs{border-bottom-color:var(--rule)}
+.chip{border-color:var(--rule);border-radius:6px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.now{border-radius:8px;border-left:6px solid var(--ink);border-color:var(--rule) var(--rule) var(--rule) var(--ink);box-shadow:0 6px 18px rgba(23,38,58,.08)}
+.now h3{font:600 1.625rem/1.1 var(--f-sign)}
+.progress button{border-top-width:3px}
+.tag.blue{background:#dde7f2;color:#1d3f66}.tag.purple{background:#e6e5f3;color:#2f2c6e}.tag.magenta{background:var(--ibm-t);color:var(--ibm-d)}
+
+/* panels and dialogs */
+.side,.uc,.mbox{border-radius:10px}
+.side h3,.uc h3{font:600 1.75rem/1.05 var(--f-sign);color:var(--ink)}
+.mbox h2{font:600 2.5rem/1.02 var(--f-sign);color:var(--ink)}
+.mbox::before{border-radius:10px 10px 0 0}
+.modal{background:rgba(23,38,58,.6)}
+.tip{background:var(--ink);border-radius:6px}
+#ucsel{border-radius:6px;border:1px solid var(--rule);border-bottom:3px solid var(--ink)}
+.sblk ul{border-radius:10px;border-color:var(--rule)}
+.sblk h3{font:600 1.375rem/1.1 var(--f-sign)}
+
+/* presenter: the stage stays dark ink; captions and step dots use the sign yellow */
+.pres{--route:#f2b705;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(ellipse at 50% 20%,#24384f 0%,#17263a 60%,#0d1724 100%)}
+.pres .arch{--route:#17263a}
+.pres .pd.on,.pres .pnav:hover:not(:disabled){color:var(--ink)}
+.phead .pt,.pcap h2{font-family:var(--f-sign);font-weight:600;letter-spacing:.005em}
+.pcap h2{font-size:clamp(1.75rem,2.8vw,2.75rem);line-height:1.05}
+.pnum{font-family:var(--f-sign);font-weight:600}
+.pkick{color:var(--sign);font-weight:600}
+.pcap.card{background:rgba(13,23,36,.8);border-color:rgba(255,255,255,.14);border-radius:12px}
+.proute li::before{color:var(--sign)}

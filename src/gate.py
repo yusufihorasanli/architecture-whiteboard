@@ -22,19 +22,19 @@ ITER = 200000
 
 _CSS = """html.gl body{overflow:hidden!important}
 html.gl body>*:not(#gate){visibility:hidden!important}
-#gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#001d6c;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#161616}
-#gate form{background:#fff;width:min(400px,calc(100vw - 32px));padding:32px 32px 24px;box-sizing:border-box;border-top:4px solid #0f62fe}
-#gate h1{font-size:20px;font-weight:400;margin:0 0 8px;line-height:1.3}
-#gate p{font-size:14px;color:#525252;margin:0 0 24px;line-height:1.45}
-#gate label{display:block;font-size:12px;color:#525252;margin-bottom:8px}
-#gate input{display:block;width:100%;box-sizing:border-box;height:40px;padding:0 16px;font:inherit;font-size:14px;background:#f4f4f4;border:0;border-bottom:1px solid #8d8d8d;outline:2px solid transparent;outline-offset:-2px;color:#161616}
-#gate input:focus{outline-color:#0f62fe}
-#gate input[aria-invalid=true]{outline-color:#da1e28}
-#gate .gm{min-height:20px;font-size:12px;color:#da1e28;margin:6px 0 16px}
-#gate button{height:48px;width:100%;border:0;background:#0f62fe;color:#fff;font:inherit;font-size:14px;text-align:left;padding:0 16px;cursor:pointer}
-#gate button:hover{background:#0050e6}
-#gate button:focus-visible{outline:2px solid #0f62fe;outline-offset:1px;box-shadow:inset 0 0 0 2px #fff}
-#gate button[disabled]{background:#c6c6c6;cursor:wait}"""
+#gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,#17263a;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#17263a}
+#gate form{background:#fff;width:min(400px,calc(100vw - 32px));padding:32px 32px 24px;box-sizing:border-box;border-top:6px solid #f2b705;border-radius:10px}
+#gate h1{font:600 30px/1.05 "Barlow Condensed","IBM Plex Sans Condensed","Arial Narrow",sans-serif;margin:0 0 8px;line-height:1.3}
+#gate p{font-size:14px;color:#4a5a6c;margin:0 0 24px;line-height:1.45}
+#gate label{display:block;font-size:12px;color:#4a5a6c;margin-bottom:8px}
+#gate input{display:block;width:100%;box-sizing:border-box;height:40px;padding:0 16px;font:inherit;font-size:14px;background:#eef2f1;border:0;border-bottom:2px solid #17263a;border-radius:6px 6px 0 0;outline:2px solid transparent;outline-offset:-2px;color:#17263a}
+#gate input:focus{outline-color:#1d4f80}
+#gate input[aria-invalid=true]{outline-color:#a32424}
+#gate .gm{min-height:20px;font-size:12px;color:#a32424;margin:6px 0 16px}
+#gate button{height:48px;width:100%;border:0;border-radius:6px;background:#17263a;color:#fff;font:inherit;font-size:14px;text-align:left;padding:0 16px;cursor:pointer}
+#gate button:hover{background:#24384f}
+#gate button:focus-visible{outline:2px solid #1d4f80;outline-offset:1px;box-shadow:inset 0 0 0 2px #fff}
+#gate button[disabled]{background:#c9d1d4;cursor:wait}"""
 
 _JS = """(function(){
 var S="%(salt)s",H="%(hash)s",N=%(iter)d,K="awb_gate";

@@ -6,24 +6,24 @@ const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const CAT={};D.cat.forEach(c=>{CAT[c.id]=c});
 const LNAME={};D.layers.forEach(l=>{LNAME[l[0]]=l[1]});
 const LORDER=['ch','ai','au','mx','in','da','op','pl','sy'];
-const LCOL={ch:'#6f6f6f',ai:'#8a3ffc',au:'#009d9a',mx:'#24a148',in:'#1192e8',da:'#0f62fe',op:'#eb6200',pl:'#da1e28',sy:'#8d8d8d',x:'#525252'};
-const ROUTE='#d02670',CTL='#8a3ffc',BAD='#da1e28';
+const LCOL={ch:'#6b7785',ai:'#6a3d9a',au:'#8a6a12',mx:'#2f7d3a',in:'#0b7a75',da:'#2a66b0',op:'#c45a12',pl:'#a32424',sy:'#8794a0',x:'#4a5a6c'};
+const ROUTE='#17263a',CTL='#4b47a3',BAD='#a32424';
 const CONN={};D.conn.forEach(e=>{CONN[e.a+'>'+e.b]=e});
 const AVOID={};D.avoid.forEach(a=>{AVOID[a.a+'>'+a.b]=a});
 const RUNTXT={any:'Not decided',cloud:'Managed cloud',self:'Self-managed',country:'In-country'};
 const KEY='dzDesign',NW=196,NH=62;
 /* flow tools: shapes for decisions, loops, merges and parallel paths */
 const FLOW={
-  f_start:{t:'Start or end',s:'where the flow begins or stops',d:'Start',sh:'pill',w:150,h:46,c:'#198038',f:'#defbe6'},
-  f_step:{t:'Step',s:'an activity or task',d:'Step',sh:'round',w:170,h:56,c:'#393939',f:'#ffffff'},
-  f_dec:{t:'Decision',s:'a question with two or more answers',d:'Decision?',sh:'diamond',w:176,h:96,c:'#b28600',f:'#fcf4d6'},
-  f_loop:{t:'Loop',s:'repeat for each item, or until done',d:'For each item',sh:'hex',w:184,h:60,c:'#0f62fe',f:'#edf5ff'},
-  f_merge:{t:'Merge',s:'paths join again',d:'Merge',sh:'circle',w:40,h:40,c:'#393939',f:'#ffffff'},
-  f_par:{t:'Parallel split or join',s:'paths run at the same time',d:'Parallel',sh:'bar',w:176,h:14,c:'#161616',f:'#161616'},
-  f_wait:{t:'Wait or timer',s:'a delay, a deadline or a schedule',d:'Wait',sh:'clock',w:52,h:52,c:'#8a3ffc',f:'#f6f2ff'},
-  f_data:{t:'Data store',s:'a database, a table or a topic',d:'Data store',sh:'cyl',w:150,h:70,c:'#007d79',f:'#d9fbfb'},
-  f_doc:{t:'Document or form',s:'a file, a form or a report',d:'Document',sh:'doc',w:150,h:64,c:'#6f6f6f',f:'#ffffff'},
-  frame:{t:'Group',s:'a frame around related parts',d:'Group',sh:'frame',w:460,h:280,c:'#8d8d8d',f:'none'}};
+  f_start:{t:'Start or end',s:'where the flow begins or stops',d:'Start',sh:'pill',w:150,h:46,c:'#2f7d3a',f:'#e3f3e6'},
+  f_step:{t:'Step',s:'an activity or task',d:'Step',sh:'round',w:170,h:56,c:'#33465a',f:'#ffffff'},
+  f_dec:{t:'Decision',s:'a question with two or more answers',d:'Decision?',sh:'diamond',w:176,h:96,c:'#8a6a12',f:'#fbf1d0'},
+  f_loop:{t:'Loop',s:'repeat for each item, or until done',d:'For each item',sh:'hex',w:184,h:60,c:'#2a66b0',f:'#eef3f8'},
+  f_merge:{t:'Merge',s:'paths join again',d:'Merge',sh:'circle',w:40,h:40,c:'#33465a',f:'#ffffff'},
+  f_par:{t:'Parallel split or join',s:'paths run at the same time',d:'Parallel',sh:'bar',w:176,h:14,c:'#17263a',f:'#17263a'},
+  f_wait:{t:'Wait or timer',s:'a delay, a deadline or a schedule',d:'Wait',sh:'clock',w:52,h:52,c:'#4b47a3',f:'#f1f0f8'},
+  f_data:{t:'Data store',s:'a database, a table or a topic',d:'Data store',sh:'cyl',w:150,h:70,c:'#0b7a75',f:'#e3f2f1'},
+  f_doc:{t:'Document or form',s:'a file, a form or a report',d:'Document',sh:'doc',w:150,h:64,c:'#5d6b79',f:'#ffffff'},
+  frame:{t:'Group',s:'a frame around related parts',d:'Group',sh:'frame',w:460,h:280,c:'#8794a0',f:'none'}};
 const FLOWHELP={f_start:'Marks where the flow begins and where it stops.',f_step:'One activity: a task a person, a system or an agent does.',
   f_dec:'Ask a question here and draw one line per answer. The first line out is labelled Yes and the second No; change them in the line\'s label.',
   f_loop:'Repeats the steps after it for each item, or until a condition holds. Draw the steps it repeats, then a line from the last step back to the loop: it is drawn as a loop back.',
@@ -33,9 +33,9 @@ const FLOWHELP={f_start:'Marks where the flow begins and where it stops.',f_step
 /* detailed product architectures, from Product Architectures */
 const PROD={};(D.prods||[]).forEach(p=>{PROD[p.id]=p});
 const COMP={};(D.prods||[]).forEach(p=>{const ix=COMP[p.id]={};const walk=c=>{ix[c.id]=c;(c.k||[]).forEach(walk)};Object.values(p.comp).forEach(walk)});
-const LANEC={users:'#8a3ffc',edge:'#1192e8',ctl:'#a56eff',run:'#0f62fe',state:'#24a148',plat:'#6f6f6f'};
+const LANEC={users:'#6a3d9a',edge:'#0b7a75',ctl:'#7d79c4',run:'#2a66b0',state:'#2f7d3a',plat:'#5d6b79'};
 const LANEN={};(D.lanes||[]).forEach(l=>{LANEN[l[0]]=l[1]});
-const KCOL={data:ROUTE,ctl:CTL,bad:BAD,repl:'#007d79',obs:'#8d8d8d',flow:'#393939',loop:'#0f62fe',drill:'#6f6f6f'};
+const KCOL={data:ROUTE,ctl:CTL,bad:BAD,repl:'#0b7a75',obs:'#8794a0',flow:'#33465a',loop:'#2a66b0',drill:'#5d6b79'};
 const KDASH={ctl:'6 4',bad:'2 4',repl:'9 3 2 3',obs:'2 4',loop:'7 4',drill:'3 3'};
 const KNAME={data:'Data flow',ctl:'Control link',repl:'Replication or backup',obs:'Telemetry or events',flow:'Flow',loop:'Loop back',drill:'Detail'};
 const AUTOKEY='dzAutoDetail';let autoDetail=true;try{autoDetail=localStorage.getItem(AUTOKEY)!=='off'}catch(e){}
@@ -146,9 +146,9 @@ function arrange(gap){gap=gap||doc.gap||40;doc.gap=gap;const rows={};const top=d
 /* ---------------------------------------------------------------- drawing */
 function lines(t,max){const w=String(t||'').split(/\s+/),out=[];let a='';w.forEach(x=>{if((a+' '+x).trim().length>max&&a){out.push(a);a=x}else a=(a+' '+x).trim()});if(a)out.push(a);return out}
 function partsOf(n){const c=n.l==='rc'&&COMP[n.prod]&&COMP[n.prod][n.ref];return c&&c.k?c.k:[]}
-function pills(n){const out=[];if(n.l==='rc'){const k=partsOf(n);if(k.length&&!doc.nodes.some(m=>m.part===n.id))out.push([k.length+' parts','#0043ce','#edf5ff']);return out}if(n.later)out.push(['later','#6f6f6f','#f4f4f4']);const ri=runIssue(n);if(ri&&ri.lvl==='warn')out.push(['cloud only','#8e6a00','#fcf4d6']);
-  if(CAT[n.cid]&&CAT[n.cid].hero)out.push(['hero','#0043ce','#edf5ff']);return out}
-function nodeSVG(n,live){if(n.l==='frame')return '';if(n.l==='flow')return flowSVG(n,live);const c=n.l==='note'?'#f1c21b':n.l==='rc'?(LANEC[n.lane]||LCOL.x):LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
+function pills(n){const out=[];if(n.l==='rc'){const k=partsOf(n);if(k.length&&!doc.nodes.some(m=>m.part===n.id))out.push([k.length+' parts','#1d4f80','#eef3f8']);return out}if(n.later)out.push(['later','#5d6b79','#f1f4f4']);const ri=runIssue(n);if(ri&&ri.lvl==='warn')out.push(['cloud only','#6e550e','#fbf1d0']);
+  if(CAT[n.cid]&&CAT[n.cid].hero)out.push(['IBM hero','#8c0a53','#fbe7f2']);return out}
+function nodeSVG(n,live){if(n.l==='frame')return '';if(n.l==='flow')return flowSVG(n,live);const c=n.l==='note'?'#f2b705':n.l==='rc'?(LANEC[n.lane]||LCOL.x):LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
   const cls=['dzn',n.l==='note'?'note':'',n.l==='rc'?'rc':'',gen?'gen':'',n.later?'later':'',live&&sel===n.id?'sel':'',live&&connFrom===n.id?'src':''].join(' ');
   const fill=n.l==='note'?'#fddc69':gen?'#fcfcfc':'#ffffff';
   let s=`<g class="${cls}" data-n="${n.id}" style="--c:${c}" tabindex="0" role="button" aria-label="${esc(n.t)}">`;
@@ -156,8 +156,8 @@ function nodeSVG(n,live){if(n.l==='frame')return '';if(n.l==='flow')return flowS
   if(n.l!=='note')s+=`<rect class="ns" x="${n.x}" y="${n.y}" width="4" height="${n.h}" fill="${c}"/>`;
   const cw=Math.max(14,Math.floor((n.w-22)/7)),tl=lines(n.t,n.l==='note'?22:cw).slice(0,n.l==='note'?4:2),sl=n.l==='note'?[]:lines(n.s,Math.floor(cw*1.3)).slice(0,1);
   const lh=15,total=tl.length*lh+(sl.length?13:0),y0=n.y+n.h/2-total/2+11;
-  s+=`<text class="nt" font-size="13.5" font-weight="600" fill="#161616">${tl.map((l,i)=>`<tspan x="${n.x+14}" y="${(y0+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text>`;
-  if(sl.length)s+=`<text class="nsub" x="${n.x+14}" y="${(y0+tl.length*lh+1).toFixed(1)}" font-size="11" fill="#525252">${esc(sl[0])}</text>`;
+  s+=`<text class="nt" font-size="13.5" font-weight="600" fill="#17263a">${tl.map((l,i)=>`<tspan x="${n.x+14}" y="${(y0+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text>`;
+  if(sl.length)s+=`<text class="nsub" x="${n.x+14}" y="${(y0+tl.length*lh+1).toFixed(1)}" font-size="11" fill="#4a5a6c">${esc(sl[0])}</text>`;
   let px=n.x+n.w-6;pills(n).forEach(p=>{const w=p[0].length*5.4+10;px-=w;s+=`<rect x="${px}" y="${n.y-8}" width="${w}" height="15" rx="7.5" fill="${p[2]}" stroke="${p[1]}" stroke-width=".6"/><text class="pill" x="${px+w/2}" y="${n.y+2.5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${p[1]}">${esc(p[0])}</text>`;px-=4});
   if(live)s+=`<circle class="hd" data-h="${n.id}" cx="${n.x+n.w}" cy="${n.y+n.h/2}" r="6"/>`;
   return s+'</g>'}
@@ -175,17 +175,17 @@ function flowSVG(n,live){const F=FLOW[n.cid]||FLOW.f_step,x=n.x,y=n.y,w=n.w,h=n.
   else if(F.sh==='bar'){s+=`<rect class="nb" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" ${st}/>`;inside=false}
   else if(F.sh==='cyl'){const e=9;s+=`<path class="nb" d="M${x},${y+e} a${w/2} ${e} 0 0 1 ${w} 0 V${y+h-e} a${w/2} ${e} 0 0 1 -${w} 0 Z" ${st}/><path d="M${x},${y+e} a${w/2} ${e} 0 0 0 ${w} 0" fill="none" stroke="${F.c}" stroke-width="1.6"/>`}
   else if(F.sh==='doc'){s+=`<path class="nb" d="M${x},${y} H${x+w} V${y+h-8} q-${w/4},-12 -${w/2},0 t-${w/2},0 Z" ${st}/>`}
-  if(inside)s+=textBlock(wrapIn(n.t,max,nl),cx,F.sh==='doc'?cy-4:F.sh==='cyl'?cy+4:cy,13,600,'#161616');
-  else s+=textBlock(wrapIn(n.t,22,2),cx,y+h+14,12,600,'#161616');
+  if(inside)s+=textBlock(wrapIn(n.t,max,nl),cx,F.sh==='doc'?cy-4:F.sh==='cyl'?cy+4:cy,13,600,'#17263a');
+  else s+=textBlock(wrapIn(n.t,22,2),cx,y+h+14,12,600,'#17263a');
   if(live)s+=`<circle class="hd" data-h="${n.id}" cx="${x+w}" cy="${cy}" r="6"/>`;
   return s+'</g>'}
-function frameSVG(n,live){const P=n.prod&&PROD[n.prod],c=P?(n.part?'#4589ff':'#0f62fe'):'#8d8d8d',x=n.x,y=n.y,w=n.w,h=n.h,HD=n.part?32:40;
+function frameSVG(n,live){const P=n.prod&&PROD[n.prod],c=P?(n.part?'#4f7fc0':'#2a66b0'):'#8794a0',x=n.x,y=n.y,w=n.w,h=n.h,HD=n.part?32:40;
   let s=`<g class="dzf${P?' prod':''}${live&&sel===n.id?' sel':''}" data-n="${n.id}" style="--c:${c}">`;
-  s+=`<rect class="fb" x="${x}" y="${y}" width="${w}" height="${h}" fill="${P?'#fbfcfe':'#f4f4f4'}" fill-opacity="${P?1:.45}" stroke="${c}" stroke-width="${live&&sel===n.id?3:1.5}"${P?'':' stroke-dasharray="8 5"'}/>`;
-  (n.lanes||[]).forEach(([l,ry,lh],i)=>{s+=`<rect class="fl" x="${x+1}" y="${y+ry}" width="${w-2}" height="${lh}" fill="${i%2?'#f2f5fa':'#fbfcfe'}"/><rect class="fl" x="${x+1}" y="${y+ry}" width="4" height="${lh}" fill="${LANEC[l]}"/>`+
-    lines(LANEN[l]||l,18).map((t,j,a)=>`<text class="fl" x="${x+16}" y="${(y+ry+lh/2-(a.length-1)*7+j*14+4).toFixed(1)}" font-size="11.5" font-weight="600" fill="#525252">${esc(t)}</text>`).join('')});
-  s+=`<rect class="fh" x="${x}" y="${y}" width="${w}" height="${HD}" fill="${P?(n.part?'#edf5ff':'#d0e2ff'):'#e0e0e0'}"/>`;
-  s+=`<text class="fht" x="${x+14}" y="${y+HD/2+5}" font-size="${n.part?13:15}" font-weight="600" fill="#161616">${esc(n.t)}<tspan font-size="11.5" font-weight="400" fill="#525252" dx="10">${esc(n.s||'')}</tspan></text>`;
+  s+=`<rect class="fb" x="${x}" y="${y}" width="${w}" height="${h}" fill="${P?'#f8faf9':'#f1f4f4'}" fill-opacity="${P?1:.45}" stroke="${c}" stroke-width="${live&&sel===n.id?3:1.5}"${P?'':' stroke-dasharray="8 5"'}/>`;
+  (n.lanes||[]).forEach(([l,ry,lh],i)=>{s+=`<rect class="fl" x="${x+1}" y="${y+ry}" width="${w-2}" height="${lh}" fill="${i%2?'#f1f4f4':'#f8faf9'}"/><rect class="fl" x="${x+1}" y="${y+ry}" width="4" height="${lh}" fill="${LANEC[l]}"/>`+
+    lines(LANEN[l]||l,18).map((t,j,a)=>`<text class="fl" x="${x+16}" y="${(y+ry+lh/2-(a.length-1)*7+j*14+4).toFixed(1)}" font-size="11.5" font-weight="600" fill="#4a5a6c">${esc(t)}</text>`).join('')});
+  s+=`<rect class="fh" x="${x}" y="${y}" width="${w}" height="${HD}" fill="${P?(n.part?'#eef3f8':'#dde7f2'):'#e3e8ea'}"/>`;
+  s+=`<text class="fht" x="${x+14}" y="${y+HD/2+5}" font-size="${n.part?13:15}" font-weight="600" fill="#17263a">${esc(n.t)}<tspan font-size="11.5" font-weight="400" fill="#4a5a6c" dx="10">${esc(n.s||'')}</tspan></text>`;
   if(live)s+=`<rect class="fr" data-r="${n.id}" x="${x+w-14}" y="${y+h-14}" width="14" height="14"/>`;
   return s+'</g>'}
 function framesSVG(live){return doc.nodes.filter(n=>n.l==='frame').sort((a,b)=>depth(a)-depth(b)||b.w*b.h-a.w*a.h).map(n=>frameSVG(n,live)).join('')}
@@ -228,12 +228,12 @@ function edgeSVG(e,live,G){const g=G[e.id];if(!g)return '';const k=edgeKind(e),c
   let s=`<g class="dze ${k}${e.later?' later':''}${live&&selE===e.id?' sel':''}" data-e="${e.id}">`;
   if(live)s+=`<path class="hit" d="${g.d}"/>`;
   s+=`<path class="ln" d="${g.d}" stroke="${col}" stroke-width="${e.cv?1.6:2}" fill="none"${da}${e.later?' opacity=".45"':''} marker-end="url(#mk-${k})"/>`;
-  const t=elabel(e);if(t){const w=t.length*(e.cv?5.5:5.7)+10,fs=e.cv?10.5:11;s+=`<rect class="elb" x="${(g.lx-w/2).toFixed(1)}" y="${(g.ly-9).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="${e.cv?8:0}" fill="#fff" opacity=".94"${e.cv?` stroke="${col}" stroke-width=".6"`:''}/><text class="el" x="${g.lx.toFixed(1)}" y="${(g.ly+3).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="#161616">${e.num?`<tspan font-weight="600" fill="${col}">${e.num}</tspan> ${esc(e.l||'')}`:esc(t)}</text>`}
+  const t=elabel(e);if(t){const w=t.length*(e.cv?5.5:5.7)+10,fs=e.cv?10.5:11;s+=`<rect class="elb" x="${(g.lx-w/2).toFixed(1)}" y="${(g.ly-9).toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="${e.cv?8:0}" fill="#fff" opacity=".94"${e.cv?` stroke="${col}" stroke-width=".6"`:''}/><text class="el" x="${g.lx.toFixed(1)}" y="${(g.ly+3).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="#17263a">${e.num?`<tspan font-weight="600" fill="${col}">${e.num}</tspan> ${esc(e.l||'')}`:esc(t)}</text>`}
   return s+'</g>'}
 function edgesSVG(live){const G=layout();return doc.edges.map(e=>edgeSVG(e,live,G)).join('')}
 function markers(){return Object.entries(KCOL).map(([k,c])=>`<marker id="mk-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}
 function bandsSVG(){if(!doc.lanes||!doc.rows||!doc.nodes.length)return '';const x1=Math.max(...doc.nodes.map(n=>n.x+n.w))+40;let s='';
-  Object.entries(doc.rows).forEach(([l,y])=>{if(!doc.nodes.some(n=>n.l===l))return;s+=`<rect class="dzbandr" x="0" y="${y-14}" width="${x1}" height="100" fill="#f2f5fa"/><rect x="0" y="${y-14}" width="4" height="100" fill="${LCOL[l]}"/><text class="dzbandt" x="16" y="${y+38}" font-size="12" font-weight="600" fill="#393939">${esc((LNAME[l]||'').split(':')[0].replace('Customers, partners and staff','People and channels').replace('Customer systems of record','Their systems'))}</text>`});return s}
+  Object.entries(doc.rows).forEach(([l,y])=>{if(!doc.nodes.some(n=>n.l===l))return;s+=`<rect class="dzbandr" x="0" y="${y-14}" width="${x1}" height="100" fill="#f1f4f4"/><rect x="0" y="${y-14}" width="4" height="100" fill="${LCOL[l]}"/><text class="dzbandt" x="16" y="${y+38}" font-size="12" font-weight="600" fill="#33465a">${esc((LNAME[l]||'').split(':')[0].replace('Customers, partners and staff','People and channels').replace('Customer systems of record','Their systems'))}</text>`});return s}
 function render(){$('#dzdefs').innerHTML=markers();$('#dzbands').innerHTML=bandsSVG()+framesSVG(true);$('#dzedges').innerHTML=edgesSVG(true);
   $('#dznodes').innerHTML=doc.nodes.map(n=>nodeSVG(n,true)).join('');setView(view);ubtn();badge();$('#dzempty').hidden=doc.nodes.length>0||blankMode;$('#dzblank').hidden=doc.nodes.length>0||!blankMode}
 let blankMode=false;
@@ -318,7 +318,7 @@ function flowIcon(cid){const F=FLOW[cid],a=`fill="${F.f==='none'?'none':F.f}" st
   return `<svg viewBox="0 0 36 28" aria-hidden="true">${sh}</svg>`}
 function palette(){const q=($('#dzq').value||'').trim().toLowerCase();let h='';
   const fl=Object.keys(FLOW).filter(k=>!q||(FLOW[k].t+' '+FLOW[k].s+' flow').toLowerCase().includes(q));
-  if(fl.length)h+=`<p class="dzgh" style="--c:#393939"><i></i>Flow tools</p><div class="dzflg">${fl.map(k=>`<button type="button" class="dzfl" draggable="true" data-cid="${k}" title="${esc(FLOW[k].t+': '+FLOW[k].s)}">${flowIcon(k)}<span>${esc(FLOW[k].t.replace(' split or join','').replace(' or timer','').replace(' or form','').replace(' or end','/end'))}</span></button>`).join('')}</div>`;
+  if(fl.length)h+=`<p class="dzgh" style="--c:#33465a"><i></i>Flow tools</p><div class="dzflg">${fl.map(k=>`<button type="button" class="dzfl" draggable="true" data-cid="${k}" title="${esc(FLOW[k].t+': '+FLOW[k].s)}">${flowIcon(k)}<span>${esc(FLOW[k].t.replace(' split or join','').replace(' or timer','').replace(' or form','').replace(' or end','/end'))}</span></button>`).join('')}</div>`;
   if(!q)h+=`<label class="dzauto"><input type="checkbox" id="dzauto"${autoDetail?' checked':''}><span>Lay out the detailed architecture when I add a product block</span></label>`;
   const match=c=>!q||(c.t+' '+c.s+' '+c.d).toLowerCase().includes(q);
   const groups=[['Their world',['chan','sys'],'ch'],...D.ibm.map(l=>[LNAME[l],D.cat.filter(c=>c.l===l).map(c=>c.id),l])];
@@ -326,10 +326,10 @@ function palette(){const q=($('#dzq').value||'').trim().toLowerCase();let h='';
     h+=`<p class="dzgh" style="--c:${LCOL[l]}"><i></i>${esc(name.split(':')[0])}</p>`;
     h+=items.map(c=>`<button type="button" class="dzpi${onCanvas(c.id)&&c.id!=='sys'&&c.id!=='chan'?' on':''}${c.hero?' hh':''}" draggable="true" data-cid="${c.id}" style="--c:${LCOL[c.l]}" title="${esc(c.d)}"><span class="sw"></span><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span></button>`).join('')});
   const sh=[['box','Your own part','any system or service not listed'],['note','Note','a sticky note for the room']].filter(x=>!q||x.join(' ').toLowerCase().includes(q));
-  if(sh.length)h+=`<p class="dzgh" style="--c:#525252"><i></i>Shapes</p>`+sh.map(x=>`<button type="button" class="dzpi" draggable="true" data-cid="${x[0]}" style="--c:${x[0]==='note'?'#f1c21b':'#525252'}"><span class="sw"></span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('');
+  if(sh.length)h+=`<p class="dzgh" style="--c:#4a5a6c"><i></i>Shapes</p>`+sh.map(x=>`<button type="button" class="dzpi" draggable="true" data-cid="${x[0]}" style="--c:${x[0]==='note'?'#f2b705':'#4a5a6c'}"><span class="sw"></span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('');
   const ps=(D.prods||[]).filter(p=>!q||(p.n+' '+p.sh+' '+p.f+' '+p.sum).toLowerCase().includes(q));
-  if(ps.length){h+=`<p class="dzgh" style="--c:#0f62fe"><i></i>Detailed product architectures</p><p class="dzph">Each lays out its reference architecture from Product Architectures: every box and numbered connection, in lanes.</p>`;
-    D.fams.forEach(f=>{const g=ps.filter(p=>p.f===f);if(!g.length)return;h+=`<p class="dzfam">${esc(f)}</p>`+g.map(p=>`<button type="button" class="dzpi dzpp${doc.nodes.some(n=>n.l==='frame'&&n.prod===p.id&&!n.part)?' on':''}" draggable="true" data-cid="prod:${p.id}" style="--c:#0f62fe" title="${esc(p.sum)}"><span class="sw"></span><span><b>${esc(p.sh)}</b><small>${esc(p.v||'')} · ${p.nodes.length} parts, ${p.links.length} connections</small></span></button>`).join('')})}
+  if(ps.length){h+=`<p class="dzgh" style="--c:#2a66b0"><i></i>Detailed product architectures</p><p class="dzph">Each lays out its reference architecture from Product Architectures: every box and numbered connection, in lanes.</p>`;
+    D.fams.forEach(f=>{const g=ps.filter(p=>p.f===f);if(!g.length)return;h+=`<p class="dzfam">${esc(f)}</p>`+g.map(p=>`<button type="button" class="dzpi dzpp${doc.nodes.some(n=>n.l==='frame'&&n.prod===p.id&&!n.part)?' on':''}" draggable="true" data-cid="prod:${p.id}" style="--c:#2a66b0" title="${esc(p.sum)}"><span class="sw"></span><span><b>${esc(p.sh)}</b><small>${esc(p.v||'')} · ${p.nodes.length} parts, ${p.links.length} connections</small></span></button>`).join('')})}
   $('#dzlist').innerHTML=h||'<p class="dzgh">No block matches</p>'}
 $('#dzlist').addEventListener('click',e=>{const b=e.target.closest('.dzpi,.dzfl');if(!b)return;const cid=b.dataset.cid;if(cid.startsWith('prod:'))addProduct(cid.slice(5));else addBlock(cid,{palette:true})});
 $('#dzlist').addEventListener('change',e=>{if(e.target.id==='dzauto'){autoDetail=e.target.checked;try{localStorage.setItem(AUTOKEY,autoDetail?'on':'off')}catch(x){}msg(autoDetail?'Adding a product block now lays out its detailed architecture.':'Adding a product block adds the block only. Its guide can still show the detailed architecture.')}});
@@ -545,17 +545,17 @@ const fname=ext=>(doc.title||'design').replace(/[^\w\- ]+/g,'').trim().replace(/
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function pictureSVG(){const b=bbox()||{x:0,y:0,w:400,h:200},p=30,W=Math.ceil(b.w+2*p),H=Math.ceil(b.h+2*p+30);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x-p} ${b.y-p-30} ${W} ${H}" width="${W}" height="${H}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif"><defs>${markers()}</defs><rect x="${b.x-p}" y="${b.y-p-30}" width="${W}" height="${H}" fill="#fff"/>`+
-  `<text x="${b.x}" y="${b.y-p+4}" font-size="16" font-weight="600" fill="#161616">${esc(doc.title||'Untitled design')}</text>`+bandsSVG()+framesSVG(false)+edgesSVG(false)+doc.nodes.map(n=>nodeSVG(n,false)).join('')+'</svg>'}
+  `<text x="${b.x}" y="${b.y-p+4}" font-size="16" font-weight="600" fill="#17263a">${esc(doc.title||'Untitled design')}</text>`+bandsSVG()+framesSVG(false)+edgesSVG(false)+doc.nodes.map(n=>nodeSVG(n,false)).join('')+'</svg>'}
 const DIOSH={pill:'rounded=1;arcSize=50;',round:'rounded=1;arcSize=12;',diamond:'rhombus;',hex:'shape=hexagon;perimeter=hexagonPerimeter2;size=0.09;',circle:'ellipse;',clock:'ellipse;',bar:'rounded=0;',cyl:'shape=cylinder3;boundedLbl=1;size=8;',doc:'shape=document;boundedLbl=1;size=0.2;'};
 function drawio(){const X=s=>esc(s).replace(/\n/g,'&#xa;');let id=2,map={};const cells=[];
   doc.nodes.filter(n=>n.l==='frame').sort((a,b)=>depth(a)-depth(b)).forEach(n=>{map[n.id]='v'+(id++);const P=n.prod&&PROD[n.prod];
-    cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b> '+esc(n.s||''))}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${P?'#fbfcfe':'none'};strokeColor=${P?'#0f62fe':'#8d8d8d'};${P?'':'dashed=1;'}verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`);
-    (n.lanes||[]).forEach(([l,ry,lh],i)=>cells.push(`<mxCell id="v${id++}" value="${X(LANEN[l]||l)}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${i%2?'#f2f5fa':'#fbfcfe'};strokeColor=none;align=left;spacingLeft=14;fontSize=11;fontStyle=1;fontColor=#525252;" vertex="1" parent="1"><mxGeometry x="${n.x+1}" y="${n.y+ry}" width="${n.w-2}" height="${lh}" as="geometry"/></mxCell>`))});
+    cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b> '+esc(n.s||''))}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${P?'#f8faf9':'none'};strokeColor=${P?'#2a66b0':'#8794a0'};${P?'':'dashed=1;'}verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`);
+    (n.lanes||[]).forEach(([l,ry,lh],i)=>cells.push(`<mxCell id="v${id++}" value="${X(LANEN[l]||l)}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${i%2?'#f1f4f4':'#f8faf9'};strokeColor=none;align=left;spacingLeft=14;fontSize=11;fontStyle=1;fontColor=#4a5a6c;" vertex="1" parent="1"><mxGeometry x="${n.x+1}" y="${n.y+ry}" width="${n.w-2}" height="${lh}" as="geometry"/></mxCell>`))});
   doc.nodes.filter(n=>n.l!=='frame').forEach(n=>{map[n.id]='v'+(id++);const Fl=n.l==='flow'&&FLOW[n.cid];
     if(Fl){const out=Fl.sh==='circle'||Fl.sh==='clock'||Fl.sh==='bar';cells.push(`<mxCell id="${map[n.id]}" value="${X(n.t)}" style="${DIOSH[Fl.sh]}whiteSpace=wrap;html=1;fillColor=${Fl.f};strokeColor=${Fl.c};strokeWidth=2;fontStyle=1;${out?'labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;':''}" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`);return}
-    const c=n.l==='note'?'#f1c21b':n.l==='rc'?(LANEC[n.lane]||LCOL.x):LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
+    const c=n.l==='note'?'#f2b705':n.l==='rc'?(LANEC[n.lane]||LCOL.x):LCOL[n.l]||LCOL.x,gen=n.cid==='sys'||n.cid==='chan'||n.cid==='box';
     const st=n.l==='note'?'shape=note;whiteSpace=wrap;html=1;fillColor=#fddc69;strokeColor=none;align=left;spacingLeft=8;':`rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=${c};strokeWidth=2;align=left;spacingLeft=10;${gen||n.later?'dashed=1;':''}`;
-    cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b>'+(n.s?'<br><font color="#525252" style="font-size:10px">'+esc(n.s)+'</font>':''))}" style="${st}" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`)});
+    cells.push(`<mxCell id="${map[n.id]}" value="${X('<b>'+esc(n.t)+'</b>'+(n.s?'<br><font color="#4a5a6c" style="font-size:10px">'+esc(n.s)+'</font>':''))}" style="${st}" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`)});
   doc.edges.forEach(e=>{const k=edgeKind(e),c=KCOL[k]||ROUTE;cells.push(`<mxCell id="v${id++}" value="${X(elabel(e))}" style="endArrow=block;html=1;strokeColor=${c};strokeWidth=2;${KDASH[k]?'dashed=1;':''}${e.cv||k==='loop'?'curved=1;':''}fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="${map[e.a]}" target="${map[e.b]}"><mxGeometry relative="1" as="geometry"/></mxCell>`)});
   return `<mxfile host="Design your own"><diagram name="${X(doc.title||'Design')}"><mxGraphModel grid="1" gridSize="10"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`}
 function record(){const L=[],F=review(),T=n=>n.t+(n.later?' (later)':'');

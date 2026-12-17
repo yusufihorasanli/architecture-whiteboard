@@ -53,7 +53,7 @@ function wrap(t,max){const out=[];let cur='';for(const w of String(t).split(' ')
 function text(p,x,y,lines,cls,lh){lines.forEach((l,i)=>{const t=el('text',{x,y:y+i*lh,class:cls},p);t.textContent=l;});return lines.length;}
 
 const defs=el('defs',{},svg);
-[['d','#d02670'],['c','#6929c4'],['t','#eb6200'],['p','#6929c4']].forEach(([k,c])=>{const m=el('marker',{id:'oa-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:c},m);});
+[['d','#17263a'],['c','#3d3a8a'],['t','#c45a12'],['p','#3d3a8a']].forEach(([k,c])=>{const m=el('marker',{id:'oa-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:c},m);});
 const gA=el('g',{class:'gareas'},svg),gN=el('g',{class:'gnodes'},svg),gE=el('g',{class:'gedges'},svg),gO=el('g',{class:'gover'},svg);
 
 // areas
@@ -63,10 +63,10 @@ function area(key,title,sub,color,cust){const [x,y,w,h]=R[key];const g=el('g',{c
   if(!cust)el('rect',{x,y,width:w,height:4,fill:color},g);
   const t=el('text',{x:x+12,y:y+20,class:'oat'},g);t.textContent=title.toUpperCase();
   if(sub){const s=el('text',{x:x+12,y:y+35,class:'oas'},g);s.textContent=sub;}}
-area('users','Yours','',"#8d8d8d",true);
+area('users','Yours','',"#8794a0",true);
 {const t=el('text',{x:32,y:52,class:'oat'},gA);t.textContent='PEOPLE AND CHANNELS';}
 D.areas.forEach(([k,t,s,c])=>{if(R[k])area(k,t.split(':')[0],R[k][2]>=400?s:'',c);});
-area('dsrc','Yours: data','',"#8d8d8d",true);area('sor','Yours: systems of record','',"#8d8d8d",true);
+area('dsrc','Yours: data','',"#8794a0",true);area('sor','Yours: systems of record','',"#8794a0",true);
 
 // control plane frame
 {const g=el('g',{class:'ocp',tabindex:0,role:'button','aria-label':'watsonx Orchestrate agentic control plane: details','data-cp':'1'},gA);
@@ -86,7 +86,7 @@ area('dsrc','Yours: data','',"#8d8d8d",true);area('sor','Yours: systems of recor
 function node(id){const [x,y,w,h]=pos[id];const ibm=D.n[id],est=EST[id],cust=D.cust[id];
   const kind=ibm?(ibm.a==='cp'?'cpn':'ibm'):est?'est':'cust';
   const g=el('g',{class:'on '+kind,'data-id':id,tabindex:0,role:'button','aria-label':NAME(id)+': details'},gN);
-  const col=ibm?PCOL[ibm.p]:'#8d8d8d';
+  const col=ibm?PCOL[ibm.p]:'#8794a0';
   el('rect',{x,y,width:w,height:h,rx:kind==='cpn'?16:3,class:'onb',style:`--c:${col}`},g);
   if(kind==='ibm')el('rect',{x,y,width:4,height:h,fill:col,class:'ons'},g);
   const it=ibm||est||cust;const big=h>=70&&w>=140;
@@ -147,7 +147,7 @@ function walkLinks(id){const ws=walksWith(id);return ws.length?`<h4>In these req
 function nodeHTML(id){const n=D.n[id];
   const plats=D.est.filter(e=>e.ibm.some(x=>x[0]===id));const gaps=D.gaps.filter(g=>g.fix.some(f=>f[0]===id));
   return `<p class="eyebrow">${esc(n.a==='cp'?'Control plane: watsonx Orchestrate':ANAME[n.a])}</p><h2>${esc(n.t)}</h2>
-  <p class="dtags"><span class="tag" style="background:${PCOL[n.p]}22;color:#161616;border-left:3px solid ${PCOL[n.p]}">IBM pillar: ${esc(PNAME[n.p])}</span><span class="tag ${/generally available|GA;/i.test(n.st)?'green':/preview|planned|announced/i.test(n.st)?'warm':'green'}">${esc(n.st)}</span></p>
+  <p class="dtags"><span class="tag" style="background:${PCOL[n.p]}22;color:#17263a;border-left:3px solid ${PCOL[n.p]}">IBM pillar: ${esc(PNAME[n.p])}</span><span class="tag ${/generally available|GA;/i.test(n.st)?'green':/preview|planned|announced/i.test(n.st)?'warm':'green'}">${esc(n.st)}</span></p>
   <h4>The gap it fills</h4><p class="dgap">${esc(n.gap)}</p>
   <h4>What it does for your agents</h4><ul>${n.does.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
   <h4>Interfaces</h4><p>${n.ifc.map(i=>`<span class="tag gray">${esc(i)}</span>`).join('')}</p>

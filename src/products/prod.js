@@ -171,8 +171,8 @@ function renderSources() {
 
 
 /* ---------------------------------------------------------------- reference architecture */
-const LANEC = {users: '#8a3ffc', edge: '#1192e8', ctl: '#a56eff', run: '#0f62fe', state: '#24a148', plat: '#6f6f6f'};
-const KINDC = {data: '#0f62fe', ctl: '#8a3ffc', repl: '#007d79', obs: '#8d8d8d'};
+const LANEC = {users: '#6a3d9a', edge: '#0b7a75', ctl: '#7d79c4', run: '#2a66b0', state: '#2f7d3a', plat: '#5d6b79'};
+const KINDC = {data: '#2a66b0', ctl: '#4b47a3', repl: '#0b7a75', obs: '#8794a0'};
 const KDASH = {data: '', ctl: '6 4', repl: '9 3 2 3', obs: '2 4'};
 const svgEsc = esc;
 function wrapText(t, max) {
@@ -222,9 +222,9 @@ function renderRef() {
     paths += `<g class="rl k-${kd}" data-i="${k.i}" data-a="${k.l.a}" data-b="${k.l.b}"><title>${svgEsc(ttl)}</title><path class="hl" d="${d}"/><path class="ln" d="${d}" stroke="${KINDC[kd]}" stroke-dasharray="${KDASH[kd]}" marker-end="url(#ar-${kd})"/></g>`;
     labels += `<g class="rlb k-${kd}" data-i="${k.i}" data-a="${k.l.a}" data-b="${k.l.b}" transform="translate(${lp[0].toFixed(1)},${lp[1].toFixed(1)})"><rect x="${(-tw / 2).toFixed(1)}" y="-9" width="${tw.toFixed(1)}" height="18" rx="9"/><text y="3.5" text-anchor="middle"><tspan class="nm">${num}</tspan> ${svgEsc(k.l.t)}</text><title>${svgEsc(ttl)}</title></g>`;
   });
-  const laneBg = lanes.map((l, i) => `<g class="lane"><rect x="0" y="${TOP + i * LH}" width="${W}" height="${LH}" fill="${i % 2 ? '#f7f9fc' : '#fff'}"/><rect x="0" y="${TOP + i * LH}" width="4" height="${LH}" fill="${LANEC[l.id]}"/>
+  const laneBg = lanes.map((l, i) => `<g class="lane"><rect x="0" y="${TOP + i * LH}" width="${W}" height="${LH}" fill="${i % 2 ? '#f6f8f8' : '#fff'}"/><rect x="0" y="${TOP + i * LH}" width="4" height="${LH}" fill="${LANEC[l.id]}"/>
     ${wrapText(l.n, 20).map((t, j, a) => `<text class="lt" x="16" y="${TOP + i * LH + LH / 2 - (a.length - 1) * 8 + j * 16 + 4}">${svgEsc(t)}</text>`).join('')}</g>`).join('')
-    + `<line x1="${LW - 8}" y1="${TOP}" x2="${LW - 8}" y2="${H - TOP}" stroke="#e0e0e0"/>`;
+    + `<line x1="${LW - 8}" y1="${TOP}" x2="${LW - 8}" y2="${H - TOP}" stroke="#e3e8ea"/>`;
   const nodes = Object.values(pos).map(p => {
     const n = p.n, nl = wrapText(n.n, 20), sl = n.s ? wrapText(n.s, 27) : [];
     const ty = p.y + NH / 2 + 2 - ((nl.length + sl.length) - 1) * 7;

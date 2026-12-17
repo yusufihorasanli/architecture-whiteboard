@@ -166,7 +166,7 @@ DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 # ------------------------------------------------------------------ static parts
 # Reuse the Carbon tokens, masthead, tabs, chips and buttons of the Architecture Whiteboard.
-BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0]
+BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0] + (ROOT / "src" / "wayfinding.css").read_text(encoding="utf-8")
 CSS = BASE + (HERE / "prod.css").read_text(encoding="utf-8")
 JS = (HERE / "prod.js").read_text(encoding="utf-8")
 
@@ -179,8 +179,8 @@ runs = []
 for p in PRODUCTS:
     if runs and runs[-1][0] == p["family"]: runs[-1][1].append(p)
     else: runs.append((p["family"], [p]))
-FAMC = {"Asset operations": "#24a148", "AI and agents": "#8a3ffc", "Automation and decisions": "#08bdba", "Build, operate and FinOps": "#ff832b",
-        "Integration and events": "#33b1ff", "Data": "#4589ff", "Platform": "#fa4d56", "Storage": "#fa4d56", "Security and sovereignty": "#ee5396", "Systems": "#a6c8ff"}
+FAMC = {"Asset operations": "#2f7d3a", "AI and agents": "#6a3d9a", "Automation and decisions": "#8a6a12", "Build, operate and FinOps": "#c45a12",
+        "Integration and events": "#0b7a75", "Data": "#2a66b0", "Platform": "#a32424", "Storage": "#a32424", "Security and sovereignty": "#3f5466", "Systems": "#6b7785"}
 for f, _ in runs: assert f in FAMC, f
 tiles = "".join(f'<div class="pfam" style="--fc:{FAMC[f]}"><p class="pfh">{esc(f)}</p><div class="ptiles">{"".join(tile(p) for p in ps)}</div></div>' for f, ps in runs)
 kind_legend = "".join(f'<li class="k-{k}"><i></i>{esc(v)}</li>' for k, v in LINK_KINDS.items())
@@ -193,7 +193,7 @@ page = f"""<!DOCTYPE html>
 <title>Product Architectures</title>
 <meta name="description" content="Technical architecture of the IBM products on the Architecture Whiteboard, from the user down to the hardware, with drill-down into every component, deployment options and request paths. Maximo Application Suite 9.2 first.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
