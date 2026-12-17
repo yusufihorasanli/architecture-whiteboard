@@ -12,7 +12,7 @@ WB_URL = sys.argv[2] if len(sys.argv) > 2 else ""
 OUT = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else _here / "whiteboarding.html"
 e = lambda s: html.escape(str(s), quote=True)
 N, E, SRC = M.N, M.E, C.SRC
-FCOL = {"s": "#d02670", "m": "#198038", "h": "#0f62fe", "v": "#6f6f6f", "meta": "#8a3ffc", "pol": "#007d79", "f": "#6f6f6f", "z": "#393939"}
+FCOL = {"s": "#17263a", "m": "#2f7d3a", "h": "#2a66b0", "v": "#5d6b79", "meta": "#4b47a3", "pol": "#0b7a75", "f": "#5d6b79", "z": "#33465a"}
 
 def depth(k):
     d, p = 0, N[k]["p"]
@@ -130,7 +130,7 @@ D = dict(box=box_d, info=info, steps=steps, inds=inds, journeys=jour, all=allk, 
 def pchips(lst): return " ".join(f'<a class="pc" href="{e(SRC[k][1])}">{e(lab)}</a>' for lab, k in lst)
 FN = {"s": "Seconds", "m": "Minutes", "h": "Hours", "f": "As fresh as the source"}
 pat_rows = "".join(f'<tr><th scope="row">{e(n)}</th><td data-l="What it does">{e(w)}</td><td data-l="Choose when">{e(c)}</td><td data-l="Avoid when">{e(a)}</td><td data-l="IBM products">{pchips(p)}</td>'
-                   f'<td data-l="Typical freshness"><span class="fd" style="--c:{FCOL.get(f, "#6f6f6f")}"></span>{FN[f]}</td></tr>' for n, w, c, a, p, f in C.PATTERNS)
+                   f'<td data-l="Typical freshness"><span class="fd" style="--c:{FCOL.get(f, "#5d6b79")}"></span>{FN[f]}</td></tr>' for n, w, c, a, p, f in C.PATTERNS)
 repo_rows = "".join(f'<tr><th scope="row">{e(n)}</th><td data-l="Use it for">{e(u)}</td><td data-l="Not for">{e(a)}</td><td data-l="IBM option">{pchips(p)}</td></tr>' for n, u, a, p in C.REPOS)
 used = []
 for s in STEPS: used += s["src"]
@@ -146,7 +146,7 @@ for v in info.values():
 src_html = "".join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in urls)
 ind_btns = "".join(f'<button class="ib" type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}">{e(I["name"])}</button>' for i, I in enumerate(C.INDUSTRIES))
 wb_link = (f'<p class="cta"><a class="btn pri" href="{e(WB_URL)}">Open the blank Whiteboard template</a></p>' if WB_URL else "")
-LEG = [("#d02670", "solid", "Seconds"), ("#198038", "solid", "Minutes"), ("#0f62fe", "solid", "Hours"), ("#6f6f6f", "solid", "Serving"), ("#8a3ffc", "dashed", "Metadata and context"), ("#007d79", "solid;border-top-width:4px", "Policy"), ("#6f6f6f", "dashed", "Query in place"), ("#393939", "dotted", "Same copy, no move")]
+LEG = [("#17263a", "solid", "Seconds"), ("#2f7d3a", "solid", "Minutes"), ("#2a66b0", "solid", "Hours"), ("#5d6b79", "solid", "Serving"), ("#4b47a3", "dashed", "Metadata and context"), ("#0b7a75", "solid;border-top-width:4px", "Policy"), ("#5d6b79", "dashed", "Query in place"), ("#33465a", "dotted", "Same copy, no move")]
 legend = "".join(f'<li><i style="border-color:{c};border-top-style:{s}"></i>{t}</li>' for c, s, t in LEG)
 
 CSS = (_here / "wb2.css").read_text()
@@ -155,7 +155,7 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Architecture whiteboarding: from the decision back to the data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header class="top"><div class="wrap tb"><span><b>IBM</b> data and AI platform</span><span>Architecture whiteboarding · <a href="{e(ARCH)}">Full architecture</a> · <a href="index.html">Architecture Whiteboard</a></span></div></header>
 <main>

@@ -158,7 +158,7 @@ data = dict(layers=[[l[0], l[1], l[2]] for l in LAYERS if l[0] != "st"], ibm=IBM
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 # ------------------------------------------------------------------ page
-BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0]
+BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0] + (ROOT / "src" / "wayfinding.css").read_text(encoding="utf-8")
 CSS = BASE + (HERE / "dz.css").read_text(encoding="utf-8")
 JS = (HERE / "dz.js").read_text(encoding="utf-8")
 n_conn = sum(1 for e in conn.values())
@@ -182,7 +182,7 @@ page = f"""<!DOCTYPE html>
 <title>Design your own</title>
 <meta name="description" content="Design your own IBM automation, data and AI architecture with the Architecture Whiteboard's building blocks. Every connection is checked against the use cases, with where each block runs, a design review and exports to draw.io, SVG, PNG and a decision record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>

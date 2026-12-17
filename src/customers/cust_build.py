@@ -121,7 +121,7 @@ def wrap2(s, n):
 def svg():
     o = [f'<svg id="arch" class="arch" viewBox="0 0 {W} {H}" role="group" aria-labelledby="archcap">',
          '<defs><filter id="lift" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>'
-         '<marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#d02670"/></marker></defs>']
+         '<marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#17263a"/></marker></defs>']
     for lid, label, short, key in LAYERS:
         y = band_y[lid]
         kind = "IBM" if lid in IBM_LAYERS else {"sy": "THEIRS", "st": "THEIRS", "ch": "PEOPLE"}[lid]
@@ -204,7 +204,7 @@ for t, u in PSRC.values():
     seen.add(u); ibm_items.append(f'<li><a href="{esc(u)}">{esc(t)}</a></li>')
 src_blocks.append(f'<div class="sblk"><h3>IBM, Red Hat, HashiCorp and Confluent</h3><ul>{"".join(ibm_items)}</ul></div>')
 
-CSS = (HERE / "cust.css").read_text(encoding="utf-8")
+CSS = (HERE / "cust.css").read_text(encoding="utf-8") + (HERE.parent / "wayfinding.css").read_text(encoding="utf-8")
 JS = (HERE / "cust.js").read_text(encoding="utf-8")
 
 page = f"""<!DOCTYPE html>
@@ -213,7 +213,7 @@ page = f"""<!DOCTYPE html>
 <title>Architecture Whiteboard</title>
 <meta name="description" content="IBM automation, data and AI architecture aligned to the strategies of four generic customer profiles (a port operator, two hub airlines and a hub airport operator), drawn as a whiteboard session, with use cases traced through it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>

@@ -20,12 +20,12 @@ LAYER_IDS = [l[0] for l in LAYERS]
 
 # Who operates a layer in a deployment option.
 OWNERS = {
-    "ibm":   ("IBM", "#0f62fe"),
-    "rh":    ("Red Hat", "#da1e28"),
-    "cloud": ("Cloud provider", "#8a3ffc"),
-    "cust":  ("Customer", "#198038"),
-    "shared": ("Shared", "#b28600"),
-    "na":    ("Not applicable", "#c6c6c6"),
+    "ibm":   ("IBM", "#b8106e"),
+    "rh":    ("Red Hat", "#a32424"),
+    "cloud": ("Cloud provider", "#2a66b0"),
+    "cust":  ("Customer", "#2f7d3a"),
+    "shared": ("Shared", "#8a6a12"),
+    "na":    ("Not applicable", "#c9d1d4"),
 }
 
 # Support status of a deployment option.

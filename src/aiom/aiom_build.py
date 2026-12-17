@@ -70,7 +70,7 @@ data = dict(
 )
 DATA_JSON = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
-BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0]
+BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0] + (ROOT / "src" / "wayfinding.css").read_text(encoding="utf-8")
 CSS = BASE + (HERE / "aiom.css").read_text(encoding="utf-8")
 JS = (HERE / "aiom.js").read_text(encoding="utf-8")
 NAME = {**{k: v["t"] for k, v in C.N.items()}, **{k: v["t"] for k, v in C.CUST.items()}, **{k: v["t"] for k, v in EST.items()}}
@@ -109,7 +109,7 @@ page = f"""<!DOCTYPE html>
 <title>AI Operating Model</title>
 <meta name="description" content="IBM's AI Operating Model around the agents a company already runs: Copilot, Bedrock, Gemini, Agentforce, ServiceNow, SAP, open frameworks and its own agents in the centre, with watsonx Orchestrate, HashiCorp Vault, IBM Concert, watsonx.governance, Agent Identity, watsonx.data, Confluent, DataPower Interact Gateway, Instana, Apptio and Sovereign Core around them, each tied to the gap it fills.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>

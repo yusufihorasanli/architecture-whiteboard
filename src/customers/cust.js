@@ -246,7 +246,7 @@ function drill(id){const dd=D.deep[id],c=cur();let ins,parts,outs,name=title(id)
   const my=(H-midH)/2,box=(x,y,w,h,t,sub,cl)=>{const L=wrapLines(t,Math.floor(w/7.4));let tx=L.map((l,j)=>`<text x="${x+12}" y="${y+20+j*15}" class="dt1">${esc(l)}</text>`).join('');
     if(sub){const S2=wrapLines(sub,Math.floor(w/6.6));tx+=S2.slice(0,2).map((l,j)=>`<text x="${x+12}" y="${y+20+L.length*15+j*13}" class="dt2">${esc(l)}</text>`).join('')}
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${cl}"/>${tx}`};
-  let g='',defs='<defs><marker id="dda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#525252"/></marker></defs>';
+  let g='',defs='<defs><marker id="dda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a5a6c"/></marker></defs>';
   const col=(arr,x)=>{const y0=(H-sideH(arr.length))/2;return arr.map((t,i)=>({x,y:y0+i*(bh+gap),t}))};
   const L=col(ins,10),R=col(outs,W-10-colW);
   g+=`<rect x="${midX}" y="${my}" width="${midW}" height="${midH}" class="dmid"/><text x="${midX+14}" y="${my+26}" class="dth">${esc(name)}</text>`;

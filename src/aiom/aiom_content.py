@@ -31,22 +31,22 @@ SRC = {
 
 # --------------------------------------------------------------------------- IBM's four pillars
 PILLARS = [
-    ("agents", "Agents", "#8a3ffc", "Build, connect, govern and run agents from any source with one set of policies."),
-    ("data", "Data", "#0f62fe", "Give agents current, governed business context, with meaning and permissions applied when it is used."),
-    ("automation", "Automation", "#eb6200", "Connect signals to decisions and controlled execution: integration, operations, secrets and cost."),
-    ("hybrid", "Hybrid", "#da1e28", "Run AI where the business needs it, with the customer keeping authority over keys, admins and evidence."),
+    ("agents", "Agents", "#4b47a3", "Build, connect, govern and run agents from any source with one set of policies."),
+    ("data", "Data", "#0b7a75", "Give agents current, governed business context, with meaning and permissions applied when it is used."),
+    ("automation", "Automation", "#c45a12", "Connect signals to decisions and controlled execution: integration, operations, secrets and cost."),
+    ("hybrid", "Hybrid", "#a32424", "Run AI where the business needs it, with the customer keeping authority over keys, admins and evidence."),
 ]
 
 # --------------------------------------------------------------------------- areas around the estate
 # id, title, one-line role, colour
 AREAS = [
-    ("trust", "Trust: governance, security and identity", "Who may act, under which policy, with what evidence", "#6929c4"),
-    ("build", "Build and change", "How agents and their tools are written and changed", "#8a3ffc"),
-    ("models", "Models", "The customer's choice of models, called through one gateway", "#8a3ffc"),
-    ("data", "Data and context", "What the agent knows, how current it is and who may see it", "#0f62fe"),
-    ("action", "Action and integration", "How the agent changes something in a system of record", "#1192e8"),
-    ("ops", "Operations and economics", "Whether it works, what it costs and what to do when it breaks", "#eb6200"),
-    ("found", "Hybrid foundation", "Where it all runs and who controls it", "#da1e28"),
+    ("trust", "Trust: governance, security and identity", "Who may act, under which policy, with what evidence", "#3f5466"),
+    ("build", "Build and change", "How agents and their tools are written and changed", "#8a6a12"),
+    ("models", "Models", "The customer's choice of models, called through one gateway", "#4b47a3"),
+    ("data", "Data and context", "What the agent knows, how current it is and who may see it", "#2a66b0"),
+    ("action", "Action and integration", "How the agent changes something in a system of record", "#0b7a75"),
+    ("ops", "Operations and economics", "Whether it works, what it costs and what to do when it breaks", "#c45a12"),
+    ("found", "Hybrid foundation", "Where it all runs and who controls it", "#a32424"),
 ]
 
 # --------------------------------------------------------------------------- the control plane around the estate
@@ -351,11 +351,11 @@ EST = [
 # Five themes; per gap: id, title, theme, the question to ask the customer, what goes wrong without an operating model,
 # an illustrative moment (generic operator), how IBM closes it [(block, how)], the outcome, and what to measure.
 THEMES = [
-    ("see", "See every agent", "You cannot govern what you cannot see.", "#0f62fe"),
-    ("control", "Control what agents can do", "Authority belongs to a person and an agent, not to a shared key.", "#6929c4"),
-    ("useful", "Make agents useful", "An agent is only as good as its context and the actions it may take.", "#1192e8"),
-    ("run", "Run agents like any service", "Test, release, observe and fix agents the way you run software.", "#eb6200"),
-    ("value", "Pay for outcomes, keep control", "Know what each result costs, and decide where it runs.", "#da1e28"),
+    ("see", "See every agent", "You cannot govern what you cannot see.", "#2a66b0"),
+    ("control", "Control what agents can do", "Authority belongs to a person and an agent, not to a shared key.", "#3f5466"),
+    ("useful", "Make agents useful", "An agent is only as good as its context and the actions it may take.", "#0b7a75"),
+    ("run", "Run agents like any service", "Test, release, observe and fix agents the way you run software.", "#c45a12"),
+    ("value", "Pay for outcomes, keep control", "Know what each result costs, and decide where it runs.", "#a32424"),
 ]
 GAPS = [
     dict(id="sprawl", th="see", t="Nobody knows how many agents exist",

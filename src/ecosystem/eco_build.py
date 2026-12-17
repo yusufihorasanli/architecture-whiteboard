@@ -31,7 +31,7 @@ OUT = ROOT / "ecosystem.html"
 esc = lambda s: html.escape(s, quote=True)
 
 # profiles in page order: file name and the industry colour of its tile
-ORDER = [("airline_a", "#8a3ffc"), ("airline_b", "#6929c4"), ("airport", "#1192e8"), ("port", "#24a148"), ("retail", "#eb6200")]
+ORDER = [("airline_a", "#2a66b0"), ("airline_b", "#4b47a3"), ("airport", "#c45a12"), ("port", "#0b7a75"), ("retail", "#8a6a12")]
 BUSINESS = ["channels", "commercial", "operations", "assets", "customer", "corporate"]
 TECH = ["integration", "events", "data", "analytics", "cloud", "devops", "itops", "security"]
 DOMAINS = BUSINESS + TECH
@@ -102,7 +102,7 @@ used = {f["product"] for m in maps for f in m["ibm_fit"]} | {s["prod"] for m in 
 prods = {p: {"name": PIDS[p]["name"], "short": PIDS[p].get("short", PIDS[p]["name"]), "family": PIDS[p].get("family", ""), "summary": PIDS[p].get("summary", "")} for p in sorted(used)}
 DATA_JSON = json.dumps({"maps": maps, "prods": prods}, ensure_ascii=False).replace("</", "<\\/")
 
-BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0]
+BASE = (ROOT / "src" / "customers" / "cust.css").read_text(encoding="utf-8").split("/* the whiteboard */")[0] + (ROOT / "src" / "wayfinding.css").read_text(encoding="utf-8")
 CSS = BASE + (HERE / "eco.css").read_text(encoding="utf-8")
 JS = (HERE / "eco.js").read_text(encoding="utf-8")
 

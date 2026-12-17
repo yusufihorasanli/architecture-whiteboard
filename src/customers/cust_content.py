@@ -19,7 +19,7 @@ CUSTOMERS = [
 # ---------------------------------------------------------------- Port operator
 dict(
     id="port", name="Global Port Operator", industry="Ports, terminals and logistics", reading="transportation",
-    reading_name="Transportation", accent="#8a3ffc",
+    reading_name="Transportation", accent="#0b7a75",
     theme="From port operator to one end-to-end supply chain",
     summary=("A global port and logistics operator that wants to connect every step of its customers' supply chains, from factory "
              "to final delivery, on its own digital logistics platforms and highly automated terminals, while it integrates AI across "
@@ -225,7 +225,7 @@ dict(
 ),
 # ---------------------------------------------------------------- Network hub airline
 dict(
-    id="hubair", name="Network Hub Airline", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#33b1ff",
+    id="hubair", name="Network Hub Airline", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#2a66b0",
     theme="Scale AI across the airline, keep the fleet flying",
     summary=("A large long-haul network airline with its own cargo division. Its strategy points to four moves: enterprise-wide AI "
              "adoption, predictive maintenance for its widebody fleets, a biometric journey at its hub, and real-time data for safer "
@@ -389,7 +389,7 @@ dict(
 ),
 # ---------------------------------------------------------------- Growth hub airline
 dict(
-    id="growair", name="Growth Hub Airline", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#08bdba",
+    id="growair", name="Growth Hub Airline", industry="Airline and air cargo", reading="aviation", reading_name="Aviation", accent="#4b47a3",
     theme="Triple the passengers by 2030, digital first",
     summary=("A hub airline in a phase of fast growth, with targets to double the fleet, add destinations and triple passenger numbers "
              "by 2030 after record results. Its technology record covers AI in safety management, a full packaged passenger service "
@@ -547,7 +547,7 @@ dict(
 ),
 # ---------------------------------------------------------------- Hub airport operator
 dict(
-    id="airport", name="Hub Airport Operator", industry="Airport operator, current and new hub", reading="airport", reading_name="Airports", accent="#ff7eb6",
+    id="airport", name="Hub Airport Operator", industry="Airport operator, current and new hub", reading="airport", reading_name="Airports", accent="#c45a12",
     theme="Grow intelligently from today's hub to the new airport",
     summary=("A hub airport operator that runs one of the busiest international airports and is building a much larger successor "
              "airport, due to open its first major phase in the early 2030s. It frames the goal as growing intelligently by "
