@@ -848,6 +848,20 @@
      ],
      "product": "Oracle Database and Microsoft SQL Server",
      "jobs": true
+    },
+    {
+     "id": "mdm_x",
+     "name": "Master and reference data",
+     "vendor": "Vendor not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Reference data for airlines, stands, gates, tenants and assets.",
+     "used": "Shared reference data across the AODB, billing, Maximo and the operations platform; tool to confirm.",
+     "detail": [
+      "Typical for an airport with many partner feeds",
+      "Not named in any public source"
+     ],
+     "ev": []
     }
    ]
   },
@@ -1251,6 +1265,20 @@
       "E9"
      ],
      "used": "Camera video for security and operations."
+    },
+    {
+     "id": "ot_sec",
+     "name": "OT and building systems security",
+     "vendor": "Vendor not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Visibility and threat detection on operational technology networks.",
+     "used": "Baggage handling, airfield lighting, building management and energy control networks.",
+     "detail": [
+      "Typical for a hub with large baggage, airfield and building control systems",
+      "Product not named in any public source: to confirm"
+     ],
+     "ev": []
     }
    ]
   }
