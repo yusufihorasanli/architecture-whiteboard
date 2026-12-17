@@ -143,8 +143,7 @@ def svg():
                      f'<text class="nsub" x="{x+12}" y="{y+55}" data-w="{w-24}"></text></g>')
             continue
         t, s = (NODES[i][1], NODES[i][2]) if i in NODES else ("", "")
-        hb = (f'<g class="hb"><rect x="{x+w-48}" y="{y-7}" width="40" height="14" rx="7"/>'
-              f'<text x="{x+w-28}" y="{y+3.5}" text-anchor="middle">HERO</text></g>') if i in HEROES else ''
+        hb = ''
         o.append(f'<g class="nd l-{l}" data-id="{i}" data-l="{l}" tabindex="0" role="button" aria-label="{esc(t or i)}">'
                  f'<rect class="nb" x="{x}" y="{y}" width="{w}" height="{h}" pathLength="1"/>'
                  f'<rect class="ns" x="{x}" y="{y}" width="4" height="{h}"/>'
@@ -241,7 +240,7 @@ page = f"""<!DOCTYPE html>
 <div class="now" id="now" aria-live="polite"></div>
 <figure class="fig"><div class="svgwrap" id="svgwrap">{svg()}</div>
 <figcaption id="archcap">The whiteboard has ten rows. The customer's strategy is at the top and the people the work is for are under it. In the middle are seven layers of IBM building blocks, the same for all four customers. At the bottom are the customer's own systems of record. Select a sticky note to trace a pillar, or any block for its technical deep dive. During a use case, hover or select a line to see the data it carries.</figcaption>
-<ul class="legend"><li><i class="lg l-st"></i>Strategy note</li><li><i class="lg l-ai"></i>AI and agents</li><li><i class="lg l-au"></i>Automation and decisions</li><li><i class="lg l-in"></i>Integration and events</li><li><i class="lg l-da"></i>Data and governance</li><li><i class="lg l-mx"></i>Asset operations (Maximo)</li><li><i class="lg l-op"></i>Build, operate and FinOps</li><li><i class="lg l-pl"></i>Platform, storage and security</li><li><i class="lg hero"></i>IBM hero product</li><li><i class="lg l-sy"></i>Customer system (not IBM)</li><li><i class="lg route"></i>Use case route</li></ul>
+<ul class="legend"><li><i class="lg l-st"></i>Strategy note</li><li><i class="lg l-ai"></i>AI and agents</li><li><i class="lg l-au"></i>Automation and decisions</li><li><i class="lg l-in"></i>Integration and events</li><li><i class="lg l-da"></i>Data and governance</li><li><i class="lg l-mx"></i>Asset operations (Maximo)</li><li><i class="lg l-op"></i>Build, operate and FinOps</li><li><i class="lg l-pl"></i>Platform, storage and security</li><li><i class="lg l-sy"></i>Customer system (not IBM)</li><li><i class="lg route"></i>Use case route</li></ul>
 </figure>
 <div class="side" id="side" aria-live="polite"></div>
 <div class="modal" id="dd" role="dialog" aria-modal="true" aria-labelledby="ddh" hidden><div class="mbox"><button type="button" class="mclose" aria-label="Close the deep dive"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7 11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg></button><div class="mbody"></div></div></div>

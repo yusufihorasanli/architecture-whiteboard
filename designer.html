@@ -985,7 +985,7 @@ function guideNode(n){const c=CAT[n.cid];let h='';
     <h4>Notes</h4><textarea rows="4" data-f="note" placeholder="Why it is here, who owns it">${esc(n.note)}</textarea>
     <div class="dzlinks"><button type="button" class="bx ghost sm" data-act="del">Remove from the design</button></div>`}
   const gen=n.cid==='sys'||n.cid==='chan';
-  h+=`<p class="k">${esc(LNAME[c.l]||'')}${c.hero?' · IBM hero product':''}</p><h3>${esc(n.t)}</h3><p class="k">${esc(n.s)}</p>`;
+  h+=`<p class="k">${esc(LNAME[c.l]||'')}</p><h3>${esc(n.t)}</h3><p class="k">${esc(n.s)}</p>`;
   if(gen)h+=`<label class="k" for="gt">Name</label><input type="text" id="gt" data-f="t" value="${esc(n.t)}"><label class="k" for="gs">What it is</label><input type="text" id="gs" data-f="s" value="${esc(n.s)}">`;
   h+=`<p>${esc(c.d)}</p>${seg('later',n.later?'later':'now',[['now','In this design'],['later','Planned for later']])}`;
   if(!gen)h+=`<div class="dzlinks"><a class="lk" href="index.html#deep-${c.id}">Deep dive</a>${c.prod.map(([p,nm])=>`<a class="lk" href="products.html#${p}">${esc(nm)} architecture</a>`).join('')}<a class="lk" href="${esc(c.src[1])}" target="_blank" rel="noopener" title="${esc(c.src[0])}">Source</a></div>`;
@@ -1072,8 +1072,8 @@ function review(){const F=[],has=cid=>!!onCanvas(cid),ibm=doc.nodes.filter(isIBM
   const lone=ibm.filter(n=>!doc.edges.some(e=>e.a===n.id||e.b===n.id));if(lone.length&&doc.nodes.length>1)F.push({l:'info',t:`${lone.length} block${lone.length>1?'s':''} not connected`,d:lone.map(n=>n.t).join(', ')+'. Every block on the board should carry data or support a block that does.',sel:lone[0].id});
   // connections no use case makes
   const unk=doc.edges.filter(e=>verdict(e.a,e.b).k==='none');if(unk.length)F.push({l:'info',t:`${unk.length} connection${unk.length>1?'s':''} not in any use case`,d:'Say in the label what each carries, and confirm it in discovery.',selE:unk[0].id});
-  // hero products
-  const miss=D.heroes.filter(h=>!has(h));if(ibm.length>=5&&miss.length)F.push({l:'info',t:`${miss.length} hero product${miss.length>1?'s':''} not used yet`,d:miss.map(T).join(', ')+'. Each appears in every customer architecture on the whiteboard.',heroes:true});
+  // core IBM products
+  const miss=D.heroes.filter(h=>!has(h));if(ibm.length>=5&&miss.length)F.push({l:'info',t:`${miss.length} core IBM product${miss.length>1?'s':''} not used yet`,d:miss.map(T).join(', ')+'. Each appears in every customer architecture on the whiteboard.',heroes:true});
   return F}
 function badge(){const F=review(),w=F.filter(f=>f.l==='warn').length,b=$('#dzbadge');b.textContent=w?String(w):F.length?String(F.length):'';b.classList.toggle('info',!w)}
 function reviewHTML(){const F=review();if(!doc.nodes.length)return '<p class="k">Design review</p><h3>Nothing to review yet</h3><p>Add blocks and the review checks them as you go: what each relies on, connections to avoid, where it runs, and the supporting services every customer architecture has.</p>';
