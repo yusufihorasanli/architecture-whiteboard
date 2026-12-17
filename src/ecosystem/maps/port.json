@@ -903,6 +903,24 @@
    "name": "Analytics, BI and AI",
    "systems": [
     {
+     "id": "ms_foundry",
+     "name": "AI agent and model platform",
+     "vendor": "Microsoft",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Builds and runs AI agents and model deployments on Azure.",
+     "used": "Agent building and model hosting under the group's agreement with Microsoft.",
+     "detail": [
+      "The group has an agreement with Microsoft covering Azure AI Foundry",
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Microsoft Azure AI Foundry"
+    },
+    {
      "id": "powerbi",
      "name": "Power BI",
      "vendor": "Microsoft",
@@ -1747,6 +1765,18 @@
    "to": "databricks",
    "label": "Asset and work order history",
    "status": "inferred"
+  },
+  {
+   "from": "databricks",
+   "to": "ms_foundry",
+   "label": "curated data for agents and models",
+   "status": "inferred"
+  },
+  {
+   "from": "ms_foundry",
+   "to": "genai",
+   "label": "model deployments",
+   "status": "inferred"
   }
  ],
  "ibm_fit": [
@@ -1784,12 +1814,30 @@
    ]
   },
   {
+   "product": "orchestrate",
+   "domain": "analytics",
+   "play": "complement",
+   "where": "Agentic control plane over the Azure AI Foundry agents and the group's other agents: one catalog, routing between agents, evaluation, observability and agent identities.",
+   "why": "Orchestrate's AI Gateway connects to Microsoft Foundry to discover and import its agents (preview from September 2026), so the Microsoft agreement stays in place while every agent is catalogued, evaluated and observed in one place.",
+   "connects": [
+    "ms_foundry",
+    "genai",
+    "celonis"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-expanded-third-party-agent-management-and-agent-identities",
+    "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-cross-platform-agent-discovery-custom-evaluation-and-agentops-agent-goes-ga",
+    "https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=operating-enabling-observability-external-agents"
+   ]
+  },
+  {
    "product": "governance",
    "domain": "analytics",
    "play": "complement",
    "where": "Inventory, risk checks and monitoring for the customs risk models, data science models and generative AI.",
    "why": "Governs third-party and in-house models with evidence for regulators.",
    "connects": [
+    "ms_foundry",
     "customs_ai",
     "genai",
     "ds_tools"
