@@ -213,7 +213,7 @@ function sideUc(){const c=cur(),u=c.ucs[S.uc];const n=u.steps.length,s=u.steps[S
 function sideNode(id){const c=cur();let h='',t='',k='',d='';
   if(D.nodes[id]){const n=D.nodes[id];k=layerName(n.l);t=n.t;d=c.roles[id]?`For ${c.name}: ${c.roles[id]}. ${n.d}`:n.d;
     const iu=c.inuse[id];
-    h=`<p class="k">${esc(k)}</p><h3>${esc(n.t)}</h3><p class="mini">${esc(n.s)}</p><p>${D.heroes.includes(id)?'<span class="tag blue">IBM hero product</span>':''}${iu?`<span class="tag green">In use at ${esc(c.name)} today</span>`:''}</p>${iu?`<p class="srcp">${esc(iu)}</p>`:''}<p>${esc(n.d)}</p>`+(c.roles[id]?`<p class="mini">For ${esc(c.name)}</p><p><span class="tag purple">${esc(c.roles[id])}</span></p>`:'')+
+    h=`<p class="k">${esc(k)}</p><h3>${esc(n.t)}</h3><p class="mini">${esc(n.s)}</p><p>${iu?`<span class="tag green">In use at ${esc(c.name)} today</span>`:''}</p>${iu?`<p class="srcp">${esc(iu)}</p>`:''}<p>${esc(n.d)}</p>`+(c.roles[id]?`<p class="mini">For ${esc(c.name)}</p><p><span class="tag purple">${esc(c.roles[id])}</span></p>`:'')+
       `<p class="mini">Source</p><p><a href="${esc(n.src[1])}">${esc(n.src[0])}</a></p>`}
   else if(c.sy[id]){const v=c.sy[id];k=`${c.name} system of record`;t=v.t;
     d=v.st==='stated'?'Named in a public source. It stays the system of record; IBM reads its events and returns decisions through its interfaces.':'Typical for this kind of operator. Confirm it in discovery.';
@@ -258,7 +258,7 @@ let lastFocus=null;
 function deepDive(id){const c=cur(),n=D.nodes[id],dd=D.deep[id],dlg=$('#dd');lastFocus=document.activeElement;
   const {inc,out}=conns(id);const k=n?layerName(n.l):(c.sy[id]?'Customer system of record':'Customers, partners and staff');
   const sub=n?n.s:(c.sy[id]||c.ch[id]||{}).s||'';const iu=c.inuse[id];
-  const tags=(D.heroes.includes(id)?'<span class="tag blue">IBM hero product</span>':'')+(iu?`<span class="tag green">In use at ${esc(c.name)} today</span>`:'')+(c.roles[id]?`<span class="tag purple">For ${esc(c.name)}: ${esc(c.roles[id])}</span>`:'')+(c.sy[id]?'<span class="tag gray">Typical, to confirm</span>':'');
+  const tags=(iu?`<span class="tag green">In use at ${esc(c.name)} today</span>`:'')+(c.roles[id]?`<span class="tag purple">For ${esc(c.name)}: ${esc(c.roles[id])}</span>`:'')+(c.sy[id]?'<span class="tag gray">Typical, to confirm</span>':'');
   const row=(x,dir)=>`<tr><td><button type="button" class="lnkb" data-goto="${x.k}:${x.i}">${esc(x.u.name)}</button><span class="stn">Step ${x.i+1}: ${esc(x.s.t)}</span></td><td>${dir==='in'?(x.from?esc(title(x.from)):'<i>starts here</i>'):esc(title(x.to))}</td><td>${esc(x.s.f)}</td><td>${esc(x.s.d)}</td><td>${esc(x.s.v)}</td></tr>`;
   const tbl=(arr,dir,h)=>arr.length?`<h4>${h}</h4><div class="ddtw"><table class="ddt"><thead><tr><th>Use case and step</th><th>${dir==='in'?'From':'To'}</th><th>Data source</th><th>Data needed</th><th>Interface</th></tr></thead><tbody>${arr.map(x=>row(x,dir)).join('')}</tbody></table></div>`:'';
   dlg.querySelector('.mbody').innerHTML=`<p class="k">${esc(k)} · technical deep dive</p><h2 id="ddh">${esc(title(id))}</h2><p class="mini">${esc(sub)}</p><p>${tags}</p>
@@ -430,7 +430,7 @@ function pframe(){const c=cur(),fr=P.frames[P.f];svg.classList.remove('overview'
     const ucs=c.ucs.map((u,k)=>[u,k]).filter(([u])=>u.pillars.includes(p.id));
     pcap.className='pcap card';pcap.innerHTML=`<p class="pkick">The whole pillar</p><h2>${p.n.length} building blocks carry “${esc(p.t)}”</h2>${ucs.length?`<p class="pq">See it working in a use case:</p><div class="pucs">${ucs.map(([u,k])=>`<button type="button" class="pbtn" data-present="uc:${k}">${PLAY}<span>${esc(u.name)}</span></button>`).join('')}</div>`:''}<p class="phint"><kbd>Esc</kbd> returns to the page.</p>`;return}
   const id=p.n[fr.k];drawTraceUpTo(P.i,fr.k);camTo(boxOf([sid,id]));
-  pcap.className='pcap';pcap.innerHTML=`<div class="pnum">${fr.k+1}<small>of ${p.n.length}</small></div><div class="pbody"><p class="pkick">${esc(layerOf(id))} · ${esc(title(id))}${D.heroes.includes(id)?' · IBM hero product':''}</p>
+  pcap.className='pcap';pcap.innerHTML=`<div class="pnum">${fr.k+1}<small>of ${p.n.length}</small></div><div class="pbody"><p class="pkick">${esc(layerOf(id))} · ${esc(title(id))}</p>
     <h2>${esc((p.b||{})[id]||title(id))}</h2><p class="pstory">${esc(c.roles[id]?title(id)+': '+c.roles[id]+'. '+D.nodes[id].d:(D.nodes[id]||{}).d||'')}</p></div>`}
 function drawTraceUpTo(i,upto){drawTrace(i);const c=cur(),p=c.pillars[i];
   [...flows.querySelectorAll('.tl')].forEach((e,k)=>{e.classList.toggle('cur',k===upto);if(k>upto)e.remove()});

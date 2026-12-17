@@ -2074,6 +2074,87 @@
     "https://www.ibm.com/products/guardium-quantum-safe",
     "https://www.ibm.com/think/news/ibm-quantum-safe-security-software-update-cryptographic-defenses"
    ]
+  },
+  {
+   "product": "bob",
+   "domain": "devops",
+   "play": "complement",
+   "where": "AI development partner for the Java, Go and Node.js teams that build the in-house port and logistics platforms.",
+   "why": "Bob works across the codebase from plan to pull request, with a self-hosted option where code must stay inside the group, and builds Orchestrate agents and MCP tools.",
+   "connects": [
+    "azure_devops",
+    "appstack",
+    "iac"
+   ],
+   "src": [
+    "https://newsroom.ibm.com/2026-04-28-introducing-ibm-bob-ai-development-partner-that-takes-enterprises-from-ai-assisted-coding-to-production-ready-software",
+    "https://www.ibm.com/new/announcements/ibm-bob-expands-to-self-hosted-environments-for-sensitive-and-mission-critical-enterprise-software",
+    "https://developer.ibm.com/tutorials/build-agents-mcp-tools-watsonx-orchestrate-using-bob/"
+   ]
+  },
+  {
+   "product": "concert",
+   "domain": "itops",
+   "play": "complement",
+   "where": "One view of application risk, vulnerabilities, certificates and incidents across the in-house platforms, with findings sent to ServiceNow.",
+   "why": "Concert connects to the existing ITSM, observability and pipeline tools rather than replacing them, and Concert Secure Coder sends fixes back to developers.",
+   "connects": [
+    "servicenow",
+    "observability",
+    "azure_devops",
+    "wiz"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/ibm-concert-platform-advances-the-path-to-cross-domain-agentic-it-operations",
+    "https://www.ibm.com/docs/en/concert/3.0.x?topic=systems-supported-integrations-connections",
+    "https://developer.ibm.com/tutorials/observability-security-dashboards-bob-instana-concert/"
+   ]
+  },
+  {
+   "product": "cloudability",
+   "domain": "cloud",
+   "play": "new",
+   "where": "Cloud bills from Azure, AWS and Oracle Cloud in one place, mapped to business units, terminals and products.",
+   "why": "Cloudability allocates multi-cloud spend to the business and finds savings; Apptio adds the full technology cost view and Kubecost the container detail.",
+   "connects": [
+    "azure",
+    "aws",
+    "oracle_cloud"
+   ],
+   "src": [
+    "https://www.ibm.com/products/cloudability",
+    "https://www.ibm.com/products/cloudability/business-mapping"
+   ]
+  },
+  {
+   "product": "scale",
+   "domain": "data",
+   "play": "complement",
+   "where": "High-performance file and object storage for big data, machine learning and the terminal image and video archives used by AI.",
+   "why": "Storage Scale serves the same data over POSIX, S3 and HDFS, so Spark, Hadoop and model training read it in place; content-aware storage prepares documents for AI.",
+   "connects": [
+    "hadoop",
+    "ds_tools",
+    "datalake"
+   ],
+   "src": [
+    "https://www.ibm.com/products/storage-scale",
+    "https://community.ibm.com/community/user/blogs/ulf-troppens/2026/06/10/ibm-storage-scale-601-accelerates-ai-outcomes"
+   ]
+  },
+  {
+   "product": "governance",
+   "domain": "security",
+   "play": "new",
+   "where": "Risk, compliance and security checks on every model and agent, including those built in Azure AI Foundry.",
+   "why": "watsonx.governance tracks models and agents from any platform and checks them against policy and regulation.",
+   "connects": [
+    "entra",
+    "siem"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-governance"
+   ]
   }
  ]
 }
