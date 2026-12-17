@@ -74,14 +74,13 @@ function row(k) {
   return `<li><button type="button" class="srow tech k-${n.kind}${inf ? ' inf' : ''}${dim}" data-k="${esc(k)}">`
     + `<span class="nm">${esc(a)}</span>${b ? `<span class="sub">${esc(b)}</span>` : ''}`
     + (n.used ? `<span class="use"><b>Used for</b> ${esc(n.used)}</span>` : '')
-    + `<span class="tgs">${n.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : n.kind === 'inhouse' ? '<span class="tg ihg">In-house</span>' : ''}${n.acct ? '<span class="tg acg">Account team</span>' : ''}${n.jobs ? '<span class="tg jbg">Job postings</span>' : ''}${inf ? '<span class="tg infg">To confirm</span>' : ''}</span></button></li>`;
+    + `<span class="tgs">${n.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : n.kind === 'inhouse' ? '<span class="tg ihg">In-house</span>' : ''}${n.acct ? '<span class="tg acg">Account team</span>' : ''}${inf ? '<span class="tg infg">To confirm</span>' : ''}</span></button></li>`;
 }
 function domCard(id) {
   const d = DOM[id], fits = M.ibm_fit.filter(f => f.domain === id);
   const ibm = d.systems.filter(s => s.kind === 'ibm').length, c = d.systems.filter(s => s.status === 'confirmed').length;
-  const j = d.systems.filter(s => s.jobs).length;
   return `<section class="dom" data-d="${id}" aria-label="${esc(d.name)}"><header><button type="button" class="dh" data-open="${id}"><span class="dn">${esc(d.name)}</span>`
-    + `<span class="dm">${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}${j ? ` · ${j} in job postings` : ` · ${c} confirmed`} <span class="dgo">· Open ›</span></span></button>`
+    + `<span class="dm">${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}${` · ${c} confirmed`} <span class="dgo">· Open ›</span></span></button>`
     + `<span class="pills">${ibm ? `<span class="pill ibmp">IBM ${ibm}</span>` : ''}${fits.length ? `<span class="pill fitp">+${fits.length}</span>` : ''}</span></header>`
     + `<ul class="sys">${d.systems.map(s => row(s.id)).join('')}${fits.map(f => row(f.key)).join('')}</ul></section>`;
 }
@@ -93,7 +92,7 @@ function drawTop() {
 function card(s) {
   const [a, b] = lines(s), inf = s.status === 'inferred', fl = M.flows.filter(f => f.from === s.id || f.to === s.id).length;
   return `<li><button type="button" class="scard k-${s.kind}${inf ? ' inf' : ''}${hidden(s.id) ? ' dim' : ''}" data-k="${esc(s.id)}">`
-    + `<span class="tgs">${s.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : `<span class="tg ${s.kind === 'inhouse' ? 'ihg' : ''}">${KIND[s.kind]}</span>`}<span class="tg ${inf ? 'infg' : 'cfg'}">${inf ? 'Inferred, to confirm' : 'Confirmed'}</span>${s.acct ? '<span class="tg acg">Account team</span>' : ''}${s.jobs ? '<span class="tg jbg">Job postings</span>' : ''}</span>`
+    + `<span class="tgs">${s.kind === 'ibm' ? '<span class="tg ibmg">IBM</span>' : `<span class="tg ${s.kind === 'inhouse' ? 'ihg' : ''}">${KIND[s.kind]}</span>`}<span class="tg ${inf ? 'infg' : 'cfg'}">${inf ? 'Inferred, to confirm' : 'Confirmed'}</span>${s.acct ? '<span class="tg acg">Account team</span>' : ''}</span>`
     + `<span class="nm">${esc(a)}</span>${b ? `<span class="sub">${esc(b)}</span>` : ''}<span class="role">${esc(s.role)}</span>`
     + (s.used ? `<span class="use"><b>Used for</b> ${esc(s.used)}</span>` : '')
     + `<span class="more">${fl ? fl + ' data flow' + (fl > 1 ? 's' : '') + ' · ' : ''}Details ›</span></button></li>`;
@@ -111,7 +110,7 @@ function drawDomain(id) {
   const fin = M.flows.filter(f => mine.has(f.to) && !mine.has(f.from)), fout = M.flows.filter(f => mine.has(f.from) && !mine.has(f.to));
   const inside = M.flows.filter(f => mine.has(f.from) && mine.has(f.to));
   return `<div class="dview"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
-    + `<p>${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}, ${d.systems.filter(s => s.status === 'confirmed').length} confirmed from a public source, ${d.systems.filter(s => s.jobs).length} seen in job postings. Select one for its details.</p></div>`
+    + `<p>${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}, ${d.systems.filter(s => s.status === 'confirmed').length} confirmed from a public source. Select one for its details.</p></div>`
     + `<ul class="cards">${d.systems.map(card).join('')}</ul>`
     + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">${f.stage === 'engagement' ? 'Active engagement' : 'Suggested'}</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="tg pl-${f.play}">${esc(PLAY[f.play] || '')}</span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.why ? `<span class="use"><b>Why</b> ${esc(f.why)}</span>` : ''}${f.connects.length ? `<span class="with">${esc(PLAYWITH[f.play] || 'Works with')}: ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')
     + `<div class="flows"><div><h4 class="vh">Data comes from</h4>${flowList(fin, 'in')}</div><div><h4 class="vh">Data goes to</h4>${flowList(fout, 'out')}</div></div>`
@@ -140,7 +139,7 @@ function openDrawer(k) {
   } else {
     const fl = M.flows.filter(f => f.from === k || f.to === k), fits = M.ibm_fit.filter(f => f.connects.includes(k)), inf = n.status === 'inferred';
     h = `<p class="eyebrow">${esc(DOM[n.dom].name)}</p><h2>${esc(lines(n)[0])}</h2>`
-      + `<p class="etags"><span class="etag k-${n.kind}">${n.kind === 'ibm' ? 'IBM product' : KIND[n.kind]}</span>${n.acct ? '<span class="etag acct">Confirmed by the account team</span>' : `<span class="etag ${inf ? 'inf' : 'conf'}">${inf ? 'Inferred, to confirm in discovery' : 'Confirmed from a public source'}</span>`}${n.jobs ? '<span class="etag jobs">Seen in its job postings</span>' : ''}</p>`
+      + `<p class="etags"><span class="etag k-${n.kind}">${n.kind === 'ibm' ? 'IBM product' : KIND[n.kind]}</span>${n.acct ? '<span class="etag acct">Confirmed by the account team</span>' : `<span class="etag ${inf ? 'inf' : 'conf'}">${inf ? 'Inferred, to confirm in discovery' : 'Confirmed from a public source'}</span>`}</p>`
       + `<dl class="edl"><dt>What it is</dt><dd>${esc(n.name)}</dd>${n.product ? `<dt>Product</dt><dd>${esc(n.product)}</dd>` : ''}<dt>Vendor</dt><dd>${esc(vend(n))}</dd></dl>`
       + `<h4>What it does here</h4><p>${esc(n.role)}</p>`
       + (n.used ? `<h4>Where it is used</h4><p>${esc(n.used)}</p>` : '')
@@ -225,7 +224,7 @@ function chip(k) {
     return `<li class="pc fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}" title="${esc(n.where)}"><b>${esc(D.prods[n.product].name)}</b><span class="l2">${eng ? 'Active engagement' : PLAY[n.play] || 'Where IBM fits'}</span></li>`;
   }
   const [a, b] = lines(n), inf = n.status === 'inferred';
-  const marks = (n.acct ? '<i class="m ac" title="Account team">A</i>' : '') + (n.jobs ? '<i class="m jb" title="Job postings">J</i>' : '');
+  const marks = (n.acct ? '<i class="m ac" title="Account team">A</i>' : '');
   return `<li class="pc k-${n.kind}${inf ? ' inf' : ''}${dim}" data-k="${esc(k)}" title="${esc([a, b, n.used || n.role].filter(Boolean).join(' · '))}">`
     + `<b>${esc(a)}</b>${marks}${b ? `<span class="l2">${esc(b)}</span>` : ''}${n.used ? `<span class="l3">${esc(n.used)}</span>` : ''}</li>`;
 }
@@ -236,7 +235,7 @@ function pcol(id) {
 function drawPoster() {
   const all = M.domains.flatMap(d => d.systems);
   $('eposter').innerHTML = `<div class="ph"><div><b>${esc(M.label)}</b><span>${esc(M.industry)} · ${all.length} systems · ${all.filter(s => s.kind === 'ibm').length} IBM in use · ${M.ibm_fit.length} IBM fits</span></div>`
-    + `<ul class="pleg">${[['ibm', 'k-ibm', 'IBM in use'], ['fit', 'k-fit', 'Where IBM fits'], ['vendor', '', 'Other vendors'], ['inhouse', 'k-inhouse', 'In-house'], ['inferred', 'k-inf', 'To confirm']].map(([f, c, t]) => `<li><button type="button" data-pf="${f}" aria-pressed="${!S.off.has(f)}"><i class="${c}"></i>${t}</button></li>`).join('')}<li class="pk"><i class="m ac">A</i>Account team</li><li class="pk"><i class="m jb">J</i>Job postings</li></ul>`
+    + `<ul class="pleg">${[['ibm', 'k-ibm', 'IBM in use'], ['fit', 'k-fit', 'Where IBM fits'], ['vendor', '', 'Other vendors'], ['inhouse', 'k-inhouse', 'In-house'], ['inferred', 'k-inf', 'To confirm']].map(([f, c, t]) => `<li><button type="button" data-pf="${f}" aria-pressed="${!S.off.has(f)}"><i class="${c}"></i>${t}</button></li>`).join('')}<li class="pk"><i class="m ac">A</i>Account team</li></ul>`
     + `<button type="button" class="pclose" id="pclose">Exit full screen (Esc)</button></div>`
     + `<div class="pbody"><div class="pband biz"><p class="pt">Business applications</p><div class="pgrid g6">${BIZ.map(pcol).join('')}</div></div>`
     + `<div class="pband"><p class="pt">Technology stack</p><div class="pgrid g8">${TECHROW.map(pcol).join('')}</div></div></div>`;

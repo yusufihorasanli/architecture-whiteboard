@@ -109,7 +109,6 @@ JS = (HERE / "eco.js").read_text(encoding="utf-8")
 n_sys = sum(len(dm["systems"]) for m in maps for dm in m["domains"])
 n_conf = sum(1 for m in maps for dm in m["domains"] for s in dm["systems"] if s["status"] == "confirmed")
 n_tech = sum(1 for m in maps for dm in m["domains"] if dm["id"] in TECH for s in dm["systems"])
-n_jobs = sum(1 for m in maps for dm in m["domains"] for s in dm["systems"] if s.get("jobs"))
 
 
 def tile(i, m):
@@ -117,13 +116,12 @@ def tile(i, m):
     conf = sum(1 for s in sy if s["status"] == "confirmed")
     ibm = sum(1 for s in sy if s["kind"] == "ibm")
     ibmc = sum(1 for s in sy if s["kind"] == "ibm" and s["status"] == "confirmed")
-    jobs = sum(1 for s in sy if s.get("jobs"))
     tech = sum(1 for dm in m["domains"] if dm["id"] in TECH for s in dm["systems"])
     return (f'<button type="button" class="stile etile" data-m="{m["id"]}" aria-pressed="{"true" if i == 0 else "false"}" style="--cc:{m["col"]}">'
             f'<svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-1 10L4 8l1-1 2 2 4-4 1 1z"/></svg>'
             f'<span class="ci">{esc(m["industry"])}</span><span class="cn">{esc(m["label"])}</span>'
             f'<span class="tbar" aria-hidden="true"><i style="width:{100 * ibm / (len(sy) + len(m["ibm_fit"])):.1f}%"></i><i class="f" style="width:{100 * len(m["ibm_fit"]) / (len(sy) + len(m["ibm_fit"])):.1f}%"></i></span>'
-            f'<span class="cm">{tech} technology components · {jobs} seen in job postings · {ibm} IBM ({ibmc} confirmed) · {len(m["ibm_fit"])} IBM fits</span></button>')
+            f'<span class="cm">{tech} technology components · {ibm} IBM ({ibmc} confirmed) · {len(m["ibm_fit"])} IBM fits</span></button>')
 
 
 tiles = "".join(tile(i, m) for i, m in enumerate(maps))
@@ -141,11 +139,11 @@ page = f"""<!DOCTYPE html>
 <nav aria-label="Pages"><a href="index.html">Architecture Whiteboard</a><a href="products.html">Product Architectures</a><a href="designer.html">Design your own</a><a href="aiom.html">AI Operating Model</a><a href="ecosystem.html" aria-current="page">IBM &amp; Ecosystem</a></nav></div></header>
 
 <section class="hero eh" id="top"><div class="grid">
-<p class="eyebrow">IBM &amp; Ecosystem · {len(maps)} enterprise maps · {n_tech} technology components, {n_jobs} seen in their own job postings</p>
+<p class="eyebrow">IBM &amp; Ecosystem · {len(maps)} enterprise maps · {n_tech} technology components</p>
 <h1>Which technology they run, where, and where IBM fits in.</h1>
 <p class="lead">Each map shows one organisation's technology stack by area: integration and APIs, messaging and events, data platforms and databases, analytics and AI, cloud and networks, engineering, IT operations and security. Every component names the vendor product and what it is used for. The business applications are kept short, at the top, for context.</p>
 <div class="tiles etiles" role="group" aria-label="Choose a profile">{tiles}</div>
-<p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Account team means confirmed first-hand by the IBM account team. Seen in job postings means the organisation advertised roles that work with the product, a strong sign it runs there; older or skill-list-only postings are marked to confirm. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
+<p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Account team means confirmed first-hand by the IBM account team. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
 </div></section>
 
 <section class="band layer esec" id="map" aria-labelledby="maph"><div class="grid">
