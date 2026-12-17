@@ -155,11 +155,13 @@ page = f"""<!DOCTYPE html>
 <li><button type="button" data-f="inferred" aria-pressed="true"><i class="k-inf"></i>To confirm</button></li>
 </ul>
 <label class="efind"><span class="sr">Find a system</span><input type="search" id="efind" placeholder="Find a system, vendor or product" autocomplete="off"></label>
+<button type="button" class="efs" id="efs" title="Show the whole map on one screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1H3v3H2zm8 0h4v4h-1V3h-3zM2 10h1v3h3v1H2zm11 0h1v4h-4v-1h3z"/></svg>Full screen</button>
 </div></div>
 <div class="emap" id="emap" aria-live="polite"></div>
 <p class="ehint">Point at a system to see the systems it exchanges data with. Select a domain to open it, and a system for its details.</p>
 </div></section>
 
+<div class="eposter" id="eposter" hidden></div>
 <aside class="odrawer edrawer" id="edrawer" aria-label="Details" hidden><button type="button" class="mclose" id="eclose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7 11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg></button><div id="edb"></div></aside>
 
 <script type="application/json" id="edata">{DATA_JSON}</script>
