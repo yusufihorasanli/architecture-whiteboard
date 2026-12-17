@@ -4,7 +4,7 @@
 <title>IBM &amp; Ecosystem</title>
 <meta name="description" content="Technology stack maps for five anonymised profiles (two network airlines, a hub airport operator, a port and logistics group and a retail group): IBM products next to other vendors and in-house systems, each marked confirmed from a public source or inferred, with drill-down from the enterprise to a domain to a system.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>/* IBM Carbon Design System v11 tokens, White theme, with a Blue 100 'operations control room' shell and a vivid layer spectrum */
 [hidden]{display:none!important}
 :root{color-scheme:light;
@@ -339,107 +339,11 @@ h2{font-weight:300;font-size:clamp(1.875rem,2.6vw,2.5rem);line-height:1.2;color:
 .odrawer ul,.odrawer ol{padding-left:1.1rem;margin:0}
 .odrawer li{margin:0 0 var(--sp-03)}
 
-/* IBM badges and footprint, both views */
-.ib{fill:#0f62fe}.ibt{font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;fill:#fff}
-.fp{fill:#0f62fe}.fpt{font:600 11px 'IBM Plex Sans',sans-serif;fill:#fff;letter-spacing:.02em}
-.fp.only{fill:#fff;stroke:#4589ff;stroke-dasharray:3 2}.fpt.only{fill:#0043ce}
-.mt{fill:#e4e9f1}.m1{fill:#0f62fe}.m2{fill:#a6c8ff}
-.echip.k-ibm .cb{fill:#d0e2ff;stroke:#78a9ff}
-.efl.fab{stroke:#4589ff;stroke-dasharray:1 5;stroke-width:1.2;opacity:.45}
-
-/* view switch */
-.elens{display:inline-flex;border:1px solid var(--border-subtle-01);background:#fff;padding:2px;gap:2px;margin-right:var(--sp-03)}
-.elens button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;background:transparent;color:var(--text-secondary);font-size:.875rem;letter-spacing:.16px;cursor:pointer}
-.elens button svg{width:14px;height:14px}
-.elens button[aria-pressed=true]{background:#001141;color:#fff}
-.elens button[aria-pressed=true] svg{color:#33b1ff}
-
-/* the IBM lens: a night-blue control-room canvas where everything IBM lights up */
-.ecanvas.lens{background-color:#001141;background-image:radial-gradient(ellipse at 50% -10%,rgba(15,98,254,.35),transparent 60%),radial-gradient(rgba(166,200,255,.13) 1px,transparent 1px);background-size:100% 100%,22px 22px;border-color:#001d6c}
-.lens .tierb.odd{fill:rgba(166,200,255,.035)}
-.lens .tier{fill:#a6c8ff}
-.lens .edom .db{fill:rgba(255,255,255,.035);stroke:rgba(166,200,255,.2)}
-.lens .edom .dh{fill:rgba(166,200,255,.06)}
-.lens .edom .ds{fill:#4589ff}
-.lens .edom:hover .db{stroke:#78a9ff}.lens .edom:hover .dh{fill:rgba(69,137,255,.14)}
-.lens .edom .dt{fill:#fff}.lens .edom .dm{fill:#8d9bb5}.lens .edom .dgo{fill:#78a9ff}
-.lens .mt{fill:rgba(166,200,255,.14)}.lens .m1{fill:#4589ff;filter:url(#eglow)}.lens .m2{fill:#33b1ff;opacity:.55}
-.lens .fp{fill:#0f62fe;filter:url(#eglow)}.lens .fp.only{fill:rgba(51,177,255,.1);stroke:#33b1ff;filter:none}.lens .fpt.only{fill:#82cfff}
-
-.lens .echip .cb{fill:#0a1c46;stroke:rgba(166,200,255,.16)}
-.lens .echip .ct{fill:#8d9bb5;font-weight:400}
-.lens .echip .kb{fill:rgba(166,200,255,.25)}
-.lens .echip.inf .cb{fill:#071739;stroke:rgba(166,200,255,.16)}
-.lens .echip.inf .ct{fill:#6f7f99}
-.lens .echip.touch .cb{stroke:rgba(51,177,255,.45)}
-.lens .echip.touch .ct{fill:#c6d4ea}
-.lens .echip.k-ibm .cb{fill:url(#eibm);stroke:#78a9ff;filter:url(#eglow)}
-.lens .echip.k-ibm .ct{fill:#fff;font-weight:600;font-style:normal}
-.lens .echip.k-ibm .kb{fill:#fff}
-.lens .echip.k-ibm.inf .cb{fill:#0b3a99;stroke:#78a9ff;stroke-dasharray:4 3;filter:none}
-.lens .ib{fill:#fff}.lens .ibt{fill:#0043ce}
-.lens .echip.fit .cb{fill:#06305e;stroke:#33b1ff;stroke-dasharray:5 3}
-.lens .echip.fit .ct{fill:#bae6ff}
-.lens .echip:hover .cb,.lens .echip:focus-visible .cb{stroke:#fff;stroke-width:1.5}
-.lens .echip.sel .cb,.lens .ecard.sel .cb{stroke:#fff;stroke-width:2.5}
-.lens .efl{stroke:#6f7f99}
-.lens .efl.on{stroke:#33b1ff}
-.lens .efl.fitl{stroke:#33b1ff}
-.lens .efl.fab{stroke:#33b1ff;opacity:.32}
-.lens .efll{fill:#82cfff;stroke:#001141}
-#eworld.focus .echip:not(.rel){opacity:.25}
-
-.lens .dzone{fill:rgba(255,255,255,.03);stroke:rgba(166,200,255,.2)}
-.lens .ds{fill:#4589ff}
-.lens .dzt{fill:#fff}.lens .dzm{fill:#8d9bb5}
-.lens .sideh{fill:#a6c8ff}.lens .sdt{fill:#8d9bb5}.lens .fith{fill:#82cfff}
-.lens .l2f .efll{fill:#a6b4d1;stroke:#001141}
-.lens .ecard .cb{fill:#0b1f4d;stroke:rgba(166,200,255,.2)}
-.lens .ecard .kb{fill:rgba(166,200,255,.3)}
-.lens .ecard .cn{fill:#e5ecf6}.lens .ecard .cv{fill:#8d9bb5}.lens .ecard .cr{fill:#b4c0d3}
-.lens .ecard .ck{fill:#6fdc8c}.lens .ecard.inf .ck{fill:#f1c21b}
-.lens .ecard.k-ibm .cb{fill:url(#eibm);stroke:#78a9ff;filter:url(#eglow)}
-.lens .ecard.k-ibm .kb{fill:#fff}
-.lens .ecard.k-ibm .cn{fill:#fff}.lens .ecard.k-ibm .cv{fill:#d0e2ff}.lens .ecard.k-ibm .cr{fill:#e5f0ff}.lens .ecard.k-ibm .ck{fill:#fff}
-.lens .ecard.fitc .cb{fill:#06305e;stroke:#33b1ff;filter:url(#eglow)}
-.lens .ecard.fitc .cn{fill:#82cfff}.lens .ecard.fitc .cr{fill:#c6d4ea}
-
-/* IBM footprint panel on the canvas */
-.ehud{position:absolute;left:var(--sp-04);bottom:var(--sp-04);max-width:min(560px,calc(100% - 32px));background:#fff;border:1px solid var(--border-subtle-01);box-shadow:0 6px 24px rgba(0,17,65,.12);font-size:.8125rem;z-index:2}
-.lens .ehud{background:rgba(0,17,65,.92);border-color:#0f62fe;color:#fff;box-shadow:0 0 0 1px rgba(69,137,255,.25),0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
-.ehud .hh{display:flex;align-items:center;gap:var(--sp-04);width:100%;border:0;background:none;color:inherit;padding:10px 14px;cursor:pointer;text-align:left;font-size:.8125rem}
-.ehud .hh b{font-weight:600;white-space:nowrap}
-.ehud .hh b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#0f62fe;margin-right:8px;box-shadow:0 0 8px #4589ff}
-.ehud .hh span{color:var(--text-secondary);flex:1}.lens .ehud .hh span{color:#a6c8ff}
-.ehud .hh i{font-style:normal;font-size:1rem;width:16px;text-align:center}
-.ehud .hb{padding:0 14px 12px;border-top:1px solid var(--border-subtle-00)}.lens .ehud .hb{border-top-color:rgba(166,200,255,.2)}
-.ehud .hk{margin:10px 0 6px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text-helper)}.lens .ehud .hk{color:#78a9ff}
-.ehud .hl{display:flex;flex-wrap:wrap;gap:6px}
-.ehud .hp{border:1px solid #0f62fe;background:#0f62fe;color:#fff;border-radius:14px;padding:3px 10px;font-size:.75rem;cursor:pointer}
-.ehud .hp small{margin-left:6px;opacity:.75}
-.ehud .hp.inferred{background:transparent;color:#0f62fe;border-style:dashed}.lens .ehud .hp.inferred{color:#a6c8ff;border-color:#4589ff}
-.ehud .hp.fit{background:transparent;border:1px dashed #4589ff;color:#0043ce}.lens .ehud .hp.fit{color:#82cfff;border-color:#33b1ff}
-.ehud .hp:hover{filter:brightness(1.15)}
-.ehud .hn{color:var(--text-helper);font-size:.75rem}
-
 /* footprint bar on the profile tiles */
 .tbar{display:flex;height:4px;background:rgba(166,200,255,.18);margin-top:auto;border-radius:2px;overflow:hidden}
 .tbar i{background:#4589ff;box-shadow:0 0 8px #4589ff}.tbar i.f{background:#33b1ff;opacity:.5;box-shadow:none}
 .etile[aria-pressed=true] .tbar{background:#e0e6f0}
 .etile .cm{margin-top:var(--sp-03)}
-
-/* vendor and product line on every chip */
-.cvd{font-size:11.5px;fill:#5a6872;letter-spacing:.01em}
-.cvd.vg{font-style:italic;fill:#8d99a8}
-.echip.k-ibm .cvd{fill:#0043ce}
-.lens .cvd{fill:#8d9bb5}
-.lens .cvd.vg{fill:#6f7f99;opacity:1}
-.lens .echip.touch .cvd{fill:#a6c8ff}
-.lens .echip.k-ibm .cvd{fill:#d0e2ff;opacity:1}
-.lens .echip.inf .cvd{opacity:.7}
-.echip .ct{font-weight:500}
-.lens .echip .ct{fill:#dde6f3;font-weight:500}
-.lens .echip.inf .ct{fill:#9aa8bd}
 
 /* technology first: business applications in short, technology components with what they are used for */
 .six .tdoms{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-03)}
@@ -536,6 +440,162 @@ body.pon{overflow:hidden}
 .pc:hover{outline:2px solid #0f62fe;outline-offset:-1px}
 .pc.sel{outline:3px solid #b45309;outline-offset:0}
 .eposter .edrawer{z-index:210}
+
+/* ================================================================ route chart theme
+   The maps read like airport and port wayfinding: every technology area has its own signage colour,
+   carried by its header band and a tick on each of its systems. IBM is the one magenta on the chart:
+   solid where it runs today, outlined where it could fit. Everything else stays quiet. */
+.esec,.eposter{
+  --paper:#eef2f1;--ink:#17263a;--ink-2:#4a5a6c;--rule:#cfd8d9;
+  --ibm:#b8106e;--ibm-d:#8c0a53;--ibm-t:#fbe7f2;
+  --f-sign:'Barlow Condensed','IBM Plex Sans Condensed','Arial Narrow',sans-serif;
+  --dc:#6b7785}
+[data-d=channels],[data-d=commercial],[data-d=operations],[data-d=assets],[data-d=customer],[data-d=corporate]{--dc:#6b7785}
+[data-d=integration]{--dc:#0b7a75}
+[data-d=events]{--dc:#2a66b0}
+[data-d=data]{--dc:#4b47a3}
+[data-d=analytics]{--dc:#c45a12}
+[data-d=cloud]{--dc:#2f7d3a}
+[data-d=devops]{--dc:#8a6a12}
+[data-d=itops]{--dc:#3f5466}
+[data-d=security]{--dc:#a32424}
+
+.esec{background-color:var(--paper);background-image:linear-gradient(rgba(23,38,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(23,38,58,.045) 1px,transparent 1px);background-size:32px 32px;color:var(--ink)}
+.esec .sthead h2{font-family:var(--f-sign);font-weight:600;font-size:3rem;line-height:1;letter-spacing:0}
+.esec .ssum{color:var(--ink-2)}
+.sthead .stats .sib dt{color:var(--ibm)}.sthead .stats .sfit dt{color:var(--ibm-d)}
+
+/* toolbar */
+.ebar{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--rule);border-radius:10px;box-shadow:0 6px 18px rgba(23,38,58,.08)}
+.eleg button{border-color:var(--rule);color:var(--ink)}
+.eleg button:hover{border-color:var(--ink)}
+.eleg .k-ibm{background:var(--ibm);border-color:var(--ibm)}
+.eleg .k-fit{background:var(--ibm-t);border:1.5px dashed var(--ibm)}
+.eleg .k-inhouse{border-left-color:var(--ink-2)}
+.efs{background:var(--ink);border-radius:6px}.efs:hover{background:#24384f}
+.efind input{border-radius:6px 6px 0 0}
+
+/* tiers: a signage label on the left */
+.tier{border-top-color:var(--rule)}
+.tl b{font:600 1.25rem/1.05 var(--f-sign);letter-spacing:0;text-transform:none;color:var(--ink)}
+.tl span{color:var(--ink-2)}
+
+/* domain: a coloured sign on top of a white panel */
+.dom{border:0;border-radius:10px;overflow:hidden;padding:0 0 var(--sp-04);background:#fff;box-shadow:0 1px 0 var(--rule),0 8px 24px -14px rgba(23,38,58,.35)}
+.dom header{background:var(--dc);padding:10px 12px 10px 14px;margin-bottom:10px;align-items:center}
+.dom .sys{padding:0 10px}
+.dn{font:600 1.375rem/1.05 var(--f-sign);color:#fff;letter-spacing:.005em}
+.dh:hover .dn{text-decoration:none}
+.dm{color:rgba(255,255,255,.82);font-size:.75rem;margin-top:3px}
+.dgo{color:#fff;font-weight:600}
+.dh:hover .dgo{text-decoration:underline}
+.pill{border-radius:4px;font-size:.6875rem}
+.ibmp{background:#fff;color:var(--ibm)}
+.fitp{background:transparent;color:#fff;border:1.5px dashed rgba(255,255,255,.8)}
+.biz .dom header{background:transparent;border-bottom:2px solid var(--dc);padding:8px 10px 6px;margin-bottom:6px}
+.biz .dom .dn{color:var(--ink);font-size:1.125rem}
+.biz .dom .dm{color:var(--ink-2)}
+.biz .dom .dgo{color:var(--dc)}
+.biz .dom .sys{padding:0 8px}
+.biz .dom .ibmp{background:var(--ibm);color:#fff}
+.biz .dom .fitp{color:var(--ibm-d);border-color:var(--ibm)}
+
+/* systems: a tick in the area's colour */
+.srow,.scard{border:1px solid #e1e7e8;border-left:4px solid var(--dc);border-radius:6px;color:var(--ink)}
+.srow:hover,.scard:hover{border-color:var(--ink);border-left-color:var(--dc);box-shadow:0 4px 12px rgba(23,38,58,.12)}
+.srow .sub,.scard .sub{color:var(--ink-2)}
+.srow .use,.scard .use{color:#33465a}
+.srow .use b,.scard .use b{color:var(--ink)}
+.srow.k-inhouse{border-left:4px double var(--dc);background:#f6f8f8}
+.srow.inf,.scard.inf{border-style:dashed;border-left-style:dashed;background:rgba(255,255,255,.6)}
+.tg{border-radius:4px;background:#eef2f3;color:var(--ink-2)}
+.ihg{background:#e6ebee}
+.infg{border-color:#93a1ad;color:var(--ink-2)}
+.cfg{background:#e3f3e6;color:#1f5f2a}
+.acg{background:#e3f3e6;color:#1f5f2a;border-color:#8ccf98}
+
+/* IBM in use: solid magenta, the brightest thing on the chart */
+.srow.k-ibm,.scard.k-ibm{background:var(--ibm);border-color:var(--ibm);border-left:4px solid var(--ibm-d);color:#fff}
+.srow.k-ibm:hover,.scard.k-ibm:hover{background:#a00d5f;border-color:var(--ibm-d);box-shadow:0 6px 16px rgba(184,16,110,.35)}
+.srow.k-ibm .nm{color:#fff}
+.srow.k-ibm .sub,.scard.k-ibm .sub,.scard.k-ibm .role{color:#ffd9ec}
+.srow.k-ibm .use,.scard.k-ibm .use{color:#ffe6f2}
+.srow.k-ibm.inf,.scard.k-ibm.inf{background:#d0498f;border:1px dashed #fff;border-left:4px dashed var(--ibm-d)}
+.ibmg{background:#fff;color:var(--ibm)}
+.srow.k-ibm .acg,.scard.k-ibm .acg{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.6)}
+.srow.k-ibm .infg,.scard.k-ibm .infg{border-color:#fff;color:#fff}
+.scard.k-ibm{border-top:4px solid var(--ibm-d)}
+.scard.k-ibm .more{color:#fff}
+
+/* where IBM fits: the same magenta, outlined */
+.srow.fit,.scard.fitc{background:var(--ibm-t);border:1.5px dashed var(--ibm);border-left:4px solid var(--ibm);color:#5a0634}
+.srow.fit .sub{color:var(--ibm-d)}
+.srow.fit:hover,.scard.fitc:hover{border-color:var(--ibm-d);border-left-color:var(--ibm-d)}
+.fitg{background:var(--ibm);color:#fff}
+.srow.fit.eng{border-style:solid;background:#f6cfe4}
+.srow.fit.eng .fitg{background:var(--ibm-d)}
+.scard .with{color:var(--ibm-d)}
+.srow.sel,.scard.sel{outline:3px solid var(--ink);outline-offset:2px}
+.emap.focus .srow.rel{box-shadow:0 0 0 2px var(--ink)}
+
+/* how a fit plays */
+.tg.pl-complement,.etag.pl-complement{background:#e1eef8;color:#1d4f80}
+.tg.pl-replace,.etag.pl-replace{background:#fde4e1;color:#8f1f17}
+.tg.pl-extend,.etag.pl-extend{background:var(--ink);color:#fff}
+.tg.pl-new,.etag.pl-new{background:#e3f3e6;color:#1f5f2a}
+
+/* level 2: the area's sign across the top */
+.dview .dvh{background:var(--dc);color:#fff;border-radius:10px;padding:var(--sp-05) var(--sp-06)}
+.dview .dvh h3{font:600 2.5rem/1 var(--f-sign);color:#fff;margin:var(--sp-02) 0 var(--sp-03)}
+.dview .dvh p{color:rgba(255,255,255,.88)}
+.dview .back{color:#fff;opacity:.9}
+.scard{border-top:0;border-left:5px solid var(--dc);border-radius:8px;background:#fff}
+.scard.fitc{border-left:5px solid var(--ibm)}
+.vh{font:600 1.375rem/1.1 var(--f-sign);letter-spacing:0;text-transform:none;color:var(--ink)}
+.flist{border-color:var(--rule);border-radius:8px;overflow:hidden}
+.fo{color:var(--ink)}
+
+/* details panel */
+.odrawer{border-left:6px solid var(--ibm,#b8106e);color:#17263a}
+.odrawer h2{font-family:'Barlow Condensed','IBM Plex Sans',sans-serif;font-weight:600;font-size:2.25rem;line-height:1.02}
+.etag.k-ibm{background:#b8106e}
+.etag.fit{background:#fbe7f2;color:#8c0a53;border-color:#b8106e}
+.etag.acct,.etag.conf{background:#e3f3e6;color:#1f5f2a}
+.elinks .elink{border-color:#cfd8d9}
+
+/* profile tiles: the IBM footprint bar in magenta */
+.tbar i{background:#f25cab;box-shadow:none}.tbar i.f{background:#f9b3d6;opacity:1}
+.etile[aria-pressed=true] .tbar i{background:#b8106e}.etile[aria-pressed=true] .tbar i.f{background:#f2a1c9}
+
+/* full screen: the same chart, every area a coloured column */
+.eposter{background:var(--paper);color:var(--ink)}
+.eposter .ph{background:var(--ink)}
+.eposter .ph b{font:600 22px/1 var(--f-sign);letter-spacing:.01em}
+.pleg .k-ibm{background:var(--ibm);border-color:#fff}.pleg .k-fit{background:var(--ibm-t);border:1.5px dashed #f29ac8}
+.pleg button{border-color:#4f6074}.pleg button:hover{background:#24384f}
+.pclose{border-color:#4f6074;border-radius:6px}.pclose:hover{background:#24384f}
+.pt{font:600 1.05em/1 var(--f-sign);letter-spacing:.01em;text-transform:none;color:var(--ink-2)}
+.pcol{border:0;border-top:0;border-radius:7px;padding:0 4px 4px;box-shadow:0 1px 0 var(--rule),0 6px 16px -10px rgba(23,38,58,.35)}
+.pcol h3{background:var(--dc);color:#fff;margin:0 -4px 4px;padding:4px 6px 3px;font:600 1.12em/1.08 var(--f-sign);letter-spacing:.01em}
+.biz .pcol{border-top:0}
+.biz .pcol h3{background:transparent;color:var(--ink);border-bottom:2px solid var(--dc);margin:0 0 3px;padding:3px 2px 2px}
+.pc{border:1px solid #e1e7e8;border-left:3px solid var(--dc);border-radius:4px}
+.pc .l2{color:var(--ink-2)}.pc .l3{color:#33465a}
+.pc.k-inhouse{border-left:3px double var(--dc)}
+.pc.inf{border-style:dashed;border-left-style:dashed;background:rgba(255,255,255,.6)}
+.pc.k-ibm{background:var(--ibm);border-color:var(--ibm);border-left-color:var(--ibm-d);color:#fff}
+.pc.k-ibm .l2,.pc.k-ibm .l3{color:#ffe0ef}
+.pc.k-ibm.inf{background:#d0498f;border-color:#fff}
+.pc.fit{background:var(--ibm-t);border:1.3px dashed var(--ibm);border-left:3px solid var(--ibm);color:#5a0634}
+.pc.fit .l2{color:var(--ibm-d)}
+.pc:hover{outline:2px solid var(--ink)}
+.pc.sel{outline:3px solid var(--ink)}
+.eposter.focus .pc.rel{box-shadow:0 0 0 2px var(--ink)}
+.m.ac{background:#e3f3e6;color:#1f5f2a}
+.pc.k-ibm .m.ac{background:rgba(255,255,255,.2);color:#fff}
+
+@media (prefers-reduced-motion:reduce){.srow,.scard{transition:none}}
+.srow.k-ibm .tg.infg,.scard.k-ibm .tg.infg{background:transparent;color:#fff;border:1px dashed #fff}
 </style>
 <style>html.gl body{overflow:hidden!important}
 html.gl body>*:not(#gate){visibility:hidden!important}
@@ -730,7 +790,7 @@ function drawDomain(id) {
   const d = DOM[id], mine = new Set(d.systems.map(s => s.id)), fits = M.ibm_fit.filter(f => f.domain === id);
   const fin = M.flows.filter(f => mine.has(f.to) && !mine.has(f.from)), fout = M.flows.filter(f => mine.has(f.from) && !mine.has(f.to));
   const inside = M.flows.filter(f => mine.has(f.from) && mine.has(f.to));
-  return `<div class="dview"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
+  return `<div class="dview" data-d="${id}"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
     + `<p>${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}, ${d.systems.filter(s => s.status === 'confirmed').length} confirmed from a public source. Select one for its details.</p></div>`
     + `<ul class="cards">${d.systems.map(card).join('')}</ul>`
     + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">${f.stage === 'engagement' ? 'Active engagement' : 'Suggested'}</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="tg pl-${f.play}">${esc(PLAY[f.play] || '')}</span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.why ? `<span class="use"><b>Why</b> ${esc(f.why)}</span>` : ''}${f.connects.length ? `<span class="with">${esc(PLAYWITH[f.play] || 'Works with')}: ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')

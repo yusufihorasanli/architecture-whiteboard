@@ -109,7 +109,7 @@ function drawDomain(id) {
   const d = DOM[id], mine = new Set(d.systems.map(s => s.id)), fits = M.ibm_fit.filter(f => f.domain === id);
   const fin = M.flows.filter(f => mine.has(f.to) && !mine.has(f.from)), fout = M.flows.filter(f => mine.has(f.from) && !mine.has(f.to));
   const inside = M.flows.filter(f => mine.has(f.from) && mine.has(f.to));
-  return `<div class="dview"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
+  return `<div class="dview" data-d="${id}"><div class="dvh"><button type="button" class="back" data-top="1">‹ Whole enterprise</button><h3>${esc(d.name)}</h3>`
     + `<p>${d.systems.length} ${BIZ.includes(id) ? 'systems' : 'components'}, ${d.systems.filter(s => s.status === 'confirmed').length} confirmed from a public source. Select one for its details.</p></div>`
     + `<ul class="cards">${d.systems.map(card).join('')}</ul>`
     + (fits.length ? `<h4 class="vh">Where IBM fits in this domain</h4><ul class="cards fits">${fits.map(f => `<li><button type="button" class="scard fitc${hidden(f.key) ? ' dim' : ''}" data-k="${esc(f.key)}"><span class="tgs"><span class="tg fitg">${f.stage === 'engagement' ? 'Active engagement' : 'Suggested'}</span><span class="tg">${esc(D.prods[f.product].family)}</span></span><span class="tg pl-${f.play}">${esc(PLAY[f.play] || '')}</span><span class="nm">${esc(D.prods[f.product].name)}</span><span class="role">${esc(f.where)}</span>${f.why ? `<span class="use"><b>Why</b> ${esc(f.why)}</span>` : ''}${f.connects.length ? `<span class="with">${esc(PLAYWITH[f.play] || 'Works with')}: ${f.connects.map(c => esc(lines(SYS[c])[0])).join(', ')}</span>` : ''}<span class="more">Details ›</span></button></li>`).join('')}</ul>` : '')
