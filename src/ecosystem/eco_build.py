@@ -38,7 +38,7 @@ DOMAINS = BUSINESS + TECH
 PIDS = {p["id"]: p for p in PRODUCTS}
 PLAYS = ("complement", "replace", "extend", "new")
 # the only links allowed in the maps: the vendor sources behind an IBM fit
-SRC_OK = r"https://(www\.ibm\.com|newsroom\.ibm\.com|community\.ibm\.com|developer\.ibm\.com|docs\.verify\.ibm\.com|docs\.redhat\.com|www\.redhat\.com|developer\.hashicorp\.com|www\.hashicorp\.com|www\.confluent\.io)/"
+SRC_OK = r"https://(www\.ibm\.com|newsroom\.ibm\.com|community\.ibm\.com|developer\.ibm\.com|developer\.watson-orchestrate\.ibm\.com|docs\.verify\.ibm\.com|docs\.redhat\.com|www\.redhat\.com|developer\.hashicorp\.com|www\.hashicorp\.com|www\.confluent\.io)/"
 
 maps = []
 for slug, col in ORDER:

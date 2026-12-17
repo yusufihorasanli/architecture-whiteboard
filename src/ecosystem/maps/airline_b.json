@@ -1430,6 +1430,23 @@
    ]
   },
   {
+   "product": "orchestrate",
+   "domain": "analytics",
+   "play": "complement",
+   "where": "One control plane over the Databricks Genie agents, the Copilot Studio bots and the safety AI: catalogue, routing between agents, evaluation and observability.",
+   "why": "Orchestrate connects external agents over A2A or their APIs, and its AI Gateway imports agents from Microsoft Foundry (preview from September 2026), which suits a Microsoft and Databricks estate.",
+   "connects": [
+    "genie",
+    "pva_bots",
+    "safety_ai"
+   ],
+   "src": [
+    "https://developer.watson-orchestrate.ibm.com/agents/connect_agent",
+    "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-expanded-third-party-agent-management-and-agent-identities",
+    "https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=operating-enabling-observability-external-agents"
+   ]
+  },
+  {
    "product": "governance",
    "domain": "analytics",
    "play": "complement",

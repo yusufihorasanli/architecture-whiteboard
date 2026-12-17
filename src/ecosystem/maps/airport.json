@@ -911,7 +911,8 @@
      "status": "inferred",
      "role": "Helps staff with search, service desk and guest answers.",
      "detail": [
-      "Leadership stated plans to automate service-desk requests with AI"
+      "Leadership stated plans to automate service-desk requests with AI",
+      "If agents are built on Azure AI Foundry, Orchestrate can import them (to confirm)"
      ],
      "ev": [
       "E4"
@@ -1486,6 +1487,23 @@
    ],
    "src": [
     "https://www.ibm.com/products/watsonx-orchestrate/integrations"
+   ]
+  },
+  {
+   "product": "orchestrate",
+   "domain": "analytics",
+   "play": "complement",
+   "where": "One control plane over the Microsoft generative AI, the turnaround and queue AI and the predictive operations models: catalogue, evaluation and observability.",
+   "why": "Orchestrate's AI Gateway connects to Microsoft Foundry to discover and import agents (preview from September 2026) and calls other agents over A2A, so the Microsoft estate stays in place.",
+   "connects": [
+    "gen_ai",
+    "pred_ops",
+    "queue_ai"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-expanded-third-party-agent-management-and-agent-identities",
+    "https://developer.watson-orchestrate.ibm.com/agents/connect_agent",
+    "https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=operating-enabling-observability-external-agents"
    ]
   },
   {

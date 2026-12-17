@@ -392,13 +392,31 @@
      "detail": [
       "In use for enterprise asset management for several years",
       "In-house developers maintain it",
-      "Version and move to Maximo Application Suite to confirm"
+      "Version and move to Maximo Application Suite to confirm",
+      "Which assets stay in Maximo next to the new Ultramain v9 is to confirm"
      ],
      "ev": [
       "E5",
       "E38"
      ],
      "prod": "maximo"
+    },
+    {
+     "id": "ultramain",
+     "name": "Engineering and maintenance information system",
+     "vendor": "Ultramain Systems",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Maintenance planning, records and fleet technical management for the engineering division.",
+     "detail": [
+      "Ultramain v9 implementation delivered for the engineering division in 2025",
+      "Recognised by the airline for the delivery",
+      "Scope next to Maximo to confirm in discovery"
+     ],
+     "ev": [
+      "E-ultramain"
+     ],
+     "product": "Ultramain v9"
     },
     {
      "id": "etechlog",
@@ -1600,6 +1618,12 @@
    "to": "servicenow",
    "label": "Alerts raised as incidents",
    "status": "inferred"
+  },
+  {
+   "from": "ultramain",
+   "to": "etechlog",
+   "label": "defects and deferred items",
+   "status": "inferred"
   }
  ],
  "ibm_fit": [
@@ -1710,6 +1734,23 @@
    "src": [
     "https://www.ibm.com/products/watsonx-data-intelligence",
     "https://www.ibm.com/docs/en/manta-data-lineage?topic=databricks-scanner-guide"
+   ]
+  },
+  {
+   "product": "orchestrate",
+   "domain": "analytics",
+   "play": "complement",
+   "where": "One control plane over the ChatGPT Enterprise use cases, the in-house models and any agents built on AWS: catalogue, routing, evaluation and observability.",
+   "why": "Orchestrate discovers and registers Amazon Bedrock agents (generally available since August 2026) and calls external agents over A2A or their APIs, so the OpenAI collaboration stays in place.",
+   "connects": [
+    "chatgpt",
+    "ml",
+    "aws"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-cross-platform-agent-discovery-custom-evaluation-and-agentops-agent-goes-ga",
+    "https://developer.watson-orchestrate.ibm.com/agents/connect_agent",
+    "https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=operating-enabling-observability-external-agents"
    ]
   },
   {
