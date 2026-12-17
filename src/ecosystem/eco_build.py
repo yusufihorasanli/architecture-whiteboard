@@ -8,7 +8,8 @@ Reads maps/*.json (one file per profile) and the product ids in prod_catalog.
 
 The six business domains are kept short (the main applications); the eight technology domains carry the
 detail: which vendor product sits in which area and what it is used for ("used"). "jobs" marks a component
-named in the organisation's own job postings, a strong sign that it runs there.
+named in the organisation's own job postings, a strong sign that it runs there; "acct" marks one the
+account team confirmed first-hand. An IBM fit with "stage": "engagement" is an engagement under way.
 
 Each system carries a status: "confirmed" (a public source names the organisation using it) or
 "inferred" (typical for an organisation of this kind, to confirm in discovery). The sources themselves
@@ -59,6 +60,7 @@ for m in maps:
             assert "product" not in s or (s["product"] and s["product"] != s["name"]), (k, s["id"], "product must name the vendor product")
             assert dm["id"] in BUSINESS or s.get("used"), (k, s["id"], "a technology component says where it is used")
             assert s.get("jobs", False) in (True, False), (k, s["id"], "jobs is true or absent")
+            assert s.get("acct", False) in (True, False) and (not s.get("acct") or s["status"] == "confirmed"), (k, s["id"], "account team items are confirmed")
             assert s["kind"] != "ibm" or "prod" in s or s["id"] in ("ibm_cloud", "ibm_services", "ibm_pa"), (k, s["id"], "IBM system without a product link")
     for f in m["flows"]:
         assert f["from"] in ids and f["to"] in ids, (k, "flow", f)
@@ -66,6 +68,7 @@ for m in maps:
     for f in m["ibm_fit"]:
         assert f["product"] in PIDS, (k, "unknown product", f["product"])
         assert f["domain"] in DOMAINS and f["where"], (k, f["product"])
+        assert f.get("stage", "suggested") in ("suggested", "engagement"), (k, f["product"], f.get("stage"))
         for c in f["connects"]: assert c in ids, (k, f["product"], c)
 
 # nothing on the public page may identify an organisation: no links, and no name from the private list
@@ -134,7 +137,7 @@ page = f"""<!DOCTYPE html>
 <h1>Which technology they run, where, and where IBM fits in.</h1>
 <p class="lead">Each map shows one organisation's technology stack by area: integration and APIs, messaging and events, data platforms and databases, analytics and AI, cloud and networks, engineering, IT operations and security. Every component names the vendor product and what it is used for. The business applications are kept short, at the top, for context.</p>
 <div class="tiles etiles" role="group" aria-label="Choose a profile">{tiles}</div>
-<p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Seen in job postings means the organisation advertised roles that work with the product, a strong sign it runs there; older or skill-list-only postings are marked to confirm. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
+<p class="disc">Profiles are anonymised. Confirmed means a public source (a case study, press release, annual report or vendor announcement) names the organisation using the system; the sources are kept by the account team and are not published here. Account team means confirmed first-hand by the IBM account team. Seen in job postings means the organisation advertised roles that work with the product, a strong sign it runs there; older or skill-list-only postings are marked to confirm. Inferred means typical for an organisation of this kind, to confirm in discovery. IBM fits are proposals for discussion.</p>
 </div></section>
 
 <section class="band layer esec" id="map" aria-labelledby="maph"><div class="grid">

@@ -362,19 +362,22 @@
      "vendor": "IBM",
      "kind": "ibm",
      "status": "confirmed",
-     "role": "One global asset management system for cranes, vehicles and terminal assets.",
+     "role": "One global asset management system for cranes, vehicles and terminal assets, run as SaaS on AWS in a Gulf region and a European region.",
      "detail": [
-      "Single instance on IBM Cloud",
-      "Standard template rolled out terminal by terminal",
-      "Integrated with Oracle Fusion, SCADA and fuel management",
-      "Upgrades and regional rollout with IBM partners"
+      "Confirmed by the account team",
+      "Maximo Manage is the main application in use",
+      "Adopting Maximo Monitor, Predict, Mobile and the AI services in the recent version",
+      "Standard template rolled out terminal by terminal"
      ],
      "ev": [
       "E1",
       "E4",
-      "E5"
+      "E5",
+      "acct"
      ],
-     "prod": "maximo"
+     "prod": "maximo",
+     "product": "IBM Maximo Application Suite SaaS",
+     "acct": true
     },
     {
      "id": "fuel_mgmt",
@@ -407,14 +410,18 @@
      "name": "Mobile work execution",
      "vendor": "IBM (Maximo Mobile, likely)",
      "kind": "ibm",
-     "status": "inferred",
-     "role": "Technicians take and close work orders on devices.",
+     "status": "confirmed",
+     "role": "Technicians take and close work orders on devices; being adopted.",
      "detail": [
-      "Typical with Maximo Application Suite"
+      "Confirmed by the account team",
+      "Being adopted with the recent Maximo version"
      ],
-     "ev": [],
+     "ev": [
+      "acct"
+     ],
      "prod": "maximo",
-     "product": "IBM Maximo Mobile (likely)"
+     "product": "IBM Maximo Mobile",
+     "acct": true
     }
    ]
   },
@@ -489,6 +496,7 @@
      "status": "confirmed",
      "role": "Group finance: ledgers, payables, receivables, close.",
      "detail": [
+      "Confirmed by the account team",
       "Replaced many on-premise finance systems",
       "Standard processes reused for acquisitions",
       "Mobile document scanning"
@@ -496,8 +504,10 @@
      "ev": [
       "E2",
       "E3",
-      "E23"
-     ]
+      "E23",
+      "acct"
+     ],
+     "acct": true
     },
     {
      "id": "erp_scm",
@@ -505,15 +515,19 @@
      "vendor": "Oracle",
      "kind": "vendor",
      "status": "confirmed",
-     "role": "Procurement and inventory on one cloud platform.",
+     "role": "Procurement and inventory on one cloud platform; spares for Maximo work orders.",
      "detail": [
+      "Confirmed by the account team",
       "Replaced disconnected supply chain processes",
       "Integrated with Maximo for parts"
      ],
      "ev": [
       "E2",
-      "E3"
-     ]
+      "E3",
+      "acct"
+     ],
+     "product": "Oracle Fusion Cloud Procurement and Inventory",
+     "acct": true
     },
     {
      "id": "hcm",
@@ -729,6 +743,7 @@
      "status": "confirmed",
      "role": "Group data engineering and lakehouse processing.",
      "detail": [
+      "Confirmed by the account team",
       "Spark and Python pipelines",
       "Named in data and BI job postings",
       "Named as a must-have in data engineering and data quality postings"
@@ -736,10 +751,13 @@
      "ev": [
       "E20",
       "E21",
-      "jobs"
+      "jobs",
+      "acct"
      ],
      "jobs": true,
-     "used": "Group lakehouse: pipelines, data quality checks and Databricks Apps."
+     "used": "Group lakehouse: pipelines, data quality checks and Databricks Apps.",
+     "product": "Databricks on Azure",
+     "acct": true
     },
     {
      "id": "datalake",
@@ -801,13 +819,82 @@
      "role": "Validation rules on lakehouse data.",
      "used": "Quality checks inside the Databricks pipelines, with Streamlit apps for results.",
      "detail": [
-      "Named in a data quality engineering posting"
+      "Named in a data quality engineering posting",
+      "The account team reports the group is looking for a data quality tool"
      ],
      "ev": [
       "jobs"
      ],
      "product": "Great Expectations, Deequ and Soda",
      "jobs": true
+    },
+    {
+     "id": "oracle_db",
+     "name": "Oracle databases",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Relational databases for enterprise applications.",
+     "used": "Databases behind enterprise and in-house applications.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Oracle Database"
+    },
+    {
+     "id": "semarchy",
+     "name": "Master data management",
+     "vendor": "Semarchy",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Golden records for master data.",
+     "used": "Master data such as customers, vendors and assets shared across systems.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Semarchy xDM"
+    },
+    {
+     "id": "fivetran",
+     "name": "Data integration into the lakehouse",
+     "vendor": "Fivetran",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Managed connectors that replicate application data.",
+     "used": "Replicates data from applications and databases into Databricks.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Fivetran"
+    },
+    {
+     "id": "hadoop",
+     "name": "Big data processing",
+     "vendor": "Apache (open source)",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Distributed storage and processing.",
+     "used": "Large-scale data processing next to the lakehouse.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Apache Hadoop and Apache Spark"
     }
    ]
   },
@@ -880,6 +967,40 @@
      ],
      "product": "Apache Superset and Metabase",
      "jobs": true
+    },
+    {
+     "id": "celonis",
+     "name": "Process intelligence",
+     "vendor": "Celonis",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Process mining on system event logs.",
+     "used": "Finds delays and rework in business processes from ERP and operational data.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Celonis"
+    },
+    {
+     "id": "ds_tools",
+     "name": "Data science and machine learning",
+     "vendor": "Open source",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Model building and statistics.",
+     "used": "Machine learning models and statistical analysis.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "TensorFlow and R"
     }
    ]
   },
@@ -909,18 +1030,21 @@
     },
     {
      "id": "ibm_cloud",
-     "name": "IBM Cloud",
-     "vendor": "IBM",
+     "name": "Maximo SaaS hosting",
+     "vendor": "IBM on AWS",
      "kind": "ibm",
      "status": "confirmed",
-     "role": "Hosts the global Maximo instance.",
+     "role": "IBM runs the Maximo Application Suite as SaaS on AWS, in a Gulf region and a European region.",
      "detail": [
-      "Managed Maximo hosting"
+      "Confirmed by the account team",
+      "Earlier public sources pointed to IBM Cloud; the account team confirms SaaS on AWS"
      ],
      "ev": [
-      "E1"
+      "E1",
+      "acct"
      ],
-     "used": "Global Maximo instance."
+     "used": "Hosts the global Maximo instance.",
+     "acct": true
     },
     {
      "id": "oracle_cloud",
@@ -946,17 +1070,20 @@
      "status": "confirmed",
      "role": "Small on-site data centres for latency-sensitive terminal workloads.",
      "detail": [
+      "Confirmed by the account team",
       "Remote equipment operation",
       "Local TOS and OT systems",
       "VMware ESXi and vCenter named in an infrastructure posting"
      ],
      "ev": [
       "E2",
-      "jobs"
+      "jobs",
+      "acct"
      ],
      "jobs": true,
-     "product": "VMware vSphere in terminal data centres",
-     "used": "Latency-sensitive terminal workloads on site."
+     "product": "VMware vSphere",
+     "used": "On-premises and terminal workloads on VMware virtualisation.",
+     "acct": true
     },
     {
      "id": "cisco_net",
@@ -991,16 +1118,20 @@
     },
     {
      "id": "m365",
-     "name": "Microsoft 365",
+     "name": "Microsoft 365 and SharePoint",
      "vendor": "Microsoft",
      "kind": "vendor",
-     "status": "inferred",
+     "status": "confirmed",
      "role": "Email, collaboration and documents.",
      "detail": [
+      "Confirmed by the account team",
       "Consistent with a Microsoft-heavy estate"
      ],
-     "ev": [],
-     "used": "Email, collaboration and documents."
+     "ev": [
+      "acct"
+     ],
+     "used": "Email, collaboration, documents and SharePoint sites.",
+     "acct": true
     },
     {
      "id": "aws",
@@ -1009,14 +1140,35 @@
      "kind": "vendor",
      "status": "confirmed",
      "role": "Public cloud for parts of the in-house terminal platform.",
-     "used": "Lambda, RDS, DynamoDB, Kinesis and SNS for the terminal platform rollout.",
+     "used": "Maximo SaaS (run by IBM) and parts of the in-house terminal platform.",
      "detail": [
-      "Named in a terminal platform engineering posting"
+      "Named in a terminal platform engineering posting",
+      "Maximo SaaS runs on AWS (account team)"
      ],
      "ev": [
-      "jobs"
+      "jobs",
+      "acct"
      ],
-     "jobs": true
+     "jobs": true,
+     "acct": true
+    },
+    {
+     "id": "openshift",
+     "name": "Container platform",
+     "vendor": "Red Hat (IBM)",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Kubernetes platform for containerised applications.",
+     "used": "Runs containerised applications next to VMware.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Red Hat OpenShift",
+     "prod": "openshift"
     }
    ]
   },
@@ -1322,6 +1474,41 @@
      ],
      "product": "Fortinet, Check Point and Cisco firewalls",
      "jobs": true
+    },
+    {
+     "id": "claroty",
+     "name": "OT security",
+     "vendor": "Claroty",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Asset discovery and threat detection for operational technology.",
+     "used": "Sees and protects cranes, terminal equipment and other OT and IoT devices on the network.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "Claroty xDome"
+    },
+    {
+     "id": "guardium",
+     "name": "Database activity monitoring",
+     "vendor": "IBM",
+     "kind": "ibm",
+     "status": "confirmed",
+     "role": "Monitors and protects sensitive data in databases.",
+     "used": "Watches access to sensitive data in the enterprise databases.",
+     "detail": [
+      "Confirmed by the account team"
+     ],
+     "ev": [
+      "acct"
+     ],
+     "acct": true,
+     "product": "IBM Guardium Data Protection",
+     "prod": "guardium"
     }
    ]
   }
@@ -1530,6 +1717,36 @@
    "to": "siem",
    "label": "Endpoint alerts",
    "status": "confirmed"
+  },
+  {
+   "from": "fivetran",
+   "to": "databricks",
+   "label": "Replicated application data",
+   "status": "confirmed"
+  },
+  {
+   "from": "erp_oracle",
+   "to": "celonis",
+   "label": "Process event logs",
+   "status": "inferred"
+  },
+  {
+   "from": "semarchy",
+   "to": "databricks",
+   "label": "Master data",
+   "status": "inferred"
+  },
+  {
+   "from": "claroty",
+   "to": "siem",
+   "label": "OT security alerts",
+   "status": "inferred"
+  },
+  {
+   "from": "maximo",
+   "to": "databricks",
+   "label": "Asset and work order history",
+   "status": "inferred"
   }
  ],
  "ibm_fit": [
@@ -1609,17 +1826,6 @@
    ]
   },
   {
-   "product": "openshift",
-   "domain": "cloud",
-   "where": "One container platform for in-house TOS and edge workloads in terminal data centres and on Azure.",
-   "connects": [
-    "local_dc",
-    "tos_next",
-    "remote_ops",
-    "azure"
-   ]
-  },
-  {
    "product": "instana",
    "domain": "itops",
    "where": "Full-stack observability of the in-house trade and terminal platforms, with incidents raised in ServiceNow.",
@@ -1633,12 +1839,13 @@
   {
    "product": "apptio",
    "domain": "itops",
-   "where": "Technology cost transparency across Azure, IBM Cloud, Oracle SaaS and terminal data centres.",
+   "where": "Technology cost transparency across Azure, AWS (including Maximo SaaS), Oracle SaaS and terminal data centres.",
    "connects": [
     "azure",
     "ibm_cloud",
     "oracle_cloud",
-    "local_dc"
+    "local_dc",
+    "aws"
    ]
   },
   {
@@ -1652,13 +1859,27 @@
    ]
   },
   {
+   "product": "wxdintel",
+   "domain": "data",
+   "stage": "engagement",
+   "where": "Data quality, catalogue and lineage across the Databricks lakehouse, Semarchy master data and Oracle sources: the group is looking for a data quality tool, and an IBM engagement on watsonx.data intelligence is under way.",
+   "connects": [
+    "databricks",
+    "semarchy",
+    "fivetran",
+    "dq",
+    "oracle_db"
+   ]
+  },
+  {
    "product": "guardium",
    "domain": "security",
-   "where": "Activity monitoring and protection of sensitive customs and trade data.",
+   "where": "Extend Guardium Data Protection, already in use, to the lakehouse and the cloud data stores with data security posture management.",
    "connects": [
-    "customs_sw",
-    "pcs",
-    "datalake"
+    "guardium",
+    "databricks",
+    "datalake",
+    "oracle_db"
    ]
   }
  ]
