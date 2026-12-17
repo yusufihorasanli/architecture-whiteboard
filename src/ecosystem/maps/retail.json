@@ -1602,6 +1602,23 @@
    ]
   },
   {
+   "product": "orchestrate",
+   "domain": "analytics",
+   "play": "complement",
+   "where": "One control plane over agents built on Google Cloud and the pricing and try-on AI: catalogue, routing, evaluation and observability, next to the Oracle and Azure estates.",
+   "why": "Orchestrate's AI Gateway connects to the Google Gemini Enterprise Agent Platform (preview from September 2026) and calls other agents over A2A, so the Google AI work stays where it is.",
+   "connects": [
+    "gcp_ai",
+    "price_opt",
+    "virtual_tryon"
+   ],
+   "src": [
+    "https://www.ibm.com/new/announcements/new-in-ibm-watsonx-orchestrate-expanded-third-party-agent-management-and-agent-identities",
+    "https://developer.watson-orchestrate.ibm.com/agents/connect_agent",
+    "https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=operating-enabling-observability-external-agents"
+   ]
+  },
+  {
    "product": "governance",
    "domain": "analytics",
    "play": "complement",
