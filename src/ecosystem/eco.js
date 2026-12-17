@@ -209,6 +209,68 @@ function fromHash() {
   lockHash = false; hash();
 }
 
+// ------------------------------------------------------------------ full screen: the whole map on one screen
+// Every domain becomes a column; the text size is chosen so that everything fits without scrolling or zoom.
+// Detail steps down only when it must: product, what it is and what it is used for; then product and what
+// it is; then the product alone.
+const TECHROW = ['integration', 'events', 'data', 'analytics', 'cloud', 'devops', 'itops', 'security'];
+function chip(k) {
+  const n = node(k), dim = hidden(k) ? ' dim' : '';
+  if (n.key) {
+    const eng = n.stage === 'engagement';
+    return `<li class="pc fit${eng ? ' eng' : ''}${dim}" data-k="${esc(k)}" title="${esc(n.where)}"><b>${esc(D.prods[n.product].name)}</b><span class="l2">${eng ? 'Active engagement' : 'Where IBM fits'}</span></li>`;
+  }
+  const [a, b] = lines(n), inf = n.status === 'inferred';
+  const marks = (n.acct ? '<i class="m ac" title="Account team">A</i>' : '') + (n.jobs ? '<i class="m jb" title="Job postings">J</i>' : '');
+  return `<li class="pc k-${n.kind}${inf ? ' inf' : ''}${dim}" data-k="${esc(k)}" title="${esc([a, b, n.used || n.role].filter(Boolean).join(' · '))}">`
+    + `<b>${esc(a)}</b>${marks}${b ? `<span class="l2">${esc(b)}</span>` : ''}${n.used ? `<span class="l3">${esc(n.used)}</span>` : ''}</li>`;
+}
+function pcol(id) {
+  const d = DOM[id], fits = M.ibm_fit.filter(f => f.domain === id);
+  return `<section class="pcol" data-d="${id}"><h3>${esc(d.name)}</h3><ul>${d.systems.map(s => chip(s.id)).join('')}${fits.map(f => chip(f.key)).join('')}</ul></section>`;
+}
+function drawPoster() {
+  const all = M.domains.flatMap(d => d.systems);
+  $('eposter').innerHTML = `<div class="ph"><div><b>${esc(M.label)}</b><span>${esc(M.industry)} · ${all.length} systems · ${all.filter(s => s.kind === 'ibm').length} IBM in use · ${M.ibm_fit.length} IBM fits</span></div>`
+    + `<ul class="pleg"><li><i class="k-ibm"></i>IBM in use</li><li><i class="k-fit"></i>Where IBM fits</li><li><i></i>Other vendor</li><li><i class="k-inhouse"></i>In-house</li><li><i class="k-inf"></i>To confirm</li><li><i class="m ac">A</i>Account team</li><li><i class="m jb">J</i>Job postings</li></ul>`
+    + `<button type="button" class="pclose" id="pclose">Exit full screen (Esc)</button></div>`
+    + `<div class="pbody"><div class="pband biz"><p class="pt">Business applications</p><div class="pgrid g6">${BIZ.map(pcol).join('')}</div></div>`
+    + `<div class="pband"><p class="pt">Technology stack</p><div class="pgrid g8">${TECHROW.map(pcol).join('')}</div></div></div>`;
+  fitPoster();
+}
+function fitPoster() {
+  const P = $('eposter'), body = P.querySelector('.pbody'); if (!body || P.hidden) return;
+  const fits = () => body.scrollHeight <= body.clientHeight + 1 && [...body.querySelectorAll('.pcol')].every(c => c.scrollWidth <= c.clientWidth + 1);
+  const plan = [[3, 15, 11], [2, 14, 10], [1, 13, 6]];
+  for (const [lv, hi, lo] of plan) {
+    P.dataset.lv = lv;
+    for (let f = hi; f >= lo; f -= 0.25) { P.style.setProperty('--pf', f + 'px'); if (fits()) return; }
+  }
+}
+function openPoster() {
+  const P = $('eposter');
+  P.hidden = false; document.body.classList.add('pon');
+  drawPoster();
+  if (P.requestFullscreen && !document.fullscreenElement) P.requestFullscreen().then(() => setTimeout(fitPoster, 60)).catch(() => {});
+}
+function closePoster() {
+  const P = $('eposter'); if (P.hidden) return;
+  P.hidden = true; document.body.classList.remove('pon');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+$('efs').addEventListener('click', openPoster);
+$('eposter').addEventListener('click', e => { if (e.target.closest('#pclose')) closePoster(); });
+$('eposter').addEventListener('mouseover', e => {
+  const c = e.target.closest('.pc'), key = c ? c.dataset.k : '', P = $('eposter');
+  if (key === (P.dataset.hk || '')) return;
+  P.dataset.hk = key;
+  const r = key ? related(key) : null;
+  P.classList.toggle('focus', !!r && r.size > 1);
+  P.querySelectorAll('.pc').forEach(el => el.classList.toggle('rel', !!r && r.has(el.dataset.k)));
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) closePoster(); else fitPoster(); });
+window.addEventListener('resize', () => fitPoster());
+
 // ------------------------------------------------------------------ input
 const emap = $('emap');
 emap.addEventListener('click', e => {
@@ -239,8 +301,9 @@ $('eleg').addEventListener('click', e => {
 $('efind').addEventListener('input', e => { S.q = e.target.value.trim(); render(); });
 document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey) { $('eposter').hidden ? openPoster() : closePoster(); return; }
   if (e.key !== 'Escape') return;
-  if (!$('edrawer').hidden) closeDrawer(); else if (S.dom) goTop();
+  if (!$('eposter').hidden) closePoster(); else if (!$('edrawer').hidden) closeDrawer(); else if (S.dom) goTop();
 });
 window.addEventListener('hashchange', fromHash);
 fromHash();
