@@ -733,6 +733,23 @@
      ],
      "product": "Automation Anywhere",
      "jobs": true
+    },
+    {
+     "id": "oic",
+     "name": "Oracle integration and low-code",
+     "vendor": "Oracle",
+     "kind": "vendor",
+     "status": "confirmed",
+     "product": "Oracle Integration Cloud and Visual Builder",
+     "role": "Integrations and low-code apps around the Oracle estate.",
+     "used": "Integrations and extensions around Oracle E-Business Suite and Oracle Cloud Infrastructure.",
+     "detail": [
+      "Oracle Integration Cloud, Visual Builder Cloud Service and XML Publisher named in software engineering postings (2026)"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
     }
    ]
   },
@@ -919,6 +936,40 @@
      ],
      "product": "Apache Airflow and Elasticsearch",
      "jobs": true
+    },
+    {
+     "id": "dq",
+     "name": "Data quality and master data quality",
+     "vendor": "In-house",
+     "kind": "inhouse",
+     "status": "confirmed",
+     "role": "Data quality checks on the lakehouse and master data quality reporting.",
+     "used": "Automated data quality tests on Spark, Airflow and Snowflake pipelines; a master data quality and reporting team.",
+     "detail": [
+      "Senior data quality engineer and quality automation roles advertised (2026)",
+      "A master data quality and reporting specialist role advertised",
+      "No data quality, catalogue or MDM product named: to confirm"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
+    },
+    {
+     "id": "mdm_x",
+     "name": "Master data management",
+     "vendor": "Vendor not public",
+     "kind": "vendor",
+     "status": "inferred",
+     "role": "Golden records for customers, suppliers, aircraft and locations.",
+     "used": "Master data for finance and operations; tool not named in any source.",
+     "detail": [
+      "Finance master data roles advertised in the group",
+      "Product to confirm in discovery"
+     ],
+     "ev": [
+      "jobs"
+     ]
     }
    ]
   },
@@ -1233,15 +1284,17 @@
      "status": "confirmed",
      "role": "IT service management: incidents, changes and requests.",
      "detail": [
-      "Named in operations job postings"
+      "Named in operations job postings",
+      "ITOM Discovery and Service Mapping, Integration Hub, Flow Designer and Mobile Studio named in a 2026 developer posting",
+      "ServiceNow named as the ITSM tool in an analytics centre of excellence posting"
      ],
      "ev": [
       "E12",
       "jobs"
      ],
      "jobs": true,
-     "product": "ServiceNow ITSM (with Zendesk)",
-     "used": "Incidents, problems, changes and assets for the integration and database teams."
+     "product": "ServiceNow ITSM, ITOM, ITBM and IRM",
+     "used": "IT service, operations, portfolio and risk management; Discovery and Service Mapping, Integration Hub and mobile apps; Zendesk alongside."
     },
     {
      "id": "observability",
@@ -1723,13 +1776,14 @@
    "product": "wxdintel",
    "domain": "data",
    "play": "new",
-   "where": "Catalogue, lineage and data quality across Databricks, Snowflake and Oracle for passenger, loyalty and operations data.",
+   "where": "Catalogue, lineage and data quality across Databricks, Snowflake and Oracle for passenger, loyalty and operations data; data quality rules and observability for the data quality team.",
    "why": "Lineage scanners cover Databricks; one catalogue and quality rules make data products trusted for analytics and AI.",
    "connects": [
     "edp",
     "snowflake",
     "oracle_db",
-    "loyalty"
+    "loyalty",
+    "dq"
    ],
    "src": [
     "https://www.ibm.com/products/watsonx-data-intelligence",
@@ -1988,6 +2042,22 @@
    ],
    "src": [
     "https://www.ibm.com/products/envizi"
+   ]
+  },
+  {
+   "product": "mdm",
+   "domain": "data",
+   "play": "new",
+   "where": "Golden records for customers, suppliers and reference data, shared by the ERP, loyalty and the lakehouse.",
+   "why": "The group advertises master data quality and finance master data roles but no MDM product is named; IBM Master Data Management matches and merges records across sources.",
+   "connects": [
+    "mdm_x",
+    "dq",
+    "oracle_ebs",
+    "loyalty"
+   ],
+   "src": [
+    "https://www.ibm.com/products/master-data-management"
    ]
   }
  ]

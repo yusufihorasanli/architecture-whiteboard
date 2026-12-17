@@ -949,6 +949,24 @@
      ],
      "product": "MongoDB, Cassandra and MySQL",
      "jobs": true
+    },
+    {
+     "id": "db_ms",
+     "name": "Other relational databases",
+     "vendor": "Microsoft, open source",
+     "kind": "vendor",
+     "status": "confirmed",
+     "product": "SQL Server, PostgreSQL and MySQL",
+     "role": "Databases next to Oracle.",
+     "used": "Application databases with SQL Server Always On, PostgreSQL and MySQL; Azure database services.",
+     "detail": [
+      "Named with Oracle RAC and Data Guard in a database services posting (November 2026)",
+      "Azure Database Administrator certification asked for"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
     }
    ]
   },
@@ -1771,7 +1789,8 @@
     "app_db",
     "adls",
     "pci",
-    "soc"
+    "soc",
+    "db_ms"
    ],
    "src": [
     "https://www.ibm.com/products/guardium/integrations"

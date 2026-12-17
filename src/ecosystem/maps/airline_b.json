@@ -595,7 +595,8 @@
      "detail": [
       "Moved from on-premise to RISE",
       "SAP manages infrastructure and support",
-      "Some ECC skills still asked for"
+      "Some ECC skills still asked for",
+      "A head of enterprise IT for finance, HR and group functions leads the S/4HANA programme (2026 posting)"
      ],
      "ev": [
       "E16",
@@ -626,7 +627,9 @@
      "role": "Source-to-pay procurement.",
      "detail": [
       "Supplier sourcing and purchasing",
-      "Integrated with S/4HANA"
+      "Integrated with S/4HANA",
+      "Ariba P2P, SRM and contract management named in a procurement systems posting, next to SAP ECC and S/4HANA",
+      "IBM provides system support for the procurement systems"
      ],
      "ev": [
       "E31"
@@ -660,6 +663,21 @@
      "ev": [
       "E18"
      ]
+    },
+    {
+     "id": "concur",
+     "name": "SAP Concur",
+     "vendor": "SAP",
+     "kind": "vendor",
+     "status": "confirmed",
+     "role": "Travel, expenses and purchasing cards.",
+     "detail": [
+      "A Concur team handles purchasing card issues (procurement systems posting)"
+     ],
+     "ev": [
+      "jobs"
+     ],
+     "jobs": true
     }
    ]
   },
@@ -893,6 +911,21 @@
      ],
      "product": "Oracle, PostgreSQL, MongoDB and Elasticsearch",
      "jobs": true
+    },
+    {
+     "id": "mdm_x",
+     "name": "Master data management",
+     "vendor": "SAP (likely)",
+     "kind": "vendor",
+     "status": "inferred",
+     "product": "SAP Master Data Governance (likely)",
+     "role": "Master data for materials, vendors and customers.",
+     "used": "Material, vendor and customer master data for S/4HANA; product to confirm.",
+     "detail": [
+      "Typical with an S/4HANA programme",
+      "Not named in any public source"
+     ],
+     "ev": []
     }
    ]
   },
@@ -1676,6 +1709,23 @@
    ],
    "src": [
     "https://www.ibm.com/products/guardium/integrations"
+   ]
+  },
+  {
+   "product": "wxdintel",
+   "domain": "data",
+   "play": "complement",
+   "where": "Data quality rules, lineage and a business glossary across the Databricks lakehouse, S/4HANA and the Amadeus data, next to Purview and Unity Catalog.",
+   "why": "Adds data quality scoring and cross-platform lineage to the governance the airline already runs in Purview and Unity Catalog.",
+   "connects": [
+    "databricks",
+    "unity_catalog",
+    "purview",
+    "s4_rise"
+   ],
+   "src": [
+    "https://www.ibm.com/products/watsonx-data-intelligence",
+    "https://www.ibm.com/docs/en/manta-data-lineage?topic=databricks-scanner-guide"
    ]
   }
  ]
