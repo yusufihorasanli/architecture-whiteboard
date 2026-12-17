@@ -132,7 +132,7 @@ page = f"""<!DOCTYPE html>
 <title>IBM &amp; Ecosystem</title>
 <meta name="description" content="Technology stack maps for five anonymised profiles (two network airlines, a hub airport operator, a port and logistics group and a retail group): IBM products next to other vendors and in-house systems, each marked confirmed from a public source or inferred, with drill-down from the enterprise to a domain to a system.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head><body>
 <header class="masthead"><div class="mh"><a class="brand" href="index.html"><b>IBM</b><span>Automation, data and AI</span></a>
